@@ -571,6 +571,75 @@
   color: #fff;
 }
 
+.archive-link.video.partial {
+  position: relative;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+.archive-link.video.partial:hover,
+.archive-link.video.partial:focus {
+  background: #f59e0b;
+  border-color: #d97706;
+  color: #fff;
+}
+
+.archive-link.video.partial[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  right: 0;
+  width: 240px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 30;
+}
+
+.archive-link.video.partial[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 3px);
+  right: 16px;
+  border-width: 6px 6px 0 6px;
+  border-style: solid;
+  border-color: #1e293b transparent transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 31;
+}
+
+.archive-link.video.partial[data-tooltip]:hover::after,
+.archive-link.video.partial[data-tooltip]:focus::after,
+.archive-link.video.partial[data-tooltip]:hover::before,
+.archive-link.video.partial[data-tooltip]:focus::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (min-width: 1200px) {
+  .olympiad-table-wrap {
+    overflow: visible;
+  }
+}
+
 .archive-empty {
   color: #64748b;
   font-size: 13px;

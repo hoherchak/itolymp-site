@@ -433,7 +433,7 @@
         {"label": "Авторські", "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"}
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=30HCbvskwck"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=30HCbvskwck"}
       ]
     },
     {
@@ -450,7 +450,7 @@
         {"label": "Авторські", "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"}
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"}
       ]
     },
     {
@@ -467,7 +467,7 @@
         {"label": "Авторські", "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"}
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"}
+        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"}
       ]
     },
     {
@@ -484,7 +484,7 @@
         {"label": "Авторські", "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"}
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"}
+        {"label": "Access", "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"}
       ]
     },
     {
@@ -537,7 +537,7 @@
         {"label": "Авторські", "url": "https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw"}
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"}
       ]
     },
     {
@@ -639,8 +639,8 @@
         {"label": "Розв'язання", "url": "https://drive.google.com/open?id=1E7ySMSL4snpxdpfIAkj-RJL0pym0DcNX"}
       ],
       "videos": [
-        {"label": "Розбір", "url": "https://www.youtube.com/watch?v=tSa1CP0-3ZQ"},
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=AfuEChttOVU"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=tSa1CP0-3ZQ"},
+        {"label": "Excel (урок)", "url": "https://www.youtube.com/watch?v=AfuEChttOVU", "partial": "Частковий/адаптований розбір завдання в рамках відеоуроку курсу Excel"}
       ]
     },
     {
@@ -655,14 +655,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=QkknqLa-zv8"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=QkknqLa-zv8", "partial": "Частковий розбір: розглянуто лише створення діаграми із завдання"}
       ]
     },
     {
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Рейтинги телеканалів» (Excel)",
+      "note": "«Рейтинги телеканалів»",
       "stage": "Відбори · ІІ тур",
       "city": "м. Київ",
       "tasks": [
@@ -670,14 +670,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=Cbb2P3D-8Fw"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=Cbb2P3D-8Fw", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Хитрощі діаграм ІІІ»"}
       ]
     },
     {
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Гори» (Excel та Word)",
+      "note": "«Гори»",
       "stage": "ІІ",
       "city": "Запорізька обл.",
       "tasks": [
@@ -694,7 +694,7 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · «Аналіз даних» (Excel)",
+      "note": "ІОІТ-2017 · «Аналіз даних»",
       "stage": "ІІІ",
       "city": "Онлайн",
       "tasks": [
@@ -702,14 +702,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=APnSvWg6tiM"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=APnSvWg6tiM", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Розв'язувач ІІ»"}
       ]
     },
     {
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · «Астрономія» (Word)",
+      "note": "ІОІТ-2017 · «Астрономія»",
       "stage": "І · ІІІ тур",
       "city": "Онлайн",
       "tasks": [
@@ -717,7 +717,7 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=jluMmxFzChI"}
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=jluMmxFzChI"}
       ]
     },
     {
@@ -734,15 +734,15 @@
         {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/author/excel.xlsx"}
       ],
       "videos": [
-        {"label": "Експеримент", "url": "https://www.youtube.com/watch?v=ExUDYrZtMZo"},
-        {"label": "Зважування", "url": "https://www.youtube.com/watch?v=JkdhAeFM0pY"}
+        {"label": "Excel (Експеримент)", "url": "https://www.youtube.com/watch?v=ExUDYrZtMZo", "partial": "Частковий розбір: розглянуто лише аркуш «Експеримент»"},
+        {"label": "Excel (Зважування)", "url": "https://www.youtube.com/watch?v=JkdhAeFM0pY", "partial": "Частковий розбір фрагмента завдання в рамках відеоуроку курсу Excel"}
       ]
     },
     {
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2016 · «Азбука Морзе» (Excel)",
+      "note": "ІОІТ-2016 · «Азбука Морзе»",
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
@@ -750,14 +750,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=RbjMOcCSYsA"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=RbjMOcCSYsA"}
       ]
     },
     {
       "year": "2015/2016",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Потепління» / «Льодовики» (PowerPoint)",
+      "note": "«Потепління» / «Льодовики»",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
@@ -765,15 +765,15 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Частина І", "url": "https://www.youtube.com/watch?v=jwqrmowKn3g"},
-        {"label": "Частина ІІ", "url": "https://www.youtube.com/watch?v=FxjocBIiLyg"}
+        {"label": "PowerPoint (І)", "url": "https://www.youtube.com/watch?v=jwqrmowKn3g"},
+        {"label": "PowerPoint (ІІ)", "url": "https://www.youtube.com/watch?v=FxjocBIiLyg"}
       ]
     },
     {
       "year": "2015/2016",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Іван Пулюй» (Word)",
+      "note": "«Іван Пулюй»",
       "stage": "ІІ",
       "city": "м. Львів",
       "tasks": [
@@ -781,7 +781,7 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=SQFpvAZtzNo"}
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=SQFpvAZtzNo"}
       ]
     },
     {
@@ -798,14 +798,14 @@
         {"label": "Авторські", "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"}
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=Y09GSXyDfAM"}
+        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=Y09GSXyDfAM"}
       ]
     },
     {
       "year": "2014/2015",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "«Підготовка до ЗНО» (Word)",
+      "note": "«Підготовка до ЗНО»",
       "stage": "І · Тренувальний",
       "city": "Онлайн",
       "tasks": [
@@ -813,14 +813,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4"}
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4", "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"}
       ]
     },
     {
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Календар» (Excel)",
+      "note": "«Календар»",
       "stage": "IV · ІІ тур",
       "city": "—",
       "tasks": [
@@ -828,14 +828,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=T1iJLdLuQ4Q"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=T1iJLdLuQ4Q", "partial": "Частковий розбір завдання в рамках уроку «Функції обробки дати та часу» курсу Excel"}
       ]
     },
     {
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Природні чудеса Закарпаття» (Word)",
+      "note": "«Природні чудеса Закарпаття»",
       "stage": "Відбори · IV тур",
       "city": "м. Київ",
       "tasks": [
@@ -843,14 +843,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=N_OU7sejk9c"}
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=N_OU7sejk9c", "partial": "Частковий розбір завдання в рамках уроку «Форматування ІІ» курсу Word"}
       ]
     },
     {
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "«Укрзалізниця» (PowerPoint)",
+      "note": "«Укрзалізниця»",
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
@@ -858,14 +858,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=98K51Hih5zU"}
+        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=98K51Hih5zU"}
       ]
     },
     {
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "«Модель літака» (PowerPoint)",
+      "note": "«Модель літака»",
       "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
@@ -873,14 +873,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=C3E8hXA9qjo"}
+        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=C3E8hXA9qjo"}
       ]
     },
     {
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "«Готель» (Word)",
+      "note": "«Готель»",
       "stage": "І · І тур",
       "city": "Онлайн",
       "tasks": [
@@ -888,7 +888,7 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8"}
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"}
       ]
     },
     {
@@ -912,7 +912,7 @@
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Історія ракет-носіїв» (Excel)",
+      "note": "«Історія ракет-носіїв»",
       "stage": "IV",
       "city": "—",
       "tasks": [
@@ -920,15 +920,15 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Діаграми", "url": "https://www.youtube.com/watch?v=6P7Mi1M1KEc"},
-        {"label": "Зведені", "url": "https://www.youtube.com/watch?v=ofQxFadtkFg"}
+        {"label": "Excel (Діаграми)", "url": "https://www.youtube.com/watch?v=6P7Mi1M1KEc", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Хитрощі діаграм І»"},
+        {"label": "Excel (Зведені)", "url": "https://www.youtube.com/watch?v=ofQxFadtkFg", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Зведені таблиці ІІ»"}
       ]
     },
     {
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Книжкова та альбомна орієнтація» (Word)",
+      "note": "«Книжкова та альбомна орієнтація»",
       "stage": "ІІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
@@ -936,14 +936,14 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=N_OU7sejk9c"}
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=N_OU7sejk9c", "partial": "Частковий розбір завдання в рамках уроку «Форматування ІІ» курсу Word"}
       ]
     },
     {
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Жонглювання» (Excel)",
+      "note": "«Жонглювання»",
       "stage": "ІІІ",
       "city": "Єдині завдання",
       "tasks": [
@@ -951,20 +951,20 @@
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=4J7OopewcIg"}
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=4J7OopewcIg", "partial": "Частковий розбір завдання в рамках уроку «Керування діаграмами» курсу Excel"}
       ]
     },
     {
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Магія світла» (PowerPoint)",
+      "note": "«Магія світла»",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc"}
+        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc", "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"}
       ]
     },
     {

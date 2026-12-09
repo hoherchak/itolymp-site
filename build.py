@@ -67,7 +67,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v=5">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v=6">
 {ads_block}
 {ga_block}
 </head>"""
@@ -363,11 +363,19 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
     def render_cell_links(items: list, css_cls: str, icon: str) -> str:
         if not items:
             return '<span class="archive-empty">—</span>'
-        parts = [
-            f'<a class="archive-link {css_cls}" href="{esc(x["url"])}" target="_blank" rel="noopener">'
-            f'<i class="{icon}"></i> {esc(x["label"])}</a>'
-            for x in items
-        ]
+        parts = []
+        for x in items:
+            partial_msg = x.get("partial")
+            if partial_msg:
+                cls = f"archive-link {css_cls} partial"
+                tip_attr = f' data-tooltip="{esc(partial_msg)}" title="{esc(partial_msg)}"'
+            else:
+                cls = f"archive-link {css_cls}"
+                tip_attr = ""
+            parts.append(
+                f'<a class="{cls}" href="{esc(x["url"])}" target="_blank" rel="noopener"{tip_attr}>'
+                f'<i class="{icon}"></i> {esc(x["label"])}</a>'
+            )
         return f'<div class="archive-links">{" ".join(parts)}</div>'
 
     def stage_level(year_str: str, stage_str: str, comp_str: str) -> str:
