@@ -1348,6 +1348,10 @@
       "city": "—",
       "tasks": [
         {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1k_bgWQISwsPHN7fH6uly5rziQ2nymvLq?usp=sharing"
+        },
+        {
           "label": "Excel",
           "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"
         }
@@ -1364,6 +1368,22 @@
           "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"
         }
       ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "IV · І тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1GJAvrudLwbAq3ctDD_jC7P3JZjM8t9ZX?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
     },
     {
       "year": "2018/2019",
@@ -1546,6 +1566,22 @@
           "partial": "Частковий/адаптований розбір завдання в рамках відеоуроку курсу Excel"
         }
       ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови + авторські",
+          "url": "https://drive.google.com/drive/folders/1mHcN0f5zrNmHDJtpwVTOfejtD59wonos?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
     },
     {
       "year": "2017/2018",
@@ -2113,6 +2149,43 @@
       "year": "2015/2016",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Одіссея»",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1Q5qzShhcdfUUD7oi4FBtUTJZYceC72Cg/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1mUZhEXAVAT3DtCe_VwykzR2k9XKDM2Jl/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1rb_4e0gqy7ZKGL8T6dTgM2tISgz4iKRY/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
@@ -2308,6 +2381,22 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ · І тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови + авторські",
+          "url": "https://drive.google.com/file/d/1yMd6tRhK_icPjaj44gGJ4xoBURWVYlkS/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІІ",
       "city": "м. Київ",
       "tasks": [
@@ -2322,6 +2411,22 @@
           "url": "https://drive.google.com/file/d/1TJhN6TEZsKK4VjNK0TUYwKO66mmprHW-/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Дніпропетровська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1YTuZLRIlCFTRQnT1CDWFp6_rFWmog5OP/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -2461,6 +2566,10 @@
       "city": "—",
       "tasks": [
         {
+          "label": "І–ІІ тур",
+          "url": "https://drive.google.com/file/d/1F3MPJMvMChSpCQ6msgdpmbfXIVLkg-Cl/view?usp=sharing"
+        },
+        {
           "label": "Excel",
           "url": "https://drive.google.com/drive/folders/1uQWauouGIjT7LbaI3cGyCeS5FEXyWgjo?usp=sharing"
         }
@@ -2507,6 +2616,22 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1SjPCRMDbS7RtHogso9i349jGhLhOKnOJ/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2013/2014",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови + авторські",
+          "url": "https://drive.google.com/drive/folders/1SJ7Dd_1o3yS2n_kaab0cEke8Nv4fumMW?usp=sharing"
         }
       ],
       "solutions": [],
