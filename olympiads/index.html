@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="../assets/css/default.css">
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/disabled.css">
-    <link rel="stylesheet" href="../assets/css/custom.css">
+    <link rel="stylesheet" href="../assets/css/custom.css?v=3">
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-66231063-1"></script>
@@ -282,251 +282,349 @@
             <div class="olympiad-archive-section" id="archive-table">
                 <div class="archive-header text-center">
                     <h4 class="archive-title">Зведений архів олімпіад</h4>
-                    <p class="archive-subtitle">Усі етапи та змагання за роками з прямими посиланнями на умови, розв'язки та відеорозбори.</p>
+                    <p class="archive-subtitle">Усі етапи та змагання за навчальними роками з прямими посиланнями на умови, розв'язки та відеорозбори.</p>
+                </div>
+                <div class="archive-filters">
+                    <div class="filter-group">
+                        <span class="filter-label">Предмет:</span>
+                        <div class="filter-pills" role="group" aria-label="Фільтр за предметом">
+                            <button type="button" class="filter-pill active" data-filter-subject="all">Усі</button>
+                            <button type="button" class="filter-pill" data-filter-subject="ІТ">ІТ</button>
+                            <button type="button" class="filter-pill" data-filter-subject="Інформатика">Інформатика</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label" for="archive-year-filter">Навчальний рік:</label>
+                        <select id="archive-year-filter" class="archive-select">
+                            <option value="all">Усі роки</option>
+                            <option value="2026/2027">2026/2027</option>
+                            <option value="2025/2026">2025/2026</option>
+                            <option value="2021/2022">2021/2022</option>
+                            <option value="2020/2021">2020/2021</option>
+                            <option value="2019/2020">2019/2020</option>
+                            <option value="2018/2019">2018/2019</option>
+                            <option value="2017/2018">2017/2018</option>
+                            <option value="2015/2016">2015/2016</option>
+                            <option value="2014/2015">2014/2015</option>
+                            <option value="2013/2014">2013/2014</option>
+                            <option value="2013–2018">2013–2018</option>
+                        </select>
+                        <span class="archive-count" id="archive-count">Показано: 33</span>
+                    </div>
                 </div>
                 <div class="table-responsive olympiad-table-wrap">
                     <table class="table olympiad-archive-table">
                         <thead>
                             <tr>
-                                <th>Рік</th>
-                                <th>Етап / Змагання</th>
+                                <th>Змагання</th>
+                                <th>Етап</th>
+                                <th>Місто</th>
                                 <th>Завдання</th>
                                 <th>Розв'язки</th>
                                 <th>Відеорозбір</th>
                             </tr>
                         </thead>
-                        <tbody data-label="olympiads">
-                        <tr class="year-start" data-text="2026/2027 ІТ І етап олімпіади з ІТ (1 листопада 2026, єдині завдання)">
-                            <td class="col-year">2026/2027</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">І етап олімпіади з ІТ (1 листопада 2026, єдині завдання)</span></div></td>
+                        <tbody id="archive-tbody">
+                        <tr class="year-group-row" data-group-year="2026/2027">
+                            <td colspan="6">2026/2027 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2026/2027" data-subject="ІТ" data-search="2026/2027 іт олімпіада з інформаційних технологій 1 листопада 2026 і єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">1 листопада 2026</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">І</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://docs.google.com/spreadsheets/d/1nAxOv0oA96gU76vn0llDh5yuPftIMJHW/edit?usp=drive_link&amp;ouid=106821793738670921066&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Excel</a> <a class="archive-link doc" href="https://drive.google.com/file/d/11AWdJfeZURGFS5g3Beep3h-J6LGeHswG/view?usp=drive_link" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Access</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=aJO55d7V5Mo" target="_blank" rel="noopener"><i class="lni-youtube"></i> Excel</a> <a class="archive-link video" href="https://www.youtube.com/watch?v=ee6BPX0aZDI" target="_blank" rel="noopener"><i class="lni-youtube"></i> Word</a> <a class="archive-link video" href="https://www.youtube.com/watch?v=v8pj3hm9wyU" target="_blank" rel="noopener"><i class="lni-youtube"></i> Access</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2025/2026 ІТ ІІ етап олімпіади з ІТ (23 січня 2026)">
-                            <td class="col-year">2025/2026</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІ етап олімпіади з ІТ (23 січня 2026)</span></div></td>
+                        <tr class="year-group-row" data-group-year="2025/2026">
+                            <td colspan="6">2025/2026 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2025/2026" data-subject="ІТ" data-search="2025/2026 іт олімпіада з інформаційних технологій 23 січня 2026 іі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">23 січня 2026</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/drive/folders/1xIGLI_tuSM49BNL36yBBnBxuzA__5q5N?usp=drive_link" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/drive/folders/14ENm-lltA9GVxDjImJL1VoW2LfeYd2wD" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a> <a class="archive-link doc" href="https://drive.google.com/drive/folders/1wIqCMzfw07lQyuhFIQ56VJs0fDg0UYmw?usp=drive_link" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Розбору</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=UV1lkYPWiug" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2025/2026 ІТ ІІ етап олімпіади з ІТ (11 січня 2026)">
-                            <td class="col-year">2025/2026</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІ етап олімпіади з ІТ (11 січня 2026)</span></div></td>
+                        <tr class="archive-data-row" data-year="2025/2026" data-subject="ІТ" data-search="2025/2026 іт олімпіада з інформаційних технологій 11 січня 2026 іі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">11 січня 2026</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/drive/folders/1SS9RHpLxka6aZWoEJWwzQ4_nwPURtne1" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/drive/folders/1sJzq4xCeAXbIDfmr80s9almDmrRBcj7Y" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a> <a class="archive-link doc" href="https://drive.google.com/drive/folders/13c3LPDSQwnKTtr7Tp8wXlOn_ZW8plyMp?usp=drive_link" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Розбору</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=zyh2UEG0Pv0" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2021/2022 ІТ ІІІ (обласний) етап з ІТ 2022 (єдині завдання, регіони України)">
-                            <td class="col-year">2021/2022</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ (обласний) етап з ІТ 2022 (єдині завдання, регіони України)</span></div></td>
+                        <tr class="year-group-row" data-group-year="2021/2022">
+                            <td colspan="6">2021/2022 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2021/2022" data-subject="ІТ" data-search="2021/2022 іт олімпіада з інформаційних технологій  ііі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/12bxkvXjBX31wa8_yHCTKhB9Ys1GqlgkI/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a> <a class="archive-link doc" href="https://drive.google.com/file/d/1s-2LmTDEfmZH_jwx0qwciDBS-RPp9PD-/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Критерії</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1d6uzbgszYhHLUJFKg9nlOdctpabyY5pd/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a> <a class="archive-link doc" href="https://drive.google.com/file/d/1Cid0eFYYPfvh7Qiz57At9y4BVIvBHISK/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Розбору</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=kFrWzGIW40U" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2021/2022 ІТ ІІІ (міський) етап з ІТ 2022, м. Київ — ІІ тур">
-                            <td class="col-year">2021/2022</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ (міський) етап з ІТ 2022, м. Київ — ІІ тур</span></div></td>
+                        <tr class="archive-data-row" data-year="2021/2022" data-subject="ІТ" data-search="2021/2022 іт олімпіада з інформаційних технологій іі тур ііі м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">ІІ тур</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1-T6lgne5BNCRlqNzLWBxiIYNXy2pa92u/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1vAUJQEt0TjqViTj3G1BXojKUBHd3KsMn/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a> <a class="archive-link doc" href="https://drive.google.com/file/d/1tJqjW5l3oJ-T0RJox_amznzkA29U8Jfw/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Журі</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=XSNImf8pA4U" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2021/2022 ІТ ІІІ (міський) етап з ІТ 2022, м. Київ — І тур">
-                            <td class="col-year">2021/2022</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ (міський) етап з ІТ 2022, м. Київ — І тур</span></div></td>
+                        <tr class="archive-data-row" data-year="2021/2022" data-subject="ІТ" data-search="2021/2022 іт олімпіада з інформаційних технологій і тур ііі м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">І тур</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1KrHwbPdlVkXtO-ZD5MQc73RNFEJ1GWnD/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1CMrR48rDg_TMGBLb-1LN5irb1ISuRlYV/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=TtjFH7nwhQc" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2021/2022 ІТ ІІ (районний) етап з ІТ 2021, м. Київ">
-                            <td class="col-year">2021/2022</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІ (районний) етап з ІТ 2021, м. Київ</span></div></td>
+                        <tr class="archive-data-row" data-year="2021/2022" data-subject="ІТ" data-search="2021/2022 іт олімпіада з інформаційних технологій  іі м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІ</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/10z2M0w_9s_loClif8BAFOTVbs4xgiVMd/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1de26Jmt8rfXtHik02Afy65sBTxvBrzsm/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=uKdYH3bBBUg" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2021/2022 Інформатика ІІІ етап з інформатики 2022 — І тур (єдині завдання)">
-                            <td class="col-year">2021/2022</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-cs">Інформатика</span><span class="event-title">ІІІ етап з інформатики 2022 — І тур (єдині завдання)</span></div></td>
+                        <tr class="archive-data-row" data-year="2021/2022" data-subject="Інформатика" data-search="2021/2022 інформатика олімпіада з інформатики і тур ііі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-cs">Інформатика</span><div class="comp-info"><span class="comp-name">Олімпіада з інформатики</span><span class="comp-note">І тур</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/13_aQOZ_tBQSG7ZxhdAe2rYwJOgC8g5ie/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1kt53eKXLl2maLqKfYIfbqxVsJbLcXm-T/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=t8iMBUrDMUw" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2020/2021 ІТ Онлайн-змагання з ІТ 2021, м. Київ">
-                            <td class="col-year">2020/2021</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">Онлайн-змагання з ІТ 2021, м. Київ</span></div></td>
+                        <tr class="year-group-row" data-group-year="2020/2021">
+                            <td colspan="6">2020/2021 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2020/2021" data-subject="ІТ" data-search="2020/2021 іт олімпіада з інформаційних технологій онлайн-змагання — м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">Онлайн-змагання</span></div></div></td>
+                            <td class="col-stage"><span class="archive-empty">—</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1hevDZlAOa4GkQqq9kpJkW1urPxbC3ljQ/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=4hZH56QZkWE" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2020/2021 Інформатика Всеукраїнська олімпіада з програмування (UOI) — ІІ етап">
-                            <td class="col-year">2020/2021</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-cs">Інформатика</span><span class="event-title">Всеукраїнська олімпіада з програмування (UOI) — ІІ етап</span></div></td>
+                        <tr class="archive-data-row" data-year="2020/2021" data-subject="Інформатика" data-search="2020/2021 інформатика олімпіада з інформатики uoi · і–іі тури іі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-cs">Інформатика</span><div class="comp-info"><span class="comp-name">Олімпіада з інформатики</span><span class="comp-note">UOI · І–ІІ тури</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://www.e-olymp.com/uk/contests/19354" target="_blank" rel="noopener"><i class="lni-files"></i> І тур</a> <a class="archive-link doc" href="https://www.e-olymp.com/uk/contests/19568" target="_blank" rel="noopener"><i class="lni-files"></i> ІІ тур</a></div></td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=-9ga7NxkT7c" target="_blank" rel="noopener"><i class="lni-youtube"></i> І тур</a> <a class="archive-link video" href="https://www.youtube.com/watch?v=9q3jZuGGRTI" target="_blank" rel="noopener"><i class="lni-youtube"></i> ІІ тур</a></div></td>
                         </tr>
-                        <tr data-text="2020/2021 Інформатика Всеукраїнська олімпіада з програмування (UOI) — І етап">
-                            <td class="col-year">2020/2021</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-cs">Інформатика</span><span class="event-title">Всеукраїнська олімпіада з програмування (UOI) — І етап</span></div></td>
+                        <tr class="archive-data-row" data-year="2020/2021" data-subject="Інформатика" data-search="2020/2021 інформатика олімпіада з інформатики uoi і єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-cs">Інформатика</span><div class="comp-info"><span class="comp-name">Олімпіада з інформатики</span><span class="comp-note">UOI</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">І</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://www.e-olymp.com/uk/contests/19337" target="_blank" rel="noopener"><i class="lni-files"></i> e-olymp</a></div></td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=ip0TqTnHBf8" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2020/2021 Інформатика Всеукраїнська юніорська та дівоча олімпіада з інформатики">
-                            <td class="col-year">2020/2021</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-cs">Інформатика</span><span class="event-title">Всеукраїнська юніорська та дівоча олімпіада з інформатики</span></div></td>
+                        <tr class="archive-data-row" data-year="2020/2021" data-subject="Інформатика" data-search="2020/2021 інформатика олімпіада з інформатики юніорська та дівоча · і–іі тури — єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-cs">Інформатика</span><div class="comp-info"><span class="comp-name">Олімпіада з інформатики</span><span class="comp-note">Юніорська та дівоча · І–ІІ тури</span></div></div></td>
+                            <td class="col-stage"><span class="archive-empty">—</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://ujgoi21-v1.eolymp.io/" target="_blank" rel="noopener"><i class="lni-files"></i> І тур</a> <a class="archive-link doc" href="https://ujgoi21-v2.eolymp.io/" target="_blank" rel="noopener"><i class="lni-files"></i> ІІ тур</a></div></td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=CWj4YgOxvew" target="_blank" rel="noopener"><i class="lni-youtube"></i> І тур</a> <a class="archive-link video" href="https://www.youtube.com/watch?v=TCHtw2k13lc" target="_blank" rel="noopener"><i class="lni-youtube"></i> ІІ тур</a></div></td>
                         </tr>
-                        <tr data-text="2020/2021 Інформатика Київська міська Інтернет-олімпіада з інформатики (відбірковий етап)">
-                            <td class="col-year">2020/2021</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-cs">Інформатика</span><span class="event-title">Київська міська Інтернет-олімпіада з інформатики (відбірковий етап)</span></div></td>
+                        <tr class="archive-data-row" data-year="2020/2021" data-subject="Інформатика" data-search="2020/2021 інформатика інтернет-олімпіада з інформатики · і–іі тури відбірковий м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-cs">Інформатика</span><div class="comp-info"><span class="comp-name">Інтернет-олімпіада</span><span class="comp-note">З інформатики · І–ІІ тури</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">Відбірковий</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf" target="_blank" rel="noopener"><i class="lni-files"></i> І тур</a> <a class="archive-link doc" href="https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf" target="_blank" rel="noopener"><i class="lni-files"></i> ІІ тур</a></div></td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=zT3FNKRLii0" target="_blank" rel="noopener"><i class="lni-youtube"></i> І тур</a> <a class="archive-link video" href="https://www.youtube.com/watch?v=ogiwrQZiy4o" target="_blank" rel="noopener"><i class="lni-youtube"></i> ІІ тур</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2019/2020 ІТ Відбори команди м. Києва з ІТ 2020 — ІІ тур">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">Відбори команди м. Києва з ІТ 2020 — ІІ тур</span></div></td>
+                        <tr class="year-group-row" data-group-year="2019/2020">
+                            <td colspan="6">2019/2020 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій відбори · іі тур відбори м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">Відбори · ІІ тур</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">Відбори</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1bEM0daact58ySZCW59H_Yjxn_P6P8Wkc" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a> <a class="archive-link doc" href="https://drive.google.com/open?id=1SdgOqvxt15Kdb-2A1G7TOM6j0yU5aMCC" target="_blank" rel="noopener"><i class="lni-files"></i> Критерії</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1NkBeE7HUvYcSRPBZdyYhQ1oOUfn6DgWU" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=QyhLVv0uRLI" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2019/2020 ІТ Відбори команди м. Києва з ІТ 2020 — І тур">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">Відбори команди м. Києва з ІТ 2020 — І тур</span></div></td>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій відбори · і тур відбори м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">Відбори · І тур</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">Відбори</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1VRcpqHPhEynTxRSYsao3kk-wRgcSOHcn" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a> <a class="archive-link doc" href="https://drive.google.com/open?id=1Z6fOfRV_kZSkVkDcnwdlpolHkXrHKNFX" target="_blank" rel="noopener"><i class="lni-files"></i> Критерії</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1YwSQPxpd8PlNI6dT43kjrQMDBtYVHkf0" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=oJL5U9DTtVo" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2019/2020 ІТ ІІІ етап з ІТ 2020 (єдині завдання) — «Нескладна гра» (ІІ тур)">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ етап з ІТ 2020 (єдині завдання) — «Нескладна гра» (ІІ тур)</span></div></td>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій іі тур · «нескладна гра» ііі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">ІІ тур · «Нескладна гра»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=30HCbvskwck" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2019/2020 ІТ ІІІ етап з ІТ 2020 (єдині завдання) — «Біотопний акваріум» (І тур)">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ етап з ІТ 2020 (єдині завдання) — «Біотопний акваріум» (І тур)</span></div></td>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій і тур · «біотопний акваріум» ііі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">І тур · «Біотопний акваріум»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=-I4m3t09EeQ" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2019/2020 ІТ ІІІ етап з ІТ 2020 (єдині завдання) — «Панорамний акваріум» (І тур)">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ етап з ІТ 2020 (єдині завдання) — «Панорамний акваріум» (І тур)</span></div></td>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій і тур · «панорамний акваріум» ііі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">І тур · «Панорамний акваріум»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=ilE3e9pLFjY" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2019/2020 ІТ ІІІ етап з ІТ 2020 (єдині завдання) — «Домашній акваріум» (І тур)">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ етап з ІТ 2020 (єдині завдання) — «Домашній акваріум» (І тур)</span></div></td>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій і тур · «домашній акваріум» ііі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">І тур · «Домашній акваріум»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=PidW0T4pNnA" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2019/2020 ІТ ІІІ (міський) етап з ІТ 2020, м. Київ">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ (міський) етап з ІТ 2020, м. Київ</span></div></td>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій  ііі м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1VutUPn4MKKnAeZ0eegJWtuEEYsxZxx8e" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a> <a class="archive-link doc" href="https://drive.google.com/open?id=1FpscFkqan3TT5VpM35x6Tz3CytfGpVv7" target="_blank" rel="noopener"><i class="lni-files"></i> Критерії</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=177HQ0tOmo3kMQsv4eyEppE81MT55iPl1" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=y-lrkYByJFs" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2019/2020 ІТ ІІ (районний) етап з ІТ 2019, м. Київ">
-                            <td class="col-year">2019/2020</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІ (районний) етап з ІТ 2019, м. Київ</span></div></td>
+                        <tr class="archive-data-row" data-year="2019/2020" data-subject="ІТ" data-search="2019/2020 іт олімпіада з інформаційних технологій  іі м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІ</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=13Ve1OJ6KEIgcmrdLJH-H_FrBP76eYsOx" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a> <a class="archive-link doc" href="https://drive.google.com/open?id=1l43RgF01RbCSe7tgvdcGtrO_hIne7ow1" target="_blank" rel="noopener"><i class="lni-files"></i> Критерії</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1e2sakx1e6LLIoWZ3RWM0p3wCIN5TnJBD" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=ilT--oiaSo8" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2018/2019 ІТ IV етап з ІТ 2019 (м. Дніпро) — задача «Map» (ІІ тур)">
-                            <td class="col-year">2018/2019</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">IV етап з ІТ 2019 (м. Дніпро) — задача «Map» (ІІ тур)</span></div></td>
+                        <tr class="year-group-row" data-group-year="2018/2019">
+                            <td colspan="6">2018/2019 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2018/2019" data-subject="ІТ" data-search="2018/2019 іт олімпіада з інформаційних технологій іі тур · «map» iv м. дніпро">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">ІІ тур · «Map»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">IV</span></td>
+                            <td class="col-city">м. Дніпро</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=AKCQQfDCgmk" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2018/2019 ІТ Відбори в м. Києві з ІТ 2019 — ІІІ тур">
-                            <td class="col-year">2018/2019</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">Відбори в м. Києві з ІТ 2019 — ІІІ тур</span></div></td>
+                        <tr class="archive-data-row" data-year="2018/2019" data-subject="ІТ" data-search="2018/2019 іт олімпіада з інформаційних технологій відбори · ііі тур відбори м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">Відбори · ІІІ тур</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">Відбори</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1Iz8t478UfsZqmbx0fkW5d_JILrTbd7HO" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1oUEu4-0EhJBvDf-GxZe2G5UfLyya81-P" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські + журі</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=cewj_yBYKrE" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2018/2019 ІТ Відбори в м. Києві з ІТ 2019 — ІІ тур">
-                            <td class="col-year">2018/2019</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">Відбори в м. Києві з ІТ 2019 — ІІ тур</span></div></td>
+                        <tr class="archive-data-row" data-year="2018/2019" data-subject="ІТ" data-search="2018/2019 іт олімпіада з інформаційних технологій відбори · іі тур відбори м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">Відбори · ІІ тур</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">Відбори</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1kW6k38LzvWCvo4UhsyLxB0TzKA56KA-r" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1JuAH6lI9yJPidJE2RFqbJHYWrUWn33Qc" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські + журі</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=qe3nq1K9Cm4" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2018/2019 ІТ ІІ тур ІІІ етапу за єдиними завданнями (І тур відборів у м. Києві) 2019">
-                            <td class="col-year">2018/2019</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІ тур ІІІ етапу за єдиними завданнями (І тур відборів у м. Києві) 2019</span></div></td>
+                        <tr class="archive-data-row" data-year="2018/2019" data-subject="ІТ" data-search="2018/2019 іт олімпіада з інформаційних технологій іі тур / і тур відборів м. києва ііі єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">ІІ тур / І тур відборів м. Києва</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1duHiEDPBnUAEGK_AAjsqRIHyW8yFbvjH" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1pzp74TNdZlrGUKcg-_9VbFxehLNS2OEQ" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські + журі</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=rASeVcbTS-A" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2018/2019 ІТ ІІІ (міський) етап з ІТ 2019, м. Київ">
-                            <td class="col-year">2018/2019</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІІ (міський) етап з ІТ 2019, м. Київ</span></div></td>
+                        <tr class="archive-data-row" data-year="2018/2019" data-subject="ІТ" data-search="2018/2019 іт олімпіада з інформаційних технологій  ііі м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІІ</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1-Ixmfu-2ZWIwjwcx7MrnAcR-r5bb9tI7/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1nxvlek1EoZ3SzD0AvNS8ngORYYzMf6lH/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=uyZIJMJyzKs" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2018/2019 ІТ ІІ (районний) етап з ІТ 2018, м. Київ">
-                            <td class="col-year">2018/2019</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІ (районний) етап з ІТ 2018, м. Київ</span></div></td>
+                        <tr class="archive-data-row" data-year="2018/2019" data-subject="ІТ" data-search="2018/2019 іт олімпіада з інформаційних технологій  іі м. київ">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІ</span></td>
+                            <td class="col-city">м. Київ</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1BpWTQk2kVRQi43qfjVQY73fhl8Kfkmok/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1BpWTQk2kVRQi43qfjVQY73fhl8Kfkmok/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=zsITplawWnQ" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2018 ІТ ІІ етап Львівської області з ІТ 2018 — задача «Кольори»">
-                            <td class="col-year">2018</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">ІІ етап Львівської області з ІТ 2018 — задача «Кольори»</span></div></td>
+                        <tr class="archive-data-row" data-year="2018/2019" data-subject="ІТ" data-search="2018/2019 іт олімпіада з інформаційних технологій задача «кольори» іі львівська обл.">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">Задача «Кольори»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">ІІ</span></td>
+                            <td class="col-city">Львівська обл.</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1INu6hmtH5h6cGv1M975VyRU_6cuvUmlO" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1E7ySMSL4snpxdpfIAkj-RJL0pym0DcNX" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Розв&#x27;язання</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=tSa1CP0-3ZQ" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr data-text="2018 ІТ IV етап з ІТ 2018 — діаграма «Архітектурний стиль» (І тур)">
-                            <td class="col-year">2018</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">IV етап з ІТ 2018 — діаграма «Архітектурний стиль» (І тур)</span></div></td>
+                        <tr class="year-group-row" data-group-year="2017/2018">
+                            <td colspan="6">2017/2018 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2017/2018" data-subject="ІТ" data-search="2017/2018 іт олімпіада з інформаційних технологій і тур · «архітектурний стиль» iv єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">І тур · «Архітектурний стиль»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">IV</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=QkknqLa-zv8" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2016 ІТ IV етап ІОІТ-2016 — фрагмент «Дармовий сир тільки в мишоловці»">
-                            <td class="col-year">2016</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">IV етап ІОІТ-2016 — фрагмент «Дармовий сир тільки в мишоловці»</span></div></td>
+                        <tr class="year-group-row" data-group-year="2015/2016">
+                            <td colspan="6">2015/2016 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2015/2016" data-subject="ІТ" data-search="2015/2016 іт олімпіада з інформаційних технологій «дармовий сир тільки в мишоловці» iv єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">«Дармовий сир тільки в мишоловці»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">IV</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=ExUDYrZtMZo" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2015 ІТ IV етап з ІТ 2015 — задача «Perpetuum mobile» (І тур)">
-                            <td class="col-year">2015</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">IV етап з ІТ 2015 — задача «Perpetuum mobile» (І тур)</span></div></td>
+                        <tr class="year-group-row" data-group-year="2014/2015">
+                            <td colspan="6">2014/2015 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2014/2015" data-subject="ІТ" data-search="2014/2015 іт олімпіада з інформаційних технологій і тур · «perpetuum mobile» iv єдині завдання">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Олімпіада з інформаційних технологій</span><span class="comp-note">І тур · «Perpetuum mobile»</span></div></div></td>
+                            <td class="col-stage"><span class="stage-badge">IV</span></td>
+                            <td class="col-city">Єдині завдання</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=Y09GSXyDfAM" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2014 ІТ Дистанційний турнір з ІТ 2014 — задача «Прямокутники»">
-                            <td class="col-year">2014</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">Дистанційний турнір з ІТ 2014 — задача «Прямокутники»</span></div></td>
+                        <tr class="year-group-row" data-group-year="2013/2014">
+                            <td colspan="6">2013/2014 навчальний рік</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2013/2014" data-subject="ІТ" data-search="2013/2014 іт дистанційний турнір з іт задача «прямокутники» — онлайн">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Дистанційний турнір з ІТ</span><span class="comp-note">Задача «Прямокутники»</span></div></div></td>
+                            <td class="col-stage"><span class="archive-empty">—</span></td>
+                            <td class="col-city">Онлайн</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/0ByUyQCCZpUihMlotUGJUZmtDNWs/view?usp=share_link&amp;resourcekey=0-ubIz-b9wlY4MocVH8dJkiQ" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/0ByUyQCCZpUihVi11RUxZblZVY0U/view?usp=share_link&amp;resourcekey=0-qYVfwecbcsETJUt2RlZCQw" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=qvB_gxzIU6c" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                        <tr class="year-start" data-text="2013–2018 ІТ Інтернет-олімпіада з інформаційних технологій (бази даних, веб)">
-                            <td class="col-year">2013–2018</td>
-                            <td class="col-event"><div class="event-cell"><span class="archive-tag cat-it">ІТ</span><span class="event-title">Інтернет-олімпіада з інформаційних технологій (бази даних, веб)</span></div></td>
+                        <tr class="year-group-row" data-group-year="2013–2018">
+                            <td colspan="6">2013–2018 роки</td>
+                        </tr>
+                        <tr class="archive-data-row" data-year="2013–2018" data-subject="ІТ" data-search="2013–2018 іт інтернет-олімпіада бази даних, веб (ioit:olymp) — онлайн">
+                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag cat-it">ІТ</span><div class="comp-info"><span class="comp-name">Інтернет-олімпіада</span><span class="comp-note">Бази даних, веб (ioit:olymp)</span></div></div></td>
+                            <td class="col-stage"><span class="archive-empty">—</span></td>
+                            <td class="col-city">Онлайн</td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://ioit.itolymp.com/" target="_blank" rel="noopener"><i class="lni-files"></i> Архів ioit</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://ioit.itolymp.com/" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Архів ioit</a></div></td>
                             <td class="col-video"><span class="archive-empty">—</span></td>
                         </tr>
+                            <tr id="archive-empty-row" style="display:none;">
+                                <td colspan="6" class="text-center archive-no-results">За вибраними фільтрами нічого не знайдено.</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -543,6 +641,64 @@
             </div>
         </div>
     </section>
+    <script>
+    (function () {
+        var subject = 'all';
+        var year = 'all';
+        var query = '';
+        var pills = document.querySelectorAll('[data-filter-subject]');
+        var yearSelect = document.getElementById('archive-year-filter');
+        var searchInput = document.querySelector('input[data-searchin="olympiads"]');
+        var rows = document.querySelectorAll('#archive-tbody tr.archive-data-row');
+        var groups = document.querySelectorAll('#archive-tbody tr.year-group-row');
+        var emptyRow = document.getElementById('archive-empty-row');
+        var countEl = document.getElementById('archive-count');
+
+        function applyFilters() {
+            var visibleByYear = {};
+            var total = 0;
+            rows.forEach(function (tr) {
+                var okSubject = (subject === 'all' || tr.dataset.subject === subject);
+                var okYear = (year === 'all' || tr.dataset.year === year);
+                var okQuery = (!query || (tr.dataset.search || '').indexOf(query) !== -1);
+                var show = okSubject && okYear && okQuery;
+                tr.style.display = show ? '' : 'none';
+                if (show) {
+                    total++;
+                    visibleByYear[tr.dataset.year] = true;
+                }
+            });
+            groups.forEach(function (gr) {
+                gr.style.display = visibleByYear[gr.dataset.groupYear] ? '' : 'none';
+            });
+            if (emptyRow) emptyRow.style.display = total === 0 ? '' : 'none';
+            if (countEl) countEl.textContent = 'Показано: ' + total;
+        }
+
+        pills.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                pills.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                subject = btn.dataset.filterSubject;
+                applyFilters();
+            });
+        });
+
+        if (yearSelect) {
+            yearSelect.addEventListener('change', function () {
+                year = yearSelect.value;
+                applyFilters();
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                query = searchInput.value.trim().toLowerCase();
+                applyFilters();
+            });
+        }
+    })();
+    </script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget pt-70 pb-100">

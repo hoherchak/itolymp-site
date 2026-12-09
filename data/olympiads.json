@@ -122,7 +122,10 @@
     {
       "year": "2026/2027",
       "category": "ІТ",
-      "event": "І етап олімпіади з ІТ (1 листопада 2026, єдині завдання)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "1 листопада 2026",
+      "stage": "І",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link"}
       ],
@@ -139,7 +142,10 @@
     {
       "year": "2025/2026",
       "category": "ІТ",
-      "event": "ІІ етап олімпіади з ІТ (23 січня 2026)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "23 січня 2026",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/drive/folders/1xIGLI_tuSM49BNL36yBBnBxuzA__5q5N?usp=drive_link"}
       ],
@@ -154,7 +160,10 @@
     {
       "year": "2025/2026",
       "category": "ІТ",
-      "event": "ІІ етап олімпіади з ІТ (11 січня 2026)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "11 січня 2026",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/drive/folders/1SS9RHpLxka6aZWoEJWwzQ4_nwPURtne1"}
       ],
@@ -169,7 +178,10 @@
     {
       "year": "2021/2022",
       "category": "ІТ",
-      "event": "ІІІ (обласний) етап з ІТ 2022 (єдині завдання, регіони України)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/12bxkvXjBX31wa8_yHCTKhB9Ys1GqlgkI/view?usp=sharing"},
         {"label": "Критерії", "url": "https://drive.google.com/file/d/1s-2LmTDEfmZH_jwx0qwciDBS-RPp9PD-/view?usp=sharing"}
@@ -185,7 +197,10 @@
     {
       "year": "2021/2022",
       "category": "ІТ",
-      "event": "ІІІ (міський) етап з ІТ 2022, м. Київ — ІІ тур",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "ІІ тур",
+      "stage": "ІІІ",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/1-T6lgne5BNCRlqNzLWBxiIYNXy2pa92u/view?usp=sharing"}
       ],
@@ -200,7 +215,10 @@
     {
       "year": "2021/2022",
       "category": "ІТ",
-      "event": "ІІІ (міський) етап з ІТ 2022, м. Київ — І тур",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "І тур",
+      "stage": "ІІІ",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/1KrHwbPdlVkXtO-ZD5MQc73RNFEJ1GWnD/view?usp=sharing"}
       ],
@@ -214,7 +232,10 @@
     {
       "year": "2021/2022",
       "category": "ІТ",
-      "event": "ІІ (районний) етап з ІТ 2021, м. Київ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/10z2M0w_9s_loClif8BAFOTVbs4xgiVMd/view?usp=sharing"}
       ],
@@ -228,7 +249,10 @@
     {
       "year": "2021/2022",
       "category": "Інформатика",
-      "event": "ІІІ етап з інформатики 2022 — І тур (єдині завдання)",
+      "competition": "Олімпіада з інформатики",
+      "note": "І тур",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/13_aQOZ_tBQSG7ZxhdAe2rYwJOgC8g5ie/view?usp=sharing"}
       ],
@@ -242,7 +266,10 @@
     {
       "year": "2020/2021",
       "category": "ІТ",
-      "event": "Онлайн-змагання з ІТ 2021, м. Київ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Онлайн-змагання",
+      "stage": "—",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/1hevDZlAOa4GkQqq9kpJkW1urPxbC3ljQ/view?usp=sharing"}
       ],
@@ -254,7 +281,10 @@
     {
       "year": "2020/2021",
       "category": "Інформатика",
-      "event": "Всеукраїнська олімпіада з програмування (UOI) — ІІ етап",
+      "competition": "Олімпіада з інформатики",
+      "note": "UOI · І–ІІ тури",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "І тур", "url": "https://www.e-olymp.com/uk/contests/19354"},
         {"label": "ІІ тур", "url": "https://www.e-olymp.com/uk/contests/19568"}
@@ -268,7 +298,10 @@
     {
       "year": "2020/2021",
       "category": "Інформатика",
-      "event": "Всеукраїнська олімпіада з програмування (UOI) — І етап",
+      "competition": "Олімпіада з інформатики",
+      "note": "UOI",
+      "stage": "І",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "e-olymp", "url": "https://www.e-olymp.com/uk/contests/19337"}
       ],
@@ -280,7 +313,10 @@
     {
       "year": "2020/2021",
       "category": "Інформатика",
-      "event": "Всеукраїнська юніорська та дівоча олімпіада з інформатики",
+      "competition": "Олімпіада з інформатики",
+      "note": "Юніорська та дівоча · І–ІІ тури",
+      "stage": "—",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "І тур", "url": "https://ujgoi21-v1.eolymp.io/"},
         {"label": "ІІ тур", "url": "https://ujgoi21-v2.eolymp.io/"}
@@ -294,7 +330,10 @@
     {
       "year": "2020/2021",
       "category": "Інформатика",
-      "event": "Київська міська Інтернет-олімпіада з інформатики (відбірковий етап)",
+      "competition": "Інтернет-олімпіада",
+      "note": "З інформатики · І–ІІ тури",
+      "stage": "Відбірковий",
+      "city": "м. Київ",
       "tasks": [
         {"label": "І тур", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf"},
         {"label": "ІІ тур", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf"}
@@ -308,7 +347,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "Відбори команди м. Києва з ІТ 2020 — ІІ тур",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Відбори · ІІ тур",
+      "stage": "Відбори",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1bEM0daact58ySZCW59H_Yjxn_P6P8Wkc"},
         {"label": "Критерії", "url": "https://drive.google.com/open?id=1SdgOqvxt15Kdb-2A1G7TOM6j0yU5aMCC"}
@@ -323,7 +365,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "Відбори команди м. Києва з ІТ 2020 — І тур",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Відбори · І тур",
+      "stage": "Відбори",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1VRcpqHPhEynTxRSYsao3kk-wRgcSOHcn"},
         {"label": "Критерії", "url": "https://drive.google.com/open?id=1Z6fOfRV_kZSkVkDcnwdlpolHkXrHKNFX"}
@@ -338,7 +383,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Нескладна гра» (ІІ тур)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "ІІ тур · «Нескладна гра»",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"}
       ],
@@ -352,7 +400,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Біотопний акваріум» (І тур)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "І тур · «Біотопний акваріум»",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"}
       ],
@@ -366,7 +417,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Панорамний акваріум» (І тур)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "І тур · «Панорамний акваріум»",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"}
       ],
@@ -380,7 +434,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Домашній акваріум» (І тур)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "І тур · «Домашній акваріум»",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"}
       ],
@@ -394,7 +451,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "ІІІ (міський) етап з ІТ 2020, м. Київ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1VutUPn4MKKnAeZ0eegJWtuEEYsxZxx8e"},
         {"label": "Критерії", "url": "https://drive.google.com/open?id=1FpscFkqan3TT5VpM35x6Tz3CytfGpVv7"}
@@ -409,7 +469,10 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "ІІ (районний) етап з ІТ 2019, м. Київ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=13Ve1OJ6KEIgcmrdLJH-H_FrBP76eYsOx"},
         {"label": "Критерії", "url": "https://drive.google.com/open?id=1l43RgF01RbCSe7tgvdcGtrO_hIne7ow1"}
@@ -424,7 +487,10 @@
     {
       "year": "2018/2019",
       "category": "ІТ",
-      "event": "IV етап з ІТ 2019 (м. Дніпро) — задача «Map» (ІІ тур)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "ІІ тур · «Map»",
+      "stage": "IV",
+      "city": "м. Дніпро",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"}
       ],
@@ -438,7 +504,10 @@
     {
       "year": "2018/2019",
       "category": "ІТ",
-      "event": "Відбори в м. Києві з ІТ 2019 — ІІІ тур",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Відбори · ІІІ тур",
+      "stage": "Відбори",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1Iz8t478UfsZqmbx0fkW5d_JILrTbd7HO"}
       ],
@@ -452,7 +521,10 @@
     {
       "year": "2018/2019",
       "category": "ІТ",
-      "event": "Відбори в м. Києві з ІТ 2019 — ІІ тур",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Відбори · ІІ тур",
+      "stage": "Відбори",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1kW6k38LzvWCvo4UhsyLxB0TzKA56KA-r"}
       ],
@@ -466,7 +538,10 @@
     {
       "year": "2018/2019",
       "category": "ІТ",
-      "event": "ІІ тур ІІІ етапу за єдиними завданнями (І тур відборів у м. Києві) 2019",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "ІІ тур / І тур відборів м. Києва",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1duHiEDPBnUAEGK_AAjsqRIHyW8yFbvjH"}
       ],
@@ -480,7 +555,10 @@
     {
       "year": "2018/2019",
       "category": "ІТ",
-      "event": "ІІІ (міський) етап з ІТ 2019, м. Київ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/1-Ixmfu-2ZWIwjwcx7MrnAcR-r5bb9tI7/view?usp=sharing"}
       ],
@@ -494,7 +572,10 @@
     {
       "year": "2018/2019",
       "category": "ІТ",
-      "event": "ІІ (районний) етап з ІТ 2018, м. Київ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Київ",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/1BpWTQk2kVRQi43qfjVQY73fhl8Kfkmok/view?usp=sharing"}
       ],
@@ -506,9 +587,12 @@
       ]
     },
     {
-      "year": "2018",
+      "year": "2018/2019",
       "category": "ІТ",
-      "event": "ІІ етап Львівської області з ІТ 2018 — задача «Кольори»",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Задача «Кольори»",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1INu6hmtH5h6cGv1M975VyRU_6cuvUmlO"}
       ],
@@ -520,9 +604,12 @@
       ]
     },
     {
-      "year": "2018",
+      "year": "2017/2018",
       "category": "ІТ",
-      "event": "IV етап з ІТ 2018 — діаграма «Архітектурний стиль» (І тур)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "І тур · «Архітектурний стиль»",
+      "stage": "IV",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"}
       ],
@@ -532,9 +619,12 @@
       ]
     },
     {
-      "year": "2016",
+      "year": "2015/2016",
       "category": "ІТ",
-      "event": "IV етап ІОІТ-2016 — фрагмент «Дармовий сир тільки в мишоловці»",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Дармовий сир тільки в мишоловці»",
+      "stage": "IV",
+      "city": "Єдині завдання",
       "tasks": [],
       "solutions": [],
       "videos": [
@@ -542,9 +632,12 @@
       ]
     },
     {
-      "year": "2015",
+      "year": "2014/2015",
       "category": "ІТ",
-      "event": "IV етап з ІТ 2015 — задача «Perpetuum mobile» (І тур)",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "І тур · «Perpetuum mobile»",
+      "stage": "IV",
+      "city": "Єдині завдання",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"}
       ],
@@ -556,9 +649,12 @@
       ]
     },
     {
-      "year": "2014",
+      "year": "2013/2014",
       "category": "ІТ",
-      "event": "Дистанційний турнір з ІТ 2014 — задача «Прямокутники»",
+      "competition": "Дистанційний турнір з ІТ",
+      "note": "Задача «Прямокутники»",
+      "stage": "—",
+      "city": "Онлайн",
       "tasks": [
         {"label": "Умови", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihMlotUGJUZmtDNWs/view?usp=share_link&resourcekey=0-ubIz-b9wlY4MocVH8dJkiQ"}
       ],
@@ -572,7 +668,10 @@
     {
       "year": "2013–2018",
       "category": "ІТ",
-      "event": "Інтернет-олімпіада з інформаційних технологій (бази даних, веб)",
+      "competition": "Інтернет-олімпіада",
+      "note": "Бази даних, веб (ioit:olymp)",
+      "stage": "—",
+      "city": "Онлайн",
       "tasks": [
         {"label": "Архів ioit", "url": "https://ioit.itolymp.com/"}
       ],
