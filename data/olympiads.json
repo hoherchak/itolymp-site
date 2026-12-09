@@ -694,11 +694,28 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · «Аналіз даних»",
+      "note": "ІОІТ-2017 · ІСБД",
+      "stage": "IV",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/1task.zip"},
+        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/2task.zip"}
+      ],
+      "solutions": [
+        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/1author.zip"},
+        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/2author.zip"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · ІСБД · «Аналіз даних»",
       "stage": "ІІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/%D1%96%D1%81%D0%B1%D0%B4/2017/3-%D0%B5%D1%82%D0%B0%D0%BF/%D1%82%D0%B5%D1%81%D1%82"}
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2017/3-етап/тест"}
       ],
       "solutions": [],
       "videos": [
@@ -709,11 +726,27 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · «Астрономія»",
-      "stage": "І · ІІІ тур",
+      "note": "ІОІТ-2017 · ІСБД",
+      "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1okiQHBipcN7nWvooR-qzhwh-jCbQEsU_?usp=sharing"}
+        {"label": "9 клас", "url": "https://ioit.itolymp.com/ісбд/2017/2-етап/завдання/9"},
+        {"label": "10–11 клас", "url": "https://ioit.itolymp.com/ісбд/2017/2-етап/завдання/10-11"}
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · ІСБД · «Астрономія»",
+      "stage": "І",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "9 клас", "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/завдання/9"},
+        {"label": "10–11 клас", "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/завдання/10-11"},
+        {"label": "Тест", "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/тест/"}
       ],
       "solutions": [],
       "videos": [
@@ -721,14 +754,73 @@
       ]
     },
     {
-      "year": "2016/2017",
+      "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2016 · «Дармовий сир тільки в мишоловці»",
+      "note": "ІОІТ-2017 · Веб-технології",
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/завдання/10-11#завдання1"}
+        {"label": "І тур", "url": "https://ioitua.github.io/dream-trip/"},
+        {"label": "ІІ тур", "url": "https://ioitua.github.io/spring-journey/"}
+      ],
+      "solutions": [
+        {"label": "І тур", "url": "https://ioit.itolymp.com/веб/2017/4-етап/files/1author.zip"},
+        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/веб/2017/4-етап/files/2author.zip"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · Веб-технології",
+      "stage": "ІІІ",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2017/3-етап/завдання/"}
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · Веб-технології",
+      "stage": "ІІ",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2017/2-етап/завдання/"}
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · Веб-технології",
+      "stage": "І",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2017/1-етап/завдання/"},
+        {"label": "Тест", "url": "https://ioit.itolymp.com/веб/2017/1-етап/тест/"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://github.com/ioitua/web-english/"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2016 · ІСБД · «Дармовий сир тільки в мишоловці»",
+      "stage": "IV",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/завдання/10-11"}
       ],
       "solutions": [
         {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/author/excel.xlsx"}
@@ -742,16 +834,75 @@
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2016 · «Азбука Морзе»",
+      "note": "ІОІТ-2016 · ІСБД · Аналіз даних",
+      "stage": "ІІІ",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2016/3-етап/міні-задачі"}
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2016 · ІСБД",
+      "stage": "ІІ",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "9 клас", "url": "https://ioit.itolymp.com/ісбд/2016/2-етап/завдання/9"},
+        {"label": "10–11 клас", "url": "https://ioit.itolymp.com/ісбд/2016/2-етап/завдання/10-11"}
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2016 · ІСБД · «Азбука Морзе»",
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1SMkgM3PAJaURq0WMktBWjK0BHGLVnWoO?usp=sharing"}
+        {"label": "9 клас", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihNVU1V25HUVJHdjQ/view?usp=sharing"},
+        {"label": "10–11 клас", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihcDRKRGg1aFgzSm8/view?usp=sharing"},
+        {"label": "Тест", "url": "https://ioit.itolymp.com/ісбд/2016/1-етап/тест/"}
       ],
       "solutions": [],
       "videos": [
         {"label": "Excel", "url": "https://www.youtube.com/watch?v=RbjMOcCSYsA"}
       ]
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2016 · Веб-технології",
+      "stage": "ІІ (фінальний)",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2016/2-етап/завдання/"}
+      ],
+      "solutions": [
+        {"label": "Краща робота", "url": "https://ioit.itolymp.com/веб/2016/2-етап/files/best_work-2.zip"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2016 · Веб-технології",
+      "stage": "І",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2016/1-етап/завдання/"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://github.com/ioitua/web-english/"}
+      ],
+      "videos": []
     },
     {
       "year": "2015/2016",
@@ -785,6 +936,55 @@
       ]
     },
     {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2015 · ІСБД",
+      "stage": "ІІ (фінальний)",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/task.zip"},
+        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/task2.7z"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/criteria.xlsx"}
+      ],
+      "solutions": [
+        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/author.7z"},
+        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/author2.zip"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2015 · ІСБД",
+      "stage": "І · ІІ тур",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2015/3-етап/task.zip"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2015/3-етап/criteria.xlsx"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2015/3-етап/author.7z"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2015 · ІСБД",
+      "stage": "І · І тур",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2015/1-етап/task.zip"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2015/1-етап/author.7z"}
+      ],
+      "videos": []
+    },
+    {
       "year": "2014/2015",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -814,6 +1014,72 @@
       "solutions": [],
       "videos": [
         {"label": "Word", "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4", "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"}
+      ]
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Дистанційний турнір з ІТ",
+      "note": "ДТІТ-2014",
+      "stage": "ІІ (очний)",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/4-етап/task.7z"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/4-етап/criteria.zip"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/4-етап/author.zip"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Дистанційний турнір з ІТ",
+      "note": "ДТІТ-2014",
+      "stage": "І · ІІІ тур",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/3-етап/task.zip"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/3-етап/criteria.pdf"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/3-етап/author.7z"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Дистанційний турнір з ІТ",
+      "note": "ДТІТ-2014",
+      "stage": "І · ІІ тур",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/2-етап/task.7z"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/2-етап/criteria.pdf"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/2-етап/author.accdb"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Дистанційний турнір з ІТ",
+      "note": "ДТІТ-2014 · «Готель»",
+      "stage": "І · І тур",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/1-етап/task.zip"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/1-етап/criteria.pdf"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/1-етап/author.7z"}
+      ],
+      "videos": [
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"}
       ]
     },
     {
@@ -850,13 +1116,16 @@
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "«Укрзалізниця»",
+      "note": "ДТІТ-2013 · «Укрзалізниця»",
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/162lTwC4fmrFysE3gATIWRGpsk2xd9dCb/view?usp=sharing"}
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/4-етап/task.zip"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2013/4-етап/criteria.xlsx"}
       ],
-      "solutions": [],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/4-етап/author.7z"}
+      ],
       "videos": [
         {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=98K51Hih5zU"}
       ]
@@ -865,13 +1134,31 @@
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "«Модель літака»",
+      "note": "ДТІТ-2013",
+      "stage": "ІІІ",
+      "city": "Онлайн",
+      "tasks": [
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/3-етап/task.zip"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/3-етап/author.7z"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2013/2014",
+      "category": "ІТ",
+      "competition": "Дистанційний турнір з ІТ",
+      "note": "ДТІТ-2013 · «Модель літака»",
       "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1Biw4i2PFjA6Wg18HI-n6w5Vdg8EbIlA4/view?usp=sharing"}
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/2-етап/task.zip"},
+        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2013/2-етап/criteria.xlsx"}
       ],
-      "solutions": [],
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/2-етап/author.zip"}
+      ],
       "videos": [
         {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=C3E8hXA9qjo"}
       ]
@@ -880,16 +1167,16 @@
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "«Готель»",
-      "stage": "І · І тур",
+      "note": "ДТІТ-2013",
+      "stage": "І",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1EcijGfu3GqusdMAh-e9sdyB7DAqTXIaO/view?usp=sharing"}
+        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/1-етап/task.7z"}
       ],
-      "solutions": [],
-      "videos": [
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"}
-      ]
+      "solutions": [
+        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/1-етап/author.7z"}
+      ],
+      "videos": []
     },
     {
       "year": "2013/2014",
@@ -966,21 +1253,6 @@
       "videos": [
         {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc", "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"}
       ]
-    },
-    {
-      "year": "2013–2018",
-      "category": "ІТ",
-      "competition": "Інтернет-олімпіада",
-      "note": "Бази даних, веб (ioit:olymp)",
-      "stage": "—",
-      "city": "Онлайн",
-      "tasks": [
-        {"label": "Архів ioit", "url": "https://ioit.itolymp.com/"}
-      ],
-      "solutions": [
-        {"label": "Архів ioit", "url": "https://ioit.itolymp.com/"}
-      ],
-      "videos": []
     }
   ]
 }
