@@ -649,6 +649,21 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "Відбори · І тур",
+      "city": "м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/1WNpDNm-n8xHS2gQNMpRKot3Mee3333-h/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1YW98fE81ZHmrOKEdXU5H7zdV4Becb5oM/view?usp=sharing"}
+      ],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "«Гори»",
       "stage": "ІІ",
       "city": "Запорізька обл.",
@@ -891,6 +906,22 @@
         {"label": "PowerPoint (І)", "url": "https://www.youtube.com/watch?v=jwqrmowKn3g"},
         {"label": "PowerPoint (ІІ)", "url": "https://www.youtube.com/watch?v=FxjocBIiLyg"}
       ]
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDeFUzeW9lcWM3b2s/view?usp=sharing"},
+        {"label": "Критерії", "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDUF8wR2cwdVRhaGM/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDeGNZOGsydE91X00/view?usp=sharing"}
+      ],
+      "videos": []
     },
     {
       "year": "2015/2016",
