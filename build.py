@@ -370,7 +370,9 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         ]
         return f'<div class="archive-links">{" ".join(parts)}</div>'
 
-    def stage_level(year_str: str, stage_str: str) -> str:
+    def stage_level(year_str: str, stage_str: str, comp_str: str) -> str:
+        if not comp_str.startswith("Олімпіада"):
+            return ""
         base = stage_str.split("·")[0].strip()
         start_year = int(year_str[:4]) if year_str[:4].isdigit() else 0
         if start_year >= 2025:
@@ -408,7 +410,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         comp = row["competition"]
         note = row.get("note", "")
         stage = row.get("stage", "—")
-        level = stage_level(year, stage)
+        level = stage_level(year, stage, comp)
         city = row.get("city", "—")
         note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
         if stage and stage != "—":
