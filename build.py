@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+"""Config-driven static site generator for itolymp.com (GitHub Pages).
+
+Usage:
+  python3 build.py
+"""
+import html as htmllib
+import json
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent
+DATA_DIR = ROOT_DIR / "data"
+SRC_DIR = ROOT_DIR / "src"
+
+
+def esc(val: str) -> str:
+    return htmllib.escape(str(val or ""), quote=True)
+
+
+def render_head(site: dict, title: str, description: str, canonical_path: str, root: str) -> str:
+    domain = site["domain"].rstrip("/")
+    canonical_url = f"{domain}{canonical_path}"
+    ga_id = site.get("ga_id", "")
+    adsense = site.get("adsense_client", "")
+    ga_block = ""
+    if ga_id:
+        ga_block = f"""    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+      gtag('config', '{esc(ga_id)}');
+    </script>"""
+    ads_block = ""
+    if adsense:
+        ads_block = f'    <script data-ad-client="{esc(adsense)}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>'
+
+    return f"""<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="{esc(description)}">
+    <title>{esc(title)}</title>
+    <link rel="canonical" href="{esc(canonical_url)}">
+
+    <meta property="og:url" content="{esc(canonical_url)}">
+    <meta property="og:title" content="{esc(title)}">
+    <meta property="og:description" content="{esc(description)}">
+    <meta property="og:site_name" content="it:olymp - Олімп інформаційних технологій">
+    <meta property="og:image" content="{domain}/assets/images/logo.png">
+
+    <style>
+        :root {{
+          --main-color: #005ad5;
+          --darker-color: #0067f4;
+        }}
+    </style>
+
+    <link rel="icon" href="{root}assets/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="{root}assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{root}assets/css/slick.css">
+    <link rel="stylesheet" href="{root}assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="{root}assets/css/LineIcons.css">
+    <link rel="stylesheet" href="{root}assets/css/default.css">
+    <link rel="stylesheet" href="{root}assets/css/style.css">
+    <link rel="stylesheet" href="{root}assets/css/disabled.css">
+    <link rel="stylesheet" href="{root}assets/css/custom.css">
+{ads_block}
+{ga_block}
+</head>"""
+
+
+def render_navbar(site: dict, root: str, is_home: bool = False, active: str = "") -> str:
+    soc = site["socials"]
+    if is_home:
+        nav_items = f"""                                    <li class="nav-item active">
+                                        <a class="page-scroll" href="#home">Головна</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{root}olympiads/">Олімпіади</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#features">Курси</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#about">Про нас</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#portfolio">Проєкти</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="page-scroll" href="#news">Спільнота</a>
+                                    </li>"""
+    else:
+        def cls(slug):
+            return ' class="nav-item active"' if active == slug else ' class="nav-item"'
+
+        office_active = ' active' if active in ("powerpoint/0", "word/0", "excel/0") else ""
+        nav_items = f"""                                    <li class="nav-item">
+                                        <a href="{root}"><i class="lni-chevron-left"></i> Головна</a>
+                                    </li>
+                                    <li{cls("olympiads")}>
+                                        <a href="{root}olympiads/">Олімпіади</a>
+                                    </li>
+                                    <li{cls("python/0")}>
+                                        <a href="{root}python/0/">Python</a>
+                                    </li>
+                                    <li class="nav-item{office_active}">
+                                        <a>Офісні технології</a>
+                                        <ul class="sub-menu">
+                                            <li{cls("powerpoint/0")}><a href="{root}powerpoint/0/">PowerPoint</a></li>
+                                            <li{cls("word/0")}><a href="{root}word/0/">Word</a></li>
+                                            <li{cls("excel/0")}><a href="{root}excel/0/">Excel</a></li>
+                                        </ul>
+                                    </li>
+                                    <li{cls("access")}>
+                                        <a href="{root}access/">Бази даних</a>
+                                    </li>
+                                    <li{cls("robotics/0")}>
+                                        <a href="{root}robotics/0/">LEGO</a>
+                                    </li>
+                                    <li{cls("web/0")}>
+                                        <a href="{root}web/0/">Веб</a>
+                                    </li>"""
+
+    brand_href = "#home" if is_home else f"{root}"
+    return f"""        <div class="navbar-area navbar-one navbar-transparent">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="navbar navbar-expand-lg">
+                            <a class="navbar-brand white" href="{brand_href}">
+                                it:olymp
+                            </a>
+
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarOne" aria-controls="navbarOne" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                            </button>
+
+                            <div class="collapse navbar-collapse sub-menu-bar" id="navbarOne">
+                                <ul class="navbar-nav m-auto">
+{nav_items}
+                                </ul>
+                            </div>
+
+                            <div class="navbar-btn d-none d-sm-inline-block">
+                                <ul>
+                                    <li><a class="light" href="{esc(soc['telegram'])}" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
+                                    <li><a class="light nav-icon-btn" href="{esc(soc['youtube'])}" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                                    <li><a class="light nav-icon-btn" href="{esc(soc['facebook'])}" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook"></i></a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>"""
+
+
+def render_hero(title_html: str, subtitle: str, buttons_html: str, root: str) -> str:
+    return f"""        <div id="home" class="header-content-area d-flex align-items-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="header-wrapper">
+                            <div class="header-content">
+                                <h3 class="header-title">{title_html}</h3>
+                                <p class="text">{esc(subtitle)}</p>
+                                {buttons_html}
+                            </div>
+
+                            <div class="header-image d-none d-lg-block">
+                                <div class="image">
+                                    <img src="{root}assets/images/header.png" alt="it:olymp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-shape">
+                <img src="{root}assets/images/header-shape.svg" alt="shape">
+            </div>
+        </div>"""
+
+
+def render_footer(site: dict, root: str, is_home: bool = False) -> str:
+    soc = site["socials"]
+    email = site["email"]
+    portals_html = "\n".join(
+        f'                                <li><a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p["label"])}</a></li>'
+        for p in site["portals"]
+    )
+    about_href = "#about" if is_home else f"{root}#about"
+    portfolio_href = "#portfolio" if is_home else f"{root}#portfolio"
+    news_href = "#news" if is_home else f"{root}#news"
+
+    return f"""    <footer id="footer" class="contact-area">
+        <div class="footer-widget pt-70 pb-100">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4 col-sm-12">
+                        <div class="footer-support">
+                            <span class="mail"><a href="mailto:{esc(email)}">{esc(email)}</a></span>
+                        </div>
+                        <ul class="social">
+                            <li><a href="{esc(soc['telegram'])}" target="_blank" rel="noopener" title="Telegram"><i class="lni-telegram"></i></a></li>
+                            <li><a href="{esc(soc['youtube'])}" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                            <li><a href="{esc(soc['facebook'])}" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="col-xl-3 col-lg-3 col-sm-5">
+                        <div class="footer-link">
+                            <h6 class="footer-title">it:olymp</h6>
+                            <ul>
+                                <li><a href="{root}olympiads/">Архів олімпіад</a></li>
+                                <li><a href="{about_href}">Про нас</a></li>
+                                <li><a href="{portfolio_href}">Проєкти</a></li>
+                                <li><a href="{news_href}">Спільнота</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-5 col-sm-7">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Наші портали</h6>
+                            <ul>
+{portals_html}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="copyright text-center">
+                            <p class="text">{esc(site['copyright'])}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="lni-chevron-up"></i></a>
+
+    <script src="{root}assets/js/vendor/modernizr-3.6.0.min.js"></script>
+    <script src="{root}assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="{root}assets/js/bootstrap.min.js"></script>
+    <script src="{root}assets/js/popper.min.js"></script>
+    <script src="{root}assets/js/isotope.pkgd.min.js"></script>
+    <script src="{root}assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="{root}assets/js/jquery.easing.min.js"></script>
+    <script src="{root}assets/js/scrolling-nav.js"></script>
+    <script src="{root}assets/js/ajax-contact.js"></script>
+    <script src="{root}assets/js/slick.min.js"></script>
+    <script src="{root}assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="{root}assets/js/main.js"></script>
+</body>
+</html>
+"""
+
+
+def build_home(site: dict) -> str:
+    root = "./"
+    soc = site["socials"]
+    head = render_head(
+        site,
+        "it:olymp :: Олімп інформаційних технологій :: Олімпіади, навчальні матеріали, відеоуроки",
+        "Змагання, навчальні матеріали та відеорозбори олімпіад з інформаційних технологій на порталі it:olymp — вивчаємо інформаційні технології разом!",
+        "/",
+        root,
+    )
+    navbar = render_navbar(site, root, is_home=True)
+    hero_btns = f"""                                <div class="header-actions">
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one page-scroll" href="#features">Наші курси</a>
+                                    </div>
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
+                                    </div>
+                                </div>"""
+    hero = render_hero(
+        f'<img class="itolymp-logo" src="{root}assets/images/header.gif" alt="it:olymp" width="400">',
+        "Вивчаємо інформаційні технології разом!",
+        hero_btns,
+        root,
+    )
+    body = (SRC_DIR / "home.html").read_text(encoding="utf-8")
+    body = (
+        body.replace("{{ROOT}}", root)
+        .replace("{{TG_URL}}", soc["telegram"])
+        .replace("{{YT_URL}}", soc["youtube"])
+        .replace("{{YT_SUB_URL}}", soc["youtube_subscribe"])
+        .replace("{{FB_URL}}", soc["facebook"])
+    )
+    footer = render_footer(site, root, is_home=True)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{body}\n\n{footer}"
+
+
+def build_olympiads(site: dict, oly_data: dict) -> str:
+    root = "../"
+    soc = site["socials"]
+    head = render_head(site, oly_data["title"], oly_data["description"], "/olympiads/", root)
+    navbar = render_navbar(site, root, is_home=False, active="olympiads")
+    hero_btns = """                                <div class="header-actions">
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one page-scroll" href="#content">До матеріалів</a>
+                                    </div>
+                                </div>"""
+    hero = render_hero(esc(oly_data["hero_title"]), oly_data["hero_subtitle"], hero_btns, root)
+
+    seasons_html = []
+    for season in oly_data["seasons"]:
+        cards = []
+        for item in season["items"]:
+            links = [
+                f'<a class="olympiad-link video" href="{esc(item["video_url"])}" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a>'
+            ]
+            if item.get("task_url"):
+                links.append(
+                    f'<a class="olympiad-link" href="{esc(item["task_url"])}" target="_blank" rel="noopener"><i class="lni-files"></i> Умова</a>'
+                )
+            if item.get("solution_url"):
+                links.append(
+                    f'<a class="olympiad-link" href="{esc(item["solution_url"])}" target="_blank" rel="noopener"><i class="lni-checkmark-circle"></i> Розв\'язання</a>'
+                )
+
+            cards.append(f"""                <div class="col-lg-4 col-md-6" data-text="{esc(item['search'])}">
+                    <div class="olympiad-card">
+                        <div>
+                            <span class="olympiad-badge">{esc(item['subject'])}</span>
+                            <h5>{esc(item['title'])}</h5>
+                            <div class="olympiad-meta">{esc(item['author'])} · {esc(item['duration'])}</div>
+                            <p class="desc">{esc(item['description'])}</p>
+                        </div>
+                        <div class="olympiad-links">
+                            {' '.join(links)}
+                        </div>
+                    </div>
+                </div>""")
+
+        seasons_html.append(f"""            <div class="olympiad-season" id="{esc(season['id'])}">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <div class="section-title pb-10">
+                            <h4 class="title">{esc(season['heading'])}</h4>
+                            <p class="text">{esc(season['subheading'])}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" data-label="olympiads">
+{chr(10).join(cards)}
+                </div>
+            </div>""")
+
+    content = f"""    <section id="content" class="pricing-area pricing-one pt-95 pb-100">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <input type="text" class="searchbox" placeholder="Пошук за роком, предметом чи темою (наприклад: Excel 2026, Word, Access)..." data-searchin="olympiads">
+                </div>
+            </div>
+
+{chr(10).join(seasons_html)}
+
+            <div class="tg-callout">
+                <div>
+                    <h4>Отримуйте нові розбори та файли завдань першими</h4>
+                    <p>Публікуємо умови олімпіад, авторські розв'язки, шпаргалки з Excel і дати етапів у Telegram-каналі it:olymp.</p>
+                </div>
+                <div class="rounded-buttons">
+                    <a class="main-btn rounded-one" href="{esc(soc['telegram'])}" target="_blank" rel="noopener"><i class="lni-telegram"></i> Підписатися в Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>"""
+
+    footer = render_footer(site, root, is_home=False)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+
+
+def build_subpage(site: dict, meta: dict) -> str:
+    slug = meta["slug"]
+    root = "../" * meta["depth"]
+    head = render_head(site, meta["title"], meta["description"], f"/{slug}/", root)
+    navbar = render_navbar(site, root, is_home=False, active=slug)
+    btn_href = meta.get("hero_btn_href", "#content")
+    btn_class = "main-btn rounded-one page-scroll" if btn_href.startswith("#") else "main-btn rounded-one"
+    hero_btns = f"""                                <div class="header-actions">
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="{btn_class}" href="{esc(btn_href)}">{esc(meta.get('hero_btn_text', 'До матеріалів'))}</a>
+                                    </div>
+                                </div>"""
+    hero = render_hero(esc(meta["hero_title"]), meta["hero_subtitle"], hero_btns, root)
+    body = (ROOT_DIR / meta["partial"]).read_text(encoding="utf-8").replace("{{ROOT}}", root)
+    footer = render_footer(site, root, is_home=False)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{body}\n\n{footer}"
+
+
+def build_404(site: dict) -> str:
+    root = "/"
+    head = render_head(site, "Сторінку не знайдено :: it:olymp", "Сторінку не знайдено на порталі it:olymp.", "/404.html", root)
+    navbar = render_navbar(site, root, is_home=False, active="")
+    hero_btns = f"""                                <div class="header-actions">
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one" href="{root}">На головну</a>
+                                    </div>
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
+                                    </div>
+                                </div>"""
+    hero = render_hero("404 — сторінку не знайдено", "Можливо, посилання застаріло. Перегляньте наші курси або архів олімпіад.", hero_btns, root)
+    footer = render_footer(site, root, is_home=False)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{footer}"
+
+
+def main():
+    site = json.loads((DATA_DIR / "site.json").read_text(encoding="utf-8"))
+    oly_data = json.loads((DATA_DIR / "olympiads.json").read_text(encoding="utf-8"))
+    subpages = json.loads((DATA_DIR / "subpages.json").read_text(encoding="utf-8"))
+
+    (ROOT_DIR / "index.html").write_text(build_home(site), encoding="utf-8")
+    (ROOT_DIR / "olympiads").mkdir(parents=True, exist_ok=True)
+    (ROOT_DIR / "olympiads" / "index.html").write_text(build_olympiads(site, oly_data), encoding="utf-8")
+
+    routes = ["/", "/olympiads/"]
+    for slug, meta in subpages.items():
+        out_dir = ROOT_DIR / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(build_subpage(site, meta), encoding="utf-8")
+        routes.append(f"/{slug}/")
+
+    (ROOT_DIR / "404.html").write_text(build_404(site), encoding="utf-8")
+    (ROOT_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
+    domain = site["domain"].rstrip("/")
+    sitemap_urls = "\n".join(
+        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r == '/olympiads/' else '0.8'}</priority></url>"
+        for r in routes
+    )
+    (ROOT_DIR / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{sitemap_urls}\n"
+        "</urlset>\n",
+        encoding="utf-8",
+    )
+    (ROOT_DIR / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {domain}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    print(f"Built {len(routes)} routes + 404.html + sitemap.xml + robots.txt")
+
+
+if __name__ == "__main__":
+    main()

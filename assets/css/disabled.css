@@ -1,0 +1,20 @@
+div[disabled] .single-features .features-icon i {
+    color: gainsboro
+}
+
+div[disabled] * {
+    color: gainsboro !important;
+    cursor: default;
+}
+
+div[disabled] a {
+  pointer-events: none;
+  cursor: default;
+  text-decoration: none;
+  color: black;
+}
+
+div[disabled] .rounded-buttons .rounded-one {
+    border-color: gainsboro !important;
+}
+

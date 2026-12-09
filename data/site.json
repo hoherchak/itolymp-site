@@ -1,0 +1,32 @@
+{
+  "site_name": "it:olymp",
+  "domain": "https://itolymp.com",
+  "email": "it@itolymp.com",
+  "copyright": "it:olymp © 2013–2026",
+  "ga_id": "UA-66231063-1",
+  "adsense_client": "ca-pub-9006985475258741",
+  "socials": {
+    "youtube": "https://www.youtube.com/@itolymp",
+    "youtube_subscribe": "https://www.youtube.com/@itolymp?sub_confirmation=1",
+    "telegram": "https://t.me/itolymp",
+    "facebook": "https://fb.me/itolympua/"
+  },
+  "portals": [
+    {
+      "label": "isdb:olymp — посібник «Інформаційні системи та бази даних»",
+      "url": "https://isdb.itolymp.com/"
+    },
+    {
+      "label": "ioit:olymp — матеріали Інтернет-олімпіад з ІТ 2013–2018 років",
+      "url": "https://ioit.itolymp.com/"
+    },
+    {
+      "label": "sql:olymp — система розв'язання вправ з SQL",
+      "url": "https://sql.itolymp.com/"
+    },
+    {
+      "label": "contest:olymp — система проведення онлайн-змагань",
+      "url": "https://contest.itolymp.com/"
+    }
+  ]
+}

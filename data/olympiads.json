@@ -1,0 +1,121 @@
+{
+  "title": "Архів олімпіад з ІТ :: it:olymp",
+  "description": "Завдання, авторські розв'язки та відеорозбори олімпіад з інформаційних технологій (Excel, Word, Access) на порталі it:olymp.",
+  "hero_title": "Архів олімпіад з ІТ",
+  "hero_subtitle": "Умови завдань, авторські розв'язки та детальні відеорозбори з Excel, Word і баз даних",
+  "seasons": [
+    {
+      "id": "2026-2027",
+      "heading": "2026/2027 навчальний рік — І етап (1 листопада 2026)",
+      "subheading": "Розбори єдиних завдань дніпровського авторського колективу для І етапу Всеукраїнської олімпіади з інформаційних технологій.",
+      "items": [
+        {
+          "subject": "Excel / Таблиці",
+          "title": "Моделювання дволанкового маніпулятора",
+          "author": "Григорій Гогерчак",
+          "duration": "47:58",
+          "description": "Пряма й обернена кінематика, формули координат (COS, SIN, RADIANS), пастка з ATAN2, побудова робочих зон, повзунки, перемикачі та інтерактивна діаграма.",
+          "search": "excel таблиці 2026 1 етап і етап дволанковий маніпулятор гогерчак",
+          "video_url": "https://www.youtube.com/watch?v=aJO55d7V5Mo",
+          "task_url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link",
+          "solution_url": "https://docs.google.com/spreadsheets/d/1nAxOv0oA96gU76vn0llDh5yuPftIMJHW/edit?usp=drive_link&ouid=106821793738670921066&rtpof=true&sd=true"
+        },
+        {
+          "subject": "MS Word / Документи",
+          "title": "Оформлення офіційного посібника за зразком",
+          "author": "Наталія Речич",
+          "duration": "23:33",
+          "description": "Імпорт тексту в UTF-8, стилі заголовків, WordArt-буквиця, марковані списки з рисунком, градієнтний блок «УВАГА», таблиця з формулою =SUM(ABOVE) та водяний знак.",
+          "search": "word документи 2026 1 етап і етап посібник речич",
+          "video_url": "https://www.youtube.com/watch?v=ee6BPX0aZDI",
+          "task_url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link",
+          "solution_url": null
+        },
+        {
+          "subject": "MS Access / Бази даних",
+          "title": "Еволюція механізмів: від Архімеда до промислових роботів",
+          "author": "Григорій Гогерчак",
+          "duration": "23:06",
+          "description": "Імпорт таблиць із Excel, первинні та складені ключі, схема зв'язків із самозв'язком (копія таблиці) та 5 запитів (параметричні, групування, сортування, LIKE).",
+          "search": "access бази даних 2026 1 етап і етап еволюція механізмів гогерчак",
+          "video_url": "https://www.youtube.com/watch?v=v8pj3hm9wyU",
+          "task_url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link",
+          "solution_url": "https://drive.google.com/file/d/11AWdJfeZURGFS5g3Beep3h-J6LGeHswG/view?usp=drive_link"
+        }
+      ]
+    },
+    {
+      "id": "playlists",
+      "heading": "Плейлисти та архіви попередніх років",
+      "subheading": "Повні добірки відеорозборів за попередні сезони та архівні інтернет-олімпіади.",
+      "items": [
+        {
+          "subject": "Повна добірка",
+          "title": "Усі розбори олімпіад з інформаційних технологій (29 відео)",
+          "author": "Команда it:olymp",
+          "duration": "Плейлист",
+          "description": "Головний плейлист каналу з розборами завдань міських, обласних і всеукраїнських етапів з Excel, Word, Access та PowerPoint.",
+          "search": "плейлист розбори олімпіад інформаційних технологій усі роки",
+          "video_url": "https://www.youtube.com/playlist?list=PL_iXyua4WefnqC9lgR4KRjEn7UQR5-GwD",
+          "task_url": null,
+          "solution_url": null
+        },
+        {
+          "subject": "2021/2022",
+          "title": "Змагання 2021/2022 навчального року",
+          "author": "Команда it:olymp",
+          "duration": "5 відео",
+          "description": "Відеорозбори завдань олімпіад 2021/2022 навчального року.",
+          "search": "2021 2022 змагання розбори олімпіада",
+          "video_url": "https://www.youtube.com/playlist?list=PL_iXyua4WefmoNFwh2Pl_008hiQI3ruFI",
+          "task_url": null,
+          "solution_url": null
+        },
+        {
+          "subject": "2020/2021",
+          "title": "Змагання 2020/2021 навчального року",
+          "author": "Команда it:olymp",
+          "duration": "9 відео",
+          "description": "Відеорозбори завдань олімпіад 2020/2021 навчального року.",
+          "search": "2020 2021 змагання розбори олімпіада",
+          "video_url": "https://www.youtube.com/playlist?list=PL_iXyua4Wefld6ka6hyFQdwD1iesxkRYW",
+          "task_url": null,
+          "solution_url": null
+        },
+        {
+          "subject": "2019/2020",
+          "title": "Змагання 2019/2020 навчального року",
+          "author": "Команда it:olymp",
+          "duration": "4 відео",
+          "description": "Відеорозбори завдань ІІ, ІІІ етапів та відбірково-тренувальних зборів 2019/2020 року.",
+          "search": "2019 2020 змагання розбори олімпіада",
+          "video_url": "https://www.youtube.com/playlist?list=PL_iXyua4WeflWez4z2NblHOGTwMpgsD9g",
+          "task_url": null,
+          "solution_url": null
+        },
+        {
+          "subject": "2018/2019",
+          "title": "Змагання 2018/2019 навчального року",
+          "author": "Команда it:olymp",
+          "duration": "5 відео",
+          "description": "Відеорозбори завдань олімпіад 2018/2019 навчального року.",
+          "search": "2018 2019 змагання розбори олімпіада",
+          "video_url": "https://www.youtube.com/playlist?list=PL_iXyua4WefnnQyEo2drU9z3VwM0gGYJs",
+          "task_url": null,
+          "solution_url": null
+        },
+        {
+          "subject": "2013–2018",
+          "title": "Архів Інтернет-олімпіад з ІТ (ioit.itolymp.com)",
+          "author": "Оргкомітет ioit:olymp",
+          "duration": "Архів",
+          "description": "Завдання, авторські розв'язки та результати дистанційних олімпіад з баз даних і веб-технологій за 2013–2018 роки.",
+          "search": "інтернет олімпіада ioit 2013 2018 бази даних веб",
+          "video_url": "https://ioit.itolymp.com/",
+          "task_url": null,
+          "solution_url": null
+        }
+      ]
+    }
+  ]
+}

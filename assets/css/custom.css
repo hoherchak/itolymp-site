@@ -1,0 +1,189 @@
+/* Custom extensions for it:olymp static site */
+.navbar .navbar-btn ul li a.nav-icon-btn {
+  padding: 10px 12px;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.header-content .header-actions .header-btn {
+  margin-top: 0;
+}
+
+.header-content .header-btn .main-btn.btn-outline-white {
+  background-color: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.header-content .header-btn .main-btn.btn-outline-white:hover {
+  background-color: #fff;
+  color: var(--darker-color);
+  border-color: #fff;
+}
+
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.community-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 2px solid var(--main-color);
+  border-radius: 50px;
+  color: var(--main-color);
+  background: #fff;
+  transition: all 0.25s ease;
+}
+
+.community-btn:hover {
+  background: var(--main-color);
+  color: #fff;
+}
+
+.community-btn.primary {
+  background: var(--main-color);
+  color: #fff;
+}
+
+.community-btn.primary:hover {
+  background: var(--darker-color);
+  border-color: var(--darker-color);
+  color: #fff;
+}
+
+/* Olympiads archive */
+.olympiad-season {
+  margin-top: 40px;
+}
+
+.olympiad-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 26px 28px;
+  margin-top: 24px;
+  box-shadow: 0 5px 25px rgba(0, 90, 213, 0.08);
+  border: 1px solid #eef2f7;
+  height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.olympiad-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--main-color);
+  background: rgba(0, 90, 213, 0.08);
+  padding: 4px 10px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+
+.olympiad-card h5 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #121212;
+  margin-bottom: 8px;
+}
+
+.olympiad-meta {
+  font-size: 13px;
+  color: #6c757d;
+  margin-bottom: 12px;
+}
+
+.olympiad-card p.desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4a5568;
+  margin-bottom: 18px;
+}
+
+.olympiad-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.olympiad-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1.5px solid #d7e3f4;
+  color: var(--main-color);
+  background: #f8fbff;
+  transition: all 0.2s ease;
+}
+
+.olympiad-link:hover {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #fff;
+}
+
+.olympiad-link.video {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #fff;
+}
+
+.olympiad-link.video:hover {
+  background: var(--darker-color);
+  border-color: var(--darker-color);
+}
+
+.tg-callout {
+  background: linear-gradient(135deg, #005ad5 0%, #0067f4 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tg-callout h4 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.tg-callout p {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.tg-callout .main-btn {
+  background: #fff;
+  color: var(--main-color);
+  border-color: #fff;
+  white-space: nowrap;
+}
+
+.tg-callout .main-btn:hover {
+  background: transparent;
+  color: #fff;
+}
