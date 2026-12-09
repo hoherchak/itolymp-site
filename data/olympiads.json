@@ -423,14 +423,14 @@
       "year": "2019/2020",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Нескладна гра»",
+      "note": "",
       "stage": "ІІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"}
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"}
       ],
       "videos": [
         {"label": "Excel", "url": "https://www.youtube.com/watch?v=30HCbvskwck"}
@@ -440,50 +440,22 @@
       "year": "2019/2020",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Біотопний акваріум»",
+      "note": "«Акваріум»",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"},
+        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"},
+        {"label": "Access", "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"}
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"},
+        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"},
+        {"label": "Access", "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"}
       ],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"}
-      ]
-    },
-    {
-      "year": "2019/2020",
-      "category": "ІТ",
-      "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Панорамний акваріум»",
-      "stage": "ІІІ · І тур",
-      "city": "Єдині завдання",
-      "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"}
-      ],
-      "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"}
-      ],
-      "videos": [
-        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"}
-      ]
-    },
-    {
-      "year": "2019/2020",
-      "category": "ІТ",
-      "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Домашній акваріум»",
-      "stage": "ІІІ · І тур",
-      "city": "Єдині завдання",
-      "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"}
-      ],
-      "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"}
-      ],
-      "videos": [
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"},
+        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"},
         {"label": "Access", "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"}
       ]
     },
@@ -527,14 +499,14 @@
       "year": "2018/2019",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Map»",
+      "note": "",
       "stage": "IV · ІІ тур",
       "city": "—",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"}
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw"}
       ],
       "videos": [
         {"label": "Excel", "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"}
@@ -629,14 +601,14 @@
       "year": "2018/2019",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Кольори»",
+      "note": "",
       "stage": "ІІ",
       "city": "Львівська обл.",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1INu6hmtH5h6cGv1M975VyRU_6cuvUmlO"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1INu6hmtH5h6cGv1M975VyRU_6cuvUmlO"}
       ],
       "solutions": [
-        {"label": "Розв'язання", "url": "https://drive.google.com/open?id=1E7ySMSL4snpxdpfIAkj-RJL0pym0DcNX"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1E7ySMSL4snpxdpfIAkj-RJL0pym0DcNX"}
       ],
       "videos": [
         {"label": "Excel", "url": "https://www.youtube.com/watch?v=tSa1CP0-3ZQ"},
@@ -647,11 +619,11 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Архітектурний стиль»",
+      "note": "",
       "stage": "IV · І тур",
       "city": "—",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"}
+        {"label": "Excel", "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"}
       ],
       "solutions": [],
       "videos": [
@@ -662,11 +634,11 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Рейтинги телеканалів»",
+      "note": "",
       "stage": "Відбори · ІІ тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1jdeP_sEJqLPdOl2QdZCtzRjjwM7gAsWi?usp=sharing"}
+        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1jdeP_sEJqLPdOl2QdZCtzRjjwM7gAsWi?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -711,7 +683,7 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · ІСБД · «Аналіз даних»",
+      "note": "ІОІТ-2017 · ІСБД · Аналіз даних",
       "stage": "ІІІ",
       "city": "Онлайн",
       "tasks": [
@@ -740,7 +712,7 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · ІСБД · «Астрономія»",
+      "note": "ІОІТ-2017 · ІСБД",
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
@@ -816,14 +788,14 @@
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2016 · ІСБД · «Дармовий сир тільки в мишоловці»",
+      "note": "ІОІТ-2016 · ІСБД",
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
         {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/завдання/10-11"}
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/author/excel.xlsx"}
+        {"label": "Excel", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/author/excel.xlsx"}
       ],
       "videos": [
         {"label": "Excel (Експеримент)", "url": "https://www.youtube.com/watch?v=ExUDYrZtMZo", "partial": "Частковий розбір: розглянуто лише аркуш «Експеримент»"},
@@ -861,7 +833,7 @@
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2016 · ІСБД · «Азбука Морзе»",
+      "note": "ІОІТ-2016 · ІСБД",
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
@@ -908,11 +880,11 @@
       "year": "2015/2016",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Потепління» / «Льодовики»",
+      "note": "",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1dBwtyQH6O-JdQ59Gv8xqG2Gpt74Vmtc7/view?usp=sharing"}
+        {"label": "PowerPoint", "url": "https://drive.google.com/file/d/1dBwtyQH6O-JdQ59Gv8xqG2Gpt74Vmtc7/view?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -924,11 +896,11 @@
       "year": "2015/2016",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Іван Пулюй»",
+      "note": "",
       "stage": "ІІ",
       "city": "м. Львів",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1_vUJPaZnFFD_g3ZjvIyBdLdthOyDmBxl?usp=sharing"}
+        {"label": "Word", "url": "https://drive.google.com/drive/folders/1_vUJPaZnFFD_g3ZjvIyBdLdthOyDmBxl?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -988,14 +960,14 @@
       "year": "2014/2015",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Perpetuum mobile»",
+      "note": "",
       "stage": "IV · І тур",
       "city": "—",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"}
+        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"}
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"}
+        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"}
       ],
       "videos": [
         {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=Y09GSXyDfAM"}
@@ -1005,11 +977,11 @@
       "year": "2014/2015",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
-      "note": "«Підготовка до ЗНО»",
+      "note": "ІОІТ-2015 · ІСБД",
       "stage": "І · Тренувальний",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1a2vRfyLU-i8IDvLlNMhY0jl6avhcWTVu?usp=sharing"}
+        {"label": "Word", "url": "https://drive.google.com/drive/folders/1a2vRfyLU-i8IDvLlNMhY0jl6avhcWTVu?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -1068,7 +1040,7 @@
       "year": "2014/2015",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "ДТІТ-2014 · «Готель»",
+      "note": "ДТІТ-2014",
       "stage": "І · І тур",
       "city": "Онлайн",
       "tasks": [
@@ -1086,11 +1058,11 @@
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Календар»",
+      "note": "",
       "stage": "IV · ІІ тур",
       "city": "—",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1XkW1CfUdR1ChwZcB8XReVtaMkwZxdMbg?usp=sharing"}
+        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1XkW1CfUdR1ChwZcB8XReVtaMkwZxdMbg?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -1101,11 +1073,11 @@
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Природні чудеса Закарпаття»",
+      "note": "",
       "stage": "Відбори · IV тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1-lL1cngiiEK-r8GviGvt6t_71eECkc6e?usp=sharing"}
+        {"label": "Word", "url": "https://drive.google.com/drive/folders/1-lL1cngiiEK-r8GviGvt6t_71eECkc6e?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -1116,7 +1088,7 @@
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "ДТІТ-2013 · «Укрзалізниця»",
+      "note": "ДТІТ-2013",
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
@@ -1149,7 +1121,7 @@
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Дистанційний турнір з ІТ",
-      "note": "ДТІТ-2013 · «Модель літака»",
+      "note": "ДТІТ-2013",
       "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
@@ -1199,11 +1171,11 @@
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Історія ракет-носіїв»",
+      "note": "",
       "stage": "IV",
       "city": "—",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1cKvOX6TVSsCCUT043WX0WONO3Z8CU9ee?usp=sharing"}
+        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1cKvOX6TVSsCCUT043WX0WONO3Z8CU9ee?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -1215,11 +1187,11 @@
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Книжкова та альбомна орієнтація»",
+      "note": "",
       "stage": "ІІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1jVyBWWLk17MqaA7p-ymV6AQruMeU9FQS/view?usp=sharing"}
+        {"label": "Word", "url": "https://drive.google.com/file/d/1jVyBWWLk17MqaA7p-ymV6AQruMeU9FQS/view?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -1230,11 +1202,11 @@
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Жонглювання»",
+      "note": "",
       "stage": "ІІІ",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1i3wHVqamKT86xgY6AruUed3N0XMR4Qgb?usp=sharing"}
+        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1i3wHVqamKT86xgY6AruUed3N0XMR4Qgb?usp=sharing"}
       ],
       "solutions": [],
       "videos": [
@@ -1245,7 +1217,7 @@
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "«Магія світла»",
+      "note": "",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [],
