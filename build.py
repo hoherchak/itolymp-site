@@ -67,7 +67,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v=6">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v=7">
 {ads_block}
 {ga_block}
 </head>"""

@@ -524,9 +524,9 @@
 
 .archive-links {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
 }
 
 .archive-link.doc {
