@@ -283,16 +283,29 @@
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
       "note": "UOI",
-      "stage": "ІІ · І–ІІ тури",
+      "stage": "ІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "І тур", "url": "https://www.e-olymp.com/uk/contests/19354"},
-        {"label": "ІІ тур", "url": "https://www.e-olymp.com/uk/contests/19568"}
+        {"label": "e-olymp", "url": "https://www.e-olymp.com/uk/contests/19568"}
       ],
       "solutions": [],
       "videos": [
-        {"label": "І тур", "url": "https://www.youtube.com/watch?v=-9ga7NxkT7c"},
-        {"label": "ІІ тур", "url": "https://www.youtube.com/watch?v=9q3jZuGGRTI"}
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=9q3jZuGGRTI"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "UOI",
+      "stage": "ІІ · І тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {"label": "e-olymp", "url": "https://www.e-olymp.com/uk/contests/19354"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=-9ga7NxkT7c"}
       ]
     },
     {
@@ -315,16 +328,29 @@
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
       "note": "Юніорська та дівоча",
-      "stage": "І–ІІ тури",
+      "stage": "ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "І тур", "url": "https://ujgoi21-v1.eolymp.io/"},
-        {"label": "ІІ тур", "url": "https://ujgoi21-v2.eolymp.io/"}
+        {"label": "e-olymp", "url": "https://ujgoi21-v2.eolymp.io/"}
       ],
       "solutions": [],
       "videos": [
-        {"label": "І тур", "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"},
-        {"label": "ІІ тур", "url": "https://www.youtube.com/watch?v=TCHtw2k13lc"}
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=TCHtw2k13lc"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "Юніорська та дівоча",
+      "stage": "І тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {"label": "e-olymp", "url": "https://ujgoi21-v1.eolymp.io/"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"}
       ]
     },
     {
@@ -332,16 +358,29 @@
       "category": "Інформатика",
       "competition": "Інтернет-олімпіада",
       "note": "З інформатики",
-      "stage": "Відбірковий · І–ІІ тури",
+      "stage": "Відбірковий · ІІ тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "І тур", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf"},
-        {"label": "ІІ тур", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf"}
+        {"label": "Умови", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf"}
       ],
       "solutions": [],
       "videos": [
-        {"label": "І тур", "url": "https://www.youtube.com/watch?v=zT3FNKRLii0"},
-        {"label": "ІІ тур", "url": "https://www.youtube.com/watch?v=ogiwrQZiy4o"}
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ogiwrQZiy4o"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Інтернет-олімпіада",
+      "note": "З інформатики",
+      "stage": "Відбірковий · І тур",
+      "city": "м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=zT3FNKRLii0"}
       ]
     },
     {

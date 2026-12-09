@@ -67,7 +67,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v=4">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v=5">
 {ads_block}
 {ga_block}
 </head>"""
@@ -405,7 +405,6 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                         </tr>""")
 
         cat = row.get("category", "ІТ")
-        cat_cls = "cat-cs" if cat == "Інформатика" else "cat-it"
         comp = row["competition"]
         note = row.get("note", "")
         stage = row.get("stage", "—")
@@ -414,12 +413,12 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
         if stage and stage != "—":
             level_html = f'<span class="stage-level">{esc(level)}</span>' if level else ""
-            stage_html = f'<div class="stage-cell"><span class="stage-badge">{esc(stage)}</span>{level_html}</div>'
+            stage_html = f'<div class="stage-cell"><span class="stage-name">{esc(stage)}</span>{level_html}</div>'
         else:
             stage_html = '<span class="archive-empty">—</span>'
         search_blob = f"{year} {cat} {comp} {note} {stage} {level} {city}"
         archive_rows.append(f"""                        <tr class="archive-data-row" data-year="{esc(year)}" data-subject="{esc(cat)}" data-search="{esc(search_blob.lower())}">
-                            <td class="col-comp"><div class="comp-cell"><span class="archive-tag {cat_cls}">{esc(cat)}</span><div class="comp-info"><span class="comp-name">{esc(comp)}</span>{note_html}</div></div></td>
+                            <td class="col-comp"><div class="comp-info"><span class="comp-name">{esc(comp)}</span>{note_html}</div></td>
                             <td class="col-stage">{stage_html}</td>
                             <td class="col-city">{esc(city)}</td>
                             <td class="col-links">{render_cell_links(row.get('tasks', []), 'doc', 'lni-files')}</td>
