@@ -158,6 +158,47 @@
       ]
     },
     {
+      "year": "2026/2027",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "І",
+      "city": "м. Київ",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1KU9XUBN_0pH4d3-kBajVyGWnTWDQ1GoI/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/file/d/1HT6imWWvhCVz7AQHldDGCHtPz_NjE9ao/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "І тур",
+          "url": "https://drive.google.com/file/d/1OuvMIEjRWfPaFSVUyv4RANEKTufyCDCI/view?usp=sharing"
+        },
+        {
+          "label": "ІІ тур",
+          "url": "https://drive.google.com/file/d/1W3MFkQmHVuLoFHksEMQw5DZghhMVYgvD/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2025/2026",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -218,38 +259,221 @@
       ]
     },
     {
-      "year": "2021/2022",
+      "year": "2025/2026",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
-      "stage": "ІІІ",
-      "city": "Єдині завдання",
+      "stage": "І",
+      "city": "м. Дніпро",
       "tasks": [
         {
           "label": "Умови",
-          "url": "https://drive.google.com/file/d/1A9PmOGfIMIfVT51TaDY781b3nixppbBT/view?usp=sharing"
-        },
-        {
-          "label": "Критерії",
-          "url": "https://drive.google.com/file/d/1L1TvrEdFVA9_MPBSX4Jc46aIa2dyK4tG/view?usp=sharing"
+          "url": "https://drive.google.com/file/d/1DLMfuNAIht0gcN2jetT9itARUmNc-7Oy/view?usp=sharing"
         }
       ],
       "solutions": [
         {
           "label": "Авторські",
-          "url": "https://drive.google.com/file/d/1h0OPRaKCsr_s6G4roa6KDpCkKyHaPW_S/view?usp=sharing"
-        },
-        {
-          "label": "Розбору",
-          "url": "https://drive.google.com/file/d/1QF91iUZCPcVXMB7UVjinczHO-qv0FHan/view?usp=sharing"
+          "url": "https://drive.google.com/file/d/1NQhhZ56d7oi5NRHuCmZACxBRQZxBODCC/view?usp=sharing"
         }
       ],
-      "videos": [
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "І",
+      "city": "м. Київ",
+      "tasks": [
         {
-          "label": "Дивитись",
-          "url": "https://www.youtube.com/watch?v=kFrWzGIW40U"
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1H3u0vyzpl0wDwUAnYBAUmUyiXzqahM0V?usp=sharing"
         }
-      ]
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "IV · І тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1G5d64nh2LaI3-5usx8AafJ_L8Xn27e7w/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1Vr5bBlIiEPOdB1wOr3bcSRoSQLASU7Al/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/13CNGr1dH9xdZ6yJCe78XHz-wskVx3-NE/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1SAh21QJMgsGptEzrz9Oh-_nwctK5FD0S/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1zCPQhDN8bsfEoD9dsstpPuNcgckMSZsj/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "IV · І тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1R3EZDXLH-tmCNx_zY34AgXkE_reKzhCn/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1KTh1QaSjVQSmYoNVxthHWmfUJv5SA-Lo?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1YNFGg4hdcuTctPxoBcldrbZSodeYUBjc?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1mFvjQ2wBDEC5D6hlPyVsXBaik4_JfMr0/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1BOFpay4_BSzvk25VeveunFKz5CbaomZW/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ · ІІ тур",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1AF_3ZOhvN7tm6z1b7kp3oa5fAuUhvegQ?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ · І тур",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/14VAICSlSytiVAK7DFFV4oHpKjcHWRQj2/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/14acJhekzMHTAeLoq6PlSISsDIpqYMR5-/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1zMJ7Mcb8jSdpUe8TR0DXnQP0MV45G3V3?usp=sharing"
+        }
+      ],
+      "videos": []
     },
     {
       "year": "2021/2022",
@@ -306,6 +530,77 @@
           "url": "https://www.youtube.com/watch?v=TtjFH7nwhQc"
         }
       ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1A9PmOGfIMIfVT51TaDY781b3nixppbBT/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1L1TvrEdFVA9_MPBSX4Jc46aIa2dyK4tG/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1h0OPRaKCsr_s6G4roa6KDpCkKyHaPW_S/view?usp=sharing"
+        },
+        {
+          "label": "Розбору",
+          "url": "https://drive.google.com/file/d/1QF91iUZCPcVXMB7UVjinczHO-qv0FHan/view?usp=sharing"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=kFrWzGIW40U"
+        }
+      ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ · ІІ тур",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1JrZutag8laY5tvwnurVqvx6uGCqgeVFW/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ · І тур",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1VWLcfUsngwx4hCUrGZk5G6v3YYW_dGPc?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1jg1kO4ept8g-o2EJ2BgeEY7mFaEIU1rL?usp=sharing"
+        }
+      ],
+      "videos": []
     },
     {
       "year": "2021/2022",
@@ -405,48 +700,6 @@
       "year": "2020/2021",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
-      "note": "UOI",
-      "stage": "ІІ · І тур",
-      "city": "Єдині завдання",
-      "tasks": [
-        {
-          "label": "e-olymp",
-          "url": "https://www.e-olymp.com/uk/contests/19354"
-        }
-      ],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Дивитись",
-          "url": "https://www.youtube.com/watch?v=-9ga7NxkT7c"
-        }
-      ]
-    },
-    {
-      "year": "2020/2021",
-      "category": "Інформатика",
-      "competition": "Олімпіада з інформатики",
-      "note": "UOI",
-      "stage": "І",
-      "city": "Єдині завдання",
-      "tasks": [
-        {
-          "label": "e-olymp",
-          "url": "https://www.e-olymp.com/uk/contests/19337"
-        }
-      ],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Дивитись",
-          "url": "https://www.youtube.com/watch?v=ip0TqTnHBf8"
-        }
-      ]
-    },
-    {
-      "year": "2020/2021",
-      "category": "Інформатика",
-      "competition": "Олімпіада з інформатики",
       "note": "Юніорська та дівоча",
       "stage": "ІІ тур",
       "city": "Єдині завдання",
@@ -468,6 +721,27 @@
       "year": "2020/2021",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
+      "note": "UOI",
+      "stage": "ІІ · І тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://www.e-olymp.com/uk/contests/19354"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=-9ga7NxkT7c"
+        }
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
       "note": "Юніорська та дівоча",
       "stage": "І тур",
       "city": "Єдині завдання",
@@ -482,6 +756,27 @@
         {
           "label": "Дивитись",
           "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"
+        }
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "UOI",
+      "stage": "І",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://www.e-olymp.com/uk/contests/19337"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=ip0TqTnHBf8"
         }
       ]
     },
@@ -586,6 +881,10 @@
       "city": "Єдині завдання",
       "tasks": [
         {
+          "label": "Умови (усі)",
+          "url": "https://drive.google.com/file/d/1BcEjnwNFnA33ZGuh2fzoHnztFg483W5f/view?usp=sharing"
+        },
+        {
           "label": "Excel",
           "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"
         }
@@ -611,6 +910,10 @@
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
+        {
+          "label": "Умови (усі)",
+          "url": "https://drive.google.com/file/d/1p6if_UsdwuLrmm2uIWLzZPLzQlbjgl8g/view?usp=sharing"
+        },
         {
           "label": "Excel",
           "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"
@@ -652,6 +955,22 @@
           "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"
         }
       ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Додатковий І тур",
+      "stage": "ІІІ · І тур",
+      "city": "Дніпропетровська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1_bCikhL2Z5o9_fLaW8m3XPjFgxlHp_ft?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
     },
     {
       "year": "2019/2020",
@@ -712,6 +1031,27 @@
           "url": "https://www.youtube.com/watch?v=ilT--oiaSo8"
         }
       ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Дніпро",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/13NNSot7C0HYQfYKNvqyNQu9ze9bU7mjR/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/10_za6xlf6QgLyUL9safS0fO0Ew8tbjY4/view?usp=sharing"
+        }
+      ],
+      "videos": []
     },
     {
       "year": "2018/2019",
@@ -822,6 +1162,27 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ · І тур",
+      "city": "Дніпропетровська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1nXC5TVpCSBc3PiYBDP4pCEHwj66ycGyY?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1ZaKH0ntTXM121Fo8YxdyDzrbc_LDIUN3?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІІ",
       "city": "м. Київ",
       "tasks": [
@@ -905,9 +1266,29 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "IV · ІІ тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1v-qs8m5CXjGi1FEYHHQjS40Hyi7SmkcT/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "IV · І тур",
       "city": "—",
       "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/172cqWoHRK3VCB-ipfqMUcnN-tLVUbuip/view?usp=sharing"
+        },
         {
           "label": "Excel",
           "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"
@@ -963,6 +1344,22 @@
           "url": "https://drive.google.com/file/d/1YW98fE81ZHmrOKEdXU5H7zdV4Becb5oM/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "м. Київ",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1E2fXiwL7ZxAIANhLRtgnYNTz1YR7zOPC/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -1027,6 +1424,35 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · Веб-технології",
+      "stage": "IV",
+      "city": "Онлайн",
+      "tasks": [
+        {
+          "label": "І тур",
+          "url": "https://ioitua.github.io/dream-trip/"
+        },
+        {
+          "label": "ІІ тур",
+          "url": "https://ioitua.github.io/spring-journey/"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "І тур",
+          "url": "https://drive.google.com/file/d/1ugEHRsngMHNGlccGWBjpkxc8ExnEaCZE/view?usp=sharing"
+        },
+        {
+          "label": "ІІ тур",
+          "url": "https://drive.google.com/file/d/1Hw2naWk3ceaGZMUagDj1EYSREKpDxF3q/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
       "note": "ІОІТ-2017 · ІСБД · Аналіз даних",
       "stage": "ІІІ",
       "city": "Онлайн",
@@ -1049,6 +1475,22 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · Веб-технології",
+      "stage": "ІІІ",
+      "city": "Онлайн",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/веб/2017/3-етап/завдання/"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
       "note": "ІОІТ-2017 · ІСБД",
       "stage": "ІІ",
       "city": "Онлайн",
@@ -1060,6 +1502,22 @@
         {
           "label": "10–11 клас",
           "url": "https://ioit.itolymp.com/ісбд/2017/2-етап/завдання/10-11"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2017 · Веб-технології",
+      "stage": "ІІ",
+      "city": "Онлайн",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/веб/2017/2-етап/завдання/"
         }
       ],
       "solutions": [],
@@ -1099,67 +1557,6 @@
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
       "note": "ІОІТ-2017 · Веб-технології",
-      "stage": "IV",
-      "city": "Онлайн",
-      "tasks": [
-        {
-          "label": "І тур",
-          "url": "https://ioitua.github.io/dream-trip/"
-        },
-        {
-          "label": "ІІ тур",
-          "url": "https://ioitua.github.io/spring-journey/"
-        }
-      ],
-      "solutions": [
-        {
-          "label": "І тур",
-          "url": "https://drive.google.com/file/d/1ugEHRsngMHNGlccGWBjpkxc8ExnEaCZE/view?usp=sharing"
-        },
-        {
-          "label": "ІІ тур",
-          "url": "https://drive.google.com/file/d/1Hw2naWk3ceaGZMUagDj1EYSREKpDxF3q/view?usp=sharing"
-        }
-      ],
-      "videos": []
-    },
-    {
-      "year": "2017/2018",
-      "category": "ІТ",
-      "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · Веб-технології",
-      "stage": "ІІІ",
-      "city": "Онлайн",
-      "tasks": [
-        {
-          "label": "Умови",
-          "url": "https://ioit.itolymp.com/веб/2017/3-етап/завдання/"
-        }
-      ],
-      "solutions": [],
-      "videos": []
-    },
-    {
-      "year": "2017/2018",
-      "category": "ІТ",
-      "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · Веб-технології",
-      "stage": "ІІ",
-      "city": "Онлайн",
-      "tasks": [
-        {
-          "label": "Умови",
-          "url": "https://ioit.itolymp.com/веб/2017/2-етап/завдання/"
-        }
-      ],
-      "solutions": [],
-      "videos": []
-    },
-    {
-      "year": "2017/2018",
-      "category": "ІТ",
-      "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2017 · Веб-технології",
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
@@ -1174,6 +1571,38 @@
           "url": "https://drive.google.com/file/d/1lVNc3bS9zLqG_zvlQmDK-RxGnfpQA4J4/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "IV · ІІ тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1OdYfO3z27bNS8zWosdjAxhUaHAEEUM0C/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "м. Київ",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1rwpAOk_O_bNuIB8CJcq2vTscVWcGMsDm/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -1248,6 +1677,27 @@
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2016 · Веб-технології",
+      "stage": "ІІ (фінальний)",
+      "city": "Онлайн",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/веб/2016/2-етап/завдання/"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Краща робота",
+          "url": "https://drive.google.com/file/d/1St-EroFpVu9niofegcUlwHlWXmf6o_RV/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
       "note": "ІОІТ-2016 · ІСБД",
       "stage": "І",
       "city": "Онлайн",
@@ -1268,27 +1718,6 @@
           "url": "https://www.youtube.com/watch?v=RbjMOcCSYsA"
         }
       ]
-    },
-    {
-      "year": "2016/2017",
-      "category": "ІТ",
-      "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2016 · Веб-технології",
-      "stage": "ІІ (фінальний)",
-      "city": "Онлайн",
-      "tasks": [
-        {
-          "label": "Умови",
-          "url": "https://ioit.itolymp.com/веб/2016/2-етап/завдання/"
-        }
-      ],
-      "solutions": [
-        {
-          "label": "Краща робота",
-          "url": "https://drive.google.com/file/d/1St-EroFpVu9niofegcUlwHlWXmf6o_RV/view?usp=sharing"
-        }
-      ],
-      "videos": []
     },
     {
       "year": "2016/2017",
@@ -1439,15 +1868,44 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "IV · ІІ тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1m5-4TQaqYTuNuYflv5rBUuErULRqH1fm/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/110MpPvwrl47X-9oIQJok0O5AHYElKipY/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "IV · І тур",
       "city": "—",
       "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1m9_ejd8YIRU6y7XsZieKmdTobnsWF0rC/view?usp=sharing"
+        },
         {
           "label": "PowerPoint",
           "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"
         }
       ],
       "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1XK_DtFzEiWatocYsX0L5cOHbzJCjbah6/view?usp=sharing"
+        },
         {
           "label": "PowerPoint",
           "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"
@@ -1457,28 +1915,6 @@
         {
           "label": "PowerPoint",
           "url": "https://www.youtube.com/watch?v=Y09GSXyDfAM"
-        }
-      ]
-    },
-    {
-      "year": "2014/2015",
-      "category": "ІТ",
-      "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2015 · ІСБД",
-      "stage": "І · Тренувальний",
-      "city": "Онлайн",
-      "tasks": [
-        {
-          "label": "Word",
-          "url": "https://drive.google.com/drive/folders/1ytjla1qxrJr5uER-nzUJtr8uthZxLuAv?usp=sharing"
-        }
-      ],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Word",
-          "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4",
-          "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"
         }
       ]
     },
@@ -1585,6 +2021,28 @@
           "label": "Word",
           "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8",
           "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"
+        }
+      ]
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2015 · ІСБД",
+      "stage": "І · Тренувальний",
+      "city": "Онлайн",
+      "tasks": [
+        {
+          "label": "Word",
+          "url": "https://drive.google.com/drive/folders/1ytjla1qxrJr5uER-nzUJtr8uthZxLuAv?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4",
+          "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"
         }
       ]
     },
@@ -1794,6 +2252,23 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ · І тур",
+      "city": "Єдині завдання",
+      "tasks": [],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc",
+          "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"
+        }
+      ]
+    },
+    {
+      "year": "2012/2013",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІІ",
       "city": "Єдині завдання",
       "tasks": [
@@ -1808,23 +2283,6 @@
           "label": "Excel",
           "url": "https://www.youtube.com/watch?v=4J7OopewcIg",
           "partial": "Частковий розбір завдання в рамках уроку «Керування діаграмами» курсу Excel"
-        }
-      ]
-    },
-    {
-      "year": "2012/2013",
-      "category": "ІТ",
-      "competition": "Олімпіада з інформаційних технологій",
-      "note": "",
-      "stage": "ІІІ · І тур",
-      "city": "Єдині завдання",
-      "tasks": [],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "PowerPoint",
-          "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc",
-          "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"
         }
       ]
     }
