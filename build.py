@@ -67,7 +67,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v=3">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v=4">
 {ads_block}
 {ga_block}
 </head>"""
@@ -370,6 +370,24 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         ]
         return f'<div class="archive-links">{" ".join(parts)}</div>'
 
+    def stage_level(year_str: str, stage_str: str) -> str:
+        base = stage_str.split("·")[0].strip()
+        start_year = int(year_str[:4]) if year_str[:4].isdigit() else 0
+        if start_year >= 2025:
+            mapping = {
+                "І": "міський/районний",
+                "ІІ": "обласний/міський",
+                "ІІІ": "всеукраїнський",
+            }
+        else:
+            mapping = {
+                "І": "шкільний",
+                "ІІ": "міський/районний",
+                "ІІІ": "обласний/міський",
+                "IV": "всеукраїнський",
+            }
+        return mapping.get(base, "")
+
     archive_rows = []
     years_ordered = []
     prev_year = None
@@ -391,14 +409,15 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         comp = row["competition"]
         note = row.get("note", "")
         stage = row.get("stage", "—")
+        level = stage_level(year, stage)
         city = row.get("city", "—")
         note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
-        stage_html = (
-            f'<span class="stage-badge">{esc(stage)}</span>'
-            if stage and stage != "—"
-            else '<span class="archive-empty">—</span>'
-        )
-        search_blob = f"{year} {cat} {comp} {note} {stage} {city}"
+        if stage and stage != "—":
+            level_html = f'<span class="stage-level">{esc(level)}</span>' if level else ""
+            stage_html = f'<div class="stage-cell"><span class="stage-badge">{esc(stage)}</span>{level_html}</div>'
+        else:
+            stage_html = '<span class="archive-empty">—</span>'
+        search_blob = f"{year} {cat} {comp} {note} {stage} {level} {city}"
         archive_rows.append(f"""                        <tr class="archive-data-row" data-year="{esc(year)}" data-subject="{esc(cat)}" data-search="{esc(search_blob.lower())}">
                             <td class="col-comp"><div class="comp-cell"><span class="archive-tag {cat_cls}">{esc(cat)}</span><div class="comp-info"><span class="comp-name">{esc(comp)}</span>{note_html}</div></div></td>
                             <td class="col-stage">{stage_html}</td>
