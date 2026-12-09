@@ -75,55 +75,53 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
 
 def render_navbar(site: dict, root: str, is_home: bool = False, active: str = "") -> str:
     soc = site["socials"]
-    if is_home:
-        nav_items = f"""                                    <li class="nav-item active">
-                                        <a class="page-scroll" href="#home">Головна</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="{root}olympiads/">Олімпіади</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="page-scroll" href="#features">Курси</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="page-scroll" href="#about">Про нас</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="page-scroll" href="#portfolio">Проєкти</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="page-scroll" href="#news">Спільнота</a>
-                                    </li>"""
-    else:
-        def cls(slug):
-            return ' class="nav-item active"' if active == slug else ' class="nav-item"'
 
-        office_active = ' active' if active in ("powerpoint/0", "word/0", "excel/0") else ""
-        nav_items = f"""                                    <li class="nav-item">
-                                        <a href="{root}"><i class="lni-chevron-left"></i> Головна</a>
+    def cls(slug):
+        return ' class="nav-item active"' if active == slug else ' class="nav-item"'
+
+    def sub_cls(slugs):
+        return ' class="active"' if active in slugs else ""
+
+    course_slugs = {
+        "excel/0", "word/0", "powerpoint/0",
+        "access", "access/0", "access/1", "access/2",
+        "python/0", "robotics/0", "web/0",
+    }
+    courses_active = " active" if active in course_slugs else ""
+
+    home_href = "#home" if is_home else f"{root}"
+    home_cls = ' class="page-scroll"' if is_home else ""
+    home_li_cls = ' class="nav-item active"' if is_home else ' class="nav-item"'
+    courses_href = "#features" if is_home else f"{root}#features"
+    courses_a_cls = ' class="page-scroll"' if is_home else ""
+    about_href = "#about" if is_home else f"{root}#about"
+    about_a_cls = ' class="page-scroll"' if is_home else ""
+    portfolio_href = "#portfolio" if is_home else f"{root}#portfolio"
+    portfolio_a_cls = ' class="page-scroll"' if is_home else ""
+
+    nav_items = f"""                                    <li{home_li_cls}>
+                                        <a{home_cls} href="{home_href}">Головна</a>
                                     </li>
                                     <li{cls("olympiads")}>
                                         <a href="{root}olympiads/">Олімпіади</a>
                                     </li>
-                                    <li{cls("python/0")}>
-                                        <a href="{root}python/0/">Python</a>
-                                    </li>
-                                    <li class="nav-item{office_active}">
-                                        <a>Офісні технології</a>
+                                    <li class="nav-item has-dropdown{courses_active}">
+                                        <a{courses_a_cls} href="{courses_href}">Курси <i class="lni-chevron-down nav-caret"></i></a>
                                         <ul class="sub-menu">
-                                            <li{cls("powerpoint/0")}><a href="{root}powerpoint/0/">PowerPoint</a></li>
-                                            <li{cls("word/0")}><a href="{root}word/0/">Word</a></li>
-                                            <li{cls("excel/0")}><a href="{root}excel/0/">Excel</a></li>
+                                            <li{sub_cls({"excel/0"})}><a href="{root}excel/0/">Excel (Таблиці)</a></li>
+                                            <li{sub_cls({"word/0"})}><a href="{root}word/0/">Word (Текстовий процесор)</a></li>
+                                            <li{sub_cls({"powerpoint/0"})}><a href="{root}powerpoint/0/">PowerPoint (Презентації)</a></li>
+                                            <li{sub_cls({"access", "access/0", "access/1", "access/2"})}><a href="{root}access/">Бази даних (Access)</a></li>
+                                            <li{sub_cls({"python/0"})}><a href="{root}python/0/">Python</a></li>
+                                            <li{sub_cls({"robotics/0"})}><a href="{root}robotics/0/">Робототехніка (LEGO)</a></li>
+                                            <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
                                         </ul>
                                     </li>
-                                    <li{cls("access")}>
-                                        <a href="{root}access/">Бази даних</a>
+                                    <li class="nav-item">
+                                        <a{about_a_cls} href="{about_href}">Про нас</a>
                                     </li>
-                                    <li{cls("robotics/0")}>
-                                        <a href="{root}robotics/0/">LEGO</a>
-                                    </li>
-                                    <li{cls("web/0")}>
-                                        <a href="{root}web/0/">Веб</a>
+                                    <li class="nav-item">
+                                        <a{portfolio_a_cls} href="{portfolio_href}">Проєкти</a>
                                     </li>"""
 
     brand_href = "#home" if is_home else f"{root}"
@@ -150,9 +148,9 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
 
                             <div class="navbar-btn d-none d-sm-inline-block">
                                 <ul>
-                                    <li><a class="light" href="{esc(soc['telegram'])}" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
+                                    <li><a class="light nav-tg-btn" href="{esc(soc['telegram'])}" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
                                     <li><a class="light nav-icon-btn" href="{esc(soc['youtube'])}" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
-                                    <li><a class="light nav-icon-btn" href="{esc(soc['facebook'])}" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook"></i></a></li>
+                                    <li><a class="light nav-icon-btn" href="{esc(soc['facebook'])}" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
                                 </ul>
                             </div>
                         </nav>

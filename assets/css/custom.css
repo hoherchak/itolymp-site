@@ -1,6 +1,98 @@
 /* Custom extensions for it:olymp static site */
+.navbar .navbar-brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar .navbar-nav {
+  margin-right: 0;
+}
+
+.navbar .navbar-nav .nav-item > a {
+  white-space: nowrap;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  padding: 8px 13px;
+  margin: 10px 2px;
+}
+
+.navbar .navbar-nav .nav-item > a .nav-caret {
+  font-size: 11px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+@media (max-width: 991px) {
+  .navbar .navbar-nav .nav-item > a .nav-caret {
+    display: none;
+  }
+}
+
+.navbar .navbar-nav .nav-item .sub-menu {
+  left: 0;
+  right: auto;
+  width: 245px;
+  padding: 6px 0;
+}
+
+.navbar .navbar-nav .nav-item .sub-menu li a {
+  font-size: 14px;
+  text-transform: none;
+  font-weight: 600;
+  padding: 9px 18px;
+}
+
+.navbar .navbar-nav .nav-item .sub-menu li.active > a {
+  color: var(--main-color);
+  background: rgba(0, 90, 213, 0.08);
+}
+
+.navbar .navbar-btn {
+  flex-shrink: 0;
+}
+
+.navbar .navbar-btn ul {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .navbar-btn ul li {
+  display: flex;
+  margin-right: 0;
+}
+
+.navbar .navbar-btn ul li a.nav-tg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  border-width: 1.5px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
 .navbar .navbar-btn ul li a.nav-icon-btn {
-  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 15px;
+  border-width: 1.5px;
+  border-color: rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+}
+
+.navbar .navbar-btn ul li a.nav-icon-btn:hover {
+  border-color: #fff;
 }
 
 .header-actions {
