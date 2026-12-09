@@ -329,7 +329,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 )
             if item.get("solution_url"):
                 links.append(
-                    f'<a class="olympiad-link" href="{esc(item["solution_url"])}" target="_blank" rel="noopener"><i class="lni-checkmark-circle"></i> Розв\'язання</a>'
+                    f'<a class="olympiad-link" href="{esc(item["solution_url"])}" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Розв\'язання</a>'
                 )
 
             cards.append(f"""                <div class="col-lg-4 col-md-6" data-text="{esc(item['search'])}">
@@ -371,29 +371,30 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         return f'<div class="archive-links">{" ".join(parts)}</div>'
 
     archive_rows = []
+    prev_year = None
     for row in oly_data.get("archive_table", []):
         cat = row.get("category", "ІТ")
         cat_cls = "cat-cs" if cat == "Інформатика" else "cat-it"
-        search_blob = f"{row['year']} {cat} {row['event']}"
-        archive_rows.append(f"""                        <tr data-text="{esc(search_blob)}">
-                            <td class="col-year">{esc(row['year'])}</td>
-                            <td class="col-event"><span class="archive-tag {cat_cls}">{esc(cat)}</span> {esc(row['event'])}</td>
-                            <td>{render_cell_links(row.get('tasks', []), 'task', 'lni-files')}</td>
-                            <td>{render_cell_links(row.get('solutions', []), 'solution', 'lni-checkmark-circle')}</td>
-                            <td>{render_cell_links(row.get('videos', []), 'video', 'lni-youtube')}</td>
+        year = row["year"]
+        is_new_year = year != prev_year
+        prev_year = year
+        row_cls = ' class="year-start"' if is_new_year else ""
+        search_blob = f"{year} {cat} {row['event']}"
+        archive_rows.append(f"""                        <tr{row_cls} data-text="{esc(search_blob)}">
+                            <td class="col-year">{esc(year)}</td>
+                            <td class="col-event"><div class="event-cell"><span class="archive-tag {cat_cls}">{esc(cat)}</span><span class="event-title">{esc(row['event'])}</span></div></td>
+                            <td class="col-links">{render_cell_links(row.get('tasks', []), 'doc', 'lni-files')}</td>
+                            <td class="col-links">{render_cell_links(row.get('solutions', []), 'doc', 'lni-check-mark-circle')}</td>
+                            <td class="col-video">{render_cell_links(row.get('videos', []), 'video', 'lni-youtube')}</td>
                         </tr>""")
 
     archive_section = ""
     if archive_rows:
         archive_section = f"""
             <div class="olympiad-archive-section" id="archive-table">
-                <div class="row justify-content-center">
-                    <div class="col-lg-8 text-center">
-                        <div class="section-title pb-20">
-                            <h4 class="title">Зведений архів за роками й етапами</h4>
-                            <p class="text">Усі етапи та змагання з прямими посиланнями на умови завдань, авторські розв'язки та відеорозбори (де вони наявні).</p>
-                        </div>
-                    </div>
+                <div class="archive-header text-center">
+                    <h4 class="archive-title">Зведений архів олімпіад</h4>
+                    <p class="archive-subtitle">Усі етапи та змагання за роками з прямими посиланнями на умови, розв'язки та відеорозбори.</p>
                 </div>
                 <div class="table-responsive olympiad-table-wrap">
                     <table class="table olympiad-archive-table">

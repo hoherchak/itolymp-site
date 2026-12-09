@@ -145,7 +145,7 @@
       ],
       "solutions": [
         {"label": "Авторські", "url": "https://drive.google.com/drive/folders/14ENm-lltA9GVxDjImJL1VoW2LfeYd2wD"},
-        {"label": "Авторів розбору", "url": "https://drive.google.com/drive/folders/1wIqCMzfw07lQyuhFIQ56VJs0fDg0UYmw?usp=drive_link"}
+        {"label": "Розбору", "url": "https://drive.google.com/drive/folders/1wIqCMzfw07lQyuhFIQ56VJs0fDg0UYmw?usp=drive_link"}
       ],
       "videos": [
         {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=UV1lkYPWiug"}
@@ -160,7 +160,7 @@
       ],
       "solutions": [
         {"label": "Авторські", "url": "https://drive.google.com/drive/folders/1sJzq4xCeAXbIDfmr80s9almDmrRBcj7Y"},
-        {"label": "Авторів розбору", "url": "https://drive.google.com/drive/folders/13c3LPDSQwnKTtr7Tp8wXlOn_ZW8plyMp?usp=drive_link"}
+        {"label": "Розбору", "url": "https://drive.google.com/drive/folders/13c3LPDSQwnKTtr7Tp8wXlOn_ZW8plyMp?usp=drive_link"}
       ],
       "videos": [
         {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=zyh2UEG0Pv0"}
@@ -176,7 +176,7 @@
       ],
       "solutions": [
         {"label": "Авторські", "url": "https://drive.google.com/file/d/1d6uzbgszYhHLUJFKg9nlOdctpabyY5pd/view?usp=sharing"},
-        {"label": "Авторів розбору", "url": "https://drive.google.com/file/d/1Cid0eFYYPfvh7Qiz57At9y4BVIvBHISK/view?usp=sharing"}
+        {"label": "Розбору", "url": "https://drive.google.com/file/d/1Cid0eFYYPfvh7Qiz57At9y4BVIvBHISK/view?usp=sharing"}
       ],
       "videos": [
         {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=kFrWzGIW40U"}
@@ -256,8 +256,8 @@
       "category": "Інформатика",
       "event": "Всеукраїнська олімпіада з програмування (UOI) — ІІ етап",
       "tasks": [
-        {"label": "І тур (e-olymp)", "url": "https://www.e-olymp.com/uk/contests/19354"},
-        {"label": "ІІ тур (e-olymp)", "url": "https://www.e-olymp.com/uk/contests/19568"}
+        {"label": "І тур", "url": "https://www.e-olymp.com/uk/contests/19354"},
+        {"label": "ІІ тур", "url": "https://www.e-olymp.com/uk/contests/19568"}
       ],
       "solutions": [],
       "videos": [
@@ -270,7 +270,7 @@
       "category": "Інформатика",
       "event": "Всеукраїнська олімпіада з програмування (UOI) — І етап",
       "tasks": [
-        {"label": "Умови (e-olymp)", "url": "https://www.e-olymp.com/uk/contests/19337"}
+        {"label": "e-olymp", "url": "https://www.e-olymp.com/uk/contests/19337"}
       ],
       "solutions": [],
       "videos": [
@@ -296,8 +296,8 @@
       "category": "Інформатика",
       "event": "Київська міська Інтернет-олімпіада з інформатики (відбірковий етап)",
       "tasks": [
-        {"label": "І тур (PDF)", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf"},
-        {"label": "ІІ тур (PDF)", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf"}
+        {"label": "І тур", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf"},
+        {"label": "ІІ тур", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf"}
       ],
       "solutions": [],
       "videos": [
@@ -338,24 +338,57 @@
     {
       "year": "2019/2020",
       "category": "ІТ",
-      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — окремі задачі («Нескладна гра», «Акваріуми»)",
+      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Нескладна гра» (ІІ тур)",
       "tasks": [
-        {"label": "Нескладна гра", "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"},
-        {"label": "Біотопний", "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"},
-        {"label": "Панорамний", "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"},
-        {"label": "Домашній", "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"}
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"}
       ],
       "solutions": [
-        {"label": "Нескладна гра", "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"},
-        {"label": "Біотопний", "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"},
-        {"label": "Панорамний", "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"},
-        {"label": "Домашній", "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"}
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"}
       ],
       "videos": [
-        {"label": "Нескладна гра", "url": "https://www.youtube.com/watch?v=30HCbvskwck"},
-        {"label": "Біотопний", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"},
-        {"label": "Панорамний", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"},
-        {"label": "Домашній", "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"}
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=30HCbvskwck"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Біотопний акваріум» (І тур)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Панорамний акваріум» (І тур)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — «Домашній акваріум» (І тур)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"}
       ]
     },
     {
