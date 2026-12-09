@@ -117,5 +117,436 @@
         }
       ]
     }
+  ],
+  "archive_table": [
+    {
+      "year": "2026/2027",
+      "category": "ІТ",
+      "event": "І етап олімпіади з ІТ (1 листопада 2026, єдині завдання)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link"}
+      ],
+      "solutions": [
+        {"label": "Excel", "url": "https://docs.google.com/spreadsheets/d/1nAxOv0oA96gU76vn0llDh5yuPftIMJHW/edit?usp=drive_link&ouid=106821793738670921066&rtpof=true&sd=true"},
+        {"label": "Access", "url": "https://drive.google.com/file/d/11AWdJfeZURGFS5g3Beep3h-J6LGeHswG/view?usp=drive_link"}
+      ],
+      "videos": [
+        {"label": "Excel", "url": "https://www.youtube.com/watch?v=aJO55d7V5Mo"},
+        {"label": "Word", "url": "https://www.youtube.com/watch?v=ee6BPX0aZDI"},
+        {"label": "Access", "url": "https://www.youtube.com/watch?v=v8pj3hm9wyU"}
+      ]
+    },
+    {
+      "year": "2025/2026",
+      "category": "ІТ",
+      "event": "ІІ етап олімпіади з ІТ (23 січня 2026)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1xIGLI_tuSM49BNL36yBBnBxuzA__5q5N?usp=drive_link"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/drive/folders/14ENm-lltA9GVxDjImJL1VoW2LfeYd2wD"},
+        {"label": "Авторів розбору", "url": "https://drive.google.com/drive/folders/1wIqCMzfw07lQyuhFIQ56VJs0fDg0UYmw?usp=drive_link"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=UV1lkYPWiug"}
+      ]
+    },
+    {
+      "year": "2025/2026",
+      "category": "ІТ",
+      "event": "ІІ етап олімпіади з ІТ (11 січня 2026)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1SS9RHpLxka6aZWoEJWwzQ4_nwPURtne1"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/drive/folders/1sJzq4xCeAXbIDfmr80s9almDmrRBcj7Y"},
+        {"label": "Авторів розбору", "url": "https://drive.google.com/drive/folders/13c3LPDSQwnKTtr7Tp8wXlOn_ZW8plyMp?usp=drive_link"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=zyh2UEG0Pv0"}
+      ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "event": "ІІІ (обласний) етап з ІТ 2022 (єдині завдання, регіони України)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/12bxkvXjBX31wa8_yHCTKhB9Ys1GqlgkI/view?usp=sharing"},
+        {"label": "Критерії", "url": "https://drive.google.com/file/d/1s-2LmTDEfmZH_jwx0qwciDBS-RPp9PD-/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1d6uzbgszYhHLUJFKg9nlOdctpabyY5pd/view?usp=sharing"},
+        {"label": "Авторів розбору", "url": "https://drive.google.com/file/d/1Cid0eFYYPfvh7Qiz57At9y4BVIvBHISK/view?usp=sharing"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=kFrWzGIW40U"}
+      ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "event": "ІІІ (міський) етап з ІТ 2022, м. Київ — ІІ тур",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/1-T6lgne5BNCRlqNzLWBxiIYNXy2pa92u/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1vAUJQEt0TjqViTj3G1BXojKUBHd3KsMn/view?usp=sharing"},
+        {"label": "Журі", "url": "https://drive.google.com/file/d/1tJqjW5l3oJ-T0RJox_amznzkA29U8Jfw/view?usp=sharing"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=XSNImf8pA4U"}
+      ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "event": "ІІІ (міський) етап з ІТ 2022, м. Київ — І тур",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/1KrHwbPdlVkXtO-ZD5MQc73RNFEJ1GWnD/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1CMrR48rDg_TMGBLb-1LN5irb1ISuRlYV/view?usp=sharing"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=TtjFH7nwhQc"}
+      ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "event": "ІІ (районний) етап з ІТ 2021, м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/10z2M0w_9s_loClif8BAFOTVbs4xgiVMd/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1de26Jmt8rfXtHik02Afy65sBTxvBrzsm/view?usp=sharing"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=uKdYH3bBBUg"}
+      ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "Інформатика",
+      "event": "ІІІ етап з інформатики 2022 — І тур (єдині завдання)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/13_aQOZ_tBQSG7ZxhdAe2rYwJOgC8g5ie/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1kt53eKXLl2maLqKfYIfbqxVsJbLcXm-T/view?usp=sharing"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=t8iMBUrDMUw"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "ІТ",
+      "event": "Онлайн-змагання з ІТ 2021, м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/1hevDZlAOa4GkQqq9kpJkW1urPxbC3ljQ/view?usp=sharing"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=4hZH56QZkWE"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "event": "Всеукраїнська олімпіада з програмування (UOI) — ІІ етап",
+      "tasks": [
+        {"label": "І тур (e-olymp)", "url": "https://www.e-olymp.com/uk/contests/19354"},
+        {"label": "ІІ тур (e-olymp)", "url": "https://www.e-olymp.com/uk/contests/19568"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "І тур", "url": "https://www.youtube.com/watch?v=-9ga7NxkT7c"},
+        {"label": "ІІ тур", "url": "https://www.youtube.com/watch?v=9q3jZuGGRTI"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "event": "Всеукраїнська олімпіада з програмування (UOI) — І етап",
+      "tasks": [
+        {"label": "Умови (e-olymp)", "url": "https://www.e-olymp.com/uk/contests/19337"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ip0TqTnHBf8"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "event": "Всеукраїнська юніорська та дівоча олімпіада з інформатики",
+      "tasks": [
+        {"label": "І тур", "url": "https://ujgoi21-v1.eolymp.io/"},
+        {"label": "ІІ тур", "url": "https://ujgoi21-v2.eolymp.io/"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "І тур", "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"},
+        {"label": "ІІ тур", "url": "https://www.youtube.com/watch?v=TCHtw2k13lc"}
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "event": "Київська міська Інтернет-олімпіада з інформатики (відбірковий етап)",
+      "tasks": [
+        {"label": "І тур (PDF)", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf"},
+        {"label": "ІІ тур (PDF)", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "І тур", "url": "https://www.youtube.com/watch?v=zT3FNKRLii0"},
+        {"label": "ІІ тур", "url": "https://www.youtube.com/watch?v=ogiwrQZiy4o"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "Відбори команди м. Києва з ІТ 2020 — ІІ тур",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1bEM0daact58ySZCW59H_Yjxn_P6P8Wkc"},
+        {"label": "Критерії", "url": "https://drive.google.com/open?id=1SdgOqvxt15Kdb-2A1G7TOM6j0yU5aMCC"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1NkBeE7HUvYcSRPBZdyYhQ1oOUfn6DgWU"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=QyhLVv0uRLI"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "Відбори команди м. Києва з ІТ 2020 — І тур",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1VRcpqHPhEynTxRSYsao3kk-wRgcSOHcn"},
+        {"label": "Критерії", "url": "https://drive.google.com/open?id=1Z6fOfRV_kZSkVkDcnwdlpolHkXrHKNFX"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1YwSQPxpd8PlNI6dT43kjrQMDBtYVHkf0"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=oJL5U9DTtVo"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "ІІІ етап з ІТ 2020 (єдині завдання) — окремі задачі («Нескладна гра», «Акваріуми»)",
+      "tasks": [
+        {"label": "Нескладна гра", "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"},
+        {"label": "Біотопний", "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"},
+        {"label": "Панорамний", "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"},
+        {"label": "Домашній", "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"}
+      ],
+      "solutions": [
+        {"label": "Нескладна гра", "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"},
+        {"label": "Біотопний", "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"},
+        {"label": "Панорамний", "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"},
+        {"label": "Домашній", "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"}
+      ],
+      "videos": [
+        {"label": "Нескладна гра", "url": "https://www.youtube.com/watch?v=30HCbvskwck"},
+        {"label": "Біотопний", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"},
+        {"label": "Панорамний", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"},
+        {"label": "Домашній", "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "ІІІ (міський) етап з ІТ 2020, м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1VutUPn4MKKnAeZ0eegJWtuEEYsxZxx8e"},
+        {"label": "Критерії", "url": "https://drive.google.com/open?id=1FpscFkqan3TT5VpM35x6Tz3CytfGpVv7"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=177HQ0tOmo3kMQsv4eyEppE81MT55iPl1"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=y-lrkYByJFs"}
+      ]
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "event": "ІІ (районний) етап з ІТ 2019, м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=13Ve1OJ6KEIgcmrdLJH-H_FrBP76eYsOx"},
+        {"label": "Критерії", "url": "https://drive.google.com/open?id=1l43RgF01RbCSe7tgvdcGtrO_hIne7ow1"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1e2sakx1e6LLIoWZ3RWM0p3wCIN5TnJBD"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ilT--oiaSo8"}
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "event": "IV етап з ІТ 2019 (м. Дніпро) — задача «Map» (ІІ тур)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"}
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "event": "Відбори в м. Києві з ІТ 2019 — ІІІ тур",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1Iz8t478UfsZqmbx0fkW5d_JILrTbd7HO"}
+      ],
+      "solutions": [
+        {"label": "Авторські + журі", "url": "https://drive.google.com/open?id=1oUEu4-0EhJBvDf-GxZe2G5UfLyya81-P"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=cewj_yBYKrE"}
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "event": "Відбори в м. Києві з ІТ 2019 — ІІ тур",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1kW6k38LzvWCvo4UhsyLxB0TzKA56KA-r"}
+      ],
+      "solutions": [
+        {"label": "Авторські + журі", "url": "https://drive.google.com/open?id=1JuAH6lI9yJPidJE2RFqbJHYWrUWn33Qc"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=qe3nq1K9Cm4"}
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "event": "ІІ тур ІІІ етапу за єдиними завданнями (І тур відборів у м. Києві) 2019",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1duHiEDPBnUAEGK_AAjsqRIHyW8yFbvjH"}
+      ],
+      "solutions": [
+        {"label": "Авторські + журі", "url": "https://drive.google.com/open?id=1pzp74TNdZlrGUKcg-_9VbFxehLNS2OEQ"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=rASeVcbTS-A"}
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "event": "ІІІ (міський) етап з ІТ 2019, м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/1-Ixmfu-2ZWIwjwcx7MrnAcR-r5bb9tI7/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1nxvlek1EoZ3SzD0AvNS8ngORYYzMf6lH/view?usp=sharing"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=uyZIJMJyzKs"}
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "event": "ІІ (районний) етап з ІТ 2018, м. Київ",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/1BpWTQk2kVRQi43qfjVQY73fhl8Kfkmok/view?usp=sharing"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/1BpWTQk2kVRQi43qfjVQY73fhl8Kfkmok/view?usp=sharing"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=zsITplawWnQ"}
+      ]
+    },
+    {
+      "year": "2018",
+      "category": "ІТ",
+      "event": "ІІ етап Львівської області з ІТ 2018 — задача «Кольори»",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1INu6hmtH5h6cGv1M975VyRU_6cuvUmlO"}
+      ],
+      "solutions": [
+        {"label": "Розв'язання", "url": "https://drive.google.com/open?id=1E7ySMSL4snpxdpfIAkj-RJL0pym0DcNX"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=tSa1CP0-3ZQ"}
+      ]
+    },
+    {
+      "year": "2018",
+      "category": "ІТ",
+      "event": "IV етап з ІТ 2018 — діаграма «Архітектурний стиль» (І тур)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"}
+      ],
+      "solutions": [],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=QkknqLa-zv8"}
+      ]
+    },
+    {
+      "year": "2016",
+      "category": "ІТ",
+      "event": "IV етап ІОІТ-2016 — фрагмент «Дармовий сир тільки в мишоловці»",
+      "tasks": [],
+      "solutions": [],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ExUDYrZtMZo"}
+      ]
+    },
+    {
+      "year": "2015",
+      "category": "ІТ",
+      "event": "IV етап з ІТ 2015 — задача «Perpetuum mobile» (І тур)",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=Y09GSXyDfAM"}
+      ]
+    },
+    {
+      "year": "2014",
+      "category": "ІТ",
+      "event": "Дистанційний турнір з ІТ 2014 — задача «Прямокутники»",
+      "tasks": [
+        {"label": "Умови", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihMlotUGJUZmtDNWs/view?usp=share_link&resourcekey=0-ubIz-b9wlY4MocVH8dJkiQ"}
+      ],
+      "solutions": [
+        {"label": "Авторські", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihVi11RUxZblZVY0U/view?usp=share_link&resourcekey=0-qYVfwecbcsETJUt2RlZCQw"}
+      ],
+      "videos": [
+        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=qvB_gxzIU6c"}
+      ]
+    },
+    {
+      "year": "2013–2018",
+      "category": "ІТ",
+      "event": "Інтернет-олімпіада з інформаційних технологій (бази даних, веб)",
+      "tasks": [
+        {"label": "Архів ioit", "url": "https://ioit.itolymp.com/"}
+      ],
+      "solutions": [
+        {"label": "Архів ioit", "url": "https://ioit.itolymp.com/"}
+      ],
+      "videos": []
+    }
   ]
 }

@@ -279,3 +279,119 @@
   background: transparent;
   color: #fff;
 }
+
+/* Olympiads archive table */
+.olympiad-archive-section {
+  margin-top: 64px;
+}
+
+.olympiad-table-wrap {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e6edf7;
+  box-shadow: 0 5px 25px rgba(0, 90, 213, 0.06);
+  overflow-x: auto;
+}
+
+.olympiad-archive-table {
+  margin-bottom: 0;
+  font-size: 14px;
+  color: #2d3748;
+}
+
+.olympiad-archive-table thead th {
+  background: #f4f8ff;
+  color: #1a202c;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-top: 0;
+  border-bottom: 2px solid #dce6f5;
+  padding: 14px 16px;
+  white-space: nowrap;
+}
+
+.olympiad-archive-table tbody td {
+  padding: 13px 16px;
+  vertical-align: middle;
+  border-top: 1px solid #eef2f7;
+}
+
+.olympiad-archive-table tbody tr:hover {
+  background-color: #f9fbff;
+}
+
+.olympiad-archive-table .col-year {
+  font-weight: 700;
+  color: var(--main-color);
+  white-space: nowrap;
+}
+
+.olympiad-archive-table .col-event {
+  min-width: 240px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.archive-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 50px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.archive-tag.cat-it {
+  background: rgba(0, 90, 213, 0.1);
+  color: var(--main-color);
+}
+
+.archive-tag.cat-cs {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.archive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid #d7e3f4;
+  background: #f8fbff;
+  color: var(--main-color);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.archive-link:hover {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #fff;
+}
+
+.archive-link.video {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #fff;
+}
+
+.archive-link.video:hover {
+  background: var(--darker-color);
+  border-color: var(--darker-color);
+}
+
+.archive-empty {
+  color: #a0aec0;
+}

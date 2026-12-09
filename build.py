@@ -360,6 +360,59 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 </div>
             </div>""")
 
+    def render_cell_links(items: list, css_cls: str, icon: str) -> str:
+        if not items:
+            return '<span class="archive-empty">—</span>'
+        parts = [
+            f'<a class="archive-link {css_cls}" href="{esc(x["url"])}" target="_blank" rel="noopener">'
+            f'<i class="{icon}"></i> {esc(x["label"])}</a>'
+            for x in items
+        ]
+        return f'<div class="archive-links">{" ".join(parts)}</div>'
+
+    archive_rows = []
+    for row in oly_data.get("archive_table", []):
+        cat = row.get("category", "ІТ")
+        cat_cls = "cat-cs" if cat == "Інформатика" else "cat-it"
+        search_blob = f"{row['year']} {cat} {row['event']}"
+        archive_rows.append(f"""                        <tr data-text="{esc(search_blob)}">
+                            <td class="col-year">{esc(row['year'])}</td>
+                            <td class="col-event"><span class="archive-tag {cat_cls}">{esc(cat)}</span> {esc(row['event'])}</td>
+                            <td>{render_cell_links(row.get('tasks', []), 'task', 'lni-files')}</td>
+                            <td>{render_cell_links(row.get('solutions', []), 'solution', 'lni-checkmark-circle')}</td>
+                            <td>{render_cell_links(row.get('videos', []), 'video', 'lni-youtube')}</td>
+                        </tr>""")
+
+    archive_section = ""
+    if archive_rows:
+        archive_section = f"""
+            <div class="olympiad-archive-section" id="archive-table">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <div class="section-title pb-20">
+                            <h4 class="title">Зведений архів за роками й етапами</h4>
+                            <p class="text">Усі етапи та змагання з прямими посиланнями на умови завдань, авторські розв'язки та відеорозбори (де вони наявні).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive olympiad-table-wrap">
+                    <table class="table olympiad-archive-table">
+                        <thead>
+                            <tr>
+                                <th>Рік</th>
+                                <th>Етап / Змагання</th>
+                                <th>Завдання</th>
+                                <th>Розв'язки</th>
+                                <th>Відеорозбір</th>
+                            </tr>
+                        </thead>
+                        <tbody data-label="olympiads">
+{chr(10).join(archive_rows)}
+                        </tbody>
+                    </table>
+                </div>
+            </div>"""
+
     content = f"""    <section id="content" class="pricing-area pricing-one pt-95 pb-100">
         <div class="container">
             <div class="row justify-content-center">
@@ -369,6 +422,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             </div>
 
 {chr(10).join(seasons_html)}
+{archive_section}
 
             <div class="tg-callout">
                 <div>
