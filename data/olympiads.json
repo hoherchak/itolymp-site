@@ -17,8 +17,8 @@
           "description": "Пряма й обернена кінематика, формули координат (COS, SIN, RADIANS), пастка з ATAN2, побудова робочих зон, повзунки, перемикачі та інтерактивна діаграма.",
           "search": "excel таблиці 2026 1 етап і етап дволанковий маніпулятор гогерчак",
           "video_url": "https://www.youtube.com/watch?v=aJO55d7V5Mo",
-          "task_url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link",
-          "solution_url": "https://docs.google.com/spreadsheets/d/1nAxOv0oA96gU76vn0llDh5yuPftIMJHW/edit?usp=drive_link&ouid=106821793738670921066&rtpof=true&sd=true"
+          "task_url": "https://drive.google.com/file/d/1NOPBvqrSPyyndTyHvGCEImxXE03F79QE/view?usp=sharing",
+          "solution_url": "https://drive.google.com/file/d/1fZirJB7qEFR1bmGoYx7Th3IYt3WA7NOP/view?usp=sharing"
         },
         {
           "subject": "MS Word / Документи",
@@ -28,7 +28,7 @@
           "description": "Імпорт тексту в UTF-8, стилі заголовків, WordArt-буквиця, марковані списки з рисунком, градієнтний блок «УВАГА», таблиця з формулою =SUM(ABOVE) та водяний знак.",
           "search": "word документи 2026 1 етап і етап посібник речич",
           "video_url": "https://www.youtube.com/watch?v=ee6BPX0aZDI",
-          "task_url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link",
+          "task_url": "https://drive.google.com/file/d/1NOPBvqrSPyyndTyHvGCEImxXE03F79QE/view?usp=sharing",
           "solution_url": null
         },
         {
@@ -39,8 +39,8 @@
           "description": "Імпорт таблиць із Excel, первинні та складені ключі, схема зв'язків із самозв'язком (копія таблиці) та 5 запитів (параметричні, групування, сортування, LIKE).",
           "search": "access бази даних 2026 1 етап і етап еволюція механізмів гогерчак",
           "video_url": "https://www.youtube.com/watch?v=v8pj3hm9wyU",
-          "task_url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link",
-          "solution_url": "https://drive.google.com/file/d/11AWdJfeZURGFS5g3Beep3h-J6LGeHswG/view?usp=drive_link"
+          "task_url": "https://drive.google.com/file/d/1NOPBvqrSPyyndTyHvGCEImxXE03F79QE/view?usp=sharing",
+          "solution_url": "https://drive.google.com/file/d/1ru_rPuK5g5faxJ7GFZBU3VgHe7RsYG1T/view?usp=sharing"
         }
       ]
     },
@@ -127,16 +127,34 @@
       "stage": "І",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1VvyoRFErz_FBCRYZoPUVx1OUuu7ICYhF/view?usp=drive_link"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1NOPBvqrSPyyndTyHvGCEImxXE03F79QE/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Excel", "url": "https://docs.google.com/spreadsheets/d/1nAxOv0oA96gU76vn0llDh5yuPftIMJHW/edit?usp=drive_link&ouid=106821793738670921066&rtpof=true&sd=true"},
-        {"label": "Access", "url": "https://drive.google.com/file/d/11AWdJfeZURGFS5g3Beep3h-J6LGeHswG/view?usp=drive_link"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/file/d/1fZirJB7qEFR1bmGoYx7Th3IYt3WA7NOP/view?usp=sharing"
+        },
+        {
+          "label": "Access",
+          "url": "https://drive.google.com/file/d/1ru_rPuK5g5faxJ7GFZBU3VgHe7RsYG1T/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=aJO55d7V5Mo"},
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=ee6BPX0aZDI"},
-        {"label": "Access", "url": "https://www.youtube.com/watch?v=v8pj3hm9wyU"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=aJO55d7V5Mo"
+        },
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=ee6BPX0aZDI"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=v8pj3hm9wyU"
+        }
       ]
     },
     {
@@ -147,14 +165,26 @@
       "stage": "ІІ",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1xIGLI_tuSM49BNL36yBBnBxuzA__5q5N?usp=drive_link"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/13hPehA2Kr0WhesvopZEVRMxWff_wXTOJ?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/drive/folders/14ENm-lltA9GVxDjImJL1VoW2LfeYd2wD"},
-        {"label": "Розбору", "url": "https://drive.google.com/drive/folders/1wIqCMzfw07lQyuhFIQ56VJs0fDg0UYmw?usp=drive_link"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1acbGSwnAbUThGq1el5DeIy4YnSUg4CPV?usp=sharing"
+        },
+        {
+          "label": "Розбору",
+          "url": "https://drive.google.com/drive/folders/1z5cGZ391Uvew96REfA0ZawnfzPKySGE-?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=UV1lkYPWiug"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=UV1lkYPWiug"
+        }
       ]
     },
     {
@@ -165,14 +195,26 @@
       "stage": "ІІ",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/drive/folders/1SS9RHpLxka6aZWoEJWwzQ4_nwPURtne1"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1pHf6rVmZ4ZIB1OK51-3aiQiI6Sb5Div3?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/drive/folders/1sJzq4xCeAXbIDfmr80s9almDmrRBcj7Y"},
-        {"label": "Розбору", "url": "https://drive.google.com/drive/folders/13c3LPDSQwnKTtr7Tp8wXlOn_ZW8plyMp?usp=drive_link"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1nMmuMWZc6SFRohBGhWALWiNevtVFRuwU?usp=sharing"
+        },
+        {
+          "label": "Розбору",
+          "url": "https://drive.google.com/drive/folders/185mnnJuWT6DIQdbvC4-d1rm3MwQwm5MH?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=zyh2UEG0Pv0"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=zyh2UEG0Pv0"
+        }
       ]
     },
     {
@@ -183,15 +225,30 @@
       "stage": "ІІІ",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/12bxkvXjBX31wa8_yHCTKhB9Ys1GqlgkI/view?usp=sharing"},
-        {"label": "Критерії", "url": "https://drive.google.com/file/d/1s-2LmTDEfmZH_jwx0qwciDBS-RPp9PD-/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1A9PmOGfIMIfVT51TaDY781b3nixppbBT/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1L1TvrEdFVA9_MPBSX4Jc46aIa2dyK4tG/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1d6uzbgszYhHLUJFKg9nlOdctpabyY5pd/view?usp=sharing"},
-        {"label": "Розбору", "url": "https://drive.google.com/file/d/1Cid0eFYYPfvh7Qiz57At9y4BVIvBHISK/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1h0OPRaKCsr_s6G4roa6KDpCkKyHaPW_S/view?usp=sharing"
+        },
+        {
+          "label": "Розбору",
+          "url": "https://drive.google.com/file/d/1QF91iUZCPcVXMB7UVjinczHO-qv0FHan/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=kFrWzGIW40U"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=kFrWzGIW40U"
+        }
       ]
     },
     {
@@ -202,14 +259,26 @@
       "stage": "ІІІ · ІІ тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1-T6lgne5BNCRlqNzLWBxiIYNXy2pa92u/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/189ZLmTnzAZcgJTpaEoSz6W7F1rEehlSI/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1vAUJQEt0TjqViTj3G1BXojKUBHd3KsMn/view?usp=sharing"},
-        {"label": "Журі", "url": "https://drive.google.com/file/d/1tJqjW5l3oJ-T0RJox_amznzkA29U8Jfw/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1zqXxgzkDUg2E7q-3xZFcMIZfUURKZJ_m/view?usp=sharing"
+        },
+        {
+          "label": "Журі",
+          "url": "https://drive.google.com/file/d/1H9Ly7oDSZ6200f-u5T3JUq6c7zhkoEvH/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=XSNImf8pA4U"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=XSNImf8pA4U"
+        }
       ]
     },
     {
@@ -220,13 +289,22 @@
       "stage": "ІІІ · І тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1KrHwbPdlVkXtO-ZD5MQc73RNFEJ1GWnD/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1uSq6I5qkImfhsAclZtUcOQLi3vLkrmvq/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1CMrR48rDg_TMGBLb-1LN5irb1ISuRlYV/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1SK_St8I_2sgZmSzZkB7RgtyGlNpCM6Mh/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=TtjFH7nwhQc"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=TtjFH7nwhQc"
+        }
       ]
     },
     {
@@ -237,13 +315,22 @@
       "stage": "ІІ",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/10z2M0w_9s_loClif8BAFOTVbs4xgiVMd/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1yYTYbn7kllolk9oOmNTltNoLDaQWvHQV/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1de26Jmt8rfXtHik02Afy65sBTxvBrzsm/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1y3vtLVim8RlS4Yxn4Rke9Ch28HCS75ew/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=uKdYH3bBBUg"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=uKdYH3bBBUg"
+        }
       ]
     },
     {
@@ -254,13 +341,22 @@
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/13_aQOZ_tBQSG7ZxhdAe2rYwJOgC8g5ie/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1-TRLswCJtuZYxNd-qF_20YWqcXj38th1/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1kt53eKXLl2maLqKfYIfbqxVsJbLcXm-T/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1DB26g4abfbnWFS0ieac4vQfSFOjBzuxz/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=t8iMBUrDMUw"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=t8iMBUrDMUw"
+        }
       ]
     },
     {
@@ -271,11 +367,17 @@
       "stage": "—",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1hevDZlAOa4GkQqq9kpJkW1urPxbC3ljQ/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1qe-6uexkM7eLc7OTrSEaQqXqDkiwFOvN/view?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=4hZH56QZkWE"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=4hZH56QZkWE"
+        }
       ]
     },
     {
@@ -286,11 +388,17 @@
       "stage": "ІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "e-olymp", "url": "https://www.e-olymp.com/uk/contests/19568"}
+        {
+          "label": "e-olymp",
+          "url": "https://www.e-olymp.com/uk/contests/19568"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=9q3jZuGGRTI"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=9q3jZuGGRTI"
+        }
       ]
     },
     {
@@ -301,11 +409,17 @@
       "stage": "ІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "e-olymp", "url": "https://www.e-olymp.com/uk/contests/19354"}
+        {
+          "label": "e-olymp",
+          "url": "https://www.e-olymp.com/uk/contests/19354"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=-9ga7NxkT7c"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=-9ga7NxkT7c"
+        }
       ]
     },
     {
@@ -316,11 +430,17 @@
       "stage": "І",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "e-olymp", "url": "https://www.e-olymp.com/uk/contests/19337"}
+        {
+          "label": "e-olymp",
+          "url": "https://www.e-olymp.com/uk/contests/19337"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ip0TqTnHBf8"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=ip0TqTnHBf8"
+        }
       ]
     },
     {
@@ -331,11 +451,17 @@
       "stage": "ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "e-olymp", "url": "https://ujgoi21-v2.eolymp.io/"}
+        {
+          "label": "e-olymp",
+          "url": "https://ujgoi21-v2.eolymp.io/"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=TCHtw2k13lc"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=TCHtw2k13lc"
+        }
       ]
     },
     {
@@ -346,11 +472,17 @@
       "stage": "І тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "e-olymp", "url": "https://ujgoi21-v1.eolymp.io/"}
+        {
+          "label": "e-olymp",
+          "url": "https://ujgoi21-v1.eolymp.io/"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"
+        }
       ]
     },
     {
@@ -360,12 +492,13 @@
       "note": "З інформатики",
       "stage": "Відбірковий · ІІ тур",
       "city": "м. Київ",
-      "tasks": [
-        {"label": "Умови", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-2.pdf"}
-      ],
+      "tasks": [],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ogiwrQZiy4o"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=ogiwrQZiy4o"
+        }
       ]
     },
     {
@@ -375,12 +508,13 @@
       "note": "З інформатики",
       "stage": "Відбірковий · І тур",
       "city": "м. Київ",
-      "tasks": [
-        {"label": "Умови", "url": "https://contests.oi.in.ua/statements/kyiv-net-2020-1.pdf"}
-      ],
+      "tasks": [],
       "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=zT3FNKRLii0"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=zT3FNKRLii0"
+        }
       ]
     },
     {
@@ -391,14 +525,26 @@
       "stage": "Відбори · ІІ тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1bEM0daact58ySZCW59H_Yjxn_P6P8Wkc"},
-        {"label": "Критерії", "url": "https://drive.google.com/open?id=1SdgOqvxt15Kdb-2A1G7TOM6j0yU5aMCC"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/open?id=1bEM0daact58ySZCW59H_Yjxn_P6P8Wkc"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/open?id=1SdgOqvxt15Kdb-2A1G7TOM6j0yU5aMCC"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1NkBeE7HUvYcSRPBZdyYhQ1oOUfn6DgWU"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/open?id=1NkBeE7HUvYcSRPBZdyYhQ1oOUfn6DgWU"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=QyhLVv0uRLI"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=QyhLVv0uRLI"
+        }
       ]
     },
     {
@@ -409,14 +555,26 @@
       "stage": "Відбори · І тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1VRcpqHPhEynTxRSYsao3kk-wRgcSOHcn"},
-        {"label": "Критерії", "url": "https://drive.google.com/open?id=1Z6fOfRV_kZSkVkDcnwdlpolHkXrHKNFX"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/open?id=1VRcpqHPhEynTxRSYsao3kk-wRgcSOHcn"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/open?id=1Z6fOfRV_kZSkVkDcnwdlpolHkXrHKNFX"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1YwSQPxpd8PlNI6dT43kjrQMDBtYVHkf0"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/open?id=1YwSQPxpd8PlNI6dT43kjrQMDBtYVHkf0"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=oJL5U9DTtVo"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=oJL5U9DTtVo"
+        }
       ]
     },
     {
@@ -427,13 +585,22 @@
       "stage": "ІІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"
+        }
       ],
       "solutions": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1VloK67JYTlWIWo0zn_W_-O0G72i_NjpW"
+        }
       ],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=30HCbvskwck"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=30HCbvskwck"
+        }
       ]
     },
     {
@@ -444,19 +611,46 @@
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"},
-        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"},
-        {"label": "Access", "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"
+        },
+        {
+          "label": "PowerPoint",
+          "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"
+        },
+        {
+          "label": "Access",
+          "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"
+        }
       ],
       "solutions": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"},
-        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"},
-        {"label": "Access", "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1s9dCOf88gC0z4DpPX8U29wix46GpIVjZ"
+        },
+        {
+          "label": "PowerPoint",
+          "url": "https://drive.google.com/open?id=1wYwhXFO06qR7nPBCtbu6ori5vSxHixJy"
+        },
+        {
+          "label": "Access",
+          "url": "https://drive.google.com/open?id=1Lw5QJ6VtTASBKxUPJDXOSd6m9jMWNj-S"
+        }
       ],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"},
-        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"},
-        {"label": "Access", "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"
+        },
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"
+        }
       ]
     },
     {
@@ -467,14 +661,26 @@
       "stage": "ІІІ",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1VutUPn4MKKnAeZ0eegJWtuEEYsxZxx8e"},
-        {"label": "Критерії", "url": "https://drive.google.com/open?id=1FpscFkqan3TT5VpM35x6Tz3CytfGpVv7"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/open?id=1VutUPn4MKKnAeZ0eegJWtuEEYsxZxx8e"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/open?id=1FpscFkqan3TT5VpM35x6Tz3CytfGpVv7"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=177HQ0tOmo3kMQsv4eyEppE81MT55iPl1"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/open?id=177HQ0tOmo3kMQsv4eyEppE81MT55iPl1"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=y-lrkYByJFs"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=y-lrkYByJFs"
+        }
       ]
     },
     {
@@ -485,14 +691,26 @@
       "stage": "ІІ",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=13Ve1OJ6KEIgcmrdLJH-H_FrBP76eYsOx"},
-        {"label": "Критерії", "url": "https://drive.google.com/open?id=1l43RgF01RbCSe7tgvdcGtrO_hIne7ow1"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/open?id=13Ve1OJ6KEIgcmrdLJH-H_FrBP76eYsOx"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/open?id=1l43RgF01RbCSe7tgvdcGtrO_hIne7ow1"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/open?id=1e2sakx1e6LLIoWZ3RWM0p3wCIN5TnJBD"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/open?id=1e2sakx1e6LLIoWZ3RWM0p3wCIN5TnJBD"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=ilT--oiaSo8"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=ilT--oiaSo8"
+        }
       ]
     },
     {
@@ -503,13 +721,22 @@
       "stage": "IV · ІІ тур",
       "city": "—",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"
+        }
       ],
       "solutions": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw"
+        }
       ],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"
+        }
       ]
     },
     {
@@ -520,13 +747,22 @@
       "stage": "Відбори · ІІІ тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1Iz8t478UfsZqmbx0fkW5d_JILrTbd7HO"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/open?id=1Iz8t478UfsZqmbx0fkW5d_JILrTbd7HO"
+        }
       ],
       "solutions": [
-        {"label": "Авторські + журі", "url": "https://drive.google.com/open?id=1oUEu4-0EhJBvDf-GxZe2G5UfLyya81-P"}
+        {
+          "label": "Авторські + журі",
+          "url": "https://drive.google.com/open?id=1oUEu4-0EhJBvDf-GxZe2G5UfLyya81-P"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=cewj_yBYKrE"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=cewj_yBYKrE"
+        }
       ]
     },
     {
@@ -537,13 +773,22 @@
       "stage": "Відбори · ІІ тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1kW6k38LzvWCvo4UhsyLxB0TzKA56KA-r"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/open?id=1kW6k38LzvWCvo4UhsyLxB0TzKA56KA-r"
+        }
       ],
       "solutions": [
-        {"label": "Авторські + журі", "url": "https://drive.google.com/open?id=1JuAH6lI9yJPidJE2RFqbJHYWrUWn33Qc"}
+        {
+          "label": "Авторські + журі",
+          "url": "https://drive.google.com/open?id=1JuAH6lI9yJPidJE2RFqbJHYWrUWn33Qc"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=qe3nq1K9Cm4"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=qe3nq1K9Cm4"
+        }
       ]
     },
     {
@@ -554,13 +799,22 @@
       "stage": "ІІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/open?id=1duHiEDPBnUAEGK_AAjsqRIHyW8yFbvjH"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/open?id=1duHiEDPBnUAEGK_AAjsqRIHyW8yFbvjH"
+        }
       ],
       "solutions": [
-        {"label": "Авторські + журі", "url": "https://drive.google.com/open?id=1pzp74TNdZlrGUKcg-_9VbFxehLNS2OEQ"}
+        {
+          "label": "Авторські + журі",
+          "url": "https://drive.google.com/open?id=1pzp74TNdZlrGUKcg-_9VbFxehLNS2OEQ"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=rASeVcbTS-A"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=rASeVcbTS-A"
+        }
       ]
     },
     {
@@ -571,13 +825,22 @@
       "stage": "ІІІ",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1-Ixmfu-2ZWIwjwcx7MrnAcR-r5bb9tI7/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1nT2EHmIJSeNz7vSFrxWNjDC0nEj-FVjS/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1nxvlek1EoZ3SzD0AvNS8ngORYYzMf6lH/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1mJqq0kA4o3Q8VRjTeXPqRzkP2Vy3Tkdr/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=uyZIJMJyzKs"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=uyZIJMJyzKs"
+        }
       ]
     },
     {
@@ -588,13 +851,22 @@
       "stage": "ІІ",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1BpWTQk2kVRQi43qfjVQY73fhl8Kfkmok/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1mIma0MIW0n_Fo-UADReREz73fi9Mx10u/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1BpWTQk2kVRQi43qfjVQY73fhl8Kfkmok/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1mIma0MIW0n_Fo-UADReREz73fi9Mx10u/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=zsITplawWnQ"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=zsITplawWnQ"
+        }
       ]
     },
     {
@@ -605,14 +877,27 @@
       "stage": "ІІ",
       "city": "Львівська обл.",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1INu6hmtH5h6cGv1M975VyRU_6cuvUmlO"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1INu6hmtH5h6cGv1M975VyRU_6cuvUmlO"
+        }
       ],
       "solutions": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1E7ySMSL4snpxdpfIAkj-RJL0pym0DcNX"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1E7ySMSL4snpxdpfIAkj-RJL0pym0DcNX"
+        }
       ],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=tSa1CP0-3ZQ"},
-        {"label": "Excel (урок)", "url": "https://www.youtube.com/watch?v=AfuEChttOVU", "partial": "Частковий/адаптований розбір завдання в рамках відеоуроку курсу Excel"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=tSa1CP0-3ZQ"
+        },
+        {
+          "label": "Excel (урок)",
+          "url": "https://www.youtube.com/watch?v=AfuEChttOVU",
+          "partial": "Частковий/адаптований розбір завдання в рамках відеоуроку курсу Excel"
+        }
       ]
     },
     {
@@ -623,11 +908,18 @@
       "stage": "IV · І тур",
       "city": "—",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=QkknqLa-zv8", "partial": "Частковий розбір: розглянуто лише створення діаграми із завдання"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=QkknqLa-zv8",
+          "partial": "Частковий розбір: розглянуто лише створення діаграми із завдання"
+        }
       ]
     },
     {
@@ -638,11 +930,18 @@
       "stage": "Відбори · ІІ тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1jdeP_sEJqLPdOl2QdZCtzRjjwM7gAsWi?usp=sharing"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/drive/folders/1NmE8xd3FC4v17gwcNfvBmHVuD0n3htmN?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=Cbb2P3D-8Fw", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Хитрощі діаграм ІІІ»"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=Cbb2P3D-8Fw",
+          "partial": "Частковий розбір фрагмента завдання в рамках уроку «Хитрощі діаграм ІІІ»"
+        }
       ]
     },
     {
@@ -653,10 +952,16 @@
       "stage": "Відбори · І тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/1WNpDNm-n8xHS2gQNMpRKot3Mee3333-h/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1WNpDNm-n8xHS2gQNMpRKot3Mee3333-h/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/1YW98fE81ZHmrOKEdXU5H7zdV4Becb5oM/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1YW98fE81ZHmrOKEdXU5H7zdV4Becb5oM/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -668,13 +973,25 @@
       "stage": "ІІ",
       "city": "Запорізька обл.",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/file/d/1wIIY-5mG6KqtM-F1wnDaNyJiUBawhcQB/view?usp=sharing"},
-        {"label": "Word", "url": "https://drive.google.com/drive/folders/1Flh_3jXf_Et3WXkw9omJfYzbqo8rqj3N?usp=sharing"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/file/d/14vMaq1O7QXLE1GfC_6m7-_16DGl5sBaG/view?usp=sharing"
+        },
+        {
+          "label": "Word",
+          "url": "https://drive.google.com/drive/folders/1b05zM3w7AUy2oq2r6ieBozg-Mj6e8rNC?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=pizep6tBuT8"},
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=rRjtidyikTA"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=pizep6tBuT8"
+        },
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=rRjtidyikTA"
+        }
       ]
     },
     {
@@ -685,12 +1002,24 @@
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
-        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/1task.zip"},
-        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/2task.zip"}
+        {
+          "label": "І тур",
+          "url": "https://drive.google.com/file/d/1Wf4kLh7V0NdEwq4lS_7ob898dKT1ijJi/view?usp=sharing"
+        },
+        {
+          "label": "ІІ тур",
+          "url": "https://drive.google.com/file/d/1kJtBE6n-1sFonGeqyYbguxdzvpyxQ1Wg/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/1author.zip"},
-        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2017/4-етап/files/2author.zip"}
+        {
+          "label": "І тур",
+          "url": "https://drive.google.com/file/d/1H3-hE2rc5sRC1wShtw3pIylnoJaR0BKQ/view?usp=sharing"
+        },
+        {
+          "label": "ІІ тур",
+          "url": "https://drive.google.com/file/d/1g5-APIHOSDwiyaLnjv6q7QlKz8zDqdH-/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -702,11 +1031,18 @@
       "stage": "ІІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2017/3-етап/тест"}
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/ісбд/2017/3-етап/тест"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=APnSvWg6tiM", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Розв'язувач ІІ»"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=APnSvWg6tiM",
+          "partial": "Частковий розбір фрагмента завдання в рамках уроку «Розв'язувач ІІ»"
+        }
       ]
     },
     {
@@ -717,8 +1053,14 @@
       "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "9 клас", "url": "https://ioit.itolymp.com/ісбд/2017/2-етап/завдання/9"},
-        {"label": "10–11 клас", "url": "https://ioit.itolymp.com/ісбд/2017/2-етап/завдання/10-11"}
+        {
+          "label": "9 клас",
+          "url": "https://ioit.itolymp.com/ісбд/2017/2-етап/завдання/9"
+        },
+        {
+          "label": "10–11 клас",
+          "url": "https://ioit.itolymp.com/ісбд/2017/2-етап/завдання/10-11"
+        }
       ],
       "solutions": [],
       "videos": []
@@ -731,13 +1073,25 @@
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
-        {"label": "9 клас", "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/завдання/9"},
-        {"label": "10–11 клас", "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/завдання/10-11"},
-        {"label": "Тест", "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/тест/"}
+        {
+          "label": "9 клас",
+          "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/завдання/9"
+        },
+        {
+          "label": "10–11 клас",
+          "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/завдання/10-11"
+        },
+        {
+          "label": "Тест",
+          "url": "https://ioit.itolymp.com/ісбд/2017/1-етап/тест/"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=jluMmxFzChI"}
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=jluMmxFzChI"
+        }
       ]
     },
     {
@@ -748,12 +1102,24 @@
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
-        {"label": "І тур", "url": "https://ioitua.github.io/dream-trip/"},
-        {"label": "ІІ тур", "url": "https://ioitua.github.io/spring-journey/"}
+        {
+          "label": "І тур",
+          "url": "https://ioitua.github.io/dream-trip/"
+        },
+        {
+          "label": "ІІ тур",
+          "url": "https://ioitua.github.io/spring-journey/"
+        }
       ],
       "solutions": [
-        {"label": "І тур", "url": "https://ioit.itolymp.com/веб/2017/4-етап/files/1author.zip"},
-        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/веб/2017/4-етап/files/2author.zip"}
+        {
+          "label": "І тур",
+          "url": "https://drive.google.com/file/d/1ugEHRsngMHNGlccGWBjpkxc8ExnEaCZE/view?usp=sharing"
+        },
+        {
+          "label": "ІІ тур",
+          "url": "https://drive.google.com/file/d/1Hw2naWk3ceaGZMUagDj1EYSREKpDxF3q/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -765,7 +1131,10 @@
       "stage": "ІІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2017/3-етап/завдання/"}
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/веб/2017/3-етап/завдання/"
+        }
       ],
       "solutions": [],
       "videos": []
@@ -778,7 +1147,10 @@
       "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2017/2-етап/завдання/"}
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/веб/2017/2-етап/завдання/"
+        }
       ],
       "solutions": [],
       "videos": []
@@ -791,11 +1163,16 @@
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2017/1-етап/завдання/"},
-        {"label": "Тест", "url": "https://ioit.itolymp.com/веб/2017/1-етап/тест/"}
+        {
+          "label": "Тест",
+          "url": "https://ioit.itolymp.com/веб/2017/1-етап/тест/"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://github.com/ioitua/web-english/"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1lVNc3bS9zLqG_zvlQmDK-RxGnfpQA4J4/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -807,14 +1184,28 @@
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/завдання/10-11"}
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/завдання/10-11"
+        }
       ],
       "solutions": [
-        {"label": "Excel", "url": "https://ioit.itolymp.com/ісбд/2016/4-етап/author/excel.xlsx"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/file/d/1QyHRuiUcOFyRIN1sHr-AquUUNToy3lYk/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Excel (Експеримент)", "url": "https://www.youtube.com/watch?v=ExUDYrZtMZo", "partial": "Частковий розбір: розглянуто лише аркуш «Експеримент»"},
-        {"label": "Excel (Зважування)", "url": "https://www.youtube.com/watch?v=JkdhAeFM0pY", "partial": "Частковий розбір фрагмента завдання в рамках відеоуроку курсу Excel"}
+        {
+          "label": "Excel (Експеримент)",
+          "url": "https://www.youtube.com/watch?v=ExUDYrZtMZo",
+          "partial": "Частковий розбір: розглянуто лише аркуш «Експеримент»"
+        },
+        {
+          "label": "Excel (Зважування)",
+          "url": "https://www.youtube.com/watch?v=JkdhAeFM0pY",
+          "partial": "Частковий розбір фрагмента завдання в рамках відеоуроку курсу Excel"
+        }
       ]
     },
     {
@@ -825,7 +1216,10 @@
       "stage": "ІІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2016/3-етап/міні-задачі"}
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/ісбд/2016/3-етап/міні-задачі"
+        }
       ],
       "solutions": [],
       "videos": []
@@ -838,8 +1232,14 @@
       "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "9 клас", "url": "https://ioit.itolymp.com/ісбд/2016/2-етап/завдання/9"},
-        {"label": "10–11 клас", "url": "https://ioit.itolymp.com/ісбд/2016/2-етап/завдання/10-11"}
+        {
+          "label": "9 клас",
+          "url": "https://ioit.itolymp.com/ісбд/2016/2-етап/завдання/9"
+        },
+        {
+          "label": "10–11 клас",
+          "url": "https://ioit.itolymp.com/ісбд/2016/2-етап/завдання/10-11"
+        }
       ],
       "solutions": [],
       "videos": []
@@ -852,13 +1252,21 @@
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
-        {"label": "9 клас", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihNVU1V25HUVJHdjQ/view?usp=sharing"},
-        {"label": "10–11 клас", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihcDRKRGg1aFgzSm8/view?usp=sharing"},
-        {"label": "Тест", "url": "https://ioit.itolymp.com/ісбд/2016/1-етап/тест/"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/drive/folders/1QCA5xqCH7LmQ0FoAqr2qwaK3yCG1RtWO?usp=sharing"
+        },
+        {
+          "label": "Тест",
+          "url": "https://ioit.itolymp.com/ісбд/2016/1-етап/тест/"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=RbjMOcCSYsA"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=RbjMOcCSYsA"
+        }
       ]
     },
     {
@@ -869,10 +1277,16 @@
       "stage": "ІІ (фінальний)",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2016/2-етап/завдання/"}
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/веб/2016/2-етап/завдання/"
+        }
       ],
       "solutions": [
-        {"label": "Краща робота", "url": "https://ioit.itolymp.com/веб/2016/2-етап/files/best_work-2.zip"}
+        {
+          "label": "Краща робота",
+          "url": "https://drive.google.com/file/d/1St-EroFpVu9niofegcUlwHlWXmf6o_RV/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -884,10 +1298,16 @@
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/веб/2016/1-етап/завдання/"}
+        {
+          "label": "Умови",
+          "url": "https://ioit.itolymp.com/веб/2016/1-етап/завдання/"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://github.com/ioitua/web-english/"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/11Qo7Mi0YixtHG9tbxRHh8qLm6X_nLh-0/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -899,12 +1319,21 @@
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "PowerPoint", "url": "https://drive.google.com/file/d/1dBwtyQH6O-JdQ59Gv8xqG2Gpt74Vmtc7/view?usp=sharing"}
+        {
+          "label": "PowerPoint",
+          "url": "https://drive.google.com/file/d/1swwvInlRuuYNZS7TWn-GDg4QmEsgYCNN/view?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "PowerPoint (І)", "url": "https://www.youtube.com/watch?v=jwqrmowKn3g"},
-        {"label": "PowerPoint (ІІ)", "url": "https://www.youtube.com/watch?v=FxjocBIiLyg"}
+        {
+          "label": "PowerPoint (І)",
+          "url": "https://www.youtube.com/watch?v=jwqrmowKn3g"
+        },
+        {
+          "label": "PowerPoint (ІІ)",
+          "url": "https://www.youtube.com/watch?v=FxjocBIiLyg"
+        }
       ]
     },
     {
@@ -915,11 +1344,20 @@
       "stage": "ІІІ",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDeFUzeW9lcWM3b2s/view?usp=sharing"},
-        {"label": "Критерії", "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDUF8wR2cwdVRhaGM/view?usp=sharing"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDeFUzeW9lcWM3b2s/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDUF8wR2cwdVRhaGM/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDeGNZOGsydE91X00/view?usp=sharing"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/0B3hqaCjZB5dDeGNZOGsydE91X00/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -931,11 +1369,17 @@
       "stage": "ІІ",
       "city": "м. Львів",
       "tasks": [
-        {"label": "Word", "url": "https://drive.google.com/drive/folders/1_vUJPaZnFFD_g3ZjvIyBdLdthOyDmBxl?usp=sharing"}
+        {
+          "label": "Word",
+          "url": "https://drive.google.com/drive/folders/1tOCT6aO29W3tji4P6OpUQ860cLmCNSmb?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=SQFpvAZtzNo"}
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=SQFpvAZtzNo"
+        }
       ]
     },
     {
@@ -946,14 +1390,12 @@
       "stage": "ІІ (фінальний)",
       "city": "Онлайн",
       "tasks": [
-        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/task.zip"},
-        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/task2.7z"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/criteria.xlsx"}
+        {
+          "label": "ІІ тур",
+          "url": "https://drive.google.com/file/d/1dRjMNJczqjEP8y7tavcis3ZcgO-f_VN5/view?usp=sharing"
+        }
       ],
-      "solutions": [
-        {"label": "І тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/author.7z"},
-        {"label": "ІІ тур", "url": "https://ioit.itolymp.com/ісбд/2015/4-етап/author2.zip"}
-      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -964,12 +1406,16 @@
       "stage": "І · ІІ тур",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2015/3-етап/task.zip"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2015/3-етап/criteria.xlsx"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1VqT4Qy_aEioLJnxA4DnNc6cZINwopiqR/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/19Peli1am6eCePdQVhjOUd6j7mGFoUVhd/view?usp=sharing"
+        }
       ],
-      "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2015/3-етап/author.7z"}
-      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -980,11 +1426,12 @@
       "stage": "І · І тур",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2015/1-етап/task.zip"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1I5fFKPiE9iOCO6qMPnNnZ6Es3tCSz0It/view?usp=sharing"
+        }
       ],
-      "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2015/1-етап/author.7z"}
-      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -995,13 +1442,22 @@
       "stage": "IV · І тур",
       "city": "—",
       "tasks": [
-        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"}
+        {
+          "label": "PowerPoint",
+          "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"
+        }
       ],
       "solutions": [
-        {"label": "PowerPoint", "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"}
+        {
+          "label": "PowerPoint",
+          "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"
+        }
       ],
       "videos": [
-        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=Y09GSXyDfAM"}
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=Y09GSXyDfAM"
+        }
       ]
     },
     {
@@ -1012,11 +1468,18 @@
       "stage": "І · Тренувальний",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Word", "url": "https://drive.google.com/drive/folders/1a2vRfyLU-i8IDvLlNMhY0jl6avhcWTVu?usp=sharing"}
+        {
+          "label": "Word",
+          "url": "https://drive.google.com/drive/folders/1ytjla1qxrJr5uER-nzUJtr8uthZxLuAv?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4", "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"}
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4",
+          "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"
+        }
       ]
     },
     {
@@ -1027,11 +1490,20 @@
       "stage": "ІІ (очний)",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/4-етап/task.7z"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/4-етап/criteria.zip"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1FsSa9IsMuNmYMeoxNTuqTcl2vX8vv3Oa/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1XrtY95AslTVax2FGzs6EVoOsnHBpOIJR/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/4-етап/author.zip"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1LWC_4Qu2h5m54D-091APtDoWZ9IBus_4/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -1043,11 +1515,20 @@
       "stage": "І · ІІІ тур",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/3-етап/task.zip"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/3-етап/criteria.pdf"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1krzfZocCpcPfZCM7DPcE8NeEuRXTIQJi/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/14dFv-Ukqc248BdKp68JFbdaZdKXRO0of/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/3-етап/author.7z"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1ZTdOipyEUcBjZgQb90khMgv44RJ_V1Ki/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -1059,11 +1540,20 @@
       "stage": "І · ІІ тур",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/2-етап/task.7z"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/2-етап/criteria.pdf"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1egxmTgFvpeSYWH3lVyV5On4RZ1Y6_nLx/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1pCveMoDbgRu-msGlfRldYlSPm9IyJPnM/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/2-етап/author.accdb"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1OrdE_WRzBz_nP7FM45v_Vg0RzPD5vdL3/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -1075,14 +1565,27 @@
       "stage": "І · І тур",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2014/1-етап/task.zip"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2014/1-етап/criteria.pdf"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1o1zX0BsOeOb5_oWmn7cWEkI09ub_z-CG/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/19wnxPsF8h3K24G-tM9C-orz7A-XcC623/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2014/1-етап/author.7z"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1Mx3T9h3CTb6dC0mxPaiA0afO_wR_Z4F6/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"}
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8",
+          "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"
+        }
       ]
     },
     {
@@ -1093,11 +1596,18 @@
       "stage": "IV · ІІ тур",
       "city": "—",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1XkW1CfUdR1ChwZcB8XReVtaMkwZxdMbg?usp=sharing"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/drive/folders/1uQWauouGIjT7LbaI3cGyCeS5FEXyWgjo?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=T1iJLdLuQ4Q", "partial": "Частковий розбір завдання в рамках уроку «Функції обробки дати та часу» курсу Excel"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=T1iJLdLuQ4Q",
+          "partial": "Частковий розбір завдання в рамках уроку «Функції обробки дати та часу» курсу Excel"
+        }
       ]
     },
     {
@@ -1108,11 +1618,18 @@
       "stage": "Відбори · IV тур",
       "city": "м. Київ",
       "tasks": [
-        {"label": "Word", "url": "https://drive.google.com/drive/folders/1-lL1cngiiEK-r8GviGvt6t_71eECkc6e?usp=sharing"}
+        {
+          "label": "Word",
+          "url": "https://drive.google.com/drive/folders/1HiEHA5y34rc5OcofjFFL3vOezqIyFZJA?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=N_OU7sejk9c", "partial": "Частковий розбір завдання в рамках уроку «Форматування ІІ» курсу Word"}
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=N_OU7sejk9c",
+          "partial": "Частковий розбір завдання в рамках уроку «Форматування ІІ» курсу Word"
+        }
       ]
     },
     {
@@ -1123,14 +1640,21 @@
       "stage": "IV",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/4-етап/task.zip"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2013/4-етап/criteria.xlsx"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1xflZijZgKwTb46HxEMndJzsqhBYx4R7X/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1URKR8cwuss8H7S-R6ei_Yu6o2vaUitiN/view?usp=sharing"
+        }
       ],
-      "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/4-етап/author.7z"}
-      ],
+      "solutions": [],
       "videos": [
-        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=98K51Hih5zU"}
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=98K51Hih5zU"
+        }
       ]
     },
     {
@@ -1141,10 +1665,16 @@
       "stage": "ІІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/3-етап/task.zip"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1qszfSsjoEnkX9o3BfyxClyWmZF5XVwsd/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/3-етап/author.7z"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1WyQT9rr3rpdGZB346316ZGZCiXfBZNO8/view?usp=sharing"
+        }
       ],
       "videos": []
     },
@@ -1156,14 +1686,26 @@
       "stage": "ІІ",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/2-етап/task.zip"},
-        {"label": "Критерії", "url": "https://ioit.itolymp.com/ісбд/2013/2-етап/criteria.xlsx"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1MoSHJxSEyY5rHBLBMSCq_KtKyLjpGukp/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1xHvTa5lQ-8RPSGJUP5mczTAz08pF7hY6/view?usp=sharing"
+        }
       ],
       "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/2-етап/author.zip"}
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1c1dboTaq6_YXK8Zr18EVE0w3mbyabgem/view?usp=sharing"
+        }
       ],
       "videos": [
-        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=C3E8hXA9qjo"}
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=C3E8hXA9qjo"
+        }
       ]
     },
     {
@@ -1174,11 +1716,12 @@
       "stage": "І",
       "city": "Онлайн",
       "tasks": [
-        {"label": "Умови", "url": "https://ioit.itolymp.com/ісбд/2013/1-етап/task.7z"}
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1RO068Ib-oDbwbFCtl1wZoxO2t7zHVc5b/view?usp=sharing"
+        }
       ],
-      "solutions": [
-        {"label": "Авторські", "url": "https://ioit.itolymp.com/ісбд/2013/1-етап/author.7z"}
-      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -1188,14 +1731,13 @@
       "note": "«Прямокутники»",
       "stage": "—",
       "city": "Онлайн",
-      "tasks": [
-        {"label": "Умови", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihMlotUGJUZmtDNWs/view?usp=share_link&resourcekey=0-ubIz-b9wlY4MocVH8dJkiQ"}
-      ],
-      "solutions": [
-        {"label": "Авторські", "url": "https://drive.google.com/file/d/0ByUyQCCZpUihVi11RUxZblZVY0U/view?usp=share_link&resourcekey=0-qYVfwecbcsETJUt2RlZCQw"}
-      ],
+      "tasks": [],
+      "solutions": [],
       "videos": [
-        {"label": "Дивитись", "url": "https://www.youtube.com/watch?v=qvB_gxzIU6c"}
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=qvB_gxzIU6c"
+        }
       ]
     },
     {
@@ -1206,12 +1748,23 @@
       "stage": "IV",
       "city": "—",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1cKvOX6TVSsCCUT043WX0WONO3Z8CU9ee?usp=sharing"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/drive/folders/1JthYBie5ODGtN2D0ggnu3mHzeM6N0wxE?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel (Діаграми)", "url": "https://www.youtube.com/watch?v=6P7Mi1M1KEc", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Хитрощі діаграм І»"},
-        {"label": "Excel (Зведені)", "url": "https://www.youtube.com/watch?v=ofQxFadtkFg", "partial": "Частковий розбір фрагмента завдання в рамках уроку «Зведені таблиці ІІ»"}
+        {
+          "label": "Excel (Діаграми)",
+          "url": "https://www.youtube.com/watch?v=6P7Mi1M1KEc",
+          "partial": "Частковий розбір фрагмента завдання в рамках уроку «Хитрощі діаграм І»"
+        },
+        {
+          "label": "Excel (Зведені)",
+          "url": "https://www.youtube.com/watch?v=ofQxFadtkFg",
+          "partial": "Частковий розбір фрагмента завдання в рамках уроку «Зведені таблиці ІІ»"
+        }
       ]
     },
     {
@@ -1222,11 +1775,18 @@
       "stage": "ІІІ · ІІ тур",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Word", "url": "https://drive.google.com/file/d/1jVyBWWLk17MqaA7p-ymV6AQruMeU9FQS/view?usp=sharing"}
+        {
+          "label": "Word",
+          "url": "https://drive.google.com/file/d/1tvv-DiBbTAJf70sxxj_HpMBNM_ak0cv7/view?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Word", "url": "https://www.youtube.com/watch?v=N_OU7sejk9c", "partial": "Частковий розбір завдання в рамках уроку «Форматування ІІ» курсу Word"}
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=N_OU7sejk9c",
+          "partial": "Частковий розбір завдання в рамках уроку «Форматування ІІ» курсу Word"
+        }
       ]
     },
     {
@@ -1237,11 +1797,18 @@
       "stage": "ІІІ",
       "city": "Єдині завдання",
       "tasks": [
-        {"label": "Excel", "url": "https://drive.google.com/drive/folders/1i3wHVqamKT86xgY6AruUed3N0XMR4Qgb?usp=sharing"}
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/drive/folders/1h2eYVREqc2ISdWt_vxogjLdgP2RIQECB?usp=sharing"
+        }
       ],
       "solutions": [],
       "videos": [
-        {"label": "Excel", "url": "https://www.youtube.com/watch?v=4J7OopewcIg", "partial": "Частковий розбір завдання в рамках уроку «Керування діаграмами» курсу Excel"}
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=4J7OopewcIg",
+          "partial": "Частковий розбір завдання в рамках уроку «Керування діаграмами» курсу Excel"
+        }
       ]
     },
     {
@@ -1254,7 +1821,11 @@
       "tasks": [],
       "solutions": [],
       "videos": [
-        {"label": "PowerPoint", "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc", "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"}
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc",
+          "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"
+        }
       ]
     }
   ]
