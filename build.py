@@ -311,7 +311,13 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
     navbar = render_navbar(site, root, is_home=False, active="olympiads")
     hero_btns = """                                <div class="header-actions">
                                     <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one page-scroll" href="#content">До матеріалів</a>
+                                        <a class="main-btn rounded-one page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
+                                    </div>
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one btn-outline-white page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
+                                    </div>
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one btn-outline-white page-scroll" href="#archive-ioit">Інтернет-олімпіада з ІТ</a>
                                     </div>
                                 </div>"""
     hero = render_hero(esc(oly_data["hero_title"]), oly_data["hero_subtitle"], hero_btns, root)
@@ -398,36 +404,35 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             }
         return mapping.get(base, "")
 
-    archive_rows = []
-    years_ordered = []
-    prev_year = None
-    total_rows = 0
-    for row in oly_data.get("archive_table", []):
-        total_rows += 1
-        year = row["year"]
-        if year not in years_ordered:
-            years_ordered.append(year)
-        if year != prev_year:
-            prev_year = year
-            year_label = f"{year} навчальний рік" if "/" in year else f"{year} роки"
-            archive_rows.append(f"""                        <tr class="year-group-row" data-group-year="{esc(year)}">
+    def render_archive_section(sec_id: str, title: str, subtitle: str, sec_rows: list) -> str:
+        if not sec_rows:
+            return ""
+        rows_html = []
+        years_ordered = []
+        prev_year = None
+        for row in sec_rows:
+            year = row["year"]
+            if year not in years_ordered:
+                years_ordered.append(year)
+            if year != prev_year:
+                prev_year = year
+                year_label = f"{year} навчальний рік" if "/" in year else f"{year} роки"
+                rows_html.append(f"""                        <tr class="year-group-row" data-group-year="{esc(year)}">
                             <td colspan="6">{esc(year_label)}</td>
                         </tr>""")
 
-        cat = row.get("category", "ІТ")
-        comp = row["competition"]
-        note = row.get("note", "")
-        stage = row.get("stage", "—")
-        level = stage_level(year, stage, comp)
-        city = row.get("city", "—")
-        note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
-        if stage and stage != "—":
-            level_html = f'<span class="stage-level">{esc(level)}</span>' if level else ""
-            stage_html = f'<div class="stage-cell"><span class="stage-name">{esc(stage)}</span>{level_html}</div>'
-        else:
-            stage_html = '<span class="archive-empty">—</span>'
-        search_blob = f"{year} {cat} {comp} {note} {stage} {level} {city}"
-        archive_rows.append(f"""                        <tr class="archive-data-row" data-year="{esc(year)}" data-subject="{esc(cat)}" data-search="{esc(search_blob.lower())}">
+            comp = row["competition"]
+            note = row.get("note", "")
+            stage = row.get("stage", "—")
+            level = stage_level(year, stage, comp)
+            city = row.get("city", "—")
+            note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
+            if stage and stage != "—":
+                level_html = f'<span class="stage-level">{esc(level)}</span>' if level else ""
+                stage_html = f'<div class="stage-cell"><span class="stage-name">{esc(stage)}</span>{level_html}</div>'
+            else:
+                stage_html = '<span class="archive-empty">—</span>'
+            rows_html.append(f"""                        <tr class="archive-data-row" data-year="{esc(year)}">
                             <td class="col-comp"><div class="comp-info"><span class="comp-name">{esc(comp)}</span>{note_html}</div></td>
                             <td class="col-stage">{stage_html}</td>
                             <td class="col-city">{esc(city)}</td>
@@ -436,36 +441,26 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                             <td class="col-video">{render_cell_links(row.get('videos', []), 'video', 'lni-youtube')}</td>
                         </tr>""")
 
-    year_options = "\n".join(
-        f'                            <option value="{esc(y)}">{esc(y)}</option>'
-        for y in years_ordered
-    )
-
-    archive_section = ""
-    if archive_rows:
-        archive_section = f"""
-            <div class="olympiad-archive-section" id="archive-table">
+        year_options = "\n".join(
+            f'                            <option value="{esc(y)}">{esc(y)}</option>'
+            for y in years_ordered
+        )
+        select_id = f"{sec_id}-year-filter"
+        return f"""
+            <div class="olympiad-archive-section" id="{esc(sec_id)}" data-archive-section>
                 <div class="archive-header text-center">
-                    <h4 class="archive-title">Зведений архів олімпіад</h4>
-                    <p class="archive-subtitle">Усі етапи та змагання за навчальними роками з прямими посиланнями на умови, розв'язки та відеорозбори.</p>
+                    <h4 class="archive-title">{esc(title)}</h4>
+                    <p class="archive-subtitle">{esc(subtitle)}</p>
                 </div>
                 <div class="archive-filters">
                     <div class="filter-group">
-                        <span class="filter-label">Предмет:</span>
-                        <div class="filter-pills" role="group" aria-label="Фільтр за предметом">
-                            <button type="button" class="filter-pill active" data-filter-subject="all">Усі</button>
-                            <button type="button" class="filter-pill" data-filter-subject="ІТ">ІТ</button>
-                            <button type="button" class="filter-pill" data-filter-subject="Інформатика">Інформатика</button>
-                        </div>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label" for="archive-year-filter">Навчальний рік:</label>
-                        <select id="archive-year-filter" class="archive-select">
+                        <label class="filter-label" for="{esc(select_id)}">Навчальний рік:</label>
+                        <select id="{esc(select_id)}" class="archive-select" data-archive-year-filter>
                             <option value="all">Усі роки</option>
 {year_options}
                         </select>
-                        <span class="archive-count" id="archive-count">Показано: {total_rows}</span>
                     </div>
+                    <span class="archive-count" data-archive-count>Показано: {len(sec_rows)}</span>
                 </div>
                 <div class="table-responsive olympiad-table-wrap">
                     <table class="table olympiad-archive-table">
@@ -479,62 +474,83 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                                 <th>Відеорозбір</th>
                             </tr>
                         </thead>
-                        <tbody id="archive-tbody">
-{chr(10).join(archive_rows)}
-                            <tr id="archive-empty-row" style="display:none;">
-                                <td colspan="6" class="text-center archive-no-results">За вибраними фільтрами нічого не знайдено.</td>
+                        <tbody>
+{chr(10).join(rows_html)}
+                            <tr class="archive-empty-row" data-archive-empty style="display:none;">
+                                <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>"""
 
+    all_rows = oly_data.get("archive_table", [])
+    oit_rows = [
+        r for r in all_rows
+        if r.get("category", "ІТ") == "ІТ" and r["competition"] == "Олімпіада з інформаційних технологій"
+    ]
+    informatics_rows = [
+        r for r in all_rows
+        if r.get("category") == "Інформатика"
+    ]
+    ioit_rows = [
+        r for r in all_rows
+        if r.get("category", "ІТ") == "ІТ" and r["competition"] != "Олімпіада з інформаційних технологій"
+    ]
+
+    archive_section = "\n".join(filter(None, [
+        render_archive_section(
+            "archive-oit",
+            "Олімпіада з ІТ",
+            "Всеукраїнська учнівська олімпіада з інформаційних технологій за навчальними роками — умови, авторські розв'язки та відеорозбори.",
+            oit_rows,
+        ),
+        render_archive_section(
+            "archive-informatics",
+            "Олімпіада з інформатики",
+            "Олімпіади та відбіркові тури з інформатики (спортивного програмування).",
+            informatics_rows,
+        ),
+        render_archive_section(
+            "archive-ioit",
+            "Інтернет-олімпіада з ІТ",
+            "Інтернет-олімпіади з інформаційних технологій (ІСБД, веб-технології) та Дистанційний турнір з ІТ.",
+            ioit_rows,
+        ),
+    ]))
+
     filter_script = """    <script>
     (function () {
-        var subject = 'all';
-        var year = 'all';
-        var pills = document.querySelectorAll('[data-filter-subject]');
-        var yearSelect = document.getElementById('archive-year-filter');
-        var rows = document.querySelectorAll('#archive-tbody tr.archive-data-row');
-        var groups = document.querySelectorAll('#archive-tbody tr.year-group-row');
-        var emptyRow = document.getElementById('archive-empty-row');
-        var countEl = document.getElementById('archive-count');
+        document.querySelectorAll('[data-archive-section]').forEach(function (section) {
+            var yearSelect = section.querySelector('[data-archive-year-filter]');
+            var rows = section.querySelectorAll('tbody tr.archive-data-row');
+            var groups = section.querySelectorAll('tbody tr.year-group-row');
+            var emptyRow = section.querySelector('[data-archive-empty]');
+            var countEl = section.querySelector('[data-archive-count]');
 
-        function applyFilters() {
-            var visibleByYear = {};
-            var total = 0;
-            rows.forEach(function (tr) {
-                var okSubject = (subject === 'all' || tr.dataset.subject === subject);
-                var okYear = (year === 'all' || tr.dataset.year === year);
-                var show = okSubject && okYear;
-                tr.style.display = show ? '' : 'none';
-                if (show) {
-                    total++;
-                    visibleByYear[tr.dataset.year] = true;
-                }
-            });
-            groups.forEach(function (gr) {
-                gr.style.display = visibleByYear[gr.dataset.groupYear] ? '' : 'none';
-            });
-            if (emptyRow) emptyRow.style.display = total === 0 ? '' : 'none';
-            if (countEl) countEl.textContent = 'Показано: ' + total;
-        }
+            function applyFilters() {
+                var year = yearSelect ? yearSelect.value : 'all';
+                var visibleByYear = {};
+                var total = 0;
+                rows.forEach(function (tr) {
+                    var show = (year === 'all' || tr.dataset.year === year);
+                    tr.style.display = show ? '' : 'none';
+                    if (show) {
+                        total++;
+                        visibleByYear[tr.dataset.year] = true;
+                    }
+                });
+                groups.forEach(function (gr) {
+                    gr.style.display = visibleByYear[gr.dataset.groupYear] ? '' : 'none';
+                });
+                if (emptyRow) emptyRow.style.display = total === 0 ? '' : 'none';
+                if (countEl) countEl.textContent = 'Показано: ' + total;
+            }
 
-        pills.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                pills.forEach(function (b) { b.classList.remove('active'); });
-                btn.classList.add('active');
-                subject = btn.dataset.filterSubject;
-                applyFilters();
-            });
+            if (yearSelect) {
+                yearSelect.addEventListener('change', applyFilters);
+            }
         });
-
-        if (yearSelect) {
-            yearSelect.addEventListener('change', function () {
-                year = yearSelect.value;
-                applyFilters();
-            });
-        }
     })();
     </script>"""
 
