@@ -2259,6 +2259,28 @@
       "videos": []
     },
     {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Інтернет-олімпіада",
+      "note": "ІОІТ-2015 · ІСБД",
+      "stage": "І · Тренувальний",
+      "city": "Онлайн",
+      "tasks": [
+        {
+          "label": "Word",
+          "url": "https://drive.google.com/drive/folders/1ytjla1qxrJr5uER-nzUJtr8uthZxLuAv?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4",
+          "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"
+        }
+      ]
+    },
+    {
       "year": "2014/2015",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -2461,28 +2483,6 @@
           "label": "Word",
           "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8",
           "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"
-        }
-      ]
-    },
-    {
-      "year": "2014/2015",
-      "category": "ІТ",
-      "competition": "Інтернет-олімпіада",
-      "note": "ІОІТ-2015 · ІСБД",
-      "stage": "І · Тренувальний",
-      "city": "Онлайн",
-      "tasks": [
-        {
-          "label": "Word",
-          "url": "https://drive.google.com/drive/folders/1ytjla1qxrJr5uER-nzUJtr8uthZxLuAv?usp=sharing"
-        }
-      ],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Word",
-          "url": "https://www.youtube.com/watch?v=ZKmdjmnRge4",
-          "partial": "Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"
         }
       ]
     },

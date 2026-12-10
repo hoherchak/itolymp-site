@@ -311,13 +311,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
     navbar = render_navbar(site, root, is_home=False, active="olympiads")
     hero_btns = """                                <div class="header-actions">
                                     <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
-                                    </div>
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one btn-outline-white page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
-                                    </div>
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one btn-outline-white page-scroll" href="#archive-ioit">Інтернет-олімпіада з ІТ</a>
+                                        <a class="main-btn rounded-one page-scroll" href="#content">До матеріалів</a>
                                     </div>
                                 </div>"""
     hero = render_hero(esc(oly_data["hero_title"]), oly_data["hero_subtitle"], hero_btns, root)
@@ -446,43 +440,42 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             for y in years_ordered
         )
         select_id = f"{sec_id}-year-filter"
-        return f"""
-            <div class="olympiad-archive-section" id="{esc(sec_id)}" data-archive-section>
-                <div class="archive-header text-center">
-                    <h4 class="archive-title">{esc(title)}</h4>
-                    <p class="archive-subtitle">{esc(subtitle)}</p>
-                </div>
-                <div class="archive-filters">
-                    <div class="filter-group">
-                        <label class="filter-label" for="{esc(select_id)}">Навчальний рік:</label>
-                        <select id="{esc(select_id)}" class="archive-select" data-archive-year-filter>
-                            <option value="all">Усі роки</option>
-{year_options}
-                        </select>
+        return f"""                <div class="archive-subsection" id="{esc(sec_id)}" data-archive-section>
+                    <div class="archive-subsection-header">
+                        <h5 class="archive-subsection-title">{esc(title)}</h5>
+                        <p class="archive-subsection-subtitle">{esc(subtitle)}</p>
                     </div>
-                    <span class="archive-count" data-archive-count>Показано: {len(sec_rows)}</span>
-                </div>
-                <div class="table-responsive olympiad-table-wrap">
-                    <table class="table olympiad-archive-table">
-                        <thead>
-                            <tr>
-                                <th>Змагання</th>
-                                <th>Етап</th>
-                                <th>Місто</th>
-                                <th>Завдання</th>
-                                <th>Розв'язки</th>
-                                <th>Відеорозбір</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <div class="archive-filters">
+                        <div class="filter-group">
+                            <label class="filter-label" for="{esc(select_id)}">Навчальний рік:</label>
+                            <select id="{esc(select_id)}" class="archive-select" data-archive-year-filter>
+                                <option value="all">Усі роки</option>
+{year_options}
+                            </select>
+                        </div>
+                        <span class="archive-count" data-archive-count>Показано: {len(sec_rows)}</span>
+                    </div>
+                    <div class="table-responsive olympiad-table-wrap">
+                        <table class="table olympiad-archive-table">
+                            <thead>
+                                <tr>
+                                    <th>Змагання</th>
+                                    <th>Етап</th>
+                                    <th>Місто</th>
+                                    <th>Завдання</th>
+                                    <th>Розв'язки</th>
+                                    <th>Відеорозбір</th>
+                                </tr>
+                            </thead>
+                            <tbody>
 {chr(10).join(rows_html)}
-                            <tr class="archive-empty-row" data-archive-empty style="display:none;">
-                                <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>"""
+                                <tr class="archive-empty-row" data-archive-empty style="display:none;">
+                                    <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>"""
 
     all_rows = oly_data.get("archive_table", [])
     oit_rows = [
@@ -498,11 +491,11 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         if r.get("category", "ІТ") == "ІТ" and r["competition"] != "Олімпіада з інформаційних технологій"
     ]
 
-    archive_section = "\n".join(filter(None, [
+    subsections_html = "\n".join(filter(None, [
         render_archive_section(
             "archive-oit",
             "Олімпіада з ІТ",
-            "Всеукраїнська учнівська олімпіада з інформаційних технологій за навчальними роками — умови, авторські розв'язки та відеорозбори.",
+            "Всеукраїнська учнівська олімпіада з інформаційних технологій — районні, міські, обласні та всеукраїнські етапи.",
             oit_rows,
         ),
         render_archive_section(
@@ -518,6 +511,22 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             ioit_rows,
         ),
     ]))
+
+    archive_section = ""
+    if subsections_html:
+        archive_section = f"""
+            <div class="olympiad-archive-section" id="archive-table">
+                <div class="archive-header text-center">
+                    <h4 class="archive-title">Зведений архів олімпіад</h4>
+                    <p class="archive-subtitle">Усі етапи та змагання за навчальними роками з прямими посиланнями на умови, розв'язки та відеорозбори.</p>
+                </div>
+                <div class="archive-nav" role="navigation" aria-label="Розділи архіву олімпіад">
+                    <a class="archive-nav-btn page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-ioit">Інтернет-олімпіада з ІТ</a>
+                </div>
+{subsections_html}
+            </div>"""
 
     filter_script = """    <script>
     (function () {

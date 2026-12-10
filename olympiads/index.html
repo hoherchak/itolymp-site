@@ -109,13 +109,7 @@
                                 <p class="text">Умови завдань, авторські розв&#x27;язки та детальні відеорозбори з Excel, Word і баз даних</p>
                                                                 <div class="header-actions">
                                     <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
-                                    </div>
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one btn-outline-white page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
-                                    </div>
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one btn-outline-white page-scroll" href="#archive-ioit">Інтернет-олімпіада з ІТ</a>
+                                        <a class="main-btn rounded-one page-scroll" href="#content">До матеріалів</a>
                                     </div>
                                 </div>
                             </div>
@@ -189,16 +183,26 @@
                 </div>
             </div>
 
-            <div class="olympiad-archive-section" id="archive-oit" data-archive-section>
+            <div class="olympiad-archive-section" id="archive-table">
                 <div class="archive-header text-center">
-                    <h4 class="archive-title">Олімпіада з ІТ</h4>
-                    <p class="archive-subtitle">Всеукраїнська учнівська олімпіада з інформаційних технологій за навчальними роками — умови, авторські розв&#x27;язки та відеорозбори.</p>
+                    <h4 class="archive-title">Зведений архів олімпіад</h4>
+                    <p class="archive-subtitle">Усі етапи та змагання за навчальними роками з прямими посиланнями на умови, розв'язки та відеорозбори.</p>
                 </div>
-                <div class="archive-filters">
-                    <div class="filter-group">
-                        <label class="filter-label" for="archive-oit-year-filter">Навчальний рік:</label>
-                        <select id="archive-oit-year-filter" class="archive-select" data-archive-year-filter>
-                            <option value="all">Усі роки</option>
+                <div class="archive-nav" role="navigation" aria-label="Розділи архіву олімпіад">
+                    <a class="archive-nav-btn page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-ioit">Інтернет-олімпіада з ІТ</a>
+                </div>
+                <div class="archive-subsection" id="archive-oit" data-archive-section>
+                    <div class="archive-subsection-header">
+                        <h5 class="archive-subsection-title">Олімпіада з ІТ</h5>
+                        <p class="archive-subsection-subtitle">Всеукраїнська учнівська олімпіада з інформаційних технологій — районні, міські, обласні та всеукраїнські етапи.</p>
+                    </div>
+                    <div class="archive-filters">
+                        <div class="filter-group">
+                            <label class="filter-label" for="archive-oit-year-filter">Навчальний рік:</label>
+                            <select id="archive-oit-year-filter" class="archive-select" data-archive-year-filter>
+                                <option value="all">Усі роки</option>
                             <option value="2026/2027">2026/2027</option>
                             <option value="2025/2026">2025/2026</option>
                             <option value="2024/2025">2024/2025</option>
@@ -215,23 +219,23 @@
                             <option value="2013/2014">2013/2014</option>
                             <option value="2012/2013">2012/2013</option>
                             <option value="2011/2012">2011/2012</option>
-                        </select>
+                            </select>
+                        </div>
+                        <span class="archive-count" data-archive-count>Показано: 101</span>
                     </div>
-                    <span class="archive-count" data-archive-count>Показано: 101</span>
-                </div>
-                <div class="table-responsive olympiad-table-wrap">
-                    <table class="table olympiad-archive-table">
-                        <thead>
-                            <tr>
-                                <th>Змагання</th>
-                                <th>Етап</th>
-                                <th>Місто</th>
-                                <th>Завдання</th>
-                                <th>Розв'язки</th>
-                                <th>Відеорозбір</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <div class="table-responsive olympiad-table-wrap">
+                        <table class="table olympiad-archive-table">
+                            <thead>
+                                <tr>
+                                    <th>Змагання</th>
+                                    <th>Етап</th>
+                                    <th>Місто</th>
+                                    <th>Завдання</th>
+                                    <th>Розв'язки</th>
+                                    <th>Відеорозбір</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                         <tr class="year-group-row" data-group-year="2026/2027">
                             <td colspan="6">2026/2027 навчальний рік</td>
                         </tr>
@@ -1088,43 +1092,42 @@
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><span class="archive-empty">—</span></td>
                         </tr>
-                            <tr class="archive-empty-row" data-archive-empty style="display:none;">
-                                <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                <tr class="archive-empty-row" data-archive-empty style="display:none;">
+                                    <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
-
-            <div class="olympiad-archive-section" id="archive-informatics" data-archive-section>
-                <div class="archive-header text-center">
-                    <h4 class="archive-title">Олімпіада з інформатики</h4>
-                    <p class="archive-subtitle">Олімпіади та відбіркові тури з інформатики (спортивного програмування).</p>
-                </div>
-                <div class="archive-filters">
-                    <div class="filter-group">
-                        <label class="filter-label" for="archive-informatics-year-filter">Навчальний рік:</label>
-                        <select id="archive-informatics-year-filter" class="archive-select" data-archive-year-filter>
-                            <option value="all">Усі роки</option>
+                <div class="archive-subsection" id="archive-informatics" data-archive-section>
+                    <div class="archive-subsection-header">
+                        <h5 class="archive-subsection-title">Олімпіада з інформатики</h5>
+                        <p class="archive-subsection-subtitle">Олімпіади та відбіркові тури з інформатики (спортивного програмування).</p>
+                    </div>
+                    <div class="archive-filters">
+                        <div class="filter-group">
+                            <label class="filter-label" for="archive-informatics-year-filter">Навчальний рік:</label>
+                            <select id="archive-informatics-year-filter" class="archive-select" data-archive-year-filter>
+                                <option value="all">Усі роки</option>
                             <option value="2021/2022">2021/2022</option>
                             <option value="2020/2021">2020/2021</option>
-                        </select>
+                            </select>
+                        </div>
+                        <span class="archive-count" data-archive-count>Показано: 8</span>
                     </div>
-                    <span class="archive-count" data-archive-count>Показано: 8</span>
-                </div>
-                <div class="table-responsive olympiad-table-wrap">
-                    <table class="table olympiad-archive-table">
-                        <thead>
-                            <tr>
-                                <th>Змагання</th>
-                                <th>Етап</th>
-                                <th>Місто</th>
-                                <th>Завдання</th>
-                                <th>Розв'язки</th>
-                                <th>Відеорозбір</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <div class="table-responsive olympiad-table-wrap">
+                        <table class="table olympiad-archive-table">
+                            <thead>
+                                <tr>
+                                    <th>Змагання</th>
+                                    <th>Етап</th>
+                                    <th>Місто</th>
+                                    <th>Завдання</th>
+                                    <th>Розв'язки</th>
+                                    <th>Відеорозбір</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                         <tr class="year-group-row" data-group-year="2021/2022">
                             <td colspan="6">2021/2022 навчальний рік</td>
                         </tr>
@@ -1195,46 +1198,45 @@
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=zT3FNKRLii0" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                            <tr class="archive-empty-row" data-archive-empty style="display:none;">
-                                <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                <tr class="archive-empty-row" data-archive-empty style="display:none;">
+                                    <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
-
-            <div class="olympiad-archive-section" id="archive-ioit" data-archive-section>
-                <div class="archive-header text-center">
-                    <h4 class="archive-title">Інтернет-олімпіада з ІТ</h4>
-                    <p class="archive-subtitle">Інтернет-олімпіади з інформаційних технологій (ІСБД, веб-технології) та Дистанційний турнір з ІТ.</p>
-                </div>
-                <div class="archive-filters">
-                    <div class="filter-group">
-                        <label class="filter-label" for="archive-ioit-year-filter">Навчальний рік:</label>
-                        <select id="archive-ioit-year-filter" class="archive-select" data-archive-year-filter>
-                            <option value="all">Усі роки</option>
+                <div class="archive-subsection" id="archive-ioit" data-archive-section>
+                    <div class="archive-subsection-header">
+                        <h5 class="archive-subsection-title">Інтернет-олімпіада з ІТ</h5>
+                        <p class="archive-subsection-subtitle">Інтернет-олімпіади з інформаційних технологій (ІСБД, веб-технології) та Дистанційний турнір з ІТ.</p>
+                    </div>
+                    <div class="archive-filters">
+                        <div class="filter-group">
+                            <label class="filter-label" for="archive-ioit-year-filter">Навчальний рік:</label>
+                            <select id="archive-ioit-year-filter" class="archive-select" data-archive-year-filter>
+                                <option value="all">Усі роки</option>
                             <option value="2017/2018">2017/2018</option>
                             <option value="2016/2017">2016/2017</option>
                             <option value="2015/2016">2015/2016</option>
                             <option value="2014/2015">2014/2015</option>
                             <option value="2013/2014">2013/2014</option>
-                        </select>
+                            </select>
+                        </div>
+                        <span class="archive-count" data-archive-count>Показано: 27</span>
                     </div>
-                    <span class="archive-count" data-archive-count>Показано: 27</span>
-                </div>
-                <div class="table-responsive olympiad-table-wrap">
-                    <table class="table olympiad-archive-table">
-                        <thead>
-                            <tr>
-                                <th>Змагання</th>
-                                <th>Етап</th>
-                                <th>Місто</th>
-                                <th>Завдання</th>
-                                <th>Розв'язки</th>
-                                <th>Відеорозбір</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                    <div class="table-responsive olympiad-table-wrap">
+                        <table class="table olympiad-archive-table">
+                            <thead>
+                                <tr>
+                                    <th>Змагання</th>
+                                    <th>Етап</th>
+                                    <th>Місто</th>
+                                    <th>Завдання</th>
+                                    <th>Розв'язки</th>
+                                    <th>Відеорозбір</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                         <tr class="year-group-row" data-group-year="2017/2018">
                             <td colspan="6">2017/2018 навчальний рік</td>
                         </tr>
@@ -1380,6 +1382,14 @@
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><span class="archive-empty">—</span></td>
                         </tr>
+                        <tr class="archive-data-row" data-year="2015/2016">
+                            <td class="col-comp"><div class="comp-info"><span class="comp-name">Інтернет-олімпіада</span><span class="comp-note">ІОІТ-2015 · ІСБД</span></div></td>
+                            <td class="col-stage"><div class="stage-cell"><span class="stage-name">І · Тренувальний</span></div></td>
+                            <td class="col-city">Онлайн</td>
+                            <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/drive/folders/1ytjla1qxrJr5uER-nzUJtr8uthZxLuAv?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Word</a></div></td>
+                            <td class="col-links"><span class="archive-empty">—</span></td>
+                            <td class="col-video"><div class="archive-links"><a class="archive-link video partial" href="https://www.youtube.com/watch?v=ZKmdjmnRge4" target="_blank" rel="noopener" data-tooltip="Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word" title="Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"><i class="lni-youtube"></i> Word</a></div></td>
+                        </tr>
                         <tr class="year-group-row" data-group-year="2014/2015">
                             <td colspan="6">2014/2015 навчальний рік</td>
                         </tr>
@@ -1414,14 +1424,6 @@
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1o1zX0BsOeOb5_oWmn7cWEkI09ub_z-CG/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Умови</a> <a class="archive-link doc" href="https://drive.google.com/file/d/19wnxPsF8h3K24G-tM9C-orz7A-XcC623/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Критерії</a></div></td>
                             <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/file/d/1Mx3T9h3CTb6dC0mxPaiA0afO_wR_Z4F6/view?usp=sharing" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські</a></div></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video partial" href="https://www.youtube.com/watch?v=G6W7QgoQaB8" target="_blank" rel="noopener" data-tooltip="Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word" title="Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"><i class="lni-youtube"></i> Word</a></div></td>
-                        </tr>
-                        <tr class="archive-data-row" data-year="2014/2015">
-                            <td class="col-comp"><div class="comp-info"><span class="comp-name">Інтернет-олімпіада</span><span class="comp-note">ІОІТ-2015 · ІСБД</span></div></td>
-                            <td class="col-stage"><div class="stage-cell"><span class="stage-name">І · Тренувальний</span></div></td>
-                            <td class="col-city">Онлайн</td>
-                            <td class="col-links"><div class="archive-links"><a class="archive-link doc" href="https://drive.google.com/drive/folders/1ytjla1qxrJr5uER-nzUJtr8uthZxLuAv?usp=sharing" target="_blank" rel="noopener"><i class="lni-files"></i> Word</a></div></td>
-                            <td class="col-links"><span class="archive-empty">—</span></td>
-                            <td class="col-video"><div class="archive-links"><a class="archive-link video partial" href="https://www.youtube.com/watch?v=ZKmdjmnRge4" target="_blank" rel="noopener" data-tooltip="Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word" title="Частковий розбір завдання в рамках уроку «Розсилки ІІ» курсу Word"><i class="lni-youtube"></i> Word</a></div></td>
                         </tr>
                         <tr class="year-group-row" data-group-year="2013/2014">
                             <td colspan="6">2013/2014 навчальний рік</td>
@@ -1466,11 +1468,12 @@
                             <td class="col-links"><span class="archive-empty">—</span></td>
                             <td class="col-video"><div class="archive-links"><a class="archive-link video" href="https://www.youtube.com/watch?v=qvB_gxzIU6c" target="_blank" rel="noopener"><i class="lni-youtube"></i> Дивитись</a></div></td>
                         </tr>
-                            <tr class="archive-empty-row" data-archive-empty style="display:none;">
-                                <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                                <tr class="archive-empty-row" data-archive-empty style="display:none;">
+                                    <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
