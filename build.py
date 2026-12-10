@@ -484,13 +484,21 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         r for r in all_rows
         if r.get("category", "ІТ") == "ІТ" and r["competition"] == "Олімпіада з інформаційних технологій"
     ]
+    ioit_all_rows = [
+        r for r in all_rows
+        if r.get("category", "ІТ") == "ІТ" and r["competition"] != "Олімпіада з інформаційних технологій"
+    ]
+    web_rows = [
+        r for r in ioit_all_rows
+        if "Веб-технології" in r.get("note", "")
+    ]
+    isdb_rows = [
+        r for r in ioit_all_rows
+        if "Веб-технології" not in r.get("note", "")
+    ]
     informatics_rows = [
         r for r in all_rows
         if r.get("category") == "Інформатика"
-    ]
-    ioit_rows = [
-        r for r in all_rows
-        if r.get("category", "ІТ") == "ІТ" and r["competition"] != "Олімпіада з інформаційних технологій"
     ]
 
     subsections_html = "\n".join(filter(None, [
@@ -501,10 +509,16 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             oit_rows,
         ),
         render_archive_section(
-            "archive-ioit",
-            "Інтернет-олімпіада з ІТ",
-            "Інтернет-олімпіади з інформаційних технологій (ІСБД, веб-технології) та Дистанційний турнір з ІТ.",
-            ioit_rows,
+            "archive-isdb",
+            "Інформаційні системи та бази даних",
+            "Інтернет-олімпіада з ІТ (номінація ІСБД, 2015–2018) та Дистанційний турнір з ІТ (2013–2015).",
+            isdb_rows,
+        ),
+        render_archive_section(
+            "archive-web",
+            "Веб-технології",
+            "Інтернет-олімпіада з ІТ у номінації «Веб-технології» (2016–2018).",
+            web_rows,
         ),
         render_archive_section(
             "archive-informatics",
@@ -524,7 +538,8 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 </div>
                 <div class="archive-nav" role="navigation" aria-label="Розділи архіву олімпіад">
                     <a class="archive-nav-btn page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
-                    <a class="archive-nav-btn page-scroll" href="#archive-ioit">Інтернет-олімпіада з ІТ</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-isdb">Інформаційні системи та бази даних</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-web">Веб-технології</a>
                     <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
                 </div>
 {subsections_html}
