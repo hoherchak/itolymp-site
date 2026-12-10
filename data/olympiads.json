@@ -2480,6 +2480,10 @@
       ],
       "videos": [
         {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=qvB_gxzIU6c"
+        },
+        {
           "label": "Word",
           "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8",
           "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"
@@ -2690,22 +2694,6 @@
       ],
       "solutions": [],
       "videos": []
-    },
-    {
-      "year": "2013/2014",
-      "category": "ІТ",
-      "competition": "Дистанційний турнір з ІТ",
-      "note": "«Прямокутники»",
-      "stage": "—",
-      "city": "Онлайн",
-      "tasks": [],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Дивитись",
-          "url": "https://www.youtube.com/watch?v=qvB_gxzIU6c"
-        }
-      ]
     },
     {
       "year": "2012/2013",
