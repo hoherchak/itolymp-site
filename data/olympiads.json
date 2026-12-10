@@ -1718,10 +1718,6 @@
       "city": "Запорізька обл.",
       "tasks": [
         {
-          "label": "Excel",
-          "url": "https://drive.google.com/file/d/14vMaq1O7QXLE1GfC_6m7-_16DGl5sBaG/view?usp=sharing"
-        },
-        {
           "label": "Word",
           "url": "https://drive.google.com/drive/folders/1b05zM3w7AUy2oq2r6ieBozg-Mj6e8rNC?usp=sharing"
         }
@@ -2568,10 +2564,6 @@
         {
           "label": "І–ІІ тур",
           "url": "https://drive.google.com/file/d/1F3MPJMvMChSpCQ6msgdpmbfXIVLkg-Cl/view?usp=sharing"
-        },
-        {
-          "label": "Excel",
-          "url": "https://drive.google.com/drive/folders/1uQWauouGIjT7LbaI3cGyCeS5FEXyWgjo?usp=sharing"
         }
       ],
       "solutions": [],
@@ -2626,15 +2618,20 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
-      "stage": "ІІІ",
+      "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
         {
-          "label": "Умови + авторські",
-          "url": "https://drive.google.com/drive/folders/1SJ7Dd_1o3yS2n_kaab0cEke8Nv4fumMW?usp=sharing"
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1fpUcjt94EoeVa1DlkVmgUrgJU1l-lts-?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/13lPTeEzInlHgcHjLr01O24I24ke7l6IX?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
@@ -2842,6 +2839,11 @@
       "solutions": [],
       "videos": [
         {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=4J7OopewcIg",
+          "partial": "Частковий розбір завдання в рамках уроку «Керування діаграмами» курсу Excel"
+        },
+        {
           "label": "PowerPoint",
           "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc",
           "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"
@@ -2863,28 +2865,6 @@
       ],
       "solutions": [],
       "videos": []
-    },
-    {
-      "year": "2012/2013",
-      "category": "ІТ",
-      "competition": "Олімпіада з інформаційних технологій",
-      "note": "",
-      "stage": "ІІІ",
-      "city": "Єдині завдання",
-      "tasks": [
-        {
-          "label": "Excel",
-          "url": "https://drive.google.com/drive/folders/1h2eYVREqc2ISdWt_vxogjLdgP2RIQECB?usp=sharing"
-        }
-      ],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Excel",
-          "url": "https://www.youtube.com/watch?v=4J7OopewcIg",
-          "partial": "Частковий розбір завдання в рамках уроку «Керування діаграмами» курсу Excel"
-        }
-      ]
     },
     {
       "year": "2011/2012",
