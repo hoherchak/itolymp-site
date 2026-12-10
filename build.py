@@ -4,6 +4,7 @@
 Usage:
   python3 build.py
 """
+import hashlib
 import html as htmllib
 import json
 from pathlib import Path
@@ -11,6 +12,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 SRC_DIR = ROOT_DIR / "src"
+CUSTOM_CSS_VERSION = hashlib.sha256((ROOT_DIR / "assets" / "css" / "custom.css").read_bytes()).hexdigest()[:8]
 
 
 def esc(val: str) -> str:
@@ -67,7 +69,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v=7">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">
 {ads_block}
 {ga_block}
 </head>"""
