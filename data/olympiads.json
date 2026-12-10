@@ -1167,12 +1167,8 @@
       "city": "Єдині завдання",
       "tasks": [
         {
-          "label": "Умови (усі)",
+          "label": "Умови",
           "url": "https://drive.google.com/file/d/1BcEjnwNFnA33ZGuh2fzoHnztFg483W5f/view?usp=sharing"
-        },
-        {
-          "label": "Excel",
-          "url": "https://drive.google.com/open?id=1TGkqt8RzoTa3Jp3o9IlyEFTsQc4br1t2"
         }
       ],
       "solutions": [
@@ -1197,20 +1193,8 @@
       "city": "Єдині завдання",
       "tasks": [
         {
-          "label": "Умови (усі)",
+          "label": "Умови",
           "url": "https://drive.google.com/file/d/1p6if_UsdwuLrmm2uIWLzZPLzQlbjgl8g/view?usp=sharing"
-        },
-        {
-          "label": "Excel",
-          "url": "https://drive.google.com/open?id=16mbILgDKmuNW6DCQpnoZnah5fQ2SBtjT"
-        },
-        {
-          "label": "PowerPoint",
-          "url": "https://drive.google.com/open?id=1dTXa7eN5b0JYk4fjU1lUQu09DgVNwlAD"
-        },
-        {
-          "label": "Access",
-          "url": "https://drive.google.com/open?id=1ai9XPpJ12pZDrjvPAcKYrCO34FFBJ5TM"
         }
       ],
       "solutions": [
@@ -1350,10 +1334,6 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/drive/folders/1k_bgWQISwsPHN7fH6uly5rziQ2nymvLq?usp=sharing"
-        },
-        {
-          "label": "Excel",
-          "url": "https://drive.google.com/open?id=1LApwGQi1X83NsKwTtc-vDmOpGMZkxWrG"
         }
       ],
       "solutions": [
@@ -1610,10 +1590,6 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/172cqWoHRK3VCB-ipfqMUcnN-tLVUbuip/view?usp=sharing"
-        },
-        {
-          "label": "Excel",
-          "url": "https://drive.google.com/open?id=1U0I3eLqPBj6hH_roX2GbgPPf28xcHUcf"
         }
       ],
       "solutions": [],
@@ -1652,10 +1628,6 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1dNGv6Wc0Y36Ls1ILSGYojhMlrw538xgC/view?usp=sharing"
-        },
-        {
-          "label": "Excel",
-          "url": "https://drive.google.com/drive/folders/1NmE8xd3FC4v17gwcNfvBmHVuD0n3htmN?usp=sharing"
         }
       ],
       "solutions": [],
@@ -2349,20 +2321,12 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1m9_ejd8YIRU6y7XsZieKmdTobnsWF0rC/view?usp=sharing"
-        },
-        {
-          "label": "PowerPoint",
-          "url": "https://drive.google.com/open?id=1g1LdnMn-qYNkcO8mEo_i7OfXJCedCvS2"
         }
       ],
       "solutions": [
         {
           "label": "Авторські",
           "url": "https://drive.google.com/file/d/1XK_DtFzEiWatocYsX0L5cOHbzJCjbah6/view?usp=sharing"
-        },
-        {
-          "label": "PowerPoint",
-          "url": "https://drive.google.com/open?id=1BO0Js4RUDpm1kVeh3fxbhBunQNexehcT"
         }
       ],
       "videos": [
