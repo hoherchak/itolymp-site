@@ -916,12 +916,7 @@
       "note": "Юніорська та дівоча",
       "stage": "ІІ тур",
       "city": "Єдині завдання",
-      "tasks": [
-        {
-          "label": "e-olymp",
-          "url": "https://ujgoi21-v2.eolymp.io/"
-        }
-      ],
+      "tasks": [],
       "solutions": [],
       "videos": [
         {
@@ -958,12 +953,7 @@
       "note": "Юніорська та дівоча",
       "stage": "І тур",
       "city": "Єдині завдання",
-      "tasks": [
-        {
-          "label": "e-olymp",
-          "url": "https://ujgoi21-v1.eolymp.io/"
-        }
-      ],
+      "tasks": [],
       "solutions": [],
       "videos": [
         {
