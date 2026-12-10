@@ -493,10 +493,8 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
     (function () {
         var subject = 'all';
         var year = 'all';
-        var query = '';
         var pills = document.querySelectorAll('[data-filter-subject]');
         var yearSelect = document.getElementById('archive-year-filter');
-        var searchInput = document.querySelector('input[data-searchin="olympiads"]');
         var rows = document.querySelectorAll('#archive-tbody tr.archive-data-row');
         var groups = document.querySelectorAll('#archive-tbody tr.year-group-row');
         var emptyRow = document.getElementById('archive-empty-row');
@@ -508,8 +506,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             rows.forEach(function (tr) {
                 var okSubject = (subject === 'all' || tr.dataset.subject === subject);
                 var okYear = (year === 'all' || tr.dataset.year === year);
-                var okQuery = (!query || (tr.dataset.search || '').indexOf(query) !== -1);
-                var show = okSubject && okYear && okQuery;
+                var show = okSubject && okYear;
                 tr.style.display = show ? '' : 'none';
                 if (show) {
                     total++;
@@ -538,24 +535,11 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 applyFilters();
             });
         }
-
-        if (searchInput) {
-            searchInput.addEventListener('input', function () {
-                query = searchInput.value.trim().toLowerCase();
-                applyFilters();
-            });
-        }
     })();
     </script>"""
 
     content = f"""    <section id="content" class="pricing-area pricing-one pt-95 pb-100">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <input type="text" class="searchbox" placeholder="Пошук за роком, предметом чи темою (наприклад: Excel 2026, Word, Access)..." data-searchin="olympiads">
-                </div>
-            </div>
-
 {chr(10).join(seasons_html)}
 {archive_section}
 
