@@ -501,16 +501,16 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             oit_rows,
         ),
         render_archive_section(
-            "archive-informatics",
-            "Олімпіада з інформатики",
-            "Олімпіади та відбіркові тури з інформатики (спортивного програмування).",
-            informatics_rows,
-        ),
-        render_archive_section(
             "archive-ioit",
             "Інтернет-олімпіада з ІТ",
             "Інтернет-олімпіади з інформаційних технологій (ІСБД, веб-технології) та Дистанційний турнір з ІТ.",
             ioit_rows,
+        ),
+        render_archive_section(
+            "archive-informatics",
+            "Олімпіада з інформатики",
+            "Олімпіади та відбіркові тури з інформатики (спортивного програмування).",
+            informatics_rows,
         ),
     ]))
 
@@ -524,8 +524,8 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 </div>
                 <div class="archive-nav" role="navigation" aria-label="Розділи архіву олімпіад">
                     <a class="archive-nav-btn page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
-                    <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
                     <a class="archive-nav-btn page-scroll" href="#archive-ioit">Інтернет-олімпіада з ІТ</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
                 </div>
 {subsections_html}
             </div>"""
