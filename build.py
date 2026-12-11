@@ -540,7 +540,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
     subsections_html = "\n".join(filter(None, [
         render_archive_section(
             "archive-oit",
-            "Олімпіада з ІТ",
+            "Олімпіада з інформаційних технологій",
             "Всеукраїнська учнівська олімпіада з інформаційних технологій — районні, міські, обласні та всеукраїнські етапи.",
             oit_rows,
         ),
@@ -562,7 +562,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                     <p class="archive-subtitle">Усі етапи та змагання за навчальними роками з прямими посиланнями на умови, розв'язки та відеорозбори.</p>
                 </div>
                 <div class="archive-nav" role="navigation" aria-label="Розділи архіву олімпіад">
-                    <a class="archive-nav-btn page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-oit">Олімпіада з інформаційних технологій</a>
                     <a class="archive-nav-btn page-scroll" href="#archive-ioit">Інтернет-олімпіада з інформаційних технологій</a>
                     <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
                 </div>
