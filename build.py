@@ -400,7 +400,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             }
         return mapping.get(base, "")
 
-    def render_archive_section(sec_id: str, title: str, subtitle: str, sec_rows: list) -> str:
+    def render_archive_section(sec_id: str, title: str, subtitle: str, sec_rows: list, nested: bool = False) -> str:
         if not sec_rows:
             return ""
         rows_html = []
@@ -442,10 +442,15 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             for y in years_ordered
         )
         select_id = f"{sec_id}-year-filter"
-        return f"""                <div class="archive-subsection" id="{esc(sec_id)}" data-archive-section>
-                    <div class="archive-subsection-header">
-                        <h5 class="archive-subsection-title">{esc(title)}</h5>
-                        <p class="archive-subsection-subtitle">{esc(subtitle)}</p>
+        wrap_cls = "archive-nested-subsection" if nested else "archive-subsection"
+        hdr_cls = "archive-nested-header" if nested else "archive-subsection-header"
+        title_tag = "h6" if nested else "h5"
+        title_cls = "archive-nested-title" if nested else "archive-subsection-title"
+        sub_cls = "archive-nested-subtitle" if nested else "archive-subsection-subtitle"
+        return f"""                <div class="{wrap_cls}" id="{esc(sec_id)}" data-archive-section>
+                    <div class="{hdr_cls}">
+                        <{title_tag} class="{title_cls}">{esc(title)}</{title_tag}>
+                        <p class="{sub_cls}">{esc(subtitle)}</p>
                     </div>
                     <div class="archive-filters">
                         <div class="filter-group">
@@ -501,6 +506,37 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         if r.get("category") == "Інформатика"
     ]
 
+    ioit_nested_html = "\n".join(filter(None, [
+        render_archive_section(
+            "archive-isdb",
+            "Інформаційні системи та бази даних",
+            "ІОІТ у номінації ІСБД (2015–2018) та Дистанційний турнір з ІТ (2013–2015).",
+            isdb_rows,
+            nested=True,
+        ),
+        render_archive_section(
+            "archive-web",
+            "Веб-технології",
+            "ІОІТ у номінації «Веб-технології» (2016–2018).",
+            web_rows,
+            nested=True,
+        ),
+    ]))
+
+    ioit_section_html = ""
+    if ioit_nested_html:
+        ioit_section_html = f"""                <div class="archive-subsection" id="archive-ioit">
+                    <div class="archive-subsection-header">
+                        <h5 class="archive-subsection-title">Інтернет-олімпіада з інформаційних технологій</h5>
+                        <p class="archive-subsection-subtitle">Інтернет-олімпіади з ІТ та Дистанційний турнір з ІТ у двох номінаціях.</p>
+                        <div class="archive-subnav" role="navigation" aria-label="Номінації Інтернет-олімпіади">
+                            <a class="archive-subnav-btn page-scroll" href="#archive-isdb">Інформаційні системи та бази даних</a>
+                            <a class="archive-subnav-btn page-scroll" href="#archive-web">Веб-технології</a>
+                        </div>
+                    </div>
+{ioit_nested_html}
+                </div>"""
+
     subsections_html = "\n".join(filter(None, [
         render_archive_section(
             "archive-oit",
@@ -508,18 +544,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             "Всеукраїнська учнівська олімпіада з інформаційних технологій — районні, міські, обласні та всеукраїнські етапи.",
             oit_rows,
         ),
-        render_archive_section(
-            "archive-isdb",
-            "Інформаційні системи та бази даних",
-            "Інтернет-олімпіада з ІТ (номінація ІСБД, 2015–2018) та Дистанційний турнір з ІТ (2013–2015).",
-            isdb_rows,
-        ),
-        render_archive_section(
-            "archive-web",
-            "Веб-технології",
-            "Інтернет-олімпіада з ІТ у номінації «Веб-технології» (2016–2018).",
-            web_rows,
-        ),
+        ioit_section_html,
         render_archive_section(
             "archive-informatics",
             "Олімпіада з інформатики",
@@ -538,8 +563,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 </div>
                 <div class="archive-nav" role="navigation" aria-label="Розділи архіву олімпіад">
                     <a class="archive-nav-btn page-scroll" href="#archive-oit">Олімпіада з ІТ</a>
-                    <a class="archive-nav-btn page-scroll" href="#archive-isdb">Інформаційні системи та бази даних</a>
-                    <a class="archive-nav-btn page-scroll" href="#archive-web">Веб-технології</a>
+                    <a class="archive-nav-btn page-scroll" href="#archive-ioit">Інтернет-олімпіада з інформаційних технологій</a>
                     <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
                 </div>
 {subsections_html}
