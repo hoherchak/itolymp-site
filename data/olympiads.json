@@ -57,15 +57,23 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1NOPBvqrSPyyndTyHvGCEImxXE03F79QE/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1bfK294kJni1zrNdq_LKgBns_jhWjeLBv/view?usp=sharing"
         }
       ],
       "solutions": [
         {
-          "label": "Excel",
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/16x-6yOuUMDHAlACyYKHRbLUyhlzr66J_/view?usp=sharing"
+        },
+        {
+          "label": "Excel (розбір)",
           "url": "https://drive.google.com/file/d/1fZirJB7qEFR1bmGoYx7Th3IYt3WA7NOP/view?usp=sharing"
         },
         {
-          "label": "Access",
+          "label": "Access (розбір)",
           "url": "https://drive.google.com/file/d/1ru_rPuK5g5faxJ7GFZBU3VgHe7RsYG1T/view?usp=sharing"
         }
       ],
@@ -124,6 +132,26 @@
         {
           "label": "Критерії",
           "url": "https://drive.google.com/file/d/1r50QtH3dOYMOLOZFBzHHLOP60ovjEOn1/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2026/2027",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "І",
+      "city": "Хмельницька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1y3sR5xRokAlEBwi2mKj7oJeVsHurluUT/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1U1W9orBKp1X3PaqDNd2a7l_NEf7vAI4O/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -292,6 +320,22 @@
       "videos": []
     },
     {
+      "year": "2025/2026",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "І",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/19E1wLX-BLFHSapYxAhIE5yJHzFiDcQW2/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2024/2025",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -366,6 +410,10 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1Vr5bBlIiEPOdB1wOr3bcSRoSQLASU7Al/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1CPQIA-j3dB-fu37b0p53CxI66Psm34z6/view?usp=sharing"
         }
       ],
       "solutions": [
@@ -395,6 +443,22 @@
           "url": "https://drive.google.com/file/d/1W8IyLPUporHk5X4pncGclYIpwiYTSzGu/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1z65F0eB3ZXN_RewOBKX918Kw8PD8K8Nl/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -566,6 +630,22 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/19TT7dkIH2m9XAXSxDYTouDlhwUIA47yB/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "м. Дніпро",
       "tasks": [
@@ -721,6 +801,22 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1eUyArl4M63V8VNmqxrAvouO4Egl_dDSJ/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/10Seti9HQKRy1kUK6FjNCfaF2tWsqmfE5/view?usp=sharing"
         }
       ],
       "solutions": [],
