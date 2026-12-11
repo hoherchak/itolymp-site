@@ -123,7 +123,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "8 листопада 2026",
       "stage": "І",
-      "city": "м. Чернівці",
+      "city": "Чернівецька обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -259,7 +259,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "І",
-      "city": "м. Дніпро",
+      "city": "Єдині завдання",
       "tasks": [
         {
           "label": "Умови",
@@ -276,7 +276,14 @@
           "url": "https://drive.google.com/file/d/1NQhhZ56d7oi5NRHuCmZACxBRQZxBODCC/view?usp=sharing"
         }
       ],
-      "videos": []
+      "videos": [
+        {
+          "label": "Excel (І. Бондік)",
+          "url": "https://drive.google.com/drive/folders/1G8FGYZE6l0FgbNmJrIi6kzWRMlmnjQpo?usp=sharing",
+          "icon": "lni-video",
+          "external": "Відеопояснення від Ірини Георгіївни Бондік (співавторки проєкту ОІТ, ДЛІТ) — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2025/2026",
@@ -309,7 +316,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "І",
-      "city": "м. Чернігів",
+      "city": "Чернігівська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -403,9 +410,24 @@
       "year": "2024/2025",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "stage": "Відбори",
+      "city": "Миколаївська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/14VhGrcaB8CoKV3RIP0nMwdZzkGnUFby3?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ",
-      "city": "м. Дніпро",
+      "city": "Єдині завдання",
       "tasks": [
         {
           "label": "Умови",
@@ -467,11 +489,15 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Дніпро",
+      "city": "Єдині завдання",
       "tasks": [
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1SAh21QJMgsGptEzrz9Oh-_nwctK5FD0S/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/drive/folders/1DpK98s-zXzDwplXCQpVkOU3dj0PPmx9U?usp=sharing"
         }
       ],
       "solutions": [
@@ -509,11 +535,26 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Чернівці",
+      "city": "Чернівецька обл.",
       "tasks": [
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1ilY1IMb_wdP-rmSiugLoCUqObU5GM4up/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1yQrxtBd4gb0EJ2umePD0V9oBeQoOCrTQ/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -589,7 +630,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ",
-      "city": "м. Дніпро",
+      "city": "Єдині завдання",
       "tasks": [
         {
           "label": "Умови",
@@ -647,7 +688,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Дніпро",
+      "city": "Єдині завдання",
       "tasks": [
         {
           "label": "Умови",
@@ -679,11 +720,26 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Чернігів",
+      "city": "Чернігівська обл.",
       "tasks": [
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1VrDZir1ZiYdEQOo3rA8iTmF8TjU-b_D0/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Тернопільська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1PU87rph82i-s6JcIngiKpXjeZoi8jSlV/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -743,7 +799,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ · ІІ тур",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -780,7 +836,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ · І тур",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -828,7 +884,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -870,7 +926,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Чернівці",
+      "city": "Чернівецька обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -983,6 +1039,10 @@
         {
           "label": "Критерії",
           "url": "https://drive.google.com/file/d/1L1TvrEdFVA9_MPBSX4Jc46aIa2dyK4tG/view?usp=sharing"
+        },
+        {
+          "label": "ІІ тур (тест)",
+          "url": "https://drive.google.com/file/d/1W9BlfYMecdCjsdChOE1osOzKzyYoWYA-/view?usp=sharing"
         }
       ],
       "solutions": [
@@ -1006,9 +1066,29 @@
       "year": "2021/2022",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/14Lfbf6J-D-9Zag5TslhXdMgo-gVgeS9-?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1ERkjJihX8sPw03GXGli3CcKGlUD14u3J?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ · ІІ тур",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -1024,7 +1104,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ · І тур",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -1071,7 +1151,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Чернівці",
+      "city": "Чернівецька обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -1087,7 +1167,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Чернігів",
+      "city": "Чернігівська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -1103,7 +1183,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "І",
-      "city": "м. Чернігів",
+      "city": "Чернігівська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -1193,11 +1273,35 @@
     },
     {
       "year": "2020/2021",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Донецька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1d4zTZkSBoldDXHC2dY3bg0Vwhe9Wiszm?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/drive/folders/11Z9g3lYoBtl7hku3PNCO-SxpGwC81dhD?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1yyIpYdB1Mgzqgu7CCBvpHdvEkD-SQlzQ?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2020/2021",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
       "note": "UOI",
       "stage": "ІІ · ІІ тур",
-      "city": "Єдині завдання",
+      "city": "—",
       "tasks": [
         {
           "label": "e-olymp",
@@ -1218,7 +1322,7 @@
       "competition": "Олімпіада з інформатики",
       "note": "Юніорська та дівоча",
       "stage": "ІІ тур",
-      "city": "Єдині завдання",
+      "city": "—",
       "tasks": [],
       "solutions": [],
       "videos": [
@@ -1234,7 +1338,7 @@
       "competition": "Олімпіада з інформатики",
       "note": "UOI",
       "stage": "ІІ · І тур",
-      "city": "Єдині завдання",
+      "city": "—",
       "tasks": [
         {
           "label": "e-olymp",
@@ -1255,7 +1359,7 @@
       "competition": "Олімпіада з інформатики",
       "note": "Юніорська та дівоча",
       "stage": "І тур",
-      "city": "Єдині завдання",
+      "city": "—",
       "tasks": [],
       "solutions": [],
       "videos": [
@@ -1271,7 +1375,7 @@
       "competition": "Олімпіада з інформатики",
       "note": "UOI",
       "stage": "І",
-      "city": "Єдині завдання",
+      "city": "—",
       "tasks": [
         {
           "label": "e-olymp",
@@ -1496,6 +1600,25 @@
       "year": "2019/2020",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІІ · І тур",
+      "city": "Миколаївська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1mxXXvd_G_Abc2_eE2IpCeLGPHcWb7pqC/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/drive/folders/1LWs5UXy8hLDfYykQMI2V9OJWtz4USSh2?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
       "city": "м. Київ",
@@ -1528,7 +1651,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -1541,6 +1664,21 @@
           "url": "https://drive.google.com/file/d/10_za6xlf6QgLyUL9safS0fO0Ew8tbjY4/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Донецька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1lrzfO5uvr4jyzepCh6v9D4qH0VIj6SR1?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -1669,7 +1807,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ · І тур",
-      "city": "Дніпропетровська обл.",
+      "city": "Єдині завдання",
       "tasks": [
         {
           "label": "Умови",
@@ -1773,7 +1911,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови + авторські",
@@ -1787,9 +1925,78 @@
       "year": "2018/2019",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
-      "note": "",
+      "stage": "ІІ",
+      "city": "Донецька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1x68fZsmKGFQVC6wjagnmTIQAaFij-cNa?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/drive/folders/1mw2xYuX7lXsAY9ZA6xGD41n3TY8VzYpj?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/drive/folders/1l8Xz9Ji1K7cRV80Nt5GfUz9_QosChd83?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Миколаївська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/12y1eQCCDtKed2d9QZRc4JXWiUv6niHVq/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Тернопільська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/drive/folders/1qoNdlRqYuSkwhdaa3gZVpZ8bO4gim8ag?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Чернігівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/16FcGHocS0SpSqsYavQHlDLtmXmvr6TOr/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "м. Біла Церква",
       "stage": "І",
-      "city": "м. Біла Церква",
+      "city": "Київська обл.",
       "tasks": [
         {
           "label": "Умови",
@@ -1900,6 +2107,21 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІІ · І тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1lDVZ2l-H7SKmcjPtuKysFqb_TYfQTDU2/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ",
       "city": "м. Київ",
@@ -1953,6 +2175,21 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1wx1yaOo8RtMh2M3Fo7hHW4UjPh8qhSrU/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Миколаївська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/16XNSlGciA-NwY9pMoiGw4dtAUxsIyghK/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -2176,6 +2413,25 @@
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІІ · І тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1RroxZjp0-jFGJUBfh4lbloPyqy0XUZvv/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1u0LTuwoZPIl5lopiNX7nlCIq_JBpOcOQ/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІІ · ІІ тур",
       "city": "м. Київ",
@@ -2225,6 +2481,25 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/116Dc5rf_AOMrtQF_YNt44wnqW1MSRhWR/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Миколаївська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1Y1uJVqkhbkhLcpr85mvJcYEbkSjcdjJE/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1x6Jw_QXqGxE3j0b4y5xZ9vRfDSpOhAIo/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -2433,9 +2708,18 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1YFnH1OjpBmfGkt8lo-4oW71hu25YK2lC/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1pdrl77PbCDpISDyQm_xHRa56jh4kV5zR/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1NyC52oKFhKF8ED9Y1MLH3jDfhgbTrjju/view?usp=sharing"
+        }
+      ],
       "videos": [
         {
           "label": "PowerPoint (І)",
@@ -2478,7 +2762,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Львів",
+      "city": "Львівська обл.",
       "tasks": [
         {
           "label": "Word",
@@ -2515,11 +2799,50 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1ZirBN9nZ7AkTqCGW6dsE2axmii1L9ZJo/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Сумська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1P4SiyhxfDeLRF13PAoxrnZx_0nuPsUFd/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1brSNzGVDtuygD2m1qko5ys4Vy7WOWRXd/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1w9_GzepmepeP5elLQgOA3b0dfG5Ugz0v/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "stage": "ІІ",
+      "city": "Миколаївська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/131GfODJ7V3J6fY0cQHh-71u9KLj_Hzwf/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -3218,7 +3541,7 @@
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
       "stage": "ІІ",
-      "city": "м. Дніпро",
+      "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",

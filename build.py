@@ -367,16 +367,21 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             return '<span class="archive-empty">—</span>'
         parts = []
         for x in items:
+            external_msg = x.get("external")
             partial_msg = x.get("partial")
-            if partial_msg:
+            if external_msg:
+                cls = f"archive-link {css_cls} external"
+                tip_attr = f' data-tooltip="{esc(external_msg)}" title="{esc(external_msg)}"'
+            elif partial_msg:
                 cls = f"archive-link {css_cls} partial"
                 tip_attr = f' data-tooltip="{esc(partial_msg)}" title="{esc(partial_msg)}"'
             else:
                 cls = f"archive-link {css_cls}"
                 tip_attr = ""
+            item_icon = x.get("icon", icon)
             parts.append(
                 f'<a class="{cls}" href="{esc(x["url"])}" target="_blank" rel="noopener"{tip_attr}>'
-                f'<i class="{icon}"></i> {esc(x["label"])}</a>'
+                f'<i class="{esc(item_icon)}"></i> {esc(x["label"])}</a>'
             )
         return f'<div class="archive-links">{" ".join(parts)}</div>'
 
@@ -468,7 +473,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                                 <tr>
                                     <th>Змагання</th>
                                     <th>Етап</th>
-                                    <th>Місто</th>
+                                    <th>Регіон</th>
                                     <th>Завдання</th>
                                     <th>Розв'язки</th>
                                     <th>Відеорозбір</th>
