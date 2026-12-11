@@ -101,8 +101,32 @@
         {
           "label": "Excel",
           "url": "https://drive.google.com/file/d/1HT6imWWvhCVz7AQHldDGCHtPz_NjE9ao/view?usp=sharing"
+        },
+        {
+          "label": "Excel (PDF)",
+          "url": "https://drive.google.com/file/d/1dmNti3hOq1UyhRwK2uyFCWXl8ycshLi8/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2026/2027",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "8 листопада 2026",
+      "stage": "І",
+      "city": "м. Чернівці",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1BTzmRZ97NWU00IS7vgdOwXxNqFgJbAhq/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1r50QtH3dOYMOLOZFBzHHLOP60ovjEOn1/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -212,6 +236,10 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1DLMfuNAIht0gcN2jetT9itARUmNc-7Oy/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/13df3Od3tAw9-Pu4Cj1EPdbjUtZp8T9ss/view?usp=sharing"
         }
       ],
       "solutions": [
@@ -233,6 +261,47 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/drive/folders/1H3u0vyzpl0wDwUAnYBAUmUyiXzqahM0V?usp=sharing"
+        },
+        {
+          "label": "Варіант 1 (Excel)",
+          "url": "https://drive.google.com/file/d/1Brx_PIUB9LohM7_KkWMvqwxUkWJDABjI/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Excel (Варіант 1)",
+          "url": "https://drive.google.com/file/d/1s2z42SdDis_lDIErAD6kVoeaN9wOnKUf/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "І",
+      "city": "м. Чернігів",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1mhAuqdOyH5myVaVSxQhInIMNm8cTqO4q/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "IV · ІІ тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1RAoLz-impq7JyzpTXyLw6EKMK7dH7NHm/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -371,6 +440,38 @@
       "videos": []
     },
     {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Чернівці",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1ilY1IMb_wdP-rmSiugLoCUqObU5GM4up/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "IV · ІІ тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1U_Jlzhq8Uw70EpOv2yFcVxV_zr0K8euy/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2023/2024",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -487,6 +588,22 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1yFprA7nz5ivjZlH1H9n4WP-BX82kP2bp/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Чернігів",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1VrDZir1ZiYdEQOo3rA8iTmF8TjU-b_D0/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -649,6 +766,22 @@
           "url": "https://drive.google.com/file/d/1bYy0rZZlMqw_4vi4mBkbilWubXhZbklF/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Чернівці",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1zk7wdJ9tyugRWtor3q6jVYdXEWNomZMM/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -833,6 +966,80 @@
         {
           "label": "Дивитись",
           "url": "https://www.youtube.com/watch?v=uKdYH3bBBUg"
+        }
+      ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Чернівці",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/14Pj9U25XUSu7kYSO4jxL_a8NR0B1i8z6/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Чернігів",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1NPZ8ouYc5i1b_jn96gxG-_du7eb2VzG2/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "І",
+      "city": "м. Чернігів",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1ZzFXH3Xes3U4DG3L9Po2_meXmM1h9sn-/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1OGB0GbMCWVzDyfN6JvgcUTM8kjPdU0Kx/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1IV_AVuynnSonRZsVy9o9ZSlQIFxjFk4_/view?usp=sharing"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=ezG-aG44wmY"
         }
       ]
     },
@@ -1475,6 +1682,22 @@
         {
           "label": "Умови + авторські",
           "url": "https://drive.google.com/drive/folders/1mHcN0f5zrNmHDJtpwVTOfejtD59wonos?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "І",
+      "city": "м. Біла Церква",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1-ulyIx4SZgYQEJMkxIDANRcl-y9CSbHB/view?usp=sharing"
         }
       ],
       "solutions": [],
