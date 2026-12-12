@@ -1,6 +1,10 @@
 (function (root) {
     'use strict';
 
+    /* =============================================
+       1. Interactive ER Diagram Engine (Pure)
+       ============================================= */
+
     var ER_HEADER_H = 34;
     var ER_ROW_H = 26;
     var ER_PAD_B = 8;
@@ -86,6 +90,10 @@
             .replace(/'/g, '&#39;');
     }
 
+    function escHtml(val) {
+        return escXml(val);
+    }
+
     function formatShortColType(typeStr) {
         var map = {
             'INTEGER': 'INT',
@@ -134,7 +142,6 @@
             }
         }
 
-        // Fallback from schema column annotations if seed_sql had no inline REFERENCES
         if (!relations.length) {
             for (var i = 0; i < schema.length; i++) {
                 var tbl = schema[i];
@@ -198,7 +205,6 @@
                 y = pos.y;
                 w = pos.w;
             } else {
-                // Fallback 3-column grid layout for any future database
                 var colIdx = i % 3;
                 var rowIdx = Math.floor(i / 3);
                 w = 240;
@@ -306,9 +312,21 @@
         var activeShadowId = idPrefix + '-card-shadow-active';
         var parts = [];
 
+        var minBoxY = Infinity;
+        var maxBoxY = 0;
+        var boxKeys = Object.keys(layout.boxes);
+        for (var bk = 0; bk < boxKeys.length; bk++) {
+            var bx = layout.boxes[boxKeys[bk]];
+            if (bx.y < minBoxY) minBoxY = bx.y;
+            if (bx.y + bx.h > maxBoxY) maxBoxY = bx.y + bx.h;
+        }
+        var viewMinY = isFinite(minBoxY) ? Math.max(0, Math.floor(minBoxY - 10)) : 0;
+        var viewMaxY = maxBoxY > 0 ? Math.min(layout.height, Math.ceil(maxBoxY + 12)) : layout.height;
+        var viewH = Math.max(100, viewMaxY - viewMinY);
+
         parts.push(
-            '<svg class="sql-er-svg" viewBox="0 0 ' + layout.width + ' ' + layout.height + '" ' +
-            'width="' + layout.width + '" height="' + layout.height + '" ' +
+            '<svg class="sql-er-svg" viewBox="0 ' + viewMinY + ' ' + layout.width + ' ' + viewH + '" ' +
+            'width="' + layout.width + '" height="' + viewH + '" ' +
             'xmlns="http://www.w3.org/2000/svg" role="img" ' +
             'aria-label="ER-діаграма бази даних ' + escXml(db.title || '') + '">'
         );
@@ -328,7 +346,6 @@
             '</defs>'
         );
 
-        // 1. Relationship edges layer (rendered underneath cards so anchors sit cleanly on card edges)
         parts.push('<g class="er-edges">');
         for (var eIdx = 0; eIdx < layout.edges.length; eIdx++) {
             var edge = layout.edges[eIdx];
@@ -370,7 +387,6 @@
         }
         parts.push('</g>');
 
-        // 2. Table cards layer
         parts.push('<g class="er-tables">');
         var schema = (db && db.schema) || [];
         for (var tIdx = 0; tIdx < schema.length; tIdx++) {
@@ -464,6 +480,1110 @@
         };
     }
 
+    /* =============================================
+       2. Pure MS Access QBE Compiler & Helpers
+       ============================================= */
+
+    function escapeSqlString(s) {
+        return "'" + String(s).replace(/'/g, "''") + "'";
+    }
+
+    function normalizeAccessLiteral(raw) {
+        var s = String(raw || '').trim();
+        if (!s) return s;
+        if (/^#[^#]+#$/.test(s)) {
+            return escapeSqlString(s.slice(1, -1));
+        }
+        if (s.length >= 2 && s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') {
+            return escapeSqlString(s.slice(1, -1).replace(/""/g, '"'));
+        }
+        return s;
+    }
+
+    function convertAccessLikePattern(lit) {
+        var s = String(lit || '').trim();
+        var inner = s;
+        if (s.length >= 2 && ((s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') || (s.charAt(0) === "'" && s.charAt(s.length - 1) === "'"))) {
+            var q = s.charAt(0);
+            inner = s.slice(1, -1);
+            if (q === '"') inner = inner.replace(/""/g, '"');
+            else inner = inner.replace(/''/g, "'");
+        }
+        inner = inner.replace(/\*/g, '%').replace(/\?/g, '_');
+        return escapeSqlString(inner);
+    }
+
+    function normalizeDoubleQuotesInList(str) {
+        return str.replace(/"((?:[^"]|"")*)"/g, function (_, body) {
+            return escapeSqlString(body.replace(/""/g, '"'));
+        });
+    }
+
+    function splitTopLevelLogical(input) {
+        var tokens = [];
+        var buf = '';
+        var depth = 0;
+        var inSingle = false;
+        var inDouble = false;
+        var expectBetweenAnd = false;
+        var i = 0;
+        var len = input.length;
+
+        function isWordChar(ch) {
+            return /[A-Za-z0-9_]/.test(ch);
+        }
+
+        while (i < len) {
+            var ch = input.charAt(i);
+            if (inSingle) {
+                buf += ch;
+                if (ch === "'") {
+                    if (input.charAt(i + 1) === "'") {
+                        buf += "'";
+                        i += 2;
+                        continue;
+                    }
+                    inSingle = false;
+                }
+                i++;
+                continue;
+            }
+            if (inDouble) {
+                buf += ch;
+                if (ch === '"') {
+                    if (input.charAt(i + 1) === '"') {
+                        buf += '"';
+                        i += 2;
+                        continue;
+                    }
+                    inDouble = false;
+                }
+                i++;
+                continue;
+            }
+            if (ch === "'") {
+                inSingle = true;
+                buf += ch;
+                i++;
+                continue;
+            }
+            if (ch === '"') {
+                inDouble = true;
+                buf += ch;
+                i++;
+                continue;
+            }
+            if (ch === '(') {
+                depth++;
+                buf += ch;
+                i++;
+                continue;
+            }
+            if (ch === ')') {
+                if (depth > 0) depth--;
+                buf += ch;
+                i++;
+                continue;
+            }
+
+            if (depth === 0) {
+                var prevOk = i === 0 || !isWordChar(input.charAt(i - 1));
+                if (prevOk) {
+                    var rest = input.slice(i);
+                    var mBetween = rest.match(/^(BETWEEN)\b/i);
+                    if (mBetween) {
+                        expectBetweenAnd = true;
+                        buf += mBetween[0];
+                        i += mBetween[0].length;
+                        continue;
+                    }
+                    var mAnd = rest.match(/^(AND)\b/i);
+                    if (mAnd) {
+                        if (expectBetweenAnd) {
+                            expectBetweenAnd = false;
+                            buf += mAnd[0];
+                            i += mAnd[0].length;
+                            continue;
+                        }
+                        if (buf.trim()) {
+                            tokens.push({ kind: 'atom', text: buf.trim() });
+                            tokens.push({ kind: 'op', op: 'AND' });
+                            buf = '';
+                            i += mAnd[0].length;
+                            continue;
+                        }
+                    }
+                    var mOr = rest.match(/^(OR)\b/i);
+                    if (mOr && buf.trim()) {
+                        expectBetweenAnd = false;
+                        tokens.push({ kind: 'atom', text: buf.trim() });
+                        tokens.push({ kind: 'op', op: 'OR' });
+                        buf = '';
+                        i += mOr[0].length;
+                        continue;
+                    }
+                }
+            }
+
+            buf += ch;
+            i++;
+        }
+
+        if (buf.trim()) {
+            tokens.push({ kind: 'atom', text: buf.trim() });
+        }
+        return tokens;
+    }
+
+    function translateSingleCriterion(expr, atom) {
+        var raw = String(atom || '').trim();
+        if (!raw) return '';
+
+        if (/^IS\s+NOT\s+NULL$/i.test(raw)) {
+            return expr + ' IS NOT NULL';
+        }
+        if (/^IS\s+NULL$/i.test(raw)) {
+            return expr + ' IS NULL';
+        }
+
+        var likeMatch = raw.match(/^(NOT\s+)?LIKE\s+([\s\S]+)$/i);
+        if (likeMatch) {
+            var neg = likeMatch[1] ? 'NOT ' : '';
+            return expr + ' ' + neg + 'LIKE ' + convertAccessLikePattern(likeMatch[2]);
+        }
+
+        var betweenMatch = raw.match(/^(NOT\s+)?BETWEEN\s+([\s\S]+?)\s+AND\s+([\s\S]+)$/i);
+        if (betweenMatch) {
+            var negB = betweenMatch[1] ? 'NOT ' : '';
+            var aVal = normalizeAccessLiteral(betweenMatch[2]);
+            var bVal = normalizeAccessLiteral(betweenMatch[3]);
+            return expr + ' ' + negB + 'BETWEEN ' + aVal + ' AND ' + bVal;
+        }
+
+        var inMatch = raw.match(/^(NOT\s+)?IN\s*(\([\s\S]+\))$/i);
+        if (inMatch) {
+            var negI = inMatch[1] ? 'NOT ' : '';
+            return expr + ' ' + negI + 'IN ' + normalizeDoubleQuotesInList(inMatch[2]);
+        }
+
+        var cmpMatch = raw.match(/^(>=|<=|<>|!=|=|>|<)\s*([\s\S]+)$/);
+        if (cmpMatch) {
+            var op = cmpMatch[1] === '<>' ? '!=' : cmpMatch[1];
+            var rhs = cmpMatch[2].trim();
+            if (/^\(\s*SELECT\b/i.test(rhs)) {
+                return expr + ' ' + op + ' ' + rhs;
+            }
+            if (/^"[^"]*"$/.test(rhs) || /^#[^#]+#$/.test(rhs)) {
+                return expr + ' ' + op + ' ' + normalizeAccessLiteral(rhs);
+            }
+            if (/^'[^']*'$/.test(rhs) || /^-?\d+(\.\d+)?$/.test(rhs)) {
+                return expr + ' ' + op + ' ' + rhs;
+            }
+            if (/[().+\-*/]/.test(rhs)) {
+                return expr + ' ' + op + ' ' + rhs;
+            }
+            return expr + ' ' + op + ' ' + escapeSqlString(rhs);
+        }
+
+        if ((raw.charAt(0) === '"' && raw.charAt(raw.length - 1) === '"') ||
+            (raw.charAt(0) === "'" && raw.charAt(raw.length - 1) === "'")) {
+            return expr + ' = ' + normalizeAccessLiteral(raw);
+        }
+
+        if (/^#[^#]+#$/.test(raw)) {
+            return expr + ' = ' + normalizeAccessLiteral(raw);
+        }
+
+        if (/^-?\d+(\.\d+)?$/.test(raw)) {
+            return expr + ' = ' + raw;
+        }
+
+        return expr + ' = ' + escapeSqlString(raw);
+    }
+
+    function translateCriteria(expr, rawCriteria) {
+        var raw = String(rawCriteria || '').trim();
+        if (!raw) return '';
+        var tokens = splitTopLevelLogical(raw);
+        if (!tokens.length) return '';
+        if (tokens.length === 1) {
+            return translateSingleCriterion(expr, tokens[0].text);
+        }
+        var parts = [];
+        for (var i = 0; i < tokens.length; i++) {
+            if (tokens[i].kind === 'op') {
+                parts.push(tokens[i].op);
+            } else {
+                parts.push(translateSingleCriterion(expr, tokens[i].text));
+            }
+        }
+        return '(' + parts.join(' ') + ')';
+    }
+
+    function translateAccessFunctions(expr) {
+        var out = '';
+        var i = 0;
+        var len = expr.length;
+        var inSingle = false;
+        var inDouble = false;
+
+        function findCloseParen(str, openIdx) {
+            var depth = 0;
+            var s = false;
+            var d = false;
+            for (var k = openIdx; k < str.length; k++) {
+                var c = str.charAt(k);
+                if (s) {
+                    if (c === "'") s = false;
+                    continue;
+                }
+                if (d) {
+                    if (c === '"') d = false;
+                    continue;
+                }
+                if (c === "'") s = true;
+                else if (c === '"') d = true;
+                else if (c === '(') depth++;
+                else if (c === ')') {
+                    depth--;
+                    if (depth === 0) return k;
+                }
+            }
+            return -1;
+        }
+
+        while (i < len) {
+            var ch = expr.charAt(i);
+            if (inSingle) {
+                out += ch;
+                if (ch === "'") inSingle = false;
+                i++;
+                continue;
+            }
+            if (inDouble) {
+                out += ch;
+                if (ch === '"') inDouble = false;
+                i++;
+                continue;
+            }
+            if (ch === "'") {
+                inSingle = true;
+                out += ch;
+                i++;
+                continue;
+            }
+            if (ch === '"') {
+                inDouble = true;
+                out += ch;
+                i++;
+                continue;
+            }
+
+            var prevOk = i === 0 || !/[A-Za-z0-9_.]/.test(expr.charAt(i - 1));
+            if (prevOk) {
+                var rest = expr.slice(i);
+                var fnMatch = rest.match(/^(Year|Month)\s*\(/i);
+                if (fnMatch) {
+                    var openPos = i + fnMatch[0].length - 1;
+                    var closePos = findCloseParen(expr, openPos);
+                    if (closePos !== -1) {
+                        var innerArg = expr.slice(openPos + 1, closePos).trim();
+                        var fmt = fnMatch[1].toLowerCase() === 'year' ? '%Y' : '%m';
+                        out += "CAST(strftime('" + fmt + "', " + translateAccessFunctions(innerArg) + ') AS INTEGER)';
+                        i = closePos + 1;
+                        continue;
+                    }
+                }
+            }
+
+            out += ch;
+            i++;
+        }
+        return out;
+    }
+
+    function parseFieldSpec(col) {
+        var tbl = String(col.table || '').trim();
+        var rawField = String(col.field || '').trim();
+        var explicitAlias = String(col.alias || '').trim();
+
+        if (!rawField) return null;
+
+        if (tbl && !col.isCustom) {
+            return {
+                isStar: rawField === '*',
+                baseExpr: tbl + '.' + rawField,
+                alias: explicitAlias,
+                table: tbl,
+            };
+        }
+
+        var alias = explicitAlias;
+        var expr = rawField;
+        if (!alias) {
+            var colonMatch = rawField.match(/^([A-Za-zА-Яа-яІіЇїЄєҐґ_][A-Za-zА-Яа-яІіЇїЄєҐґ0-9_]*)\s*:\s*([\s\S]+)$/);
+            if (colonMatch) {
+                alias = colonMatch[1].trim();
+                expr = colonMatch[2].trim();
+            }
+        }
+        expr = translateAccessFunctions(expr);
+        return {
+            isStar: expr === '*',
+            baseExpr: expr,
+            alias: alias,
+            table: '',
+        };
+    }
+
+    function formatTableRef(tblObj) {
+        if (!tblObj) return '';
+        if (tblObj.alias && tblObj.alias !== tblObj.table) {
+            return tblObj.table + ' AS ' + tblObj.alias;
+        }
+        return tblObj.table;
+    }
+
+    function buildFromJoinClause(tables, joins) {
+        if (!tables || !tables.length) {
+            return { error: 'Додайте хоча б одну таблицю на схему запиту.' };
+        }
+
+        var tableMap = {};
+        var aliasList = [];
+        for (var i = 0; i < tables.length; i++) {
+            var alias = tables[i].alias || tables[i].table;
+            tableMap[alias] = tables[i];
+            aliasList.push(alias);
+        }
+
+        var validJoins = [];
+        for (var j = 0; j < (joins || []).length; j++) {
+            var jn = joins[j];
+            if (tableMap[jn.leftTable] && tableMap[jn.rightTable] && jn.leftTable !== jn.rightTable) {
+                validJoins.push(jn);
+            }
+        }
+
+        var nullableSet = {};
+        for (var k = 0; k < validJoins.length; k++) {
+            var jt = String(validJoins[k].type || 'INNER').toUpperCase();
+            if (jt === 'LEFT') {
+                nullableSet[validJoins[k].rightTable] = true;
+            } else if (jt === 'RIGHT') {
+                nullableSet[validJoins[k].leftTable] = true;
+            }
+        }
+
+        var visited = {};
+        var usedJoin = {};
+        var clauses = [];
+
+        function pickNextRoot() {
+            for (var r = 0; r < aliasList.length; r++) {
+                if (!visited[aliasList[r]] && !nullableSet[aliasList[r]]) {
+                    return aliasList[r];
+                }
+            }
+            for (var r2 = 0; r2 < aliasList.length; r2++) {
+                if (!visited[aliasList[r2]]) return aliasList[r2];
+            }
+            return null;
+        }
+
+        var firstComponent = true;
+        var rootAlias;
+        while ((rootAlias = pickNextRoot()) !== null) {
+            visited[rootAlias] = true;
+            if (firstComponent) {
+                clauses.push('FROM ' + formatTableRef(tableMap[rootAlias]));
+                firstComponent = false;
+            } else {
+                clauses.push('CROSS JOIN ' + formatTableRef(tableMap[rootAlias]));
+            }
+
+            var progressed = true;
+            while (progressed) {
+                progressed = false;
+                for (var pass = 0; pass < 2; pass++) {
+                    for (var idx = 0; idx < validJoins.length; idx++) {
+                        if (usedJoin[idx]) continue;
+                        var edge = validJoins[idx];
+                        var eType = String(edge.type || 'INNER').toUpperCase();
+                        var isInner = eType === 'INNER';
+                        if ((pass === 0 && !isInner) || (pass === 1 && isInner)) continue;
+
+                        var leftVis = !!visited[edge.leftTable];
+                        var rightVis = !!visited[edge.rightTable];
+                        if (leftVis === rightVis) continue;
+
+                        var nextAlias = leftVis ? edge.rightTable : edge.leftTable;
+                        var sqlJoinType = 'INNER JOIN';
+                        if (eType === 'LEFT') {
+                            sqlJoinType = leftVis ? 'LEFT JOIN' : 'RIGHT JOIN';
+                        } else if (eType === 'RIGHT') {
+                            sqlJoinType = rightVis ? 'LEFT JOIN' : 'RIGHT JOIN';
+                        }
+
+                        var onParts = [
+                            edge.leftTable + '.' + edge.leftCol + ' = ' + edge.rightTable + '.' + edge.rightCol,
+                        ];
+                        usedJoin[idx] = true;
+                        for (var idx2 = 0; idx2 < validJoins.length; idx2++) {
+                            if (usedJoin[idx2]) continue;
+                            var e2 = validJoins[idx2];
+                            if ((e2.leftTable === nextAlias && visited[e2.rightTable]) ||
+                                (e2.rightTable === nextAlias && visited[e2.leftTable])) {
+                                onParts.push(e2.leftTable + '.' + e2.leftCol + ' = ' + e2.rightTable + '.' + e2.rightCol);
+                                usedJoin[idx2] = true;
+                            }
+                        }
+
+                        visited[nextAlias] = true;
+                        clauses.push(sqlJoinType + ' ' + formatTableRef(tableMap[nextAlias]) + ' ON ' + onParts.join(' AND '));
+                        progressed = true;
+                    }
+                }
+            }
+        }
+
+        var extraWhere = [];
+        for (var rem = 0; rem < validJoins.length; rem++) {
+            if (!usedJoin[rem]) {
+                var re = validJoins[rem];
+                extraWhere.push(re.leftTable + '.' + re.leftCol + ' = ' + re.rightTable + '.' + re.rightCol);
+            }
+        }
+
+        return {
+            sql: clauses.join('\n'),
+            extraWhere: extraWhere,
+        };
+    }
+
+    function compileQbeToSql(state) {
+        if (!state || !state.tables || !state.tables.length) {
+            return { sql: '', error: 'Додайте хоча б одну таблицю на схему запиту.' };
+        }
+
+        var fromRes = buildFromJoinClause(state.tables, state.joins || []);
+        if (fromRes.error) {
+            return { sql: '', error: fromRes.error };
+        }
+
+        var totalsEnabled = !!state.totalsEnabled;
+        var cols = state.columns || [];
+
+        var selectParts = [];
+        var groupByParts = [];
+        var groupBySeen = {};
+        var orderByParts = [];
+
+        var whereRow1 = [];
+        var whereRow2 = [];
+        var havingRow1 = [];
+        var havingRow2 = [];
+
+        for (var i = 0; i < cols.length; i++) {
+            var col = cols[i];
+            var spec = parseFieldSpec(col);
+            if (!spec) continue;
+
+            var totalOp = totalsEnabled ? String(col.total || 'GROUP BY').toUpperCase() : '';
+            var isWhereCol = totalsEnabled && totalOp === 'WHERE';
+            var isShow = !isWhereCol && col.show !== false;
+            var sortDir = String(col.sort || '').toUpperCase();
+
+            var valueExpr = spec.baseExpr;
+            var isAgg = false;
+            if (totalsEnabled) {
+                if (totalOp === 'COUNT' || totalOp === 'SUM' || totalOp === 'AVG' || totalOp === 'MIN' || totalOp === 'MAX') {
+                    if (totalOp === 'COUNT' && spec.isStar) {
+                        valueExpr = 'COUNT(*)';
+                    } else {
+                        valueExpr = totalOp + '(' + spec.baseExpr + ')';
+                    }
+                    isAgg = true;
+                } else if (totalOp === 'EXPRESSION') {
+                    valueExpr = spec.baseExpr;
+                    isAgg = true;
+                } else if (totalOp === 'GROUP BY') {
+                    valueExpr = spec.baseExpr;
+                    if (!spec.isStar && !groupBySeen[valueExpr]) {
+                        groupBySeen[valueExpr] = true;
+                        groupByParts.push(valueExpr);
+                    }
+                } else if (totalOp === 'WHERE') {
+                    valueExpr = spec.baseExpr;
+                }
+            }
+
+            if (isShow) {
+                if (spec.alias && !spec.isStar) {
+                    selectParts.push(valueExpr + ' AS ' + spec.alias);
+                } else {
+                    selectParts.push(valueExpr);
+                }
+            }
+
+            if (sortDir === 'ASC' || sortDir === 'DESC') {
+                var sortTarget = (isShow && spec.alias && !spec.isStar) ? spec.alias : valueExpr;
+                orderByParts.push(sortTarget + ' ' + sortDir);
+            }
+
+            var crit1 = String(col.criteria || '').trim();
+            var crit2 = String(col.orCriteria || '').trim();
+
+            var goToHaving = totalsEnabled && !isWhereCol && (isAgg || totalOp === 'GROUP BY');
+            if (crit1) {
+                var c1Sql = translateCriteria(valueExpr, crit1);
+                if (c1Sql) {
+                    if (goToHaving) havingRow1.push(c1Sql);
+                    else whereRow1.push(c1Sql);
+                }
+            }
+            if (crit2) {
+                var c2Sql = translateCriteria(valueExpr, crit2);
+                if (c2Sql) {
+                    if (goToHaving) havingRow2.push(c2Sql);
+                    else whereRow2.push(c2Sql);
+                }
+            }
+        }
+
+        if (!selectParts.length) {
+            return { sql: '', error: 'Додайте хоча б одне поле з увімкненим прапорцем «Вивід» у бланку QBE.' };
+        }
+
+        function combineCriterionRows(r1, r2, extra) {
+            var branches = [];
+            if (r1.length) {
+                branches.push(r1.length > 1 ? '(' + r1.join(' AND ') + ')' : r1[0]);
+            }
+            if (r2.length) {
+                branches.push(r2.length > 1 ? '(' + r2.join(' AND ') + ')' : r2[0]);
+            }
+            var mainCond = '';
+            if (branches.length === 1) {
+                mainCond = branches[0];
+            } else if (branches.length === 2) {
+                mainCond = '(' + branches.join('\n   OR ') + ')';
+            }
+            var all = [];
+            if (extra && extra.length) {
+                all = all.concat(extra);
+            }
+            if (mainCond) {
+                all.push(mainCond);
+            }
+            return all.join('\n  AND ');
+        }
+
+        var lines = [];
+        lines.push('SELECT ' + (state.distinct ? 'DISTINCT ' : '') + selectParts.join(', '));
+        lines.push(fromRes.sql);
+
+        var whereClause = combineCriterionRows(whereRow1, whereRow2, fromRes.extraWhere);
+        if (whereClause) {
+            lines.push('WHERE ' + whereClause);
+        }
+
+        if (totalsEnabled && groupByParts.length) {
+            lines.push('GROUP BY ' + groupByParts.join(', '));
+        }
+
+        var havingClause = combineCriterionRows(havingRow1, havingRow2, []);
+        if (totalsEnabled && havingClause) {
+            lines.push('HAVING ' + havingClause);
+        }
+
+        if (orderByParts.length) {
+            lines.push('ORDER BY ' + orderByParts.join(', '));
+        }
+
+        var limitStr = String(state.limit || '').trim();
+        if (limitStr) {
+            var limNum = parseInt(limitStr, 10);
+            if (!isNaN(limNum) && limNum > 0) {
+                lines.push('LIMIT ' + limNum);
+            }
+        }
+
+        return {
+            sql: lines.join('\n') + ';',
+            error: '',
+        };
+    }
+
+    /* =============================================
+       3. Shared Result Grader & AI Prompt Builders
+       ============================================= */
+
+    var AI_TOTAL_LABELS = {
+        'GROUP BY': 'Групування',
+        'COUNT': 'Count',
+        'SUM': 'Sum',
+        'AVG': 'Avg',
+        'MIN': 'Min',
+        'MAX': 'Max',
+        'EXPRESSION': 'Вираз',
+        'WHERE': 'Умова',
+    };
+
+    var AI_SORT_LABELS = {
+        'ASC': 'За зростанням',
+        'DESC': 'За спаданням',
+    };
+
+    function formatValPlain(val) {
+        if (val === null || val === undefined) return 'NULL';
+        return String(val);
+    }
+
+    function formatRowPlain(row) {
+        return '(' + row.map(formatValPlain).join(', ') + ')';
+    }
+
+    function formatVal(val) {
+        if (val === null || val === undefined) return '<code>NULL</code>';
+        return '<code>' + escHtml(String(val)) + '</code>';
+    }
+
+    function formatRowBrief(row) {
+        return '(' + row.map(formatVal).join(', ') + ')';
+    }
+
+    function normalizeCell(val) {
+        if (val === null || val === undefined) return { kind: 'null', v: null };
+        if (typeof val === 'number') {
+            return { kind: 'num', v: Math.round(val * 1e6) / 1e6 };
+        }
+        var s = String(val).trim();
+        return { kind: 'str', v: s };
+    }
+
+    function cellsEqual(a, b) {
+        var na = normalizeCell(a);
+        var nb = normalizeCell(b);
+        if (na.kind === 'null' && nb.kind === 'null') return true;
+        if (na.kind === 'null' || nb.kind === 'null') return false;
+        if (na.kind === 'num' && nb.kind === 'num') {
+            return Math.abs(na.v - nb.v) < 1e-6;
+        }
+        if ((na.kind === 'num' && nb.kind === 'str') || (na.kind === 'str' && nb.kind === 'num')) {
+            var numA = Number(a);
+            var numB = Number(b);
+            if (!isNaN(numA) && !isNaN(numB) && String(a).trim() !== '' && String(b).trim() !== '') {
+                return Math.abs(numA - numB) < 1e-6;
+            }
+        }
+        return String(na.v) === String(nb.v);
+    }
+
+    function rowSignature(row) {
+        return JSON.stringify(row.map(function (cell) {
+            var n = normalizeCell(cell);
+            if (n.kind === 'null') return ['N'];
+            if (n.kind === 'num') return ['D', n.v];
+            return ['S', n.v];
+        }));
+    }
+
+    function rowsEqual(r1, r2) {
+        if (r1.length !== r2.length) return false;
+        for (var i = 0; i < r1.length; i++) {
+            if (!cellsEqual(r1[i], r2[i])) return false;
+        }
+        return true;
+    }
+
+    function renderTableHtml(columns, values, maxRows) {
+        if (!columns || !columns.length) {
+            return '<div class="sql-empty-result">Запит виконано успішно (без повернення таблиці).</div>';
+        }
+        if (!values || !values.length) {
+            var emptyHeads = columns.map(function (c) { return '<th>' + escHtml(c) + '</th>'; }).join('');
+            return (
+                '<div class="table-responsive"><table class="table sql-result-table"><thead><tr><th class="sql-row-num">#</th>' +
+                emptyHeads +
+                '</tr></thead><tbody><tr><td colspan="' + (columns.length + 1) + '" class="text-center text-muted py-3">Запит повернув 0 рядків.</td></tr></tbody></table></div>'
+            );
+        }
+
+        var limit = maxRows ? Math.min(values.length, maxRows) : values.length;
+        var thead = '<tr><th class="sql-row-num">#</th>' +
+            columns.map(function (c) { return '<th>' + escHtml(c) + '</th>'; }).join('') +
+            '</tr>';
+
+        var tbodyRows = [];
+        for (var r = 0; r < limit; r++) {
+            var row = values[r];
+            var tds = ['<td class="sql-row-num">' + (r + 1) + '</td>'];
+            for (var c = 0; c < row.length; c++) {
+                var cell = row[c];
+                if (cell === null || cell === undefined) {
+                    tds.push('<td><span class="sql-null-val">NULL</span></td>');
+                } else if (typeof cell === 'number') {
+                    tds.push('<td class="sql-num-val">' + escHtml(cell) + '</td>');
+                } else {
+                    tds.push('<td>' + escHtml(cell) + '</td>');
+                }
+            }
+            tbodyRows.push('<tr>' + tds.join('') + '</tr>');
+        }
+
+        var truncNote = '';
+        if (maxRows && values.length > maxRows) {
+            truncNote = '<div class="sql-trunc-note">Показано перші ' + maxRows + ' із ' + values.length + ' рядків.</div>';
+        }
+
+        return (
+            '<div class="table-responsive"><table class="table sql-result-table"><thead>' +
+            thead +
+            '</thead><tbody>' +
+            tbodyRows.join('') +
+            '</tbody></table></div>' +
+            truncNote
+        );
+    }
+
+    function compareResults(actual, expected, orderSensitive, mode) {
+        var isQbe = mode === 'qbe';
+        if (!actual) {
+            return {
+                ok: false,
+                heading: 'Запит не повернув таблицю результатів',
+                body: isQbe
+                    ? 'Переконайтеся, що на схемі є таблиці та хоча б одне поле у бланку QBE має прапорець «Вивід».'
+                    : 'Переконайтеся, що ваш запит є коректним запитом <code>SELECT</code> і повертає рядки.',
+                aiSummary: 'Запит не повернув таблицю результатів (очікується коректний SELECT із рядками).',
+            };
+        }
+
+        if (actual.columns.length !== expected.columns.length) {
+            return {
+                ok: false,
+                heading: 'Невідповідна кількість стовпців',
+                body:
+                    'Очікується <strong>' + expected.columns.length + '</strong> стовпц.: ' +
+                    expected.columns.map(function (c) { return '<code>' + escHtml(c) + '</code>'; }).join(', ') +
+                    '.<br>Ваш запит повернув <strong>' + actual.columns.length + '</strong> стовпц.: ' +
+                    actual.columns.map(function (c) { return '<code>' + escHtml(c) + '</code>'; }).join(', ') + '.',
+                aiSummary:
+                    'Невідповідна кількість стовпців: очікується ' + expected.columns.length +
+                    ' (' + expected.columns.join(', ') + '), а запит повернув ' + actual.columns.length +
+                    ' (' + actual.columns.join(', ') + ').',
+            };
+        }
+
+        if (actual.values.length !== expected.values.length) {
+            var previewExpected = renderTableHtml(expected.columns, expected.values, 5);
+            return {
+                ok: false,
+                heading: 'Невідповідна кількість рядків',
+                body:
+                    '<p class="mb-2">Очікується <strong>' + expected.values.length + '</strong> рядків, а ваш запит повернув <strong>' + actual.values.length + '</strong>.</p>' +
+                    '<details class="sql-diff-details"><summary>Показати перші рядки очікуваного результату</summary>' + previewExpected + '</details>',
+                aiSummary:
+                    'Невідповідна кількість рядків: очікується ' + expected.values.length +
+                    ', а запит повернув ' + actual.values.length + '.',
+            };
+        }
+
+        if (orderSensitive) {
+            for (var i = 0; i < expected.values.length; i++) {
+                if (!rowsEqual(actual.values[i], expected.values[i])) {
+                    var expSigs = expected.values.map(rowSignature).sort();
+                    var actSigs = actual.values.map(rowSignature).sort();
+                    var multisetMatches = true;
+                    for (var k = 0; k < expSigs.length; k++) {
+                        if (expSigs[k] !== actSigs[k]) {
+                            multisetMatches = false;
+                            break;
+                        }
+                    }
+                    if (multisetMatches) {
+                        return {
+                            ok: false,
+                            heading: 'Набір рядків правильний, але порядок не відповідає умові',
+                            body: isQbe
+                                ? 'Усі ' + expected.values.length + ' рядків знайдено правильно, однак їхній порядок відрізняється. Перевірте рядок «Сортування» у бланку QBE (сортування виконується зліва направо).'
+                                : 'Усі ' + expected.values.length + ' рядків знайдено правильно, однак їхній порядок відрізняється. Перевірте умову сортування <code>ORDER BY</code> (включно з додатковим сортуванням при однакових значеннях).',
+                            aiSummary:
+                                'Набір рядків правильний (' + expected.values.length +
+                                ' рядків), але порядок не відповідає умові сортування.',
+                        };
+                    }
+
+                    var colIdx = 0;
+                    for (var c = 0; c < expected.values[i].length; c++) {
+                        if (!cellsEqual(actual.values[i][c], expected.values[i][c])) {
+                            colIdx = c;
+                            break;
+                        }
+                    }
+                    return {
+                        ok: false,
+                        heading: 'Значення відрізняються у рядку #' + (i + 1),
+                        body:
+                            'У рядку <strong>#' + (i + 1) + '</strong> (стовпець <code>' + escHtml(expected.columns[colIdx]) + '</code>) очікувалося ' +
+                            formatVal(expected.values[i][colIdx]) + ', а отримано ' + formatVal(actual.values[i][colIdx]) + '.' +
+                            '<br><span class="text-muted">Очікуваний рядок:</span> ' + formatRowBrief(expected.values[i]) +
+                            '<br><span class="text-muted">Ваш рядок:</span> ' + formatRowBrief(actual.values[i]),
+                        aiSummary:
+                            'Значення відрізняються у рядку #' + (i + 1) + ' (стовпець ' + expected.columns[colIdx] +
+                            '): очікувалося ' + formatValPlain(expected.values[i][colIdx]) +
+                            ', а отримано ' + formatValPlain(actual.values[i][colIdx]) +
+                            '. Очікуваний рядок: ' + formatRowPlain(expected.values[i]) +
+                            '; ваш рядок: ' + formatRowPlain(actual.values[i]) + '.',
+                    };
+                }
+            }
+            return { ok: true };
+        } else {
+            var expCounts = {};
+            var actCounts = {};
+            for (var eIdx = 0; eIdx < expected.values.length; eIdx++) {
+                var eSig = rowSignature(expected.values[eIdx]);
+                expCounts[eSig] = (expCounts[eSig] || 0) + 1;
+            }
+            for (var aIdx = 0; aIdx < actual.values.length; aIdx++) {
+                var aSig = rowSignature(actual.values[aIdx]);
+                actCounts[aSig] = (actCounts[aSig] || 0) + 1;
+            }
+
+            var missingRow = null;
+            var extraRow = null;
+            for (var e2 = 0; e2 < expected.values.length; e2++) {
+                var s1 = rowSignature(expected.values[e2]);
+                if ((actCounts[s1] || 0) < expCounts[s1]) {
+                    missingRow = expected.values[e2];
+                    break;
+                }
+            }
+            for (var a2 = 0; a2 < actual.values.length; a2++) {
+                var s2 = rowSignature(actual.values[a2]);
+                if ((expCounts[s2] || 0) < actCounts[s2]) {
+                    extraRow = actual.values[a2];
+                    break;
+                }
+            }
+
+            if (missingRow || extraRow) {
+                var parts = [];
+                var plainParts = [];
+                if (missingRow) {
+                    parts.push('Бракує очікуваного рядка: ' + formatRowBrief(missingRow));
+                    plainParts.push('Бракує очікуваного рядка: ' + formatRowPlain(missingRow));
+                }
+                if (extraRow) {
+                    parts.push('Знайдено зайвий рядок: ' + formatRowBrief(extraRow));
+                    plainParts.push('Знайдено зайвий рядок: ' + formatRowPlain(extraRow));
+                }
+                return {
+                    ok: false,
+                    heading: 'Результат не збігається з еталонним набором рядків',
+                    body: parts.join('<br>'),
+                    aiSummary: 'Результат не збігається з еталонним набором рядків. ' + plainParts.join('; ') + '.',
+                };
+            }
+            return { ok: true };
+        }
+    }
+
+    function extractPlainFeedbackText(bodyHtml) {
+        if (!bodyHtml) return '';
+        var cleaned = String(bodyHtml)
+            .replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, '')
+            .replace(/<br\s*\/?>/gi, '\n')
+            .replace(/<\/(p|div|li|tr)>/gi, '\n');
+        var text;
+        if (typeof document !== 'undefined') {
+            var tmp = document.createElement('div');
+            tmp.innerHTML = cleaned;
+            text = tmp.textContent || tmp.innerText || '';
+        } else {
+            text = cleaned.replace(/<[^>]+>/g, '');
+        }
+        return text
+            .replace(/[ \t]+\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+    }
+
+    function formatCompactSchema(db) {
+        var schema = (db && db.schema) || [];
+        return schema.map(function (tbl) {
+            var cols = (tbl.columns || []).map(function (c) {
+                var key = String(c.key || '').trim();
+                if (!key) return c.name;
+                var compactKey = key.replace(/,\s*/g, '/').replace(/\s*→\s*/g, '→');
+                return c.name + ' ' + compactKey;
+            }).join(', ');
+            return '- ' + tbl.table + '(' + cols + ')';
+        }).join('\n');
+    }
+
+    function formatQbeSetup(state) {
+        var st = state || {};
+        var sep = ' | ';
+        var lines = [];
+
+        var tables = Array.isArray(st.tables) ? st.tables : [];
+        if (!tables.length) {
+            lines.push('- Таблиці на схемі: (немає)');
+        } else {
+            var tblList = tables.map(function (t) {
+                return (t.alias && t.alias !== t.table) ? (t.table + ' (' + t.alias + ')') : t.table;
+            });
+            lines.push('- Таблиці на схемі: ' + tblList.join(', '));
+        }
+
+        var joins = Array.isArray(st.joins) ? st.joins : [];
+        if (!joins.length) {
+            lines.push('- Зв\'язки: (немає)');
+        } else {
+            var joinList = joins.map(function (j) {
+                var jType = String(j.type || 'INNER').toUpperCase();
+                return j.leftTable + '.' + j.leftCol + '=' + j.rightTable + '.' + j.rightCol + ' [' + jType + ' JOIN]';
+            });
+            lines.push('- Зв\'язки: ' + joinList.join('; '));
+        }
+
+        lines.push('- Налаштування: ' + [
+            'Σ Підсумки: ' + (st.totalsEnabled ? 'увімк.' : 'вимк.'),
+            'Унікальні: ' + (st.distinct ? 'так' : 'ні'),
+            'Перші N: ' + (st.limit ? st.limit : '—'),
+        ].join(sep));
+
+        var cols = Array.isArray(st.columns) ? st.columns : [];
+        var hasAnyFilledCol = cols.some(function (c) {
+            return !!(c && (c.field || c.table || c.criteria || c.orCriteria || c.sort));
+        });
+        if (!hasAnyFilledCol) {
+            lines.push('- Стовпці бланка QBE: (порожній бланк)');
+        } else {
+            var showTotals = !!st.totalsEnabled;
+            var showOr = !!st.showOrRow || cols.some(function (c) { return !!(c && c.orCriteria); });
+            var headers = ['Поле', 'Таблиця'];
+            if (showTotals) headers.push('Групова операція');
+            headers.push('Сортування', 'Вивід', 'Умова');
+            if (showOr) headers.push('Або');
+
+            lines.push('- Стовпці бланка QBE (' + headers.join(sep) + '):');
+            var colNum = 0;
+            for (var i = 0; i < cols.length; i++) {
+                var c = cols[i];
+                if (!c || (!c.field && !c.table && !c.criteria && !c.orCriteria && !c.sort)) continue;
+                colNum++;
+                var fieldText;
+                if (c.isCustom) {
+                    fieldText = c.alias && String(c.field || '').indexOf(':') === -1
+                        ? (c.alias + ': ' + c.field)
+                        : (c.field || '—');
+                } else {
+                    fieldText = c.field || '—';
+                }
+                var tblText = c.isCustom ? '—' : (c.table || '—');
+                var totalKey = String(c.total || 'GROUP BY').toUpperCase();
+                var isWhereLocked = showTotals && totalKey === 'WHERE';
+                var showFlag = (!isWhereLocked && c.show !== false) ? 'так' : 'ні';
+                var sortKey = String(c.sort || '').toUpperCase();
+                var sortText = AI_SORT_LABELS[sortKey] || '—';
+
+                var row = [fieldText, tblText];
+                if (showTotals) row.push(AI_TOTAL_LABELS[totalKey] || totalKey);
+                row.push(sortText, showFlag, c.criteria || '—');
+                if (showOr) row.push(c.orCriteria || '—');
+                lines.push('  ' + colNum + '. ' + row.join(sep));
+            }
+        }
+
+        return lines.join('\n');
+    }
+
+    function composeQbeAiPrompt(ctx) {
+        var db = ctx && ctx.db ? ctx.db : {};
+        var task = ctx && ctx.task ? ctx.task : {};
+        var state = ctx && ctx.state ? ctx.state : {};
+        var sql = ctx && ctx.sql ? String(ctx.sql).trim() : '';
+        var errorHeading = ctx && ctx.errorHeading ? String(ctx.errorHeading).trim() : '';
+        var errorDetail = ctx && ctx.errorDetail ? String(ctx.errorDetail).trim() : '';
+
+        var sections = [];
+        sections.push('Ти — ментор із MS Access (Конструктор запитів / QBE) для підготовки до олімпіади з ІТ.');
+        sections.push('БД: ' + (db.title || '—') + '\nСхема:\n' + formatCompactSchema(db));
+
+        var expectedCols = Array.isArray(task.expected_columns) && task.expected_columns.length
+            ? task.expected_columns.join(', ')
+            : '—';
+        var orderText = task.order_sensitive ? 'важливий' : 'довільний';
+        var taskNote = task.qbe_note || task.note || '';
+        var taskLines = [
+            'Завдання: ' + (task.title || '—'),
+            'Умова: ' + String(task.prompt || '—'),
+        ];
+        if (taskNote) taskLines.push('Примітка: ' + taskNote);
+        taskLines.push('Очікувані стовпці: ' + expectedCols + ' (порядок: ' + orderText + ')');
+        sections.push(taskLines.join('\n'));
+
+        sections.push('Поточний бланк QBE:\n' + formatQbeSetup(state));
+
+        if (sql) {
+            sections.push('SQL (SQLite):\n```sql\n' + sql + '\n```');
+        }
+
+        var errLines = ['Помилка:'];
+        if (errorHeading) errLines.push(errorHeading);
+        if (errorDetail) errLines.push(errorDetail);
+        sections.push(errLines.join('\n'));
+
+        sections.push(
+            'Поясни українською, що саме налаштовано неправильно в моєму конструкторі запитів MS Access (таблиці, зв\'язки, Σ Підсумки, умови відбору чи сортування), і підкажи, що змінити в бланку QBE. Не давай одразу повне готове рішення — спочатку поясни помилку і дай підказку саме для візуального конструктора Access.'
+        );
+
+        return sections.join('\n\n');
+    }
+
+    function composeSqlAiPrompt(db, task, sql, errorText) {
+        var schemaText = formatCompactSchema(db);
+        var expectedCols = (task && task.expected_columns && task.expected_columns.length)
+            ? task.expected_columns.join(', ')
+            : '—';
+        var orderNote = task && task.order_sensitive ? 'важливий' : 'не важливий';
+        var sqlBlock = String(sql || '').trim();
+        var errBlock = String(errorText || '').trim();
+
+        var lines = [
+            'Ти — ментор з SQL (SQLite) для підготовки до олімпіади з ІТ.',
+            '',
+            'База даних: ' + (db ? db.title : ''),
+            'Схема таблиць:',
+            schemaText,
+            '',
+            'Завдання: ' + (task ? task.title : ''),
+            'Умова: ' + (task ? task.prompt : ''),
+        ];
+        if (task && task.note) {
+            lines.push('Примітка: ' + task.note);
+        }
+        lines.push(
+            'Очікувані стовпці: ' + expectedCols + ' (порядок рядків: ' + orderNote + ')',
+            '',
+            'Мій SQL-запит:',
+            '```sql',
+            sqlBlock,
+            '```',
+            '',
+            'Помилка / результат перевірки:',
+            errBlock,
+            '',
+            'Поясни українською причину помилки в моєму SQL-запиті та дай коротку підказку, як її виправити. Не пиши одразу повний готовий запит — спочатку поясни помилку, а готове рішення дай лише якщо я попрошу.'
+        );
+        return lines.join('\n');
+    }
+
+    // Export pure APIs for unit/E2E inspection
     var erApi = {
         ER_LAYOUTS: ER_LAYOUTS,
         extractSchemaRelations: extractSchemaRelations,
@@ -472,19 +1592,36 @@
         cubicBezierPoint: cubicBezierPoint,
     };
 
+    var qbeApi = {
+        extractSchemaRelations: extractSchemaRelations,
+        translateCriteria: translateCriteria,
+        compileQbeToSql: compileQbeToSql,
+        compareResults: compareResults,
+        buildAiErrorPrompt: composeQbeAiPrompt,
+    };
+
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = erApi;
+        module.exports = { er: erApi, qbe: qbeApi };
     }
     if (root) {
         root.ItolympSqlEr = erApi;
+        root.ItolympQbe = qbeApi;
     }
 
     if (typeof document === 'undefined') return;
 
+    /* =============================================
+       4. Unified Access QBE + SQL UI Controller
+       ============================================= */
+
     var STORAGE_SOLVED_KEY = 'itolymp_sql_trainer_solved_v1';
-    var STORAGE_DRAFTS_KEY = 'itolymp_sql_trainer_drafts_v1';
+    var STORAGE_SQL_DRAFTS_KEY = 'itolymp_sql_trainer_drafts_v1';
+    var STORAGE_QBE_DRAFTS_KEY = 'itolymp_qbe_trainer_drafts_v1';
+    var STORAGE_MODE_KEY = 'itolymp_sql_trainer_mode_v1';
+    var STORAGE_SOURCE_KEY = 'itolymp_sql_trainer_source_v1';
     var SQL_WASM_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
     var DEFAULT_ER_HINT = 'Клік по таблиці — прев\'ю даних';
+    var DEFAULT_SQL_STARTER = '-- Напишіть ваш SQL-запит тут\nSELECT ';
 
     var dataEl = document.getElementById('sql-trainer-data');
     if (!dataEl) return;
@@ -500,78 +1637,6 @@
     var databases = TRAINER_DATA.databases || [];
     if (!databases.length) return;
 
-    // App state
-    var SQL = null;
-    var activeDbIndex = 0;
-    var activeTaskIndex = 0;
-    var dbInstance = null;
-    var refDbInstance = null;
-    var solvedMap = loadJson(STORAGE_SOLVED_KEY, {});
-    var draftsMap = loadJson(STORAGE_DRAFTS_KEY, {});
-    var openSchemaPreviews = {};
-    var activeSchemaView = 'diagram';
-    var isSchemaCollapsed = typeof window !== 'undefined' && window.innerWidth < 768;
-    var selectedErTable = null;
-    var isErModalOpen = false;
-    var currentErRelations = [];
-    var currentAiContext = null;
-
-    // DOM elements
-    var elDbTabs = document.getElementById('sql-db-tabs');
-    var elProgressText = document.getElementById('sql-progress-text');
-    var elProgressBar = document.getElementById('sql-progress-bar');
-    var elResetProgress = document.getElementById('sql-reset-progress');
-    var elDbOrigin = document.getElementById('sql-db-origin');
-    var elDbLinks = document.getElementById('sql-db-links');
-    var elEngineStatus = document.getElementById('sql-engine-status');
-    var elTaskList = document.getElementById('sql-task-list');
-    var elSchemaList = document.getElementById('sql-schema-list');
-
-    var elSchemaPanel = document.getElementById('sql-schema-panel');
-    var elSchemaCount = document.getElementById('sql-schema-count');
-    var elSchemaTabs = document.getElementById('sql-schema-tabs');
-    var elSchemaPanelBody = document.getElementById('sql-schema-panel-body');
-    var elSchemaCollapseBtn = document.getElementById('sql-schema-collapse-btn');
-    var elSchemaViewDiagram = document.getElementById('sql-schema-view-diagram');
-    var elSchemaViewTables = document.getElementById('sql-schema-view-tables');
-    var elErViewport = document.getElementById('sql-er-viewport');
-    var elErHint = document.getElementById('sql-er-hint');
-    var elErPreview = document.getElementById('sql-er-preview');
-    var elErFullscreenBtn = document.getElementById('sql-er-fullscreen-btn');
-
-    var elErModal = document.getElementById('sql-er-modal');
-    var elErModalTitle = document.getElementById('sql-er-modal-title');
-    var elErModalCount = document.getElementById('sql-er-modal-count');
-    var elErModalHint = document.getElementById('sql-er-modal-hint');
-    var elErModalViewport = document.getElementById('sql-er-modal-viewport');
-    var elErModalPreview = document.getElementById('sql-er-modal-preview');
-    var elErModalClose = document.getElementById('sql-er-modal-close');
-
-    var elTaskMetaText = document.getElementById('sql-task-meta-text');
-    var elTaskSolvedBadge = document.getElementById('sql-task-solved-badge');
-    var elTaskTitle = document.getElementById('sql-task-title');
-    var elTaskPrompt = document.getElementById('sql-task-prompt');
-    var elTaskNote = document.getElementById('sql-task-note');
-    var elTaskExpectedMeta = document.getElementById('sql-task-expected-meta');
-
-    var elEditor = document.getElementById('sql-editor');
-    var elBtnRun = document.getElementById('sql-btn-run');
-    var elBtnCheck = document.getElementById('sql-btn-check');
-    var elBtnResetDb = document.getElementById('sql-btn-reset-db');
-    var elBtnHint = document.getElementById('sql-btn-hint');
-    var elBtnSolution = document.getElementById('sql-btn-solution');
-
-    var elHintBox = document.getElementById('sql-hint-box');
-    var elHintText = document.getElementById('sql-hint-text');
-    var elSolutionBox = document.getElementById('sql-solution-box');
-    var elSolutionCode = document.getElementById('sql-solution-code');
-    var elBtnUseSolution = document.getElementById('sql-btn-use-solution');
-
-    var elFeedback = document.getElementById('sql-feedback');
-    var elResultsCard = document.getElementById('sql-results-card');
-    var elResultsMeta = document.getElementById('sql-results-meta');
-    var elResultsWrap = document.getElementById('sql-results-wrap');
-
     function loadJson(key, fallback) {
         try {
             var raw = localStorage.getItem(key);
@@ -585,18 +1650,258 @@
         try {
             localStorage.setItem(key, JSON.stringify(obj));
         } catch (e) {
-            // ignore storage quota / privacy mode errors
+            // ignore storage errors
         }
     }
 
-    function escHtml(val) {
-        return String(val)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+    function loadString(key, fallback) {
+        try {
+            var raw = localStorage.getItem(key);
+            return raw !== null ? raw : fallback;
+        } catch (e) {
+            return fallback;
+        }
     }
+
+    function saveString(key, val) {
+        try {
+            localStorage.setItem(key, String(val));
+        } catch (e) {
+            // ignore storage errors
+        }
+    }
+
+    function getInitialMode() {
+        try {
+            var params = new URLSearchParams(window.location.search || '');
+            var urlMode = String(params.get('mode') || '').toLowerCase();
+            if (urlMode === 'sql' || urlMode === 'qbe') return urlMode;
+        } catch (e) {
+            // ignore URLSearchParams errors
+        }
+        var savedMode = loadString(STORAGE_MODE_KEY, '');
+        if (savedMode === 'sql' || savedMode === 'qbe') return savedMode;
+        return 'qbe';
+    }
+
+    function cloneState(st) {
+        return JSON.parse(JSON.stringify(st));
+    }
+
+    function createEmptyColumn() {
+        return {
+            table: '',
+            field: '',
+            alias: '',
+            isCustom: false,
+            total: 'GROUP BY',
+            sort: '',
+            show: true,
+            criteria: '',
+            orCriteria: '',
+        };
+    }
+
+    function createEmptyState() {
+        return {
+            tables: [],
+            joins: [],
+            totalsEnabled: false,
+            distinct: false,
+            limit: '',
+            showOrRow: false,
+            columns: [createEmptyColumn()],
+        };
+    }
+
+    function normalizeState(raw) {
+        if (!raw || typeof raw !== 'object') return createEmptyState();
+        var st = {
+            tables: Array.isArray(raw.tables) ? raw.tables.map(function (t) {
+                return { table: String(t.table || ''), alias: String(t.alias || t.table || '') };
+            }).filter(function (t) { return !!t.table; }) : [],
+            joins: Array.isArray(raw.joins) ? raw.joins.map(function (j) {
+                return {
+                    leftTable: String(j.leftTable || ''),
+                    leftCol: String(j.leftCol || ''),
+                    rightTable: String(j.rightTable || ''),
+                    rightCol: String(j.rightCol || ''),
+                    type: String(j.type || 'INNER').toUpperCase(),
+                };
+            }) : [],
+            totalsEnabled: !!raw.totalsEnabled,
+            distinct: !!raw.distinct,
+            limit: raw.limit !== undefined && raw.limit !== null ? String(raw.limit) : '',
+            showOrRow: !!raw.showOrRow,
+            columns: [],
+        };
+
+        var srcCols = Array.isArray(raw.columns) ? raw.columns : [];
+        for (var i = 0; i < srcCols.length; i++) {
+            var c = srcCols[i] || {};
+            var isCustom = !!c.isCustom || (!c.table && !!c.field);
+            var cObj = {
+                table: String(c.table || ''),
+                field: String(c.field || ''),
+                alias: String(c.alias || ''),
+                isCustom: isCustom,
+                total: String(c.total || 'GROUP BY').toUpperCase(),
+                sort: String(c.sort || '').toUpperCase(),
+                show: c.show !== false,
+                criteria: String(c.criteria || ''),
+                orCriteria: String(c.orCriteria || ''),
+            };
+            if (cObj.orCriteria) st.showOrRow = true;
+            st.columns.push(cObj);
+        }
+        if (!st.columns.length) {
+            st.columns.push(createEmptyColumn());
+        }
+        return st;
+    }
+
+    function isDefaultOrEmptySql(val) {
+        var s = String(val || '').trim();
+        return !s || s === DEFAULT_SQL_STARTER.trim();
+    }
+
+    function normalizeSqlCompare(sql) {
+        return String(sql || '').replace(/\s+/g, ' ').trim();
+    }
+
+    // Shared App State
+    var SQL = null;
+    var activeMode = getInitialMode();
+    var activeDbIndex = 0;
+    var activeTaskIndex = 0;
+    var dbInstance = null;
+    var refDbInstance = null;
+    var solvedMap = loadJson(STORAGE_SOLVED_KEY, {});
+    var sqlDraftsMap = loadJson(STORAGE_SQL_DRAFTS_KEY, {});
+    var qbeDraftsMap = loadJson(STORAGE_QBE_DRAFTS_KEY, {});
+    var lastEditedSourceMap = loadJson(STORAGE_SOURCE_KEY, {});
+
+    // ER Schema State
+    var openSchemaPreviews = {};
+    var activeSchemaView = 'diagram';
+    var isSchemaCollapsed = activeMode === 'qbe' || (typeof window !== 'undefined' && window.innerWidth < 768);
+    var selectedErTable = null;
+    var isErModalOpen = false;
+    var currentErRelations = [];
+
+    // QBE Designer State
+    var qbeState = createEmptyState();
+    var isTableMenuOpen = false;
+    var isJoinPopoverOpen = false;
+    var redrawRaf = null;
+
+    // Shared AI Handoff Context
+    var currentAiContext = null;
+
+    // DOM Elements — Shared Shell
+    var elDbTabs = document.getElementById('sql-db-tabs');
+    var elProgressText = document.getElementById('sql-progress-text');
+    var elProgressBar = document.getElementById('sql-progress-bar');
+    var elResetProgress = document.getElementById('sql-reset-progress');
+    var elDbOrigin = document.getElementById('sql-db-origin');
+    var elDbLinks = document.getElementById('sql-db-links');
+    var elEngineStatus = document.getElementById('sql-engine-status');
+
+    // DOM Elements — Tasks & Mobile Taskbar
+    var elTasksPanel = document.getElementById('sql-tasks-panel');
+    var elTaskList = document.getElementById('sql-task-list');
+    var elMobileTaskToggle = document.getElementById('sql-mobile-task-toggle');
+    var elMobileTaskLabel = document.getElementById('sql-mobile-task-label');
+    var elMobilePrevTask = document.getElementById('sql-mobile-prev-task');
+    var elMobileNextTask = document.getElementById('sql-mobile-next-task');
+    var elWorkspacePanel = document.getElementById('sql-workspace-panel');
+
+    // DOM Elements — ER Schema Panel & Modal
+    var elSchemaPanel = document.getElementById('sql-schema-panel');
+    var elSchemaCount = document.getElementById('sql-schema-count');
+    var elSchemaTabs = document.getElementById('sql-schema-tabs');
+    var elSchemaPanelBody = document.getElementById('sql-schema-panel-body');
+    var elSchemaCollapseBtn = document.getElementById('sql-schema-collapse-btn');
+    var elSchemaViewDiagram = document.getElementById('sql-schema-view-diagram');
+    var elSchemaViewTables = document.getElementById('sql-schema-view-tables');
+    var elTablesTip = document.getElementById('sql-tables-tip');
+    var elSchemaList = document.getElementById('sql-schema-list');
+    var elErViewport = document.getElementById('sql-er-viewport');
+    var elErHint = document.getElementById('sql-er-hint');
+    var elErPreview = document.getElementById('sql-er-preview');
+    var elErFullscreenBtn = document.getElementById('sql-er-fullscreen-btn');
+    var elBtnResetDb = document.getElementById('sql-btn-reset-db');
+
+    var elErModal = document.getElementById('sql-er-modal');
+    var elErModalTitle = document.getElementById('sql-er-modal-title');
+    var elErModalCount = document.getElementById('sql-er-modal-count');
+    var elErModalHint = document.getElementById('sql-er-modal-hint');
+    var elErModalViewport = document.getElementById('sql-er-modal-viewport');
+    var elErModalPreview = document.getElementById('sql-er-modal-preview');
+    var elErModalClose = document.getElementById('sql-er-modal-close');
+
+    // DOM Elements — Task Header & Mode Switcher
+    var elTaskMetaText = document.getElementById('sql-task-meta-text');
+    var elTaskSolvedBadge = document.getElementById('sql-task-solved-badge');
+    var elModeSwitcher = document.getElementById('sql-mode-switcher');
+    var elTaskTitle = document.getElementById('sql-task-title');
+    var elTaskPrompt = document.getElementById('sql-task-prompt');
+    var elTaskNote = document.getElementById('sql-task-note');
+    var elTaskExpectedMeta = document.getElementById('sql-task-expected-meta');
+
+    // DOM Elements — Mode Panes
+    var elPaneQbe = document.getElementById('sql-pane-qbe');
+    var elPaneSql = document.getElementById('sql-pane-sql');
+    var elSyntaxTip = document.getElementById('sql-syntax-tip');
+
+    // DOM Elements — QBE Designer
+    var elManualSqlNotice = document.getElementById('qbe-manual-sql-notice');
+    var elNoticeGotoSql = document.getElementById('qbe-notice-goto-sql');
+    var elBtnAddTable = document.getElementById('qbe-btn-add-table');
+    var elTablePopover = document.getElementById('qbe-table-popover');
+    var elTableMenuList = document.getElementById('qbe-table-menu-list');
+    var elJoinDropdownWrap = document.getElementById('qbe-join-dropdown-wrap');
+    var elBtnAddJoin = document.getElementById('qbe-btn-add-join');
+    var elJoinPopover = document.getElementById('qbe-join-popover');
+    var elJoinPopoverBody = document.getElementById('qbe-join-popover-body');
+    var elBtnTotals = document.getElementById('qbe-btn-totals');
+    var elBtnDistinct = document.getElementById('qbe-btn-distinct');
+    var elLimitInput = document.getElementById('qbe-limit-input');
+    var elBtnClear = document.getElementById('qbe-btn-clear');
+
+    var elCanvasPane = document.getElementById('qbe-canvas-pane');
+    var elGridScroll = document.getElementById('qbe-grid-scroll');
+    var elBtnAddCol = document.getElementById('qbe-btn-add-col');
+    var elBtnToggleOr = document.getElementById('qbe-btn-toggle-or');
+    var elGridTip = document.getElementById('qbe-grid-tip');
+
+    var elQbeBtnCheck = document.getElementById('qbe-btn-check');
+    var elQbeBtnRun = document.getElementById('qbe-btn-run');
+    var elQbeBtnHint = document.getElementById('qbe-btn-hint');
+    var elQbeBtnReference = document.getElementById('qbe-btn-reference');
+    var elQbeBtnSql = document.getElementById('qbe-btn-sql');
+    var elQbeHintBox = document.getElementById('qbe-hint-box');
+    var elQbeHintText = document.getElementById('qbe-hint-text');
+    var elQbeSqlPreview = document.getElementById('qbe-sql-preview');
+    var elQbeSqlPreviewCode = document.getElementById('qbe-sql-preview-code');
+
+    // DOM Elements — SQL Editor
+    var elEditor = document.getElementById('sql-editor');
+    var elSqlBtnCheck = document.getElementById('sql-btn-check');
+    var elSqlBtnRun = document.getElementById('sql-btn-run');
+    var elSqlBtnHint = document.getElementById('sql-btn-hint');
+    var elSqlBtnSolution = document.getElementById('sql-btn-solution');
+    var elSqlHintBox = document.getElementById('sql-hint-box');
+    var elSqlHintText = document.getElementById('sql-hint-text');
+    var elSolutionBox = document.getElementById('sql-solution-box');
+    var elSolutionCode = document.getElementById('sql-solution-code');
+    var elBtnUseSolution = document.getElementById('sql-btn-use-solution');
+
+    // DOM Elements — Shared Feedback & Results
+    var elFeedback = document.getElementById('sql-feedback');
+    var elResultsCard = document.getElementById('sql-results-card');
+    var elResultsMeta = document.getElementById('sql-results-meta');
+    var elResultsWrap = document.getElementById('sql-results-wrap');
 
     function getActiveDb() {
         return databases[activeDbIndex];
@@ -606,11 +1911,17 @@
         return getActiveDb().tasks[activeTaskIndex];
     }
 
+    function getTableSchema(tableName) {
+        var db = getActiveDb();
+        for (var i = 0; i < db.schema.length; i++) {
+            if (db.schema[i].table === tableName) return db.schema[i];
+        }
+        return null;
+    }
+
     function getTotalTasksCount() {
         var total = 0;
-        for (var i = 0; i < databases.length; i++) {
-            total += databases[i].tasks.length;
-        }
+        for (var i = 0; i < databases.length; i++) total += databases[i].tasks.length;
         return total;
     }
 
@@ -624,10 +1935,31 @@
 
     function getTotalSolvedCount() {
         var total = 0;
-        for (var i = 0; i < databases.length; i++) {
-            total += getSolvedCountForDb(databases[i]);
-        }
+        for (var i = 0; i < databases.length; i++) total += getSolvedCountForDb(databases[i]);
         return total;
+    }
+
+    function saveQbeDraft(markEdited) {
+        var task = getActiveTask();
+        if (!task) return;
+        qbeDraftsMap[task.id] = cloneState(qbeState);
+        saveJson(STORAGE_QBE_DRAFTS_KEY, qbeDraftsMap);
+        if (markEdited !== false) {
+            lastEditedSourceMap[task.id] = 'qbe';
+            saveJson(STORAGE_SOURCE_KEY, lastEditedSourceMap);
+            updateManualSqlNotice();
+        }
+    }
+
+    function saveSqlDraft(markEdited) {
+        var task = getActiveTask();
+        if (!task) return;
+        sqlDraftsMap[task.id] = elEditor.value;
+        saveJson(STORAGE_SQL_DRAFTS_KEY, sqlDraftsMap);
+        if (markEdited !== false) {
+            lastEditedSourceMap[task.id] = 'sql';
+            saveJson(STORAGE_SOURCE_KEY, lastEditedSourceMap);
+        }
     }
 
     function setEngineStatus(text, state) {
@@ -644,8 +1976,10 @@
     }
 
     function setControlsEnabled(enabled) {
-        elBtnRun.disabled = !enabled;
-        elBtnCheck.disabled = !enabled;
+        if (elQbeBtnRun) elQbeBtnRun.disabled = !enabled;
+        if (elQbeBtnCheck) elQbeBtnCheck.disabled = !enabled;
+        if (elSqlBtnRun) elSqlBtnRun.disabled = !enabled;
+        if (elSqlBtnCheck) elSqlBtnCheck.disabled = !enabled;
         if (elBtnResetDb) elBtnResetDb.disabled = !enabled;
     }
 
@@ -664,7 +1998,6 @@
             dbInstance = new SQL.Database();
             dbInstance.run(dbMeta.seed_sql);
 
-            // Separate pristine database for reference solution evaluation
             refDbInstance = new SQL.Database();
             refDbInstance.run(dbMeta.seed_sql);
 
@@ -677,9 +2010,13 @@
         } catch (err) {
             console.error('Seed SQL error:', err);
             setEngineStatus('Помилка ініціалізації БД', 'error');
-            showFeedback('error', 'Не вдалося ініціалізувати базу даних', String(err.message || err));
+            showFeedback('error', 'Не вдалося ініціалізувати базу даних', escHtml(err.message || String(err)));
         }
     }
+
+    /* =============================================
+       5. Top Bar, Meta, Task List & Mobile Taskbar
+       ============================================= */
 
     function renderProgress() {
         var solved = getTotalSolvedCount();
@@ -760,48 +2097,151 @@
         elTaskList.innerHTML = html.join('');
     }
 
-    function renderSchemaExplorer() {
+    function setMobileTaskListOpen(isOpen) {
+        if (!elTasksPanel || !elMobileTaskToggle) return;
+        elTasksPanel.classList.toggle('is-mobile-open', !!isOpen);
+        elMobileTaskToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function renderMobileTaskbar() {
         var db = getActiveDb();
-        var html = [];
-        for (var i = 0; i < db.schema.length; i++) {
-            var tbl = db.schema[i];
-            var colsHtml = [];
-            for (var j = 0; j < tbl.columns.length; j++) {
-                var c = tbl.columns[j];
-                var keyBadge = '';
-                if (c.key) {
-                    var isPk = c.key.indexOf('PK') !== -1;
-                    var isFk = c.key.indexOf('FK') !== -1;
-                    var badgeCls = isPk && isFk ? 'pkfk' : (isPk ? 'pk' : 'fk');
-                    keyBadge = '<span class="sql-key-badge ' + badgeCls + '">' + escHtml(c.key) + '</span>';
-                }
-                colsHtml.push(
-                    '<li class="sql-schema-col">' +
-                    '<button type="button" class="sql-col-insert" data-insert="' + escHtml(c.name) + '" title="Вставити назву стовпця в редактор">' + escHtml(c.name) + '</button>' +
-                    '<span class="sql-col-type">' + escHtml(c.type) + '</span>' +
-                    keyBadge +
-                    '</li>'
-                );
-            }
-            var isPreviewOpen = !!openSchemaPreviews[tbl.table];
-            html.push(
-                '<div class="sql-schema-table" data-table-name="' + escHtml(tbl.table) + '">' +
-                '<div class="sql-schema-head">' +
-                '<div>' +
-                '<button type="button" class="sql-table-insert" data-insert="' + escHtml(tbl.table) + '" title="Вставити назву таблиці в редактор">' + escHtml(tbl.table) + '</button>' +
-                '<span class="sql-table-rows">' + tbl.rows + ' рядк.</span>' +
-                '</div>' +
-                '<button type="button" class="sql-preview-btn' + (isPreviewOpen ? ' active' : '') + '" data-preview-table="' + escHtml(tbl.table) + '">' +
-                (isPreviewOpen ? 'Сховати' : 'Показати 5 рядків') +
-                '</button>' +
-                '</div>' +
-                '<p class="sql-schema-desc">' + escHtml(tbl.description) + '</p>' +
-                '<ul class="sql-schema-cols">' + colsHtml.join('') + '</ul>' +
-                '<div class="sql-schema-preview" data-preview-box="' + escHtml(tbl.table) + '"' + (isPreviewOpen ? '' : ' hidden') + '></div>' +
-                '</div>'
-            );
+        var task = getActiveTask();
+        if (!db || !task) return;
+        if (elMobileTaskLabel) {
+            elMobileTaskLabel.textContent = 'Завдання ' + task.number + '/' + db.tasks.length + ': ' + task.title;
         }
-        elSchemaList.innerHTML = html.join('');
+        if (elMobilePrevTask) {
+            elMobilePrevTask.disabled = activeTaskIndex <= 0;
+        }
+        if (elMobileNextTask) {
+            elMobileNextTask.disabled = activeTaskIndex >= db.tasks.length - 1;
+        }
+    }
+
+    function renderTaskNoteForMode() {
+        var task = getActiveTask();
+        if (!task || !elTaskNote) return;
+        var noteText = activeMode === 'qbe'
+            ? (task.qbe_note || task.note || '')
+            : (task.note || '');
+        if (noteText) {
+            elTaskNote.textContent = noteText;
+            elTaskNote.hidden = false;
+        } else {
+            elTaskNote.hidden = true;
+        }
+    }
+
+    function updateTablesTip() {
+        if (!elTablesTip) return;
+        elTablesTip.textContent = activeMode === 'qbe'
+            ? 'Клік по назві таблиці або стовпця додає її у конструктор запитів.'
+            : 'Клік по назві таблиці або стовпця вставляє її в редактор.';
+    }
+
+    function updateManualSqlNotice() {
+        if (!elManualSqlNotice) return;
+        var task = getActiveTask();
+        if (!task || activeMode !== 'qbe') {
+            elManualSqlNotice.hidden = true;
+            return;
+        }
+        var source = lastEditedSourceMap[task.id];
+        if (source !== 'sql' || isDefaultOrEmptySql(elEditor.value)) {
+            elManualSqlNotice.hidden = true;
+            return;
+        }
+        var compiled = compileQbeToSql(qbeState);
+        var compiledSql = (!compiled.error && compiled.sql) ? compiled.sql : '';
+        var differs = normalizeSqlCompare(elEditor.value) !== normalizeSqlCompare(compiledSql);
+        elManualSqlNotice.hidden = !differs;
+    }
+
+    function setQbeSqlPreviewOpen(isOpen) {
+        if (!elQbeSqlPreview || !elQbeBtnSql) return;
+        elQbeSqlPreview.hidden = !isOpen;
+        elQbeBtnSql.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        elQbeBtnSql.classList.toggle('is-active', !!isOpen);
+        elQbeBtnSql.textContent = isOpen ? 'SQL ▴' : 'SQL ▾';
+    }
+
+    function setMode(nextMode, options) {
+        var opts = options || {};
+        var targetMode = nextMode === 'sql' ? 'sql' : 'qbe';
+        var prevMode = activeMode;
+        var task = getActiveTask();
+
+        // Sync QBE -> SQL when transitioning to SQL if QBE was last edited (or SQL is empty/starter)
+        if (targetMode === 'sql' && task && qbeState.tables.length > 0) {
+            var compiled = compileQbeToSql(qbeState);
+            if (!compiled.error && compiled.sql) {
+                var source = lastEditedSourceMap[task.id];
+                if (source === 'qbe' || !source || isDefaultOrEmptySql(elEditor.value)) {
+                    elEditor.value = compiled.sql;
+                    sqlDraftsMap[task.id] = compiled.sql;
+                    saveJson(STORAGE_SQL_DRAFTS_KEY, sqlDraftsMap);
+                    if (!source) {
+                        lastEditedSourceMap[task.id] = 'qbe';
+                        saveJson(STORAGE_SOURCE_KEY, lastEditedSourceMap);
+                    }
+                }
+            }
+        }
+
+        activeMode = targetMode;
+        saveString(STORAGE_MODE_KEY, activeMode);
+
+        // If URL already uses ?mode=, keep it synced on mode switch
+        try {
+            var url = new URL(window.location.href);
+            if (url.searchParams.has('mode')) {
+                url.searchParams.set('mode', activeMode);
+                window.history.replaceState(null, '', url.toString());
+            }
+        } catch (e) {
+            // ignore history API issues
+        }
+
+        if (elModeSwitcher) {
+            var modeBtns = elModeSwitcher.querySelectorAll('[data-mode]');
+            for (var i = 0; i < modeBtns.length; i++) {
+                var isAct = modeBtns[i].getAttribute('data-mode') === activeMode;
+                modeBtns[i].classList.toggle('active', isAct);
+                modeBtns[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
+            }
+        }
+
+        if (elPaneQbe) elPaneQbe.hidden = activeMode !== 'qbe';
+        if (elPaneSql) elPaneSql.hidden = activeMode !== 'sql';
+        if (elSyntaxTip) elSyntaxTip.hidden = activeMode !== 'sql';
+
+        // Smart default ER schema collapse behavior per mode
+        if (opts.isInit || prevMode !== activeMode) {
+            if (activeMode === 'qbe') {
+                setSchemaCollapsed(true);
+            } else {
+                setSchemaCollapsed(typeof window !== 'undefined' && window.innerWidth < 768);
+            }
+        }
+
+        if (!opts.isInit && prevMode !== activeMode) {
+            closeAllPopovers();
+            clearFeedback();
+            if (elQbeHintBox) elQbeHintBox.hidden = true;
+            if (elSqlHintBox) elSqlHintBox.hidden = true;
+            if (elSolutionBox) elSolutionBox.hidden = true;
+        }
+
+        renderTaskNoteForMode();
+        updateTablesTip();
+        updateManualSqlNotice();
+        if (selectedErTable) {
+            renderErTablePreviews();
+        }
+
+        if (activeMode === 'qbe') {
+            scheduleRedrawJoins();
+        }
     }
 
     function renderActiveTask() {
@@ -809,20 +2249,19 @@
         var task = getActiveTask();
         var isSolved = !!solvedMap[task.id];
 
+        renderMobileTaskbar();
+
         var shortRef = String(task.olympiad_ref || '').replace(/^Олімпіадний\s+/i, '');
-        var metaParts = ['Завдання ' + task.number + ' з ' + db.tasks.length, task.difficulty];
-        if (shortRef) metaParts.push(shortRef);
-        elTaskMetaText.textContent = metaParts.join(' · ');
+        var tailParts = [task.difficulty];
+        if (shortRef) tailParts.push(shortRef);
+        elTaskMetaText.innerHTML =
+            '<span class="sql-task-meta-prefix">Завдання ' + task.number + ' з ' + db.tasks.length + ' ·\u00A0</span>' +
+            escHtml(tailParts.join(' · '));
         elTaskSolvedBadge.hidden = !isSolved;
 
         elTaskTitle.textContent = task.title;
         elTaskPrompt.textContent = task.prompt;
-        if (task.note) {
-            elTaskNote.textContent = task.note;
-            elTaskNote.hidden = false;
-        } else {
-            elTaskNote.hidden = true;
-        }
+        renderTaskNoteForMode();
 
         var colsList = task.expected_columns.map(function (c) {
             return '<code>' + escHtml(c) + '</code>';
@@ -830,86 +2269,945 @@
         var orderText = task.order_sensitive ? 'порядок важливий' : 'порядок довільний';
         elTaskExpectedMeta.innerHTML = 'Стовпці: ' + colsList + ' · ' + orderText;
 
-        // Restore saved draft or starter template
-        var savedDraft = draftsMap[task.id];
-        if (typeof savedDraft === 'string' && savedDraft.length > 0) {
-            elEditor.value = savedDraft;
+        // Restore QBE state for task
+        var savedQbe = qbeDraftsMap[task.id];
+        qbeState = savedQbe ? normalizeState(savedQbe) : createEmptyState();
+
+        // Restore SQL draft for task
+        var savedSql = sqlDraftsMap[task.id];
+        if (typeof savedSql === 'string' && savedSql.length > 0) {
+            elEditor.value = savedSql;
         } else {
-            elEditor.value = '-- Напишіть ваш SQL-запит тут\nSELECT ';
+            elEditor.value = DEFAULT_SQL_STARTER;
         }
 
-        // Reset collapsible boxes and feedback
-        elHintText.textContent = task.hint;
-        elHintBox.hidden = true;
-        elSolutionCode.textContent = task.solution_sql;
-        elSolutionBox.hidden = true;
+        // Hints & solutions
+        if (elQbeHintText) elQbeHintText.textContent = task.qbe_hint || task.hint || '';
+        if (elQbeHintBox) elQbeHintBox.hidden = true;
+        if (elSqlHintText) elSqlHintText.textContent = task.hint || '';
+        if (elSqlHintBox) elSqlHintBox.hidden = true;
+        if (elSolutionCode) elSolutionCode.textContent = task.solution_sql || '';
+        if (elSolutionBox) elSolutionBox.hidden = true;
+
+        setQbeSqlPreviewOpen(false);
         clearFeedback();
+        elResultsCard.hidden = true;
+        closeAllPopovers();
+        renderDesignerAll();
+        updateManualSqlNotice();
     }
 
-    function formatValPlain(val) {
-        if (val === null || val === undefined) return 'NULL';
-        return String(val);
-    }
+    /* =============================================
+       6. QBE Designer Mutations & Rendering
+       ============================================= */
 
-    function formatRowPlain(row) {
-        return '(' + row.map(formatValPlain).join(', ') + ')';
-    }
-
-    function formatCompactSchema(db) {
-        var schema = (db && db.schema) || [];
-        return schema.map(function (tbl) {
-            var cols = tbl.columns.map(function (c) {
-                if (!c.key) return c.name;
-                var keyStr = String(c.key).replace(/\s*,\s*/g, '/');
-                return c.name + ' ' + keyStr;
-            }).join(', ');
-            return '- ' + tbl.table + '(' + cols + ')';
-        }).join('\n');
-    }
-
-    function composeAiPrompt(db, task, sql, errorText) {
-        var schemaText = formatCompactSchema(db);
-        var expectedCols = (task && task.expected_columns && task.expected_columns.length)
-            ? task.expected_columns.join(', ')
-            : '—';
-        var orderNote = task && task.order_sensitive ? 'важливий' : 'не важливий';
-        var sqlBlock = String(sql || '').trim();
-        var errBlock = String(errorText || '').trim();
-
-        var lines = [
-            'Ти — ментор з SQL (SQLite) для підготовки до олімпіади з ІТ.',
-            '',
-            'База даних: ' + (db ? db.title : ''),
-            'Схема таблиць:',
-            schemaText,
-            '',
-            'Завдання: ' + (task ? task.title : ''),
-            'Умова: ' + (task ? task.prompt : ''),
-        ];
-        if (task && task.note) {
-            lines.push('Примітка: ' + task.note);
+    function nextAliasForTable(tableName) {
+        var existing = {};
+        for (var i = 0; i < qbeState.tables.length; i++) {
+            existing[qbeState.tables[i].alias] = true;
         }
-        lines.push(
-            'Очікувані стовпці: ' + expectedCols + ' (порядок рядків: ' + orderNote + ')',
-            '',
-            'Мій SQL-запит:',
-            '```sql',
-            sqlBlock,
-            '```',
-            '',
-            'Помилка / результат перевірки:',
-            errBlock,
-            '',
-            'Поясни українською причину помилки в моєму SQL-запиті та дай коротку підказку, як її виправити. Не пиши одразу повний готовий запит — спочатку поясни помилку, а готове рішення дай лише якщо я попрошу.'
-        );
-        return lines.join('\n');
+        if (!existing[tableName]) return tableName;
+        var n = 1;
+        while (existing[tableName + '_' + n]) n++;
+        return tableName + '_' + n;
     }
 
-    function buildCurrentSqlAiPrompt() {
-        if (!currentAiContext) return '';
+    function hasJoinMatching(a1, c1, a2, c2) {
+        for (var i = 0; i < qbeState.joins.length; i++) {
+            var j = qbeState.joins[i];
+            if ((j.leftTable === a1 && j.leftCol === c1 && j.rightTable === a2 && j.rightCol === c2) ||
+                (j.leftTable === a2 && j.leftCol === c2 && j.rightTable === a1 && j.rightCol === c1)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function isFkEndpointUsed(childAlias, fkCol) {
+        for (var i = 0; i < qbeState.joins.length; i++) {
+            var j = qbeState.joins[i];
+            if ((j.rightTable === childAlias && j.rightCol === fkCol) ||
+                (j.leftTable === childAlias && j.leftCol === fkCol)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function addTableToCanvas(tableName) {
+        if (!getTableSchema(tableName)) return null;
+        var newAlias = nextAliasForTable(tableName);
+        var existingTables = qbeState.tables.slice();
+        qbeState.tables.push({ table: tableName, alias: newAlias });
+
+        // Case 1: newAlias is child (FK) referencing existing parent (PK)
+        var outgoingRels = currentErRelations.filter(function (r) { return r.fromTable === tableName; });
+        for (var r = 0; r < outgoingRels.length; r++) {
+            var rel = outgoingRels[r];
+            var parentCandidates = existingTables.filter(function (t) { return t.table === rel.toTable; });
+            if (!parentCandidates.length) continue;
+            var chosenParent = parentCandidates[0];
+            for (var p = 0; p < parentCandidates.length; p++) {
+                var pAlias = parentCandidates[p].alias;
+                var alreadyConnected = qbeState.joins.some(function (j) {
+                    return (j.leftTable === pAlias && j.rightTable === newAlias) ||
+                        (j.rightTable === pAlias && j.leftTable === newAlias);
+                });
+                if (!alreadyConnected) {
+                    chosenParent = parentCandidates[p];
+                    break;
+                }
+            }
+            if (!hasJoinMatching(chosenParent.alias, rel.toCol, newAlias, rel.fromCol)) {
+                qbeState.joins.push({
+                    leftTable: chosenParent.alias,
+                    leftCol: rel.toCol,
+                    rightTable: newAlias,
+                    rightCol: rel.fromCol,
+                    type: 'INNER',
+                });
+            }
+        }
+
+        // Case 2: existing table is child (FK) referencing newAlias (PK parent)
+        for (var e = 0; e < existingTables.length; e++) {
+            var ex = existingTables[e];
+            var incomingRels = currentErRelations.filter(function (rel2) {
+                return rel2.fromTable === ex.table && rel2.toTable === tableName;
+            });
+            if (!incomingRels.length) continue;
+            var pickedRel = null;
+            for (var k = 0; k < incomingRels.length; k++) {
+                if (!isFkEndpointUsed(ex.alias, incomingRels[k].fromCol)) {
+                    pickedRel = incomingRels[k];
+                    break;
+                }
+            }
+            if (!pickedRel && incomingRels.length === 1) {
+                pickedRel = incomingRels[0];
+            }
+            if (pickedRel && !hasJoinMatching(newAlias, pickedRel.toCol, ex.alias, pickedRel.fromCol)) {
+                qbeState.joins.push({
+                    leftTable: newAlias,
+                    leftCol: pickedRel.toCol,
+                    rightTable: ex.alias,
+                    rightCol: pickedRel.fromCol,
+                    type: 'INNER',
+                });
+            }
+        }
+
+        saveQbeDraft(true);
+        renderDesignerAll();
+        return newAlias;
+    }
+
+    function removeTableFromCanvas(alias) {
+        qbeState.tables = qbeState.tables.filter(function (t) { return t.alias !== alias; });
+        qbeState.joins = qbeState.joins.filter(function (j) {
+            return j.leftTable !== alias && j.rightTable !== alias;
+        });
+        qbeState.columns = qbeState.columns.filter(function (c) {
+            return c.table !== alias;
+        });
+        if (!qbeState.columns.length) {
+            qbeState.columns.push(createEmptyColumn());
+        }
+        saveQbeDraft(true);
+        renderDesignerAll();
+    }
+
+    function cycleJoinType(joinIdx) {
+        var jn = qbeState.joins[joinIdx];
+        if (!jn) return;
+        var cur = String(jn.type || 'INNER').toUpperCase();
+        jn.type = cur === 'INNER' ? 'LEFT' : (cur === 'LEFT' ? 'RIGHT' : 'INNER');
+        saveQbeDraft(true);
+        renderCanvasAndSql();
+        if (isJoinPopoverOpen) renderJoinPopover();
+    }
+
+    function addFieldFromCard(alias, fieldName) {
+        var targetIdx = -1;
+        for (var i = 0; i < qbeState.columns.length; i++) {
+            var c = qbeState.columns[i];
+            if (!c.table && !c.field && !c.criteria && !c.orCriteria) {
+                targetIdx = i;
+                break;
+            }
+        }
+        var newCol = createEmptyColumn();
+        newCol.table = alias;
+        newCol.field = fieldName;
+        if (targetIdx !== -1) {
+            qbeState.columns[targetIdx] = newCol;
+        } else {
+            qbeState.columns.push(newCol);
+        }
+        saveQbeDraft(true);
+        renderGridAndSql();
+    }
+
+    function closeAllPopovers() {
+        isTableMenuOpen = false;
+        isJoinPopoverOpen = false;
+        if (elTablePopover) elTablePopover.hidden = true;
+        if (elJoinPopover) elJoinPopover.hidden = true;
+        if (elBtnAddTable) elBtnAddTable.setAttribute('aria-expanded', 'false');
+        if (elBtnAddJoin) elBtnAddJoin.setAttribute('aria-expanded', 'false');
+        if (window.ItolympAiHandoff && typeof window.ItolympAiHandoff.closeAll === 'function') {
+            window.ItolympAiHandoff.closeAll();
+        }
+    }
+
+    function renderQbeToolbar() {
+        if (!elBtnTotals) return;
+        elBtnTotals.classList.toggle('is-active', !!qbeState.totalsEnabled);
+        elBtnTotals.setAttribute('aria-pressed', qbeState.totalsEnabled ? 'true' : 'false');
+
+        elBtnDistinct.classList.toggle('is-active', !!qbeState.distinct);
+        elBtnDistinct.setAttribute('aria-pressed', qbeState.distinct ? 'true' : 'false');
+
+        if (document.activeElement !== elLimitInput) {
+            elLimitInput.value = qbeState.limit || '';
+        }
+
+        var hideJoinBtn = qbeState.tables.length < 2;
+        elBtnAddJoin.hidden = hideJoinBtn;
+        if (elJoinDropdownWrap) elJoinDropdownWrap.hidden = hideJoinBtn;
+        renderTableMenu();
+        if (isJoinPopoverOpen) {
+            renderJoinPopover();
+        }
+    }
+
+    function renderTableMenu() {
+        if (!elTableMenuList) return;
         var db = getActiveDb();
-        var task = getActiveTask();
-        return composeAiPrompt(db, task, currentAiContext.sql, currentAiContext.errorText);
+        var counts = {};
+        for (var i = 0; i < qbeState.tables.length; i++) {
+            var tn = qbeState.tables[i].table;
+            counts[tn] = (counts[tn] || 0) + 1;
+        }
+
+        var html = [];
+        for (var j = 0; j < db.schema.length; j++) {
+            var tbl = db.schema[j];
+            var cnt = counts[tbl.table] || 0;
+            var badge = cnt > 0 ? ('копія _' + cnt) : (tbl.rows + ' рядк.');
+            html.push(
+                '<button type="button" class="qbe-table-menu-item" data-add-table="' + escHtml(tbl.table) + '">' +
+                '<span>' + escHtml(tbl.table) + '</span>' +
+                '<span class="qbe-table-menu-meta">' + escHtml(badge) + '</span>' +
+                '</button>'
+            );
+        }
+        elTableMenuList.innerHTML = html.join('');
+    }
+
+    function renderJoinPopover() {
+        if (!elJoinPopoverBody) return;
+        if (qbeState.tables.length < 2) {
+            elJoinPopoverBody.innerHTML = '<div class="small text-muted">Додайте щонайменше 2 таблиці.</div>';
+            return;
+        }
+
+        var fieldOptions = [];
+        for (var i = 0; i < qbeState.tables.length; i++) {
+            var t = qbeState.tables[i];
+            var sc = getTableSchema(t.table);
+            if (!sc) continue;
+            for (var c = 0; c < sc.columns.length; c++) {
+                var val = t.alias + '.' + sc.columns[c].name;
+                fieldOptions.push('<option value="' + escHtml(val) + '">' + escHtml(val) + '</option>');
+            }
+        }
+        var optsHtml = fieldOptions.join('');
+
+        var existingHtml = '';
+        if (qbeState.joins.length) {
+            var rows = qbeState.joins.map(function (jn, idx) {
+                return (
+                    '<div class="qbe-join-existing-row">' +
+                    '<span><code>' + escHtml(jn.leftTable + '.' + jn.leftCol) + '</code> ' +
+                    '<strong>' + escHtml(jn.type) + '</strong> ' +
+                    '<code>' + escHtml(jn.rightTable + '.' + jn.rightCol) + '</code></span>' +
+                    '<button type="button" class="qbe-join-del-btn" data-del-join="' + idx + '" title="Видалити зв\'язок">×</button>' +
+                    '</div>'
+                );
+            }).join('');
+            existingHtml = '<div class="qbe-join-list-existing"><div class="qbe-popover-title" style="padding:0 0 2px">Наявні зв\'язки</div>' + rows + '</div>';
+        }
+
+        elJoinPopoverBody.innerHTML =
+            '<div class="qbe-popover-title" style="padding:0 0 6px">Новий зв\'язок</div>' +
+            '<div class="qbe-join-form">' +
+            '<div class="qbe-join-form-row"><label for="qbe-new-join-left">Ліве поле</label><select id="qbe-new-join-left" class="qbe-join-select">' + optsHtml + '</select></div>' +
+            '<div class="qbe-join-form-row"><label for="qbe-new-join-right">Праве поле</label><select id="qbe-new-join-right" class="qbe-join-select">' + optsHtml + '</select></div>' +
+            '<div class="qbe-join-form-row"><label for="qbe-new-join-type">Тип з\'єднання</label>' +
+            '<select id="qbe-new-join-type" class="qbe-join-select">' +
+            '<option value="INNER">INNER JOIN (лише збіги)</option>' +
+            '<option value="LEFT">LEFT JOIN (усі з лівої)</option>' +
+            '<option value="RIGHT">RIGHT JOIN (усі з правої)</option>' +
+            '</select></div>' +
+            '<button type="button" class="sql-btn sql-btn-check" style="padding:5px 10px;font-size:12px;justify-content:center" data-create-join>+ Додати зв\'язок</button>' +
+            '</div>' +
+            existingHtml;
+    }
+
+    function renderCanvas() {
+        if (!elCanvasPane) return;
+        var db = getActiveDb();
+        if (!qbeState.tables.length) {
+            var pills = db.schema.map(function (tbl) {
+                return (
+                    '<button type="button" class="qbe-quick-pill" data-quick-table="' + escHtml(tbl.table) + '" title="' + escHtml(tbl.description) + '">' +
+                    '+ ' + escHtml(tbl.table) +
+                    '</button>'
+                );
+            }).join('');
+            elCanvasPane.innerHTML =
+                '<div class="qbe-canvas-empty">' +
+                '<p class="qbe-canvas-empty-text">Додайте таблиці на схему запиту, щоб почати будувати запит:</p>' +
+                '<div class="qbe-quick-pills">' + pills + '</div>' +
+                '</div>';
+            if (elGridTip) elGridTip.hidden = true;
+            return;
+        }
+
+        var cardsHtml = [];
+        for (var i = 0; i < qbeState.tables.length; i++) {
+            var tObj = qbeState.tables[i];
+            var sc = getTableSchema(tObj.table);
+            if (!sc) continue;
+
+            var fieldsHtml = [
+                '<li><button type="button" class="qbe-field-row-btn" data-card-alias="' + escHtml(tObj.alias) + '" data-card-field="*" title="Додати всі поля (*)">' +
+                '<span class="qbe-field-row-name">*</span></button></li>',
+            ];
+
+            for (var c = 0; c < sc.columns.length; c++) {
+                var col = sc.columns[c];
+                var keyStr = String(col.key || '');
+                var isPk = keyStr.indexOf('PK') !== -1;
+                var isFk = keyStr.indexOf('FK') !== -1;
+                var badges = '';
+                if (isPk || isFk) {
+                    badges = '<span class="qbe-field-badges">' +
+                        (isPk ? '<span class="qbe-mini-key pk">PK</span>' : '') +
+                        (isFk ? '<span class="qbe-mini-key fk">FK</span>' : '') +
+                        '</span>';
+                }
+                fieldsHtml.push(
+                    '<li><button type="button" class="qbe-field-row-btn' + (isPk ? ' is-pk' : '') + '" ' +
+                    'data-card-alias="' + escHtml(tObj.alias) + '" data-card-field="' + escHtml(col.name) + '" ' +
+                    'title="Додати ' + escHtml(tObj.alias + '.' + col.name) + ' у бланк QBE">' +
+                    '<span class="qbe-field-row-name">' + escHtml(col.name) + '</span>' +
+                    badges +
+                    '</button></li>'
+                );
+            }
+
+            var displayTitle = tObj.alias !== tObj.table ? (tObj.alias + ' (' + tObj.table + ')') : tObj.alias;
+            cardsHtml.push(
+                '<div class="qbe-table-card" data-table-alias="' + escHtml(tObj.alias) + '" data-card-idx="' + i + '">' +
+                '<div class="qbe-table-card-head">' +
+                '<span class="qbe-table-card-title" title="' + escHtml(displayTitle) + '">' + escHtml(tObj.alias) + '</span>' +
+                '<button type="button" class="qbe-table-card-remove" data-remove-table="' + escHtml(tObj.alias) + '" aria-label="Прибрати таблицю ' + escHtml(tObj.alias) + '" title="Прибрати зі схеми">×</button>' +
+                '</div>' +
+                '<ul class="qbe-table-card-fields">' + fieldsHtml.join('') + '</ul>' +
+                '</div>'
+            );
+        }
+
+        var cardsCls = 'qbe-canvas-cards' + (qbeState.tables.length >= 4 ? ' is-multi-row' : '');
+        elCanvasPane.innerHTML =
+            '<div class="qbe-canvas-stage" id="qbe-canvas-stage">' +
+            '<svg class="qbe-canvas-svg" id="qbe-canvas-svg" xmlns="http://www.w3.org/2000/svg"></svg>' +
+            '<div class="' + cardsCls + '" id="qbe-canvas-cards">' + cardsHtml.join('') + '</div>' +
+            '</div>';
+
+        var lists = elCanvasPane.querySelectorAll('.qbe-table-card-fields');
+        for (var l = 0; l < lists.length; l++) {
+            lists[l].addEventListener('scroll', scheduleRedrawJoins);
+        }
+
+        if (elGridTip) {
+            elGridTip.hidden = qbeState.tables.length === 0;
+        }
+
+        scheduleRedrawJoins();
+    }
+
+    function scheduleRedrawJoins() {
+        if (redrawRaf) cancelAnimationFrame(redrawRaf);
+        redrawRaf = requestAnimationFrame(function () {
+            redrawRaf = null;
+            drawJoinSvgLines();
+        });
+    }
+
+    function drawJoinSvgLines() {
+        if (activeMode !== 'qbe') return;
+        var stage = document.getElementById('qbe-canvas-stage');
+        var svg = document.getElementById('qbe-canvas-svg');
+        var cardsEl = document.getElementById('qbe-canvas-cards');
+        if (!stage || !svg) return;
+
+        var cards = stage.querySelectorAll('.qbe-table-card');
+        if (!qbeState.joins.length) {
+            stage.style.paddingTop = '';
+            var emptyW = Math.max(stage.scrollWidth, stage.clientWidth);
+            var emptyH = Math.max(stage.scrollHeight, stage.clientHeight);
+            svg.setAttribute('width', String(emptyW));
+            svg.setAttribute('height', String(emptyH));
+            svg.setAttribute('viewBox', '0 0 ' + emptyW + ' ' + emptyH);
+            svg.innerHTML = '';
+            return;
+        }
+
+        var isMultiRow = !!(cardsEl && cardsEl.classList.contains('is-multi-row'));
+        var idxByAlias = {};
+        for (var ci = 0; ci < cards.length; ci++) {
+            idxByAlias[cards[ci].getAttribute('data-table-alias')] = parseInt(cards[ci].getAttribute('data-card-idx'), 10);
+        }
+
+        var nonAdjSameRowTotal = 0;
+        if (!isMultiRow) {
+            for (var nj = 0; nj < qbeState.joins.length; nj++) {
+                var jn0 = qbeState.joins[nj];
+                if (idxByAlias[jn0.leftTable] !== undefined && idxByAlias[jn0.rightTable] !== undefined) {
+                    if (Math.abs(idxByAlias[jn0.leftTable] - idxByAlias[jn0.rightTable]) > 1) {
+                        nonAdjSameRowTotal++;
+                    }
+                }
+            }
+        }
+        stage.style.paddingTop = nonAdjSameRowTotal > 0 ? ((20 + nonAdjSameRowTotal * 24) + 'px') : '';
+
+        var stageW = Math.max(stage.scrollWidth, stage.clientWidth);
+        var stageH = Math.max(stage.scrollHeight, stage.clientHeight);
+        svg.setAttribute('width', String(stageW));
+        svg.setAttribute('height', String(stageH));
+        svg.setAttribute('viewBox', '0 0 ' + stageW + ' ' + stageH);
+
+        var stageRect = stage.getBoundingClientRect();
+        if (stageRect.width === 0) return;
+
+        var cardMap = {};
+        var cardRects = [];
+        var col0RightMax = 0;
+        var col1LeftMin = Infinity;
+        var rowBottomMax = {};
+        var rowTopMin = {};
+
+        for (var i = 0; i < cards.length; i++) {
+            var al = cards[i].getAttribute('data-table-alias');
+            var cIdx = parseInt(cards[i].getAttribute('data-card-idx'), 10);
+            var r = cards[i].getBoundingClientRect();
+            var cRow = isMultiRow ? Math.floor(cIdx / 2) : 0;
+            var cCol = isMultiRow ? (cIdx % 2) : cIdx;
+            var info = {
+                el: cards[i],
+                idx: cIdx,
+                row: cRow,
+                col: cCol,
+                left: r.left - stageRect.left,
+                right: r.right - stageRect.left,
+                top: r.top - stageRect.top,
+                bottom: r.bottom - stageRect.top,
+            };
+            cardMap[al] = info;
+            cardRects.push({
+                x1: info.left - 3,
+                y1: info.top - 3,
+                x2: info.right + 3,
+                y2: info.bottom + 3,
+            });
+            if (isMultiRow) {
+                if (cCol === 0 && info.right > col0RightMax) col0RightMax = info.right;
+                if (cCol === 1 && info.left < col1LeftMin) col1LeftMin = info.left;
+                if (rowBottomMax[cRow] === undefined || info.bottom > rowBottomMax[cRow]) {
+                    rowBottomMax[cRow] = info.bottom;
+                }
+                if (rowTopMin[cRow] === undefined || info.top < rowTopMin[cRow]) {
+                    rowTopMin[cRow] = info.top;
+                }
+            }
+        }
+
+        var gutterX = (isMultiRow && isFinite(col1LeftMin) && col1LeftMin > col0RightMax)
+            ? ((col0RightMax + col1LeftMin) / 2)
+            : (stageW / 2);
+
+        function getRowGutterY(upperRow) {
+            if (rowBottomMax[upperRow] !== undefined && rowTopMin[upperRow + 1] !== undefined) {
+                return (rowBottomMax[upperRow] + rowTopMin[upperRow + 1]) / 2;
+            }
+            return null;
+        }
+
+        function getFieldAnchorY(cardInfo, fieldName) {
+            var btn = cardInfo.el.querySelector('[data-card-field="' + CSS.escape(fieldName) + '"]');
+            var minY = cardInfo.top + 30;
+            var maxY = cardInfo.bottom - 10;
+            if (!btn) return (minY + maxY) / 2;
+            var br = btn.getBoundingClientRect();
+            var cy = (br.top + br.height / 2) - stageRect.top;
+            return Math.max(minY, Math.min(maxY, cy));
+        }
+
+        function rectsOverlap(a, b) {
+            return !(a.x2 <= b.x1 || a.x1 >= b.x2 || a.y2 <= b.y1 || a.y1 >= b.y2);
+        }
+
+        var placedPills = [];
+        function pillHitsObstacle(mx, my, pw, ph) {
+            var box = {
+                x1: mx - pw / 2 - 2,
+                y1: my - ph / 2 - 2,
+                x2: mx + pw / 2 + 2,
+                y2: my + ph / 2 + 2,
+            };
+            for (var p = 0; p < placedPills.length; p++) {
+                if (rectsOverlap(box, placedPills[p])) return true;
+            }
+            for (var c = 0; c < cardRects.length; c++) {
+                if (rectsOverlap(box, cardRects[c])) return true;
+            }
+            return false;
+        }
+
+        var diagParts = [];
+        var directParts = [];
+        var archIdx = 0;
+        var diagIdx = 0;
+
+        for (var j = 0; j < qbeState.joins.length; j++) {
+            var jn = qbeState.joins[j];
+            var leftCard = cardMap[jn.leftTable];
+            var rightCard = cardMap[jn.rightTable];
+            if (!leftCard || !rightCard) continue;
+
+            var jType = String(jn.type || 'INNER').toUpperCase();
+            var tooltip = '';
+            if (jType === 'INNER') {
+                tooltip = 'INNER JOIN: ' + jn.leftTable + '.' + jn.leftCol + ' = ' + jn.rightTable + '.' + jn.rightCol + ' (клікніть, щоб змінити тип)';
+            } else if (jType === 'LEFT') {
+                tooltip = 'LEFT JOIN: усі рядки з ' + jn.leftTable + ' + збіги з ' + jn.rightTable + ' (клікніть, щоб змінити тип)';
+            } else {
+                tooltip = 'RIGHT JOIN: усі рядки з ' + jn.rightTable + ' + збіги з ' + jn.leftTable + ' (клікніть, щоб змінити тип)';
+            }
+
+            var sameRow = leftCard.row === rightCard.row;
+            var sameCol = leftCard.col === rightCard.col;
+            var isDiagonal = !sameRow && !sameCol;
+            var x1, y1, x2, y2, pathD, midX, midY, pillLabel;
+            var nudgeAxis = 'y';
+
+            if (sameRow) {
+                var leftIsLeft = leftCard.left <= rightCard.left;
+                var aCard = leftIsLeft ? leftCard : rightCard;
+                var bCard = leftIsLeft ? rightCard : leftCard;
+                var aCol = leftIsLeft ? jn.leftCol : jn.rightCol;
+                var bCol = leftIsLeft ? jn.rightCol : jn.leftCol;
+
+                if (jType === 'INNER') {
+                    pillLabel = 'INNER';
+                } else if (jType === 'LEFT') {
+                    pillLabel = leftIsLeft ? 'LEFT →' : '← LEFT';
+                } else {
+                    pillLabel = leftIsLeft ? '← RIGHT' : 'RIGHT →';
+                }
+
+                if (Math.abs(bCard.col - aCard.col) <= 1) {
+                    x1 = aCard.right;
+                    y1 = getFieldAnchorY(aCard, aCol);
+                    x2 = bCard.left;
+                    y2 = getFieldAnchorY(bCard, bCol);
+                    var dx = Math.max(16, (x2 - x1) * 0.45);
+                    pathD = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+                        ' C ' + (x1 + dx).toFixed(1) + ' ' + y1.toFixed(1) + ', ' +
+                        (x2 - dx).toFixed(1) + ' ' + y2.toFixed(1) + ', ' +
+                        x2.toFixed(1) + ' ' + y2.toFixed(1);
+                    midX = (x1 + x2) / 2;
+                    midY = (y1 + y2) / 2;
+                } else {
+                    var archY = 12 + archIdx * 24;
+                    archIdx++;
+                    x1 = (aCard.left + aCard.right) / 2;
+                    y1 = aCard.top;
+                    x2 = (bCard.left + bCard.right) / 2;
+                    y2 = bCard.top;
+                    pathD = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+                        ' L ' + x1.toFixed(1) + ' ' + archY.toFixed(1) +
+                        ' L ' + x2.toFixed(1) + ' ' + archY.toFixed(1) +
+                        ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+                    midX = (x1 + x2) / 2;
+                    midY = archY;
+                    nudgeAxis = 'x';
+                }
+            } else if (sameCol) {
+                var leftIsUpper = leftCard.row < rightCard.row;
+                var upperCard = leftIsUpper ? leftCard : rightCard;
+                var lowerCard = leftIsUpper ? rightCard : leftCard;
+                var upperCol = leftIsUpper ? jn.leftCol : jn.rightCol;
+                var lowerCol = leftIsUpper ? jn.rightCol : jn.leftCol;
+
+                if (jType === 'INNER') {
+                    pillLabel = 'INNER';
+                } else if (jType === 'LEFT') {
+                    pillLabel = leftIsUpper ? 'LEFT ↓' : 'LEFT ↑';
+                } else {
+                    pillLabel = leftIsUpper ? 'RIGHT ↑' : 'RIGHT ↓';
+                }
+
+                if (lowerCard.row - upperCard.row === 1) {
+                    x1 = (upperCard.left + upperCard.right) / 2;
+                    y1 = upperCard.bottom;
+                    x2 = (lowerCard.left + lowerCard.right) / 2;
+                    y2 = lowerCard.top;
+                    var dy = Math.max(14, (y2 - y1) * 0.45);
+                    pathD = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+                        ' C ' + x1.toFixed(1) + ' ' + (y1 + dy).toFixed(1) + ', ' +
+                        x2.toFixed(1) + ' ' + (y2 - dy).toFixed(1) + ', ' +
+                        x2.toFixed(1) + ' ' + y2.toFixed(1);
+                    midX = (x1 + x2) / 2;
+                    midY = (y1 + y2) / 2;
+                    nudgeAxis = 'x';
+                } else {
+                    var isCol0 = upperCard.col === 0;
+                    x1 = isCol0 ? upperCard.right : upperCard.left;
+                    y1 = getFieldAnchorY(upperCard, upperCol);
+                    x2 = isCol0 ? lowerCard.right : lowerCard.left;
+                    y2 = getFieldAnchorY(lowerCard, lowerCol);
+                    var chanX = gutterX;
+                    var stepIn = isCol0 ? 1 : -1;
+                    var rr = Math.min(12, Math.max(4, Math.abs(chanX - x1) - 4), Math.max(4, Math.abs(chanX - x2) - 4));
+                    pathD = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+                        ' L ' + (chanX - stepIn * rr).toFixed(1) + ' ' + y1.toFixed(1) +
+                        ' Q ' + chanX.toFixed(1) + ' ' + y1.toFixed(1) + ', ' + chanX.toFixed(1) + ' ' + (y1 + rr).toFixed(1) +
+                        ' L ' + chanX.toFixed(1) + ' ' + (y2 - rr).toFixed(1) +
+                        ' Q ' + chanX.toFixed(1) + ' ' + y2.toFixed(1) + ', ' + (chanX - stepIn * rr).toFixed(1) + ' ' + y2.toFixed(1) +
+                        ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+                    var rgY = getRowGutterY(upperCard.row);
+                    midX = chanX;
+                    midY = rgY !== null ? rgY : ((y1 + y2) / 2);
+                }
+            } else {
+                // Cross-row diagonal join: route cleanly through the central vertical & horizontal gutters
+                var diagLeftIsLeft = leftCard.col < rightCard.col;
+                var dLeftCard = diagLeftIsLeft ? leftCard : rightCard;
+                var dRightCard = diagLeftIsLeft ? rightCard : leftCard;
+                var dLeftCol = diagLeftIsLeft ? jn.leftCol : jn.rightCol;
+                var dRightCol = diagLeftIsLeft ? jn.rightCol : jn.leftCol;
+
+                if (jType === 'INNER') {
+                    pillLabel = 'INNER';
+                } else if (jType === 'LEFT') {
+                    pillLabel = diagLeftIsLeft ? 'LEFT →' : '← LEFT';
+                } else {
+                    pillLabel = diagLeftIsLeft ? '← RIGHT' : 'RIGHT →';
+                }
+
+                x1 = dLeftCard.right;
+                y1 = getFieldAnchorY(dLeftCard, dLeftCol);
+                x2 = dRightCard.left;
+                y2 = getFieldAnchorY(dRightCard, dRightCol);
+
+                var cx = gutterX;
+                if (diagIdx > 0 && isFinite(col1LeftMin) && col1LeftMin - col0RightMax > 56) {
+                    var offsetStep = (diagIdx % 2 === 1 ? 1 : -1) * Math.ceil(diagIdx / 2) * 8;
+                    cx = Math.max(col0RightMax + 24, Math.min(col1LeftMin - 24, gutterX + offsetStep));
+                }
+                diagIdx++;
+
+                var dirY = y2 >= y1 ? 1 : -1;
+                var rad = Math.min(
+                    12,
+                    Math.max(4, cx - x1 - 4),
+                    Math.max(4, x2 - cx - 4),
+                    Math.max(4, Math.abs(y2 - y1) / 2)
+                );
+                pathD = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+                    ' L ' + (cx - rad).toFixed(1) + ' ' + y1.toFixed(1) +
+                    ' Q ' + cx.toFixed(1) + ' ' + y1.toFixed(1) + ', ' + cx.toFixed(1) + ' ' + (y1 + dirY * rad).toFixed(1) +
+                    ' L ' + cx.toFixed(1) + ' ' + (y2 - dirY * rad).toFixed(1) +
+                    ' Q ' + cx.toFixed(1) + ' ' + y2.toFixed(1) + ', ' + (cx + rad).toFixed(1) + ' ' + y2.toFixed(1) +
+                    ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+
+                var topRowIdx = Math.min(dLeftCard.row, dRightCard.row);
+                var horizGutterY = getRowGutterY(topRowIdx);
+                var segMinY = Math.min(y1, y2) + rad + 10;
+                var segMaxY = Math.max(y1, y2) - rad - 10;
+                midX = cx;
+                if (horizGutterY !== null && segMaxY >= segMinY) {
+                    midY = Math.max(segMinY, Math.min(segMaxY, horizGutterY));
+                } else {
+                    midY = (y1 + y2) / 2;
+                }
+            }
+
+            var pillW = Math.max(38, pillLabel.length * 5.8 + 10);
+            var pillH = 16;
+
+            if (pillHitsObstacle(midX, midY, pillW, pillH)) {
+                var offsets = [20, -20, 38, -38, 56, -56];
+                for (var oi = 0; oi < offsets.length; oi++) {
+                    var candX = nudgeAxis === 'x' ? (midX + offsets[oi]) : midX;
+                    var candY = nudgeAxis === 'y' ? (midY + offsets[oi]) : midY;
+                    if (!pillHitsObstacle(candX, candY, pillW, pillH)) {
+                        midX = candX;
+                        midY = candY;
+                        break;
+                    }
+                }
+            }
+
+            placedPills.push({
+                x1: midX - pillW / 2 - 2,
+                y1: midY - pillH / 2 - 2,
+                x2: midX + pillW / 2 + 2,
+                y2: midY + pillH / 2 + 2,
+            });
+
+            var cls = 'qbe-join-group is-' + jType.toLowerCase();
+            var groupMarkup =
+                '<g class="' + cls + '" data-join-idx="' + j + '" tabindex="0" role="button" aria-label="' + escHtml(tooltip) + '">' +
+                '<title>' + escHtml(tooltip) + '</title>' +
+                '<path class="qbe-join-hit" d="' + pathD + '"/>' +
+                '<path class="qbe-join-path" d="' + pathD + '"/>' +
+                '<circle class="qbe-join-dot" cx="' + x1.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="3"/>' +
+                '<circle class="qbe-join-dot" cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="3"/>' +
+                '<rect class="qbe-join-pill-rect" x="' + (midX - pillW / 2).toFixed(1) + '" y="' + (midY - pillH / 2).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="' + pillH + '" rx="8"/>' +
+                '<text class="qbe-join-pill-text" x="' + midX.toFixed(1) + '" y="' + (midY + 0.5).toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + escHtml(pillLabel) + '</text>' +
+                '</g>';
+
+            if (isDiagonal) {
+                diagParts.push(groupMarkup);
+            } else {
+                directParts.push(groupMarkup);
+            }
+        }
+
+        svg.innerHTML = diagParts.concat(directParts).join('');
+    }
+
+    function buildFieldSelectHtml(col, colIdx) {
+        var currentVal = col.table && col.field ? (col.table + '.' + col.field) : '';
+        var parts = ['<option value="">— оберіть поле —</option>'];
+
+        for (var i = 0; i < qbeState.tables.length; i++) {
+            var t = qbeState.tables[i];
+            var sc = getTableSchema(t.table);
+            if (!sc) continue;
+            parts.push('<optgroup label="' + escHtml(t.alias) + '">');
+            var starVal = t.alias + '.*';
+            parts.push('<option value="' + escHtml(starVal) + '"' + (currentVal === starVal ? ' selected' : '') + '>' + escHtml(t.alias + '.*') + '</option>');
+            for (var c = 0; c < sc.columns.length; c++) {
+                var val = t.alias + '.' + sc.columns[c].name;
+                parts.push('<option value="' + escHtml(val) + '"' + (currentVal === val ? ' selected' : '') + '>' + escHtml(sc.columns[c].name) + '</option>');
+            }
+            parts.push('</optgroup>');
+        }
+
+        parts.push('<option value="__custom__">Власний вираз…</option>');
+        return '<select class="qbe-grid-select" data-col-idx="' + colIdx + '" data-col-prop="fieldSelect" aria-label="Поле стовпця ' + (colIdx + 1) + '">' + parts.join('') + '</select>';
+    }
+
+    function renderGrid() {
+        if (!elGridScroll) return;
+        var cols = qbeState.columns;
+        var showTotals = !!qbeState.totalsEnabled;
+        var showOr = !!qbeState.showOrRow || cols.some(function (c) { return !!c.orCriteria; });
+
+        var headCells = ['<th class="qbe-grid-label-col qbe-col-head">Бланк QBE</th>'];
+        for (var i = 0; i < cols.length; i++) {
+            var reorderHtml = cols.length > 1
+                ? ('<button type="button" class="qbe-col-act-btn" data-col-move="' + i + '" data-dir="-1" title="Перемістити ліворуч"' + (i === 0 ? ' disabled' : '') + '>←</button>' +
+                   '<button type="button" class="qbe-col-act-btn" data-col-move="' + i + '" data-dir="1" title="Перемістити праворуч"' + (i === cols.length - 1 ? ' disabled' : '') + '>→</button>')
+                : '';
+            headCells.push(
+                '<th class="qbe-grid-col qbe-col-head">' +
+                '<div class="qbe-col-head-inner">' +
+                '<span class="qbe-col-num">#' + (i + 1) + '</span>' +
+                '<span class="qbe-col-actions">' +
+                reorderHtml +
+                '<button type="button" class="qbe-col-act-btn is-del" data-col-del="' + i + '" title="Видалити стовпець">×</button>' +
+                '</span>' +
+                '</div>' +
+                '</th>'
+            );
+        }
+
+        var fieldCells = ['<th class="qbe-grid-label-col">Поле</th>'];
+        for (var f = 0; f < cols.length; f++) {
+            var fc = cols[f];
+            if (fc.isCustom) {
+                var displayVal = fc.alias && fc.field.indexOf(':') === -1 ? (fc.alias + ': ' + fc.field) : fc.field;
+                fieldCells.push(
+                    '<td class="qbe-grid-col">' +
+                    '<div class="qbe-custom-field-wrap">' +
+                    '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + f + '" data-col-prop="customField" value="' + escHtml(displayVal) + '" placeholder="назва: вираз" aria-label="Власний вираз стовпця ' + (f + 1) + '">' +
+                    '<button type="button" class="qbe-custom-back-btn" data-col-uncustom="' + f + '" title="Повернутися до списку полів">↩</button>' +
+                    '</div>' +
+                    '</td>'
+                );
+            } else {
+                fieldCells.push('<td class="qbe-grid-col">' + buildFieldSelectHtml(fc, f) + '</td>');
+            }
+        }
+
+        var tableCells = ['<th class="qbe-grid-label-col">Таблиця</th>'];
+        for (var t = 0; t < cols.length; t++) {
+            var tblText = cols[t].isCustom ? '—' : (cols[t].table || '—');
+            tableCells.push('<td class="qbe-grid-col qbe-grid-table-cell" title="' + escHtml(tblText) + '">' + escHtml(tblText) + '</td>');
+        }
+
+        var totalRowHtml = '';
+        if (showTotals) {
+            var totalOptions = [
+                { val: 'GROUP BY', label: 'Групування' },
+                { val: 'COUNT', label: 'Count' },
+                { val: 'SUM', label: 'Sum' },
+                { val: 'AVG', label: 'Avg' },
+                { val: 'MIN', label: 'Min' },
+                { val: 'MAX', label: 'Max' },
+                { val: 'EXPRESSION', label: 'Вираз' },
+                { val: 'WHERE', label: 'Умова' },
+            ];
+            var totCells = ['<th class="qbe-grid-label-col">Групова операція</th>'];
+            for (var g = 0; g < cols.length; g++) {
+                var curTot = String(cols[g].total || 'GROUP BY').toUpperCase();
+                var opts = totalOptions.map(function (o) {
+                    return '<option value="' + o.val + '"' + (curTot === o.val ? ' selected' : '') + '>' + o.label + '</option>';
+                }).join('');
+                totCells.push(
+                    '<td class="qbe-grid-col">' +
+                    '<select class="qbe-grid-select" data-col-idx="' + g + '" data-col-prop="total" aria-label="Групова операція стовпця ' + (g + 1) + '">' + opts + '</select>' +
+                    '</td>'
+                );
+            }
+            totalRowHtml = '<tr>' + totCells.join('') + '</tr>';
+        }
+
+        var sortCells = ['<th class="qbe-grid-label-col">Сортування</th>'];
+        for (var s = 0; s < cols.length; s++) {
+            var curSort = String(cols[s].sort || '').toUpperCase();
+            sortCells.push(
+                '<td class="qbe-grid-col">' +
+                '<select class="qbe-grid-select" data-col-idx="' + s + '" data-col-prop="sort" aria-label="Сортування стовпця ' + (s + 1) + '">' +
+                '<option value=""' + (curSort === '' ? ' selected' : '') + '>—</option>' +
+                '<option value="ASC"' + (curSort === 'ASC' ? ' selected' : '') + '>За зростанням</option>' +
+                '<option value="DESC"' + (curSort === 'DESC' ? ' selected' : '') + '>За спаданням</option>' +
+                '</select>' +
+                '</td>'
+            );
+        }
+
+        var showCells = ['<th class="qbe-grid-label-col">Вивід</th>'];
+        for (var v = 0; v < cols.length; v++) {
+            var isWhereLocked = showTotals && String(cols[v].total || '').toUpperCase() === 'WHERE';
+            var checked = !isWhereLocked && cols[v].show !== false;
+            showCells.push(
+                '<td class="qbe-grid-col qbe-grid-show-cell">' +
+                '<input type="checkbox" class="qbe-show-checkbox" data-col-idx="' + v + '" data-col-prop="show"' +
+                (checked ? ' checked' : '') + (isWhereLocked ? ' disabled' : '') +
+                ' aria-label="Вивід стовпця ' + (v + 1) + '">' +
+                '</td>'
+            );
+        }
+
+        var critCells = ['<th class="qbe-grid-label-col">Умова відбору</th>'];
+        for (var k = 0; k < cols.length; k++) {
+            var critPh = k === 0 ? ' placeholder="' + escHtml('> 10 або "текст"') + '"' : '';
+            critCells.push(
+                '<td class="qbe-grid-col">' +
+                '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + k + '" data-col-prop="criteria" value="' + escHtml(cols[k].criteria || '') + '"' + critPh + ' aria-label="Умова відбору стовпця ' + (k + 1) + '">' +
+                '</td>'
+            );
+        }
+
+        var orRowHtml = '';
+        if (showOr) {
+            var orCells = ['<th class="qbe-grid-label-col">Або</th>'];
+            for (var o = 0; o < cols.length; o++) {
+                var orPh = o === 0 ? ' placeholder="Альтернативна умова"' : '';
+                orCells.push(
+                    '<td class="qbe-grid-col">' +
+                    '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + o + '" data-col-prop="orCriteria" value="' + escHtml(cols[o].orCriteria || '') + '"' + orPh + ' aria-label="Умова Або стовпця ' + (o + 1) + '">' +
+                    '</td>'
+                );
+            }
+            orRowHtml = '<tr>' + orCells.join('') + '</tr>';
+        }
+
+        elGridScroll.innerHTML =
+            '<table class="qbe-grid-table">' +
+            '<thead><tr>' + headCells.join('') + '</tr></thead>' +
+            '<tbody>' +
+            '<tr>' + fieldCells.join('') + '</tr>' +
+            '<tr>' + tableCells.join('') + '</tr>' +
+            totalRowHtml +
+            '<tr>' + sortCells.join('') + '</tr>' +
+            '<tr>' + showCells.join('') + '</tr>' +
+            '<tr>' + critCells.join('') + '</tr>' +
+            orRowHtml +
+            '</tbody>' +
+            '</table>';
+
+        if (elBtnToggleOr) {
+            elBtnToggleOr.textContent = showOr ? '− Сховати рядок «Або»' : '+ Або';
+        }
+        if (elGridTip) {
+            elGridTip.hidden = qbeState.tables.length === 0;
+        }
+    }
+
+    function updateQbeSqlPreview() {
+        if (!elQbeSqlPreviewCode) return;
+        var compiled = compileQbeToSql(qbeState);
+        if (compiled.error) {
+            elQbeSqlPreviewCode.textContent = '-- ' + compiled.error;
+        } else {
+            elQbeSqlPreviewCode.textContent = compiled.sql;
+        }
+    }
+
+    function renderCanvasAndSql() {
+        renderQbeToolbar();
+        renderCanvas();
+        updateQbeSqlPreview();
+    }
+
+    function renderGridAndSql() {
+        renderQbeToolbar();
+        renderGrid();
+        updateQbeSqlPreview();
+    }
+
+    function renderDesignerAll() {
+        renderQbeToolbar();
+        renderCanvas();
+        renderGrid();
+        updateQbeSqlPreview();
+    }
+
+    /* =============================================
+       7. Shared Feedback, AI Handoff & Execution
+       ============================================= */
+
+    function buildCurrentAiPrompt() {
+        if (!currentAiContext) return '';
+        if (currentAiContext.mode === 'qbe') {
+            return composeQbeAiPrompt(currentAiContext);
+        }
+        return composeSqlAiPrompt(
+            currentAiContext.db || getActiveDb(),
+            currentAiContext.task || getActiveTask(),
+            currentAiContext.sql,
+            currentAiContext.errorText
+        );
     }
 
     function buildAiHandoffHtml() {
@@ -951,264 +3249,130 @@
             (currentAiContext ? buildAiHandoffHtml() : '');
     }
 
-    function renderTableHtml(columns, values, maxRows) {
-        if (!columns || !columns.length) {
-            return '<div class="sql-empty-result">Запит виконано успішно (без повернення таблиці).</div>';
-        }
-        if (!values || !values.length) {
-            var emptyHeads = columns.map(function (c) { return '<th>' + escHtml(c) + '</th>'; }).join('');
-            return (
-                '<div class="table-responsive"><table class="table sql-result-table"><thead><tr><th>#</th>' +
-                emptyHeads +
-                '</tr></thead><tbody><tr><td colspan="' + (columns.length + 1) + '" class="text-center text-muted py-3">Запит повернув 0 рядків.</td></tr></tbody></table></div>'
-            );
-        }
-
-        var limit = maxRows ? Math.min(values.length, maxRows) : values.length;
-        var thead = '<tr><th class="sql-row-num">#</th>' +
-            columns.map(function (c) { return '<th>' + escHtml(c) + '</th>'; }).join('') +
-            '</tr>';
-
-        var tbodyRows = [];
-        for (var r = 0; r < limit; r++) {
-            var row = values[r];
-            var tds = ['<td class="sql-row-num">' + (r + 1) + '</td>'];
-            for (var c = 0; c < row.length; c++) {
-                var cell = row[c];
-                if (cell === null || cell === undefined) {
-                    tds.push('<td><span class="sql-null-val">NULL</span></td>');
-                } else if (typeof cell === 'number') {
-                    tds.push('<td class="sql-num-val">' + escHtml(cell) + '</td>');
-                } else {
-                    tds.push('<td>' + escHtml(cell) + '</td>');
-                }
-            }
-            tbodyRows.push('<tr>' + tds.join('') + '</tr>');
-        }
-
-        var truncNote = '';
-        if (maxRows && values.length > maxRows) {
-            truncNote = '<div class="sql-trunc-note">Показано перші ' + maxRows + ' із ' + values.length + ' рядків.</div>';
-        }
-
-        return (
-            '<div class="table-responsive"><table class="table sql-result-table"><thead>' +
-            thead +
-            '</thead><tbody>' +
-            tbodyRows.join('') +
-            '</tbody></table></div>' +
-            truncNote
-        );
-    }
-
     function renderQueryResults(resultSets, elapsedMs) {
         elResultsCard.hidden = false;
-
         if (!resultSets || !resultSets.length) {
             elResultsMeta.textContent = 'Виконано за ' + elapsedMs.toFixed(1) + ' мс';
             elResultsWrap.innerHTML = '<div class="sql-empty-result">Запит виконано успішно (0 результуючих таблиць).</div>';
             return;
         }
-
         var last = resultSets[resultSets.length - 1];
         elResultsMeta.textContent =
             'Рядків: ' + last.values.length + ' · Стовпців: ' + last.columns.length + ' · ' + elapsedMs.toFixed(1) + ' мс';
         elResultsWrap.innerHTML = renderTableHtml(last.columns, last.values, 200);
     }
 
-    function normalizeCell(val) {
-        if (val === null || val === undefined) return { kind: 'null', v: null };
-        if (typeof val === 'number') {
-            return { kind: 'num', v: Math.round(val * 1e6) / 1e6 };
+    function handleTaskPassed(task, expectedRowCount, elapsedMs) {
+        solvedMap[task.id] = true;
+        saveJson(STORAGE_SOLVED_KEY, solvedMap);
+        renderProgress();
+        renderDbTabs();
+        renderTaskList();
+        renderMobileTaskbar();
+        elTaskSolvedBadge.hidden = false;
+
+        var db = getActiveDb();
+        var nextBtnHtml = '';
+        if (activeTaskIndex + 1 < db.tasks.length) {
+            nextBtnHtml = ' <button type="button" class="sql-next-task-btn" id="sql-btn-next-task">Наступне завдання →</button>';
+        } else if (activeDbIndex + 1 < databases.length) {
+            nextBtnHtml = ' <button type="button" class="sql-next-task-btn" id="sql-btn-next-db">Наступна база даних →</button>';
         }
-        var s = String(val).trim();
-        return { kind: 'str', v: s };
+
+        showFeedback(
+            'success',
+            'Правильно! Завдання зараховано.',
+            'Ваш запит повернув усі ' + expectedRowCount + ' очікуваних рядків за ' + elapsedMs.toFixed(1) + ' мс.' + nextBtnHtml
+        );
+
+        var nextTaskBtn = document.getElementById('sql-btn-next-task');
+        if (nextTaskBtn) {
+            nextTaskBtn.addEventListener('click', function () {
+                selectTask(activeTaskIndex + 1);
+            });
+        }
+        var nextDbBtn = document.getElementById('sql-btn-next-db');
+        if (nextDbBtn) {
+            nextDbBtn.addEventListener('click', function () {
+                selectDatabase(activeDbIndex + 1);
+            });
+        }
     }
 
-    function cellsEqual(a, b) {
-        var na = normalizeCell(a);
-        var nb = normalizeCell(b);
-        if (na.kind === 'null' && nb.kind === 'null') return true;
-        if (na.kind === 'null' || nb.kind === 'null') return false;
-        if (na.kind === 'num' && nb.kind === 'num') {
-            return Math.abs(na.v - nb.v) < 1e-6;
-        }
-        if ((na.kind === 'num' && nb.kind === 'str') || (na.kind === 'str' && nb.kind === 'num')) {
-            var numA = Number(a);
-            var numB = Number(b);
-            if (!isNaN(numA) && !isNaN(numB) && String(a).trim() !== '' && String(b).trim() !== '') {
-                return Math.abs(numA - numB) < 1e-6;
-            }
-        }
-        return String(na.v) === String(nb.v);
-    }
-
-    function rowSignature(row) {
-        return JSON.stringify(row.map(function (cell) {
-            var n = normalizeCell(cell);
-            if (n.kind === 'null') return ['N'];
-            if (n.kind === 'num') return ['D', n.v];
-            return ['S', n.v];
-        }));
-    }
-
-    function rowsEqual(r1, r2) {
-        if (r1.length !== r2.length) return false;
-        for (var i = 0; i < r1.length; i++) {
-            if (!cellsEqual(r1[i], r2[i])) return false;
-        }
-        return true;
-    }
-
-    function formatVal(val) {
-        if (val === null || val === undefined) return '<code>NULL</code>';
-        return '<code>' + escHtml(String(val)) + '</code>';
-    }
-
-    function formatRowBrief(row) {
-        return '(' + row.map(formatVal).join(', ') + ')';
-    }
-
-    function compareResults(actual, expected, orderSensitive) {
-        if (!actual) {
-            return {
-                ok: false,
-                heading: 'Запит не повернув таблицю результатів',
-                body: 'Переконайтеся, що ваш запит є коректним запитом <code>SELECT</code> і повертає рядки.',
-                aiSummary: 'Запит не повернув таблицю результатів (очікується коректний SELECT із рядками).',
-            };
-        }
-
-        if (actual.columns.length !== expected.columns.length) {
-            return {
-                ok: false,
-                heading: 'Невідповідна кількість стовпців',
-                body:
-                    'Очікується <strong>' + expected.columns.length + '</strong> стовпц.: ' +
-                    expected.columns.map(function (c) { return '<code>' + escHtml(c) + '</code>'; }).join(', ') +
-                    '.<br>Ваш запит повернув <strong>' + actual.columns.length + '</strong> стовпц.: ' +
-                    actual.columns.map(function (c) { return '<code>' + escHtml(c) + '</code>'; }).join(', ') + '.',
-                aiSummary:
-                    'Невідповідна кількість стовпців: очікується ' + expected.columns.length +
-                    ' (' + expected.columns.join(', ') + '), а запит повернув ' + actual.columns.length +
-                    ' (' + actual.columns.join(', ') + ').',
-            };
-        }
-
-        if (actual.values.length !== expected.values.length) {
-            var previewExpected = renderTableHtml(expected.columns, expected.values, 5);
-            return {
-                ok: false,
-                heading: 'Невідповідна кількість рядків',
-                body:
-                    '<p class="mb-2">Очікується <strong>' + expected.values.length + '</strong> рядків, а ваш запит повернув <strong>' + actual.values.length + '</strong>.</p>' +
-                    '<details class="sql-diff-details"><summary>Показати перші рядки очікуваного результату</summary>' + previewExpected + '</details>',
-                aiSummary:
-                    'Невідповідна кількість рядків: очікується ' + expected.values.length +
-                    ', а запит повернув ' + actual.values.length + '.',
-            };
-        }
-
-        if (orderSensitive) {
-            for (var i = 0; i < expected.values.length; i++) {
-                if (!rowsEqual(actual.values[i], expected.values[i])) {
-                    // Check if multiset matches (only ORDER BY is wrong!)
-                    var expSigs = expected.values.map(rowSignature).sort();
-                    var actSigs = actual.values.map(rowSignature).sort();
-                    var multisetMatches = true;
-                    for (var k = 0; k < expSigs.length; k++) {
-                        if (expSigs[k] !== actSigs[k]) {
-                            multisetMatches = false;
-                            break;
-                        }
-                    }
-                    if (multisetMatches) {
-                        return {
-                            ok: false,
-                            heading: 'Набір рядків правильний, але порядок не відповідає умові',
-                            body:
-                                'Усі ' + expected.values.length + ' рядків знайдено правильно, однак їхній порядок відрізняється. Перевірте умову сортування <code>ORDER BY</code> (включно з додатковим сортуванням при однакових значеннях).',
-                            aiSummary:
-                                'Набір рядків правильний (' + expected.values.length +
-                                ' рядків), але порядок не відповідає умові ORDER BY.',
-                        };
-                    }
-
-                    // Find first differing column in row i
-                    var colIdx = 0;
-                    for (var c = 0; c < expected.values[i].length; c++) {
-                        if (!cellsEqual(actual.values[i][c], expected.values[i][c])) {
-                            colIdx = c;
-                            break;
-                        }
-                    }
-                    return {
-                        ok: false,
-                        heading: 'Значення відрізняються у рядку #' + (i + 1),
-                        body:
-                            'У рядку <strong>#' + (i + 1) + '</strong> (стовпець <code>' + escHtml(expected.columns[colIdx]) + '</code>) очікувалося ' +
-                            formatVal(expected.values[i][colIdx]) + ', а отримано ' + formatVal(actual.values[i][colIdx]) + '.' +
-                            '<br><span class="text-muted">Очікуваний рядок:</span> ' + formatRowBrief(expected.values[i]) +
-                            '<br><span class="text-muted">Ваш рядок:</span> ' + formatRowBrief(actual.values[i]),
-                        aiSummary:
-                            'Значення відрізняються у рядку #' + (i + 1) + ' (стовпець ' + expected.columns[colIdx] +
-                            '): очікувалося ' + formatValPlain(expected.values[i][colIdx]) +
-                            ', а отримано ' + formatValPlain(actual.values[i][colIdx]) +
-                            '. Очікуваний рядок: ' + formatRowPlain(expected.values[i]) +
-                            '; ваш рядок: ' + formatRowPlain(actual.values[i]) + '.',
-                    };
+    function executeQbeQuery(shouldCheck) {
+        if (!dbInstance) return;
+        var compiled = compileQbeToSql(qbeState);
+        if (compiled.error) {
+            var compHeading = qbeState.tables.length === 0 ? 'Бланк запиту ще не заповнено' : 'Помилка налаштування бланка';
+            var compAiCtx = qbeState.tables.length > 0
+                ? {
+                    mode: 'qbe',
+                    db: getActiveDb(),
+                    task: getActiveTask(),
+                    state: cloneState(qbeState),
+                    sql: '',
+                    errorHeading: compHeading,
+                    errorDetail: String(compiled.error),
                 }
-            }
-            return { ok: true };
+                : null;
+            showFeedback('warn', compHeading, escHtml(compiled.error), compAiCtx);
+            return;
+        }
+
+        saveQbeDraft(false);
+        updateQbeSqlPreview();
+
+        var t0 = performance.now();
+        var userResults;
+        try {
+            userResults = dbInstance.exec(compiled.sql);
+        } catch (err) {
+            var execHeading = 'Помилка виконання запиту';
+            var execMsg = err && err.message ? String(err.message) : String(err);
+            showFeedback('error', execHeading, '<code>' + escHtml(execMsg) + '</code>', {
+                mode: 'qbe',
+                db: getActiveDb(),
+                task: getActiveTask(),
+                state: cloneState(qbeState),
+                sql: compiled.sql,
+                errorHeading: execHeading,
+                errorDetail: execMsg,
+            });
+            return;
+        }
+        var elapsed = performance.now() - t0;
+        renderQueryResults(userResults, elapsed);
+
+        if (!shouldCheck) {
+            clearFeedback();
+            return;
+        }
+
+        var task = getActiveTask();
+        var refResults;
+        try {
+            refResults = refDbInstance.exec(task.solution_sql);
+        } catch (refErr) {
+            showFeedback('error', 'Помилка еталонного запиту', escHtml(refErr.message || String(refErr)));
+            return;
+        }
+
+        var actual = userResults.length ? userResults[userResults.length - 1] : null;
+        var expected = refResults[refResults.length - 1];
+        var verdict = compareResults(actual, expected, !!task.order_sensitive, 'qbe');
+
+        if (verdict.ok) {
+            handleTaskPassed(task, expected.values.length, elapsed);
         } else {
-            // Order-insensitive multiset comparison (preserves duplicates e.g. UNION ALL!)
-            var expCounts = {};
-            var actCounts = {};
-            for (var eIdx = 0; eIdx < expected.values.length; eIdx++) {
-                var eSig = rowSignature(expected.values[eIdx]);
-                expCounts[eSig] = (expCounts[eSig] || 0) + 1;
-            }
-            for (var aIdx = 0; aIdx < actual.values.length; aIdx++) {
-                var aSig = rowSignature(actual.values[aIdx]);
-                actCounts[aSig] = (actCounts[aSig] || 0) + 1;
-            }
-
-            var missingRow = null;
-            var extraRow = null;
-            for (var e2 = 0; e2 < expected.values.length; e2++) {
-                var s1 = rowSignature(expected.values[e2]);
-                if ((actCounts[s1] || 0) < expCounts[s1]) {
-                    missingRow = expected.values[e2];
-                    break;
-                }
-            }
-            for (var a2 = 0; a2 < actual.values.length; a2++) {
-                var s2 = rowSignature(actual.values[a2]);
-                if ((expCounts[s2] || 0) < actCounts[s2]) {
-                    extraRow = actual.values[a2];
-                    break;
-                }
-            }
-
-            if (missingRow || extraRow) {
-                var parts = [];
-                var plainParts = [];
-                if (missingRow) {
-                    parts.push('Бракує очікуваного рядка: ' + formatRowBrief(missingRow));
-                    plainParts.push('Бракує очікуваного рядка: ' + formatRowPlain(missingRow));
-                }
-                if (extraRow) {
-                    parts.push('Знайдено зайвий рядок: ' + formatRowBrief(extraRow));
-                    plainParts.push('Знайдено зайвий рядок: ' + formatRowPlain(extraRow));
-                }
-                return {
-                    ok: false,
-                    heading: 'Результат не збігається з еталонним набором рядків',
-                    body: parts.join('<br>'),
-                    aiSummary: 'Результат не збігається з еталонним набором рядків. ' + plainParts.join('; ') + '.',
-                };
-            }
-            return { ok: true };
+            showFeedback('warn', verdict.heading, verdict.body, {
+                mode: 'qbe',
+                db: getActiveDb(),
+                task: getActiveTask(),
+                state: cloneState(qbeState),
+                sql: compiled.sql,
+                errorHeading: verdict.heading,
+                errorDetail: extractPlainFeedbackText(verdict.body),
+            });
         }
     }
 
@@ -1220,10 +3384,7 @@
             return;
         }
 
-        // Save draft
-        var task = getActiveTask();
-        draftsMap[task.id] = elEditor.value;
-        saveJson(STORAGE_DRAFTS_KEY, draftsMap);
+        saveSqlDraft(false);
 
         var t0 = performance.now();
         var userResults;
@@ -1236,7 +3397,9 @@
                 'Помилка SQLite у вашому запиті',
                 '<code>' + escHtml(errMsg) + '</code>',
                 {
-                    kind: 'sqlite_error',
+                    mode: 'sql',
+                    db: getActiveDb(),
+                    task: getActiveTask(),
                     sql: sql,
                     errorText: 'Помилка SQLite: ' + errMsg,
                 }
@@ -1254,7 +3417,7 @@
             return;
         }
 
-        // Run reference solution on pristine DB
+        var task = getActiveTask();
         var refResults;
         try {
             refResults = refDbInstance.exec(task.solution_sql);
@@ -1265,45 +3428,15 @@
 
         var actual = userResults.length ? userResults[userResults.length - 1] : null;
         var expected = refResults[refResults.length - 1];
-        var verdict = compareResults(actual, expected, !!task.order_sensitive);
+        var verdict = compareResults(actual, expected, !!task.order_sensitive, 'sql');
 
         if (verdict.ok) {
-            solvedMap[task.id] = true;
-            saveJson(STORAGE_SOLVED_KEY, solvedMap);
-            renderProgress();
-            renderDbTabs();
-            renderTaskList();
-            elTaskSolvedBadge.hidden = false;
-
-            var db = getActiveDb();
-            var nextBtnHtml = '';
-            if (activeTaskIndex + 1 < db.tasks.length) {
-                nextBtnHtml = ' <button type="button" class="sql-next-task-btn" id="sql-btn-next-task">Наступне завдання →</button>';
-            } else if (activeDbIndex + 1 < databases.length) {
-                nextBtnHtml = ' <button type="button" class="sql-next-task-btn" id="sql-btn-next-db">Наступна база даних →</button>';
-            }
-
-            showFeedback(
-                'success',
-                'Правильно! Завдання зараховано.',
-                'Ваш запит повернув усі ' + expected.values.length + ' очікуваних рядків за ' + elapsed.toFixed(1) + ' мс.' + nextBtnHtml
-            );
-
-            var nextTaskBtn = document.getElementById('sql-btn-next-task');
-            if (nextTaskBtn) {
-                nextTaskBtn.addEventListener('click', function () {
-                    selectTask(activeTaskIndex + 1);
-                });
-            }
-            var nextDbBtn = document.getElementById('sql-btn-next-db');
-            if (nextDbBtn) {
-                nextDbBtn.addEventListener('click', function () {
-                    selectDatabase(activeDbIndex + 1);
-                });
-            }
+            handleTaskPassed(task, expected.values.length, elapsed);
         } else {
             showFeedback('warn', verdict.heading, verdict.body, {
-                kind: 'check_mismatch',
+                mode: 'sql',
+                db: getActiveDb(),
+                task: getActiveTask(),
                 sql: sql,
                 errorText: verdict.aiSummary || verdict.heading,
             });
@@ -1316,7 +3449,80 @@
         var val = elEditor.value;
         elEditor.value = val.slice(0, start) + text + val.slice(end);
         elEditor.selectionStart = elEditor.selectionEnd = start + text.length;
+        saveSqlDraft(true);
         elEditor.focus();
+    }
+
+    function handleSchemaInsert(text, kind, tableName) {
+        if (activeMode === 'qbe') {
+            if (kind === 'table') {
+                addTableToCanvas(tableName || text);
+                return;
+            }
+            if (kind === 'col' && tableName) {
+                var existing = null;
+                for (var i = 0; i < qbeState.tables.length; i++) {
+                    if (qbeState.tables[i].table === tableName) {
+                        existing = qbeState.tables[i].alias;
+                        break;
+                    }
+                }
+                var alias = existing || addTableToCanvas(tableName);
+                if (alias) {
+                    addFieldFromCard(alias, text);
+                }
+                return;
+            }
+        }
+        insertTextAtCursor(text);
+    }
+
+    /* =============================================
+       8. Shared Interactive ER Schema & Tables View
+       ============================================= */
+
+    function renderSchemaExplorer() {
+        var db = getActiveDb();
+        var html = [];
+        for (var i = 0; i < db.schema.length; i++) {
+            var tbl = db.schema[i];
+            var colsHtml = [];
+            for (var j = 0; j < tbl.columns.length; j++) {
+                var c = tbl.columns[j];
+                var keyBadge = '';
+                if (c.key) {
+                    var isPk = c.key.indexOf('PK') !== -1;
+                    var isFk = c.key.indexOf('FK') !== -1;
+                    var badgeCls = isPk && isFk ? 'pkfk' : (isPk ? 'pk' : 'fk');
+                    keyBadge = '<span class="sql-key-badge ' + badgeCls + '">' + escHtml(c.key) + '</span>';
+                }
+                colsHtml.push(
+                    '<li class="sql-schema-col">' +
+                    '<button type="button" class="sql-col-insert" data-insert="' + escHtml(c.name) + '" data-insert-kind="col" data-insert-table="' + escHtml(tbl.table) + '" title="Додати стовпець ' + escHtml(c.name) + '">' + escHtml(c.name) + '</button>' +
+                    '<span class="sql-col-type">' + escHtml(c.type) + '</span>' +
+                    keyBadge +
+                    '</li>'
+                );
+            }
+            var isPreviewOpen = !!openSchemaPreviews[tbl.table];
+            html.push(
+                '<div class="sql-schema-table" data-table-name="' + escHtml(tbl.table) + '">' +
+                '<div class="sql-schema-head">' +
+                '<div>' +
+                '<button type="button" class="sql-table-insert" data-insert="' + escHtml(tbl.table) + '" data-insert-kind="table" data-insert-table="' + escHtml(tbl.table) + '" title="Додати таблицю ' + escHtml(tbl.table) + '">' + escHtml(tbl.table) + '</button>' +
+                '<span class="sql-table-rows">' + tbl.rows + ' рядк.</span>' +
+                '</div>' +
+                '<button type="button" class="sql-preview-btn' + (isPreviewOpen ? ' active' : '') + '" data-preview-table="' + escHtml(tbl.table) + '">' +
+                (isPreviewOpen ? 'Сховати' : 'Показати 5 рядків') +
+                '</button>' +
+                '</div>' +
+                '<p class="sql-schema-desc">' + escHtml(tbl.description) + '</p>' +
+                '<ul class="sql-schema-cols">' + colsHtml.join('') + '</ul>' +
+                '<div class="sql-schema-preview" data-preview-box="' + escHtml(tbl.table) + '"' + (isPreviewOpen ? '' : ' hidden') + '></div>' +
+                '</div>'
+            );
+        }
+        elSchemaList.innerHTML = html.join('');
     }
 
     function toggleTablePreview(tableName) {
@@ -1497,9 +3703,13 @@
         }
         if (!tblMeta) return '';
 
+        var isQbe = activeMode === 'qbe';
         var colChips = tblMeta.columns.map(function (c) {
+            var title = isQbe
+                ? ('Додати стовпець ' + tblMeta.table + '.' + c.name + ' у конструктор')
+                : ('Вставити стовпець ' + c.name + ' в SQL-редактор');
             return (
-                '<button type="button" class="sql-col-insert" data-er-insert="' + escHtml(c.name) + '" title="Вставити стовпець ' + escHtml(c.name) + ' в SQL-редактор">' +
+                '<button type="button" class="sql-col-insert" data-er-insert="' + escHtml(c.name) + '" data-er-kind="col" data-er-table="' + escHtml(tblMeta.table) + '" title="' + escHtml(title) + '">' +
                 escHtml(c.name) +
                 '</button>'
             );
@@ -1522,6 +3732,9 @@
             }
         }
 
+        var insertTableLabel = isQbe ? '+ Додати на схему' : '+ Вставити назву';
+        var colsLabel = isQbe ? 'Стовпці (клік додає у бланк):' : 'Стовпці (клік вставляє):';
+
         return (
             '<div class="sql-er-preview-head">' +
             '<div class="sql-er-preview-title-wrap">' +
@@ -1531,12 +3744,12 @@
             '<span class="sql-er-preview-desc">' + escHtml(tblMeta.description) + '</span>' +
             '</div>' +
             '<div class="sql-er-preview-actions">' +
-            '<button type="button" class="sql-preview-btn" data-er-insert="' + escHtml(tblMeta.table) + '" title="Вставити назву таблиці в редактор">+ Вставити назву</button>' +
+            '<button type="button" class="sql-preview-btn" data-er-insert="' + escHtml(tblMeta.table) + '" data-er-kind="table" data-er-table="' + escHtml(tblMeta.table) + '">' + insertTableLabel + '</button>' +
             '<button type="button" class="sql-er-preview-close" data-er-preview-close aria-label="Закрити прев\'ю таблиці">× Закрити</button>' +
             '</div>' +
             '</div>' +
             '<div class="sql-er-preview-cols">' +
-            '<span class="sql-er-preview-cols-label">Стовпці (клік вставляє):</span>' +
+            '<span class="sql-er-preview-cols-label">' + colsLabel + '</span>' +
             colChips +
             '</div>' +
             '<div class="sql-er-preview-table">' + bodyHtml + '</div>'
@@ -1647,10 +3860,12 @@
             var insertBtn = e.target.closest('[data-er-insert]');
             if (insertBtn) {
                 var text = insertBtn.getAttribute('data-er-insert');
+                var kind = insertBtn.getAttribute('data-er-kind') || '';
+                var tbl = insertBtn.getAttribute('data-er-table') || '';
                 if (closeModalOnInsert && isErModalOpen) {
                     closeErModal();
                 }
-                insertTextAtCursor(text);
+                handleSchemaInsert(text, kind, tbl);
             }
         });
     }
@@ -1702,9 +3917,7 @@
         elErModal.hidden = false;
         document.body.classList.add('sql-er-modal-open');
         renderErModalContent();
-        if (elErModalClose) {
-            elErModalClose.focus();
-        }
+        if (elErModalClose) elErModalClose.focus();
     }
 
     function closeErModal() {
@@ -1712,9 +3925,7 @@
         isErModalOpen = false;
         elErModal.hidden = true;
         document.body.classList.remove('sql-er-modal-open');
-        if (elErFullscreenBtn) {
-            elErFullscreenBtn.focus();
-        }
+        if (elErFullscreenBtn) elErFullscreenBtn.focus();
     }
 
     function setSchemaView(view) {
@@ -1730,12 +3941,9 @@
                 btns[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
             }
         }
-        if (elSchemaViewDiagram) {
-            elSchemaViewDiagram.hidden = activeSchemaView !== 'diagram';
-        }
-        if (elSchemaViewTables) {
-            elSchemaViewTables.hidden = activeSchemaView !== 'tables';
-        }
+        if (elSchemaViewDiagram) elSchemaViewDiagram.hidden = activeSchemaView !== 'diagram';
+        if (elSchemaViewTables) elSchemaViewTables.hidden = activeSchemaView !== 'tables';
+        if (elErHint) elErHint.hidden = activeSchemaView !== 'diagram';
     }
 
     function setSchemaCollapsed(collapsed) {
@@ -1752,12 +3960,17 @@
         }
     }
 
+    /* =============================================
+       9. Navigation & Event Bindings
+       ============================================= */
+
     function selectDatabase(idx) {
         if (idx < 0 || idx >= databases.length) return;
         activeDbIndex = idx;
         activeTaskIndex = 0;
         openSchemaPreviews = {};
         selectedErTable = null;
+        setMobileTaskListOpen(false);
         elResultsCard.hidden = true;
         renderDbTabs();
         renderDbMeta();
@@ -1772,11 +3985,12 @@
         var db = getActiveDb();
         if (idx < 0 || idx >= db.tasks.length) return;
         activeTaskIndex = idx;
+        setMobileTaskListOpen(false);
         renderTaskList();
         renderActiveTask();
     }
 
-    // Event listeners
+    // DB tabs & Task list
     elDbTabs.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-db-idx]');
         if (!btn) return;
@@ -1789,6 +4003,44 @@
         selectTask(parseInt(btn.getAttribute('data-task-idx'), 10));
     });
 
+    if (elMobileTaskToggle) {
+        elMobileTaskToggle.addEventListener('click', function () {
+            var currentlyOpen = elTasksPanel && elTasksPanel.classList.contains('is-mobile-open');
+            setMobileTaskListOpen(!currentlyOpen);
+        });
+    }
+
+    if (elMobilePrevTask) {
+        elMobilePrevTask.addEventListener('click', function () {
+            selectTask(activeTaskIndex - 1);
+        });
+    }
+
+    if (elMobileNextTask) {
+        elMobileNextTask.addEventListener('click', function () {
+            selectTask(activeTaskIndex + 1);
+        });
+    }
+
+    // Mode Switcher
+    if (elModeSwitcher) {
+        elModeSwitcher.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-mode]');
+            if (!btn) return;
+            var mode = btn.getAttribute('data-mode');
+            if (mode && mode !== activeMode) {
+                setMode(mode, { isInit: false });
+            }
+        });
+    }
+
+    if (elNoticeGotoSql) {
+        elNoticeGotoSql.addEventListener('click', function () {
+            setMode('sql', { isInit: false });
+        });
+    }
+
+    // Shared ER Schema Panel & Modal events
     elSchemaList.addEventListener('click', function (e) {
         var previewBtn = e.target.closest('[data-preview-table]');
         if (previewBtn) {
@@ -1797,7 +4049,11 @@
         }
         var insertBtn = e.target.closest('[data-insert]');
         if (insertBtn) {
-            insertTextAtCursor(insertBtn.getAttribute('data-insert'));
+            handleSchemaInsert(
+                insertBtn.getAttribute('data-insert'),
+                insertBtn.getAttribute('data-insert-kind') || '',
+                insertBtn.getAttribute('data-insert-table') || ''
+            );
         }
     });
 
@@ -1840,32 +4096,6 @@
         });
     }
 
-    if (elFeedback && window.ItolympAiHandoff && typeof window.ItolympAiHandoff.bind === 'function') {
-        window.ItolympAiHandoff.bind(elFeedback, function () {
-            return buildCurrentSqlAiPrompt();
-        });
-    }
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && isErModalOpen) {
-            e.preventDefault();
-            closeErModal();
-        }
-    });
-
-    bindErViewportInteractions(elErViewport, elErHint);
-    bindErViewportInteractions(elErModalViewport, elErModalHint);
-    bindErPreviewInteractions(elErPreview, false);
-    bindErPreviewInteractions(elErModalPreview, true);
-
-    elBtnRun.addEventListener('click', function () {
-        executeUserSql(false);
-    });
-
-    elBtnCheck.addEventListener('click', function () {
-        executeUserSql(true);
-    });
-
     if (elBtnResetDb) {
         elBtnResetDb.addEventListener('click', function () {
             openSchemaPreviews = {};
@@ -1876,26 +4106,340 @@
         });
     }
 
-    elBtnHint.addEventListener('click', function () {
-        elHintBox.hidden = !elHintBox.hidden;
+    bindErViewportInteractions(elErViewport, elErHint);
+    bindErViewportInteractions(elErModalViewport, elErModalHint);
+    bindErPreviewInteractions(elErPreview, false);
+    bindErPreviewInteractions(elErModalPreview, true);
+
+    // QBE Designer Toolbar events
+    elBtnAddTable.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var next = !isTableMenuOpen;
+        closeAllPopovers();
+        isTableMenuOpen = next;
+        elTablePopover.hidden = !next;
+        elBtnAddTable.setAttribute('aria-expanded', next ? 'true' : 'false');
     });
 
-    elBtnSolution.addEventListener('click', function () {
+    elTableMenuList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-add-table]');
+        if (!btn) return;
+        addTableToCanvas(btn.getAttribute('data-add-table'));
+        closeAllPopovers();
+    });
+
+    elBtnAddJoin.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var next = !isJoinPopoverOpen;
+        closeAllPopovers();
+        isJoinPopoverOpen = next;
+        if (next) renderJoinPopover();
+        elJoinPopover.hidden = !next;
+        elBtnAddJoin.setAttribute('aria-expanded', next ? 'true' : 'false');
+    });
+
+    elJoinPopoverBody.addEventListener('click', function (e) {
+        var delBtn = e.target.closest('[data-del-join]');
+        if (delBtn) {
+            var idx = parseInt(delBtn.getAttribute('data-del-join'), 10);
+            if (!isNaN(idx)) {
+                qbeState.joins.splice(idx, 1);
+                saveQbeDraft(true);
+                renderCanvasAndSql();
+                renderJoinPopover();
+            }
+            return;
+        }
+        if (e.target.closest('[data-create-join]')) {
+            var selL = document.getElementById('qbe-new-join-left');
+            var selR = document.getElementById('qbe-new-join-right');
+            var selT = document.getElementById('qbe-new-join-type');
+            if (!selL || !selR || !selT) return;
+            var pL = selL.value.split('.');
+            var pR = selR.value.split('.');
+            if (pL.length === 2 && pR.length === 2 && pL[0] !== pR[0]) {
+                if (!hasJoinMatching(pL[0], pL[1], pR[0], pR[1])) {
+                    qbeState.joins.push({
+                        leftTable: pL[0],
+                        leftCol: pL[1],
+                        rightTable: pR[0],
+                        rightCol: pR[1],
+                        type: selT.value,
+                    });
+                    saveQbeDraft(true);
+                    renderCanvasAndSql();
+                    renderJoinPopover();
+                }
+            }
+        }
+    });
+
+    elBtnTotals.addEventListener('click', function () {
+        qbeState.totalsEnabled = !qbeState.totalsEnabled;
+        saveQbeDraft(true);
+        renderGridAndSql();
+    });
+
+    elBtnDistinct.addEventListener('click', function () {
+        qbeState.distinct = !qbeState.distinct;
+        saveQbeDraft(true);
+        renderQbeToolbar();
+        updateQbeSqlPreview();
+    });
+
+    elLimitInput.addEventListener('input', function () {
+        var clean = elLimitInput.value.replace(/[^0-9]/g, '');
+        if (elLimitInput.value !== clean) elLimitInput.value = clean;
+        qbeState.limit = clean;
+        saveQbeDraft(true);
+        updateQbeSqlPreview();
+    });
+
+    elBtnClear.addEventListener('click', function () {
+        qbeState = createEmptyState();
+        saveQbeDraft(true);
+        clearFeedback();
+        elResultsCard.hidden = true;
+        renderDesignerAll();
+    });
+
+    // QBE Canvas events
+    elCanvasPane.addEventListener('click', function (e) {
+        var quickBtn = e.target.closest('[data-quick-table]');
+        if (quickBtn) {
+            addTableToCanvas(quickBtn.getAttribute('data-quick-table'));
+            return;
+        }
+        var remBtn = e.target.closest('[data-remove-table]');
+        if (remBtn) {
+            removeTableFromCanvas(remBtn.getAttribute('data-remove-table'));
+            return;
+        }
+        var fieldBtn = e.target.closest('[data-card-field]');
+        if (fieldBtn) {
+            addFieldFromCard(fieldBtn.getAttribute('data-card-alias'), fieldBtn.getAttribute('data-card-field'));
+            return;
+        }
+        var joinGrp = e.target.closest('[data-join-idx]');
+        if (joinGrp) {
+            cycleJoinType(parseInt(joinGrp.getAttribute('data-join-idx'), 10));
+        }
+    });
+
+    elCanvasPane.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var joinGrp = e.target.closest('[data-join-idx]');
+        if (joinGrp) {
+            e.preventDefault();
+            cycleJoinType(parseInt(joinGrp.getAttribute('data-join-idx'), 10));
+        }
+    });
+
+    // QBE Grid events
+    elGridScroll.addEventListener('click', function (e) {
+        var moveBtn = e.target.closest('[data-col-move]');
+        if (moveBtn) {
+            var idx = parseInt(moveBtn.getAttribute('data-col-move'), 10);
+            var dir = parseInt(moveBtn.getAttribute('data-dir'), 10);
+            var target = idx + dir;
+            if (target >= 0 && target < qbeState.columns.length) {
+                var tmp = qbeState.columns[idx];
+                qbeState.columns[idx] = qbeState.columns[target];
+                qbeState.columns[target] = tmp;
+                saveQbeDraft(true);
+                renderGridAndSql();
+            }
+            return;
+        }
+        var delBtn = e.target.closest('[data-col-del]');
+        if (delBtn) {
+            var dIdx = parseInt(delBtn.getAttribute('data-col-del'), 10);
+            if (!isNaN(dIdx)) {
+                qbeState.columns.splice(dIdx, 1);
+                if (!qbeState.columns.length) qbeState.columns.push(createEmptyColumn());
+                saveQbeDraft(true);
+                renderGridAndSql();
+            }
+            return;
+        }
+        var uncustomBtn = e.target.closest('[data-col-uncustom]');
+        if (uncustomBtn) {
+            var uIdx = parseInt(uncustomBtn.getAttribute('data-col-uncustom'), 10);
+            if (!isNaN(uIdx) && qbeState.columns[uIdx]) {
+                qbeState.columns[uIdx].isCustom = false;
+                qbeState.columns[uIdx].table = '';
+                qbeState.columns[uIdx].field = '';
+                qbeState.columns[uIdx].alias = '';
+                saveQbeDraft(true);
+                renderGridAndSql();
+            }
+        }
+    });
+
+    if (elBtnAddCol) {
+        elBtnAddCol.addEventListener('click', function () {
+            qbeState.columns.push(createEmptyColumn());
+            saveQbeDraft(true);
+            renderGridAndSql();
+        });
+    }
+
+    elGridScroll.addEventListener('change', function (e) {
+        var el = e.target;
+        var idxAttr = el.getAttribute('data-col-idx');
+        var prop = el.getAttribute('data-col-prop');
+        if (idxAttr === null || !prop) return;
+        var idx = parseInt(idxAttr, 10);
+        var col = qbeState.columns[idx];
+        if (!col) return;
+
+        if (prop === 'fieldSelect') {
+            var val = el.value;
+            if (val === '__custom__') {
+                col.isCustom = true;
+                col.table = '';
+                col.field = '';
+                col.alias = '';
+                saveQbeDraft(true);
+                renderGridAndSql();
+                var inp = elGridScroll.querySelector('input[data-col-idx="' + idx + '"][data-col-prop="customField"]');
+                if (inp) inp.focus();
+                return;
+            } else if (!val) {
+                col.table = '';
+                col.field = '';
+                col.alias = '';
+            } else {
+                var dot = val.indexOf('.');
+                col.isCustom = false;
+                col.table = val.slice(0, dot);
+                col.field = val.slice(dot + 1);
+                col.alias = '';
+            }
+            saveQbeDraft(true);
+            renderGridAndSql();
+        } else if (prop === 'total') {
+            col.total = el.value;
+            if (col.total === 'WHERE') {
+                col.show = false;
+            }
+            saveQbeDraft(true);
+            renderGridAndSql();
+        } else if (prop === 'sort') {
+            col.sort = el.value;
+            saveQbeDraft(true);
+            updateQbeSqlPreview();
+        } else if (prop === 'show') {
+            col.show = !!el.checked;
+            saveQbeDraft(true);
+            updateQbeSqlPreview();
+        }
+    });
+
+    elGridScroll.addEventListener('input', function (e) {
+        var el = e.target;
+        var idxAttr = el.getAttribute('data-col-idx');
+        var prop = el.getAttribute('data-col-prop');
+        if (idxAttr === null || !prop) return;
+        var idx = parseInt(idxAttr, 10);
+        var col = qbeState.columns[idx];
+        if (!col) return;
+
+        if (prop === 'customField') {
+            col.isCustom = true;
+            col.table = '';
+            col.alias = '';
+            col.field = el.value;
+            saveQbeDraft(true);
+            updateQbeSqlPreview();
+        } else if (prop === 'criteria') {
+            col.criteria = el.value;
+            saveQbeDraft(true);
+            updateQbeSqlPreview();
+        } else if (prop === 'orCriteria') {
+            col.orCriteria = el.value;
+            saveQbeDraft(true);
+            updateQbeSqlPreview();
+        }
+    });
+
+    elBtnToggleOr.addEventListener('click', function () {
+        var currentlyShown = !!qbeState.showOrRow || qbeState.columns.some(function (c) { return !!c.orCriteria; });
+        if (currentlyShown) {
+            qbeState.showOrRow = false;
+            for (var i = 0; i < qbeState.columns.length; i++) {
+                qbeState.columns[i].orCriteria = '';
+            }
+        } else {
+            qbeState.showOrRow = true;
+        }
+        saveQbeDraft(true);
+        renderGridAndSql();
+    });
+
+    // QBE Action buttons
+    elQbeBtnCheck.addEventListener('click', function () {
+        executeQbeQuery(true);
+    });
+
+    elQbeBtnRun.addEventListener('click', function () {
+        executeQbeQuery(false);
+    });
+
+    elQbeBtnHint.addEventListener('click', function () {
+        elQbeHintBox.hidden = !elQbeHintBox.hidden;
+    });
+
+    elQbeBtnReference.addEventListener('click', function () {
+        var task = getActiveTask();
+        if (!task || !task.reference_qbe) return;
+        qbeState = normalizeState(cloneState(task.reference_qbe));
+        saveQbeDraft(true);
+        // Sync compiled SQL into SQL editor as well
+        var compiled = compileQbeToSql(qbeState);
+        if (!compiled.error && compiled.sql) {
+            elEditor.value = compiled.sql;
+            sqlDraftsMap[task.id] = compiled.sql;
+            saveJson(STORAGE_SQL_DRAFTS_KEY, sqlDraftsMap);
+        }
+        renderDesignerAll();
+        showFeedback('info', 'Еталонний запит завантажено у конструктор', 'Розгляньте таблиці, зв\'язки та бланк QBE — тепер натисніть «✓ Перевірити», щоб виконати перевірку.');
+    });
+
+    if (elQbeBtnSql && elQbeSqlPreview) {
+        elQbeBtnSql.addEventListener('click', function () {
+            setQbeSqlPreviewOpen(elQbeSqlPreview.hidden);
+        });
+    }
+
+    // SQL Editor action buttons
+    elSqlBtnRun.addEventListener('click', function () {
+        executeUserSql(false);
+    });
+
+    elSqlBtnCheck.addEventListener('click', function () {
+        executeUserSql(true);
+    });
+
+    elSqlBtnHint.addEventListener('click', function () {
+        elSqlHintBox.hidden = !elSqlHintBox.hidden;
+    });
+
+    elSqlBtnSolution.addEventListener('click', function () {
         elSolutionBox.hidden = !elSolutionBox.hidden;
     });
 
     elBtnUseSolution.addEventListener('click', function () {
         var task = getActiveTask();
         elEditor.value = task.solution_sql;
-        draftsMap[task.id] = task.solution_sql;
-        saveJson(STORAGE_DRAFTS_KEY, draftsMap);
+        saveSqlDraft(true);
         elEditor.focus();
     });
 
     elEditor.addEventListener('keydown', function (e) {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
-            if (!elBtnRun.disabled) executeUserSql(false);
+            if (!elSqlBtnRun.disabled) executeUserSql(false);
             return;
         }
         if (e.key === 'Tab') {
@@ -1905,11 +4449,10 @@
     });
 
     elEditor.addEventListener('input', function () {
-        var task = getActiveTask();
-        draftsMap[task.id] = elEditor.value;
-        saveJson(STORAGE_DRAFTS_KEY, draftsMap);
+        saveSqlDraft(true);
     });
 
+    // Shared Reset Progress
     if (elResetProgress) {
         elResetProgress.addEventListener('click', function () {
             if (!window.confirm('Скинути всі позначки розв\'язаних завдань у цьому браузері?')) return;
@@ -1918,12 +4461,47 @@
             renderProgress();
             renderDbTabs();
             renderTaskList();
+            renderMobileTaskbar();
             elTaskSolvedBadge.hidden = true;
         });
     }
 
-    // Initial UI render while sql.js WASM loads
-    var initialCollapsed = isSchemaCollapsed;
+    // Shared AI Handoff binding
+    if (elFeedback && window.ItolympAiHandoff && typeof window.ItolympAiHandoff.bind === 'function') {
+        window.ItolympAiHandoff.bind(elFeedback, function () {
+            return buildCurrentAiPrompt();
+        });
+    }
+
+    // Global outside-click & Escape handling
+    document.addEventListener('click', function (e) {
+        if ((isTableMenuOpen || isJoinPopoverOpen) && !e.target.closest('.qbe-dropdown-wrap')) {
+            isTableMenuOpen = false;
+            isJoinPopoverOpen = false;
+            if (elTablePopover) elTablePopover.hidden = true;
+            if (elJoinPopover) elJoinPopover.hidden = true;
+            if (elBtnAddTable) elBtnAddTable.setAttribute('aria-expanded', 'false');
+            if (elBtnAddJoin) elBtnAddJoin.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (isErModalOpen) {
+                e.preventDefault();
+                closeErModal();
+            } else if (isTableMenuOpen || isJoinPopoverOpen) {
+                closeAllPopovers();
+            }
+        }
+    });
+
+    window.addEventListener('resize', scheduleRedrawJoins);
+
+    /* =============================================
+       10. Bootstrap & Load sql.js WASM
+       ============================================= */
+
     setControlsEnabled(false);
     renderProgress();
     renderDbTabs();
@@ -1932,8 +4510,8 @@
     renderSchemaExplorer();
     renderErDiagram();
     setSchemaView('diagram');
-    setSchemaCollapsed(initialCollapsed);
     renderActiveTask();
+    setMode(activeMode, { isInit: true });
 
     if (typeof window.initSqlJs !== 'function') {
         setEngineStatus('Не вдалося завантажити sql.js', 'error');

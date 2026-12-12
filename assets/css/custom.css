@@ -786,27 +786,27 @@
    ================================ */
 .sql-tool-header {
   background: linear-gradient(135deg, var(--main-color) 0%, var(--darker-color) 100%);
-  padding: 90px 0 18px;
+  padding: 86px 0 12px;
 }
 
 .sql-tool-title {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   color: #fff;
   line-height: 1.2;
-  margin: 0 0 4px;
+  margin: 0 0 3px;
 }
 
 .sql-tool-subtitle {
-  font-size: 14.5px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.88);
   margin: 0;
 }
 
 .sql-trainer-section {
   background: #f8fafc;
-  padding: 18px 0 64px;
+  padding: 12px 0 56px;
   scroll-margin-top: 76px;
 }
 
@@ -815,8 +815,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 16px;
-  margin-bottom: 8px;
+  gap: 8px 16px;
+  margin-bottom: 6px;
 }
 
 .sql-db-tabs {
@@ -935,7 +935,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px 14px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   font-size: 12.5px;
   line-height: 1.45;
   color: #64748b;
@@ -1007,13 +1007,30 @@
   text-decoration: underline;
 }
 
+/* Unified 2-column workspace layout */
+.sql-layout {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sql-sidebar,
+.sql-main {
+  min-width: 0;
+}
+
 .sql-panel {
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   overflow: hidden;
+}
+
+.sql-workspace-panel {
+  overflow: visible;
 }
 
 .sql-panel-head {
@@ -1021,13 +1038,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 11px 16px;
+  padding: 10px 15px;
   background: #f8fafc;
   border-bottom: 1px solid #e2e8f0;
 }
 
 .sql-panel-head h5 {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: #0f172a;
   margin: 0;
@@ -1037,6 +1054,83 @@
   font-size: 12px;
   color: #64748b;
   font-weight: 500;
+}
+
+/* Unified Mobile Collapsible Taskbar (shown on < 992px) */
+.sql-mobile-taskbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #f8fafc;
+}
+
+.sql-mobile-task-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 3px 4px;
+  text-align: left;
+  cursor: pointer;
+  color: #0f172a;
+}
+
+.sql-mobile-task-label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sql-mobile-task-caret {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #64748b;
+  transition: transform 0.16s ease;
+}
+
+.sql-mobile-task-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.sql-mobile-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.14s ease;
+}
+
+.sql-mobile-nav-btn:hover:not(:disabled) {
+  border-color: var(--main-color);
+  color: var(--main-color);
+  background: #eff6ff;
+}
+
+.sql-mobile-nav-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
 }
 
 .sql-task-list {
@@ -1270,9 +1364,9 @@
   padding: 4px 7px;
 }
 
-/* Unified Active Task + Editor Card */
+/* Unified Active Task + Designer/Editor Card */
 .sql-task-card-body {
-  padding: 16px 20px 14px;
+  padding: 11px 16px 10px;
 }
 
 .sql-task-meta-line {
@@ -1280,14 +1374,58 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 4px;
+}
+
+.sql-task-meta-left {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
 }
 
 .sql-task-meta-text {
   font-size: 12px;
   font-weight: 600;
   color: #64748b;
+}
+
+/* Quiet segmented mode switcher (Access QBE | SQL) */
+.sql-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.sql-mode-btn {
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sql-mode-btn:hover {
+  color: #0f172a;
+}
+
+.sql-mode-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
 }
 
 .sql-badge {
@@ -1308,58 +1446,60 @@
 }
 
 .sql-task-title {
-  font-size: 18.5px;
+  font-size: 17px;
   font-weight: 700;
   color: #0f172a;
-  line-height: 1.3;
-  margin: 0 0 6px;
+  line-height: 1.28;
+  margin: 0 0 3px;
 }
 
 .sql-task-prompt {
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.46;
   color: #1e293b;
-  margin: 0 0 8px;
+  margin: 0 0 5px;
 }
 
 .sql-task-note {
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.42;
   color: #64748b;
   border-left: 2px solid #cbd5e1;
-  padding: 2px 0 2px 10px;
-  margin: 0 0 8px;
+  padding: 1px 0 1px 10px;
+  margin: 0 0 5px;
 }
 
 .sql-task-expected-meta {
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.4;
   color: #64748b;
 }
 
 .sql-task-expected-meta code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   color: #334155;
   background: #f1f5f9;
   padding: 1px 5px;
   border-radius: 4px;
 }
 
-/* Editor (lower half of unified card) */
+/* Editor (SQL mode lower half of unified card) */
 .sql-editor-body {
-  padding: 14px 20px 18px;
+  padding: 12px 16px 12px;
   border-top: 1px solid #e2e8f0;
   background: #fcfdff;
+  border-radius: 0 0 12px 12px;
 }
 
 .sql-editor-textarea {
   width: 100%;
-  min-height: 148px;
-  padding: 12px 14px;
+  min-height: 112px;
+  height: 118px;
+  padding: 10px 14px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: #f8fafc;
   background: #0f172a;
   border: 1.5px solid #1e293b;
@@ -1380,7 +1520,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .sql-toolbar-primary {
@@ -1646,6 +1786,10 @@
   margin-bottom: 20px;
 }
 
+.sql-syntax-tip[hidden] {
+  display: none;
+}
+
 .sql-syntax-tip-summary {
   font-size: 13px;
   font-weight: 600;
@@ -1699,11 +1843,16 @@
 
 /* Interactive Visual Schema (ER Diagram) */
 .sql-schema-panel {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+}
+
+.sql-schema-panel.is-collapsed {
+  margin-bottom: 10px;
 }
 
 .sql-schema-panel.is-collapsed .sql-panel-head {
   border-bottom: 0;
+  padding: 6px 14px;
 }
 
 .sql-schema-panel.is-collapsed .sql-schema-head-left {
@@ -1711,22 +1860,23 @@
 }
 
 .sql-schema-panel.is-collapsed .sql-schema-tabs,
-.sql-schema-panel.is-collapsed #sql-er-fullscreen-btn,
-.sql-schema-panel.is-collapsed .sql-schema-legend {
+.sql-schema-panel.is-collapsed .sql-schema-legend,
+.sql-schema-panel.is-collapsed .sql-schema-head-hint {
   display: none;
 }
 
 .sql-schema-panel-head {
   flex-wrap: wrap;
-  padding: 8px 14px;
-  gap: 8px 12px;
+  padding: 7px 14px;
+  gap: 6px 12px;
 }
 
 .sql-schema-head-left {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px 10px;
+  min-width: 0;
 }
 
 .sql-schema-title {
@@ -1750,6 +1900,18 @@
   font-weight: 600;
   color: #94a3b8;
   letter-spacing: 0.02em;
+}
+
+.sql-schema-head-hint {
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.3;
+  border-left: 1px solid #cbd5e1;
+  padding-left: 10px;
+}
+
+.sql-schema-head-hint[hidden] {
+  display: none;
 }
 
 .sql-schema-controls {
@@ -1823,18 +1985,6 @@
   border-bottom: 1px solid #eef2f7;
 }
 
-.sql-er-caption {
-  padding: 5px 14px;
-  background: #fff;
-  border-top: 1px solid #f1f5f9;
-}
-
-.sql-er-caption .sql-er-hint {
-  font-size: 11.5px;
-  color: #64748b;
-  line-height: 1.35;
-}
-
 .sql-er-statusbar {
   display: flex;
   flex-wrap: wrap;
@@ -1855,6 +2005,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.sql-schema-head-hint.sql-er-hint {
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.3;
+  gap: 4px;
 }
 
 .sql-er-rel-list {
@@ -1925,7 +2082,7 @@
 }
 
 .sql-er-viewport {
-  padding: 8px 12px;
+  padding: 4px 10px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background-color: #f8fafc;
@@ -1938,7 +2095,7 @@
   margin: 0 auto;
   width: auto;
   max-width: 100%;
-  max-height: 248px;
+  max-height: 205px;
   height: auto;
   user-select: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -2350,6 +2507,39 @@ body.sql-er-modal-open {
 }
 
 @media (max-width: 991px) {
+  .sql-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .sql-task-meta-prefix {
+    display: none;
+  }
+
+  .sql-tasks-panel {
+    margin-bottom: 0;
+  }
+
+  .sql-tasks-head-desktop {
+    display: none;
+  }
+
+  .sql-mobile-taskbar {
+    display: flex;
+  }
+
+  .sql-tasks-panel:not(.is-mobile-open) .sql-task-list {
+    display: none;
+  }
+
+  .sql-tasks-panel.is-mobile-open .sql-mobile-taskbar {
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .sql-tasks-panel.is-mobile-open .sql-mobile-task-caret {
+    transform: rotate(180deg);
+  }
+
   .sql-er-viewport .sql-er-svg {
     width: auto;
     max-width: none;
@@ -2369,24 +2559,26 @@ body.sql-er-modal-open {
 
 @media (max-width: 767px) {
   .sql-tool-header {
-    padding: 84px 0 18px;
+    padding: 72px 0 12px;
   }
 
   .sql-tool-title {
-    font-size: 24px;
+    font-size: 20px;
+    margin-bottom: 2px;
   }
 
   .sql-tool-subtitle {
-    font-size: 13.5px;
+    font-size: 12.5px;
+    line-height: 1.35;
   }
 
   .sql-trainer-section {
-    padding: 16px 0 48px;
+    padding: 8px 0 36px;
   }
 
   .sql-topbar {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
 
   .sql-db-tabs {
@@ -2396,8 +2588,8 @@ body.sql-er-modal-open {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-bottom: 4px;
-    margin-bottom: 6px;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
   }
 
   .sql-db-tabs::-webkit-scrollbar {
@@ -2407,42 +2599,92 @@ body.sql-er-modal-open {
   .sql-db-tab {
     flex-shrink: 0;
     white-space: nowrap;
-    padding: 7px 12px;
+    padding: 6px 11px;
     font-size: 13px;
   }
 
   .sql-progress-inline {
     display: flex;
     justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .sql-progress-text {
+    font-size: 12px;
   }
 
   .sql-meta-bar {
     font-size: 12px;
-    margin-bottom: 12px;
+    line-height: 1.35;
+    margin-bottom: 6px;
   }
 
   .sql-meta-left {
     flex-direction: column;
     align-items: flex-start;
-    gap: 3px;
+    gap: 2px;
   }
 
   .sql-meta-sep,
   .sql-schema-legend,
+  .sql-schema-head-hint,
   .sql-shortcut-hint {
     display: none;
   }
 
+  .sql-schema-panel.is-collapsed {
+    margin-bottom: 8px;
+  }
+
+  .sql-schema-panel-head {
+    padding: 6px 10px;
+    gap: 6px 8px;
+  }
+
+  .sql-schema-ghost-btn {
+    font-size: 11.5px;
+    padding: 3px 6px;
+  }
+
+  .sql-mobile-taskbar {
+    padding: 5px 10px;
+  }
+
   .sql-task-card-body {
-    padding: 14px 16px 12px;
+    padding: 9px 12px 8px;
+  }
+
+  .sql-task-meta-line {
+    gap: 6px 8px;
+    margin-bottom: 3px;
+  }
+
+  .sql-task-title {
+    font-size: 15.5px;
+    margin-bottom: 2px;
+  }
+
+  .sql-task-prompt {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .sql-mode-switcher {
+    max-width: 100%;
+  }
+
+  .sql-mode-btn {
+    font-size: 11.5px;
+    padding: 4px 9px;
   }
 
   .sql-editor-body {
-    padding: 12px 16px 16px;
+    padding: 12px 14px 14px;
   }
 
   .sql-toolbar {
-    gap: 10px;
+    gap: 8px;
   }
 
   .sql-feedback {
