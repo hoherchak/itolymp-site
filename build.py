@@ -13,6 +13,18 @@ ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 SRC_DIR = ROOT_DIR / "src"
 CUSTOM_CSS_VERSION = hashlib.sha256((ROOT_DIR / "assets" / "css" / "custom.css").read_bytes()).hexdigest()[:8]
+AI_HANDOFF_CSS_PATH = ROOT_DIR / "assets" / "css" / "ai-handoff.css"
+AI_HANDOFF_CSS_VERSION = (
+    hashlib.sha256(AI_HANDOFF_CSS_PATH.read_bytes()).hexdigest()[:8]
+    if AI_HANDOFF_CSS_PATH.exists()
+    else "dev"
+)
+AI_HANDOFF_JS_PATH = ROOT_DIR / "assets" / "js" / "ai-handoff.js"
+AI_HANDOFF_JS_VERSION = (
+    hashlib.sha256(AI_HANDOFF_JS_PATH.read_bytes()).hexdigest()[:8]
+    if AI_HANDOFF_JS_PATH.exists()
+    else "dev"
+)
 SQL_TRAINER_JS_PATH = ROOT_DIR / "assets" / "js" / "sql-trainer.js"
 SQL_TRAINER_JS_VERSION = (
     hashlib.sha256(SQL_TRAINER_JS_PATH.read_bytes()).hexdigest()[:8]
@@ -25,7 +37,14 @@ def esc(val: str) -> str:
     return htmllib.escape(str(val or ""), quote=True)
 
 
-def render_head(site: dict, title: str, description: str, canonical_path: str, root: str) -> str:
+def render_head(
+    site: dict,
+    title: str,
+    description: str,
+    canonical_path: str,
+    root: str,
+    extra_css: list | None = None,
+) -> str:
     domain = site["domain"].rstrip("/")
     canonical_url = f"{domain}{canonical_path}"
     ga_id = site.get("ga_id", "")
@@ -43,6 +62,12 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     ads_block = ""
     if adsense:
         ads_block = f'    <script data-ad-client="{esc(adsense)}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>'
+    extra_css_block = ""
+    if extra_css:
+        extra_css_block = "\n" + "\n".join(
+            f'    <link rel="stylesheet" href="{esc(href)}">'
+            for href in extra_css
+        )
 
     return f"""<!doctype html>
 <html lang="uk">
@@ -75,7 +100,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">{extra_css_block}
 {ads_block}
 {ga_block}
 </head>"""
@@ -676,7 +701,14 @@ def build_404(site: dict) -> str:
 
 def build_sql_trainer(site: dict, sql_data: dict) -> str:
     root = "../"
-    head = render_head(site, sql_data["title"], sql_data["description"], "/sql/", root)
+    head = render_head(
+        site,
+        sql_data["title"],
+        sql_data["description"],
+        "/sql/",
+        root,
+        extra_css=[f"{root}assets/css/ai-handoff.css?v={AI_HANDOFF_CSS_VERSION}"],
+    )
     navbar = render_navbar(site, root, is_home=False, active="sql")
     tool_header = """        <div id="home" class="sql-tool-header">
             <div class="container">
@@ -845,6 +877,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
 
     <script id="sql-trainer-data" type="application/json">{embedded_json}</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="{root}assets/js/ai-handoff.js?v={AI_HANDOFF_JS_VERSION}"></script>
     <script src="{root}assets/js/sql-trainer.js?v={SQL_TRAINER_JS_VERSION}"></script>"""
 
     footer = render_footer(site, root, is_home=False)

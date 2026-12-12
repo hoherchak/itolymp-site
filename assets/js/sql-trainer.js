@@ -485,7 +485,6 @@
     var STORAGE_DRAFTS_KEY = 'itolymp_sql_trainer_drafts_v1';
     var SQL_WASM_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
     var DEFAULT_ER_HINT = 'Клік по таблиці — прев\'ю даних';
-    var AI_URL_MAX_ENCODED_LEN = 5500;
 
     var dataEl = document.getElementById('sql-trainer-data');
     if (!dataEl) return;
@@ -516,8 +515,6 @@
     var isErModalOpen = false;
     var currentErRelations = [];
     var currentAiContext = null;
-    var isAiMenuOpen = false;
-    var aiStatusTimer = null;
 
     // DOM elements
     var elDbTabs = document.getElementById('sql-db-tabs');
@@ -858,38 +855,28 @@
         return '(' + row.map(formatValPlain).join(', ') + ')';
     }
 
-    function formatCompactSchema(db, omitFkTargets) {
+    function formatCompactSchema(db) {
         var schema = (db && db.schema) || [];
         return schema.map(function (tbl) {
             var cols = tbl.columns.map(function (c) {
                 if (!c.key) return c.name;
                 var keyStr = String(c.key).replace(/\s*,\s*/g, '/');
-                if (omitFkTargets) {
-                    keyStr = keyStr.replace(/\s*→\s*\S+/g, '');
-                }
                 return c.name + ' ' + keyStr;
             }).join(', ');
             return '- ' + tbl.table + '(' + cols + ')';
         }).join('\n');
     }
 
-    function composeAiPrompt(db, task, sql, errorText, options) {
-        var opts = options || {};
-        var schemaText = formatCompactSchema(db, !!opts.omitFkTargets);
+    function composeAiPrompt(db, task, sql, errorText) {
+        var schemaText = formatCompactSchema(db);
         var expectedCols = (task && task.expected_columns && task.expected_columns.length)
             ? task.expected_columns.join(', ')
             : '—';
         var orderNote = task && task.order_sensitive ? 'важливий' : 'не важливий';
         var sqlBlock = String(sql || '').trim();
-        if (opts.maxSqlChars && sqlBlock.length > opts.maxSqlChars) {
-            sqlBlock = sqlBlock.slice(0, opts.maxSqlChars) + '\n-- ... (запит скорочено для URL)';
-        }
         var errBlock = String(errorText || '').trim();
-        if (opts.maxErrChars && errBlock.length > opts.maxErrChars) {
-            errBlock = errBlock.slice(0, opts.maxErrChars) + '…';
-        }
 
-        return [
+        var lines = [
             'Ти — ментор з SQL (SQLite) для підготовки до олімпіади з ІТ.',
             '',
             'База даних: ' + (db ? db.title : ''),
@@ -898,6 +885,11 @@
             '',
             'Завдання: ' + (task ? task.title : ''),
             'Умова: ' + (task ? task.prompt : ''),
+        ];
+        if (task && task.note) {
+            lines.push('Примітка: ' + task.note);
+        }
+        lines.push(
             'Очікувані стовпці: ' + expectedCols + ' (порядок рядків: ' + orderNote + ')',
             '',
             'Мій SQL-запит:',
@@ -908,200 +900,38 @@
             'Помилка / результат перевірки:',
             errBlock,
             '',
-            'Поясни українською причину помилки в моєму SQL-запиті та дай коротку підказку, як її виправити. Не пиши одразу повний готовий запит — спочатку поясни помилку, а готове рішення дай лише якщо я попрошу.',
-        ].join('\n');
+            'Поясни українською причину помилки в моєму SQL-запиті та дай коротку підказку, як її виправити. Не пиши одразу повний готовий запит — спочатку поясни помилку, а готове рішення дай лише якщо я попрошу.'
+        );
+        return lines.join('\n');
     }
 
-    function truncateToMaxEncodedLength(text, maxEncodedLen) {
-        if (encodeURIComponent(text).length <= maxEncodedLen) return text;
-        var suffix = '…';
-        var budget = Math.max(0, maxEncodedLen - encodeURIComponent(suffix).length);
-        var lo = 0;
-        var hi = text.length;
-        while (lo < hi) {
-            var mid = Math.ceil((lo + hi) / 2);
-            if (encodeURIComponent(text.slice(0, mid)).length <= budget) {
-                lo = mid;
-            } else {
-                hi = mid - 1;
-            }
-        }
-        return text.slice(0, lo) + suffix;
-    }
-
-    function buildAiPromptForContext(ctx, maxEncodedLen) {
+    function buildCurrentSqlAiPrompt() {
+        if (!currentAiContext) return '';
         var db = getActiveDb();
         var task = getActiveTask();
-        var fullPrompt = composeAiPrompt(db, task, ctx.sql, ctx.errorText);
-        if (!maxEncodedLen || encodeURIComponent(fullPrompt).length <= maxEncodedLen) {
-            return fullPrompt;
-        }
-        var compact = composeAiPrompt(db, task, ctx.sql, ctx.errorText, { omitFkTargets: true });
-        if (encodeURIComponent(compact).length <= maxEncodedLen) {
-            return compact;
-        }
-        var trimmed = composeAiPrompt(db, task, ctx.sql, ctx.errorText, {
-            omitFkTargets: true,
-            maxSqlChars: 600,
-            maxErrChars: 300,
-        });
-        if (encodeURIComponent(trimmed).length <= maxEncodedLen) {
-            return trimmed;
-        }
-        return truncateToMaxEncodedLength(trimmed, maxEncodedLen);
+        return composeAiPrompt(db, task, currentAiContext.sql, currentAiContext.errorText);
     }
 
-    function fallbackCopyText(text) {
-        try {
-            var ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.top = '-9999px';
-            ta.style.left = '-9999px';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            try {
-                document.execCommand('copy');
-            } catch (err) {
-                // ignore copy error
-            }
-            document.body.removeChild(ta);
-        } catch (e) {
-            // ignore fallback error
+    function buildAiHandoffHtml() {
+        if (!window.ItolympAiHandoff || typeof window.ItolympAiHandoff.renderHtml !== 'function') {
+            return '';
         }
-    }
-
-    function copyTextToClipboard(text) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            try {
-                var p = navigator.clipboard.writeText(text);
-                if (p && typeof p.catch === 'function') {
-                    p.catch(function () {
-                        fallbackCopyText(text);
-                    });
-                }
-                return;
-            } catch (e) {
-                // fall through to textarea fallback
-            }
-        }
-        fallbackCopyText(text);
-    }
-
-    function buildAiDropdownHtml() {
-        var sparkleIcon =
-            '<svg class="sql-ai-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
-            '<path d="M8 1.25L9.55 5.45L13.75 7L9.55 8.55L8 12.75L6.45 8.55L2.25 7L6.45 5.45L8 1.25Z" fill="currentColor"/>' +
-            '<path d="M12.75 10.5L13.4 12.25L15.15 12.9L13.4 13.55L12.75 15.3L12.1 13.55L10.35 12.9L12.1 12.25L12.75 10.5Z" fill="currentColor" opacity="0.72"/>' +
-            '</svg>';
-
         return (
             '<div class="sql-feedback-actions">' +
-            '<div class="sql-ai-dropdown" data-ai-dropdown>' +
-            '<button type="button" class="sql-ai-trigger" id="sql-ai-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="sql-ai-menu">' +
-            sparkleIcon +
-            '<span>Розібрати помилку з ШІ</span> ' +
-            '<span class="sql-ai-caret" aria-hidden="true">▾</span>' +
-            '</button>' +
-            '<div class="sql-ai-menu" id="sql-ai-menu" role="menu" hidden>' +
-            '<button type="button" class="sql-ai-item" role="menuitem" data-ai-provider="chatgpt">' +
-            '<span class="sql-ai-item-name">ChatGPT</span>' +
-            '<span class="sql-ai-item-hint">відкриє і відправить</span>' +
-            '</button>' +
-            '<button type="button" class="sql-ai-item" role="menuitem" data-ai-provider="claude">' +
-            '<span class="sql-ai-item-name">Claude</span>' +
-            '<span class="sql-ai-item-hint">заповнить поле чату</span>' +
-            '</button>' +
-            '<button type="button" class="sql-ai-item" role="menuitem" data-ai-provider="gemini">' +
-            '<span class="sql-ai-item-name">Gemini</span>' +
-            '<span class="sql-ai-item-hint">скопіює промпт + відкриє чат</span>' +
-            '</button>' +
-            '<div class="sql-ai-divider" role="separator"></div>' +
-            '<button type="button" class="sql-ai-item sql-ai-item-copy" role="menuitem" data-ai-provider="copy">' +
-            '<span class="sql-ai-item-name">Скопіювати промпт</span>' +
-            '</button>' +
-            '</div>' +
-            '</div>' +
-            '<span class="sql-ai-status" id="sql-ai-status" role="status" aria-live="polite" hidden></span>' +
+            window.ItolympAiHandoff.renderHtml({
+                id: 'sql-ai-dropdown',
+                triggerId: 'sql-ai-trigger',
+                label: 'Розібрати помилку з ШІ',
+                align: 'left',
+            }) +
             '</div>'
         );
     }
 
-    function closeAiMenu(restoreFocus) {
-        isAiMenuOpen = false;
-        var trigger = document.getElementById('sql-ai-trigger');
-        var menu = document.getElementById('sql-ai-menu');
-        if (trigger) {
-            trigger.setAttribute('aria-expanded', 'false');
-        }
-        if (menu) {
-            menu.hidden = true;
-        }
-        if (restoreFocus && trigger) {
-            trigger.focus();
-        }
-    }
-
-    function toggleAiMenu() {
-        var trigger = document.getElementById('sql-ai-trigger');
-        var menu = document.getElementById('sql-ai-menu');
-        if (!trigger || !menu) return;
-        if (isAiMenuOpen) {
-            closeAiMenu(false);
-        } else {
-            isAiMenuOpen = true;
-            trigger.setAttribute('aria-expanded', 'true');
-            menu.hidden = false;
-        }
-    }
-
-    function showAiStatus(message) {
-        var statusEl = document.getElementById('sql-ai-status');
-        if (!statusEl) return;
-        if (aiStatusTimer) {
-            clearTimeout(aiStatusTimer);
-            aiStatusTimer = null;
-        }
-        statusEl.textContent = message;
-        statusEl.hidden = false;
-        aiStatusTimer = setTimeout(function () {
-            statusEl.hidden = true;
-            statusEl.textContent = '';
-            aiStatusTimer = null;
-        }, 6000);
-    }
-
-    function handleAiProviderSelect(provider) {
-        if (!currentAiContext) return;
-        var fullPrompt = buildAiPromptForContext(currentAiContext);
-        closeAiMenu(false);
-        copyTextToClipboard(fullPrompt);
-
-        if (provider === 'chatgpt') {
-            var chatgptPrompt = buildAiPromptForContext(currentAiContext, AI_URL_MAX_ENCODED_LEN);
-            window.open('https://chatgpt.com/?q=' + encodeURIComponent(chatgptPrompt), '_blank', 'noopener');
-            showAiStatus('Відкрито ChatGPT із промптом');
-        } else if (provider === 'claude') {
-            var claudePrompt = buildAiPromptForContext(currentAiContext, AI_URL_MAX_ENCODED_LEN);
-            window.open('https://claude.ai/new?q=' + encodeURIComponent(claudePrompt), '_blank', 'noopener');
-            showAiStatus('Відкрито Claude — натисніть Enter');
-        } else if (provider === 'gemini') {
-            window.open('https://gemini.google.com/app', '_blank', 'noopener');
-            showAiStatus('Промпт скопійовано — вставте в Gemini (Ctrl+V / ⌘V)');
-        } else if (provider === 'copy') {
-            showAiStatus('Промпт скопійовано');
-        }
-    }
-
     function clearFeedback() {
-        if (aiStatusTimer) {
-            clearTimeout(aiStatusTimer);
-            aiStatusTimer = null;
+        if (window.ItolympAiHandoff && typeof window.ItolympAiHandoff.closeAll === 'function') {
+            window.ItolympAiHandoff.closeAll();
         }
-        isAiMenuOpen = false;
         currentAiContext = null;
         elFeedback.hidden = true;
         elFeedback.className = 'sql-feedback';
@@ -1109,18 +939,16 @@
     }
 
     function showFeedback(type, heading, bodyHtml, aiContext) {
-        if (aiStatusTimer) {
-            clearTimeout(aiStatusTimer);
-            aiStatusTimer = null;
+        if (window.ItolympAiHandoff && typeof window.ItolympAiHandoff.closeAll === 'function') {
+            window.ItolympAiHandoff.closeAll();
         }
-        isAiMenuOpen = false;
         currentAiContext = aiContext || null;
         elFeedback.hidden = false;
         elFeedback.className = 'sql-feedback is-' + type;
         elFeedback.innerHTML =
             '<div class="sql-feedback-title">' + escHtml(heading) + '</div>' +
             (bodyHtml ? '<div class="sql-feedback-body">' + bodyHtml + '</div>' : '') +
-            (currentAiContext ? buildAiDropdownHtml() : '');
+            (currentAiContext ? buildAiHandoffHtml() : '');
     }
 
     function renderTableHtml(columns, values, maxRows) {
@@ -2012,39 +1840,16 @@
         });
     }
 
-    if (elFeedback) {
-        elFeedback.addEventListener('click', function (e) {
-            var triggerBtn = e.target.closest('#sql-ai-trigger');
-            if (triggerBtn) {
-                e.stopPropagation();
-                toggleAiMenu();
-                return;
-            }
-            var providerBtn = e.target.closest('[data-ai-provider]');
-            if (providerBtn) {
-                e.stopPropagation();
-                handleAiProviderSelect(providerBtn.getAttribute('data-ai-provider'));
-            }
+    if (elFeedback && window.ItolympAiHandoff && typeof window.ItolympAiHandoff.bind === 'function') {
+        window.ItolympAiHandoff.bind(elFeedback, function () {
+            return buildCurrentSqlAiPrompt();
         });
     }
 
-    document.addEventListener('click', function (e) {
-        if (isAiMenuOpen && !e.target.closest('[data-ai-dropdown]')) {
-            closeAiMenu(false);
-        }
-    });
-
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            if (isAiMenuOpen) {
-                e.preventDefault();
-                closeAiMenu(true);
-                return;
-            }
-            if (isErModalOpen) {
-                e.preventDefault();
-                closeErModal();
-            }
+        if (e.key === 'Escape' && isErModalOpen) {
+            e.preventDefault();
+            closeErModal();
         }
     });
 
