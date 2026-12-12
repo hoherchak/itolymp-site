@@ -877,7 +877,7 @@
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
-  overflow: hidden;
+  overflow: visible;
   margin-bottom: 20px;
 }
 
@@ -885,6 +885,12 @@
   padding: 15px 20px 13px;
   border-bottom: 1px solid #eef2f7;
   background: #fbfdff;
+  border-radius: 11px 11px 0 0;
+}
+
+.sc-criteria-body {
+  border-radius: 0 0 11px 11px;
+  overflow: hidden;
 }
 
 .sc-app-title-row {
@@ -993,6 +999,145 @@
 .sc-ghost-action:hover {
   color: var(--main-color);
   background: #f1f5f9;
+}
+
+/* AI Chat Handoff Dropdown (Mode 2 only) */
+.sc-ai-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+}
+
+.sc-ai-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sc-ai-trigger:hover,
+.sc-ai-dropdown.open .sc-ai-trigger {
+  border-color: #93c5fd;
+  color: var(--main-color);
+  background: #f8fbff;
+}
+
+.sc-ai-trigger:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+
+.sc-ai-trigger-icon {
+  color: #64748b;
+  flex-shrink: 0;
+  transition: color 0.14s ease;
+}
+
+.sc-ai-trigger:hover .sc-ai-trigger-icon,
+.sc-ai-dropdown.open .sc-ai-trigger-icon {
+  color: var(--main-color);
+}
+
+.sc-ai-caret {
+  font-size: 11px;
+  color: #94a3b8;
+  transition: transform 0.16s ease, color 0.14s ease;
+}
+
+.sc-ai-dropdown.open .sc-ai-caret {
+  transform: rotate(180deg);
+  color: var(--main-color);
+}
+
+.sc-ai-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 262px;
+  max-width: calc(100vw - 32px);
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #dbe4f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.sc-ai-dropdown.open .sc-ai-menu {
+  display: block;
+}
+
+.sc-ai-menu.align-left {
+  right: auto;
+  left: 0;
+}
+
+.sc-ai-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 7px 9px;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.sc-ai-option:hover,
+.sc-ai-option:focus-visible {
+  background: #f1f5f9;
+  outline: none;
+}
+
+.sc-ai-opt-icon {
+  flex-shrink: 0;
+}
+
+.sc-ai-opt-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.sc-ai-opt-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.sc-ai-opt-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.25;
+}
+
+.sc-ai-option-copy .sc-ai-opt-name {
+  font-weight: 600;
+  color: #334155;
+}
+
+.sc-ai-divider {
+  height: 1px;
+  background: #eef2f7;
+  margin: 4px 6px;
 }
 
 /* Criteria Groups & Rows */
@@ -1581,5 +1726,22 @@
 
   .sc-mat-group-label {
     width: auto;
+  }
+
+  .sc-app-quick-actions {
+    position: relative;
+    width: 100%;
+  }
+
+  .sc-ai-dropdown {
+    position: static;
+    margin-left: 0;
+  }
+
+  .sc-ai-menu {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: 100%;
   }
 }
