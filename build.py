@@ -716,6 +716,47 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                 <div class="sql-origin-links" id="sql-db-links"></div>
             </div>
 
+            <div class="sql-panel sql-schema-panel" id="sql-schema-panel">
+                <div class="sql-panel-head sql-schema-panel-head">
+                    <div class="sql-schema-head-left">
+                        <h5>Схема бази даних</h5>
+                        <span class="sql-schema-count" id="sql-schema-count"></span>
+                    </div>
+                    <div class="sql-schema-controls">
+                        <div class="sql-schema-tabs" id="sql-schema-tabs" role="tablist" aria-label="Режим перегляду схеми даних">
+                            <button type="button" class="sql-schema-tab active" data-schema-view="diagram" role="tab" aria-selected="true" aria-controls="sql-schema-view-diagram">Візуальна схема</button>
+                            <button type="button" class="sql-schema-tab" data-schema-view="tables" role="tab" aria-selected="false" aria-controls="sql-schema-view-tables">Таблиці та дані</button>
+                        </div>
+                        <button type="button" class="sql-schema-action-btn" id="sql-er-fullscreen-btn" title="Відкрити схему на весь екран">
+                            <span aria-hidden="true">⛶</span> На весь екран
+                        </button>
+                        <button type="button" class="sql-schema-action-btn sql-schema-collapse-btn" id="sql-schema-collapse-btn" aria-expanded="true" aria-controls="sql-schema-panel-body">
+                            Згорнути
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sql-schema-panel-body" id="sql-schema-panel-body">
+                    <div class="sql-schema-view" id="sql-schema-view-diagram" role="tabpanel">
+                        <div class="sql-er-statusbar">
+                            <div class="sql-er-hint" id="sql-er-hint">Наведіть на таблицю або зв'язок, щоб побачити з'єднані ключі. Клік по таблиці покаже перші 5 рядків.</div>
+                            <div class="sql-er-legend" aria-label="Умовні позначення">
+                                <span class="sql-er-legend-item"><span class="sql-key-badge pk">PK</span> первинний ключ</span>
+                                <span class="sql-er-legend-item"><span class="sql-key-badge fk">FK</span> зовнішній ключ</span>
+                                <span class="sql-er-legend-item"><span class="sql-er-card-badge">1 — ∞</span> зв'язок</span>
+                            </div>
+                        </div>
+                        <div class="sql-er-viewport" id="sql-er-viewport" aria-label="Візуальна схема зв'язків таблиць бази даних"></div>
+                        <div class="sql-er-preview" id="sql-er-preview" hidden></div>
+                    </div>
+
+                    <div class="sql-schema-view" id="sql-schema-view-tables" role="tabpanel" hidden>
+                        <div class="sql-tables-tip">Клік по назві таблиці або стовпця вставляє її в SQL-редактор на позицію курсора.</div>
+                        <div class="sql-schema-list" id="sql-schema-list"></div>
+                    </div>
+                </div>
+            </div>
+
             <div class="row">
                 <div class="col-lg-4">
                     <div class="sql-panel">
@@ -724,14 +765,6 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                             <span class="sql-panel-sub">прогрес зберігається локально</span>
                         </div>
                         <div class="sql-task-list" id="sql-task-list"></div>
-                    </div>
-
-                    <div class="sql-panel">
-                        <div class="sql-panel-head">
-                            <h5>Схема бази даних</h5>
-                            <span class="sql-panel-sub">клік вставляє назву</span>
-                        </div>
-                        <div class="sql-schema-list" id="sql-schema-list"></div>
                     </div>
                 </div>
 
@@ -820,6 +853,31 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
             </div>
         </div>
     </section>
+
+    <div class="sql-er-modal" id="sql-er-modal" role="dialog" aria-modal="true" aria-labelledby="sql-er-modal-title" hidden>
+        <div class="sql-er-modal-backdrop" data-er-modal-close></div>
+        <div class="sql-er-modal-dialog">
+            <div class="sql-er-modal-head">
+                <div class="sql-er-modal-head-info">
+                    <h5 class="sql-er-modal-title" id="sql-er-modal-title">Візуальна схема бази даних</h5>
+                    <span class="sql-schema-count" id="sql-er-modal-count"></span>
+                </div>
+                <button type="button" class="sql-er-modal-close" id="sql-er-modal-close" data-er-modal-close aria-label="Закрити вікно схеми">× Закрити</button>
+            </div>
+            <div class="sql-er-statusbar sql-er-modal-statusbar">
+                <div class="sql-er-hint" id="sql-er-modal-hint">Наведіть на таблицю або зв'язок, щоб побачити з'єднані ключі. Клік по таблиці покаже перші 5 рядків.</div>
+                <div class="sql-er-legend" aria-label="Умовні позначення">
+                    <span class="sql-er-legend-item"><span class="sql-key-badge pk">PK</span> первинний ключ</span>
+                    <span class="sql-er-legend-item"><span class="sql-key-badge fk">FK</span> зовнішній ключ</span>
+                    <span class="sql-er-legend-item"><span class="sql-er-card-badge">1 — ∞</span> зв'язок</span>
+                </div>
+            </div>
+            <div class="sql-er-modal-body">
+                <div class="sql-er-viewport sql-er-modal-viewport" id="sql-er-modal-viewport"></div>
+                <div class="sql-er-preview sql-er-modal-preview" id="sql-er-modal-preview" hidden></div>
+            </div>
+        </div>
+    </div>
 
     <script id="sql-trainer-data" type="application/json">{embedded_json}</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>

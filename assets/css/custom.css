@@ -1128,12 +1128,13 @@
 
 /* Schema Explorer */
 .sql-schema-list {
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 620px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 12px;
+  max-height: 560px;
   overflow-y: auto;
+  align-items: start;
 }
 
 .sql-schema-table {
@@ -1691,7 +1692,632 @@
 
 @media (max-width: 991px) {
   .sql-schema-list {
-    max-height: 400px;
+    max-height: 440px;
+    grid-template-columns: 1fr;
   }
 }
+
+/* Interactive Visual Schema (ER Diagram) */
+.sql-schema-panel {
+  margin-bottom: 22px;
+}
+
+.sql-schema-panel-head {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.sql-schema-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sql-schema-count {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--main-color);
+  background: rgba(0, 90, 213, 0.09);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.sql-schema-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sql-schema-tabs {
+  display: inline-flex;
+  background: #e2e8f0;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.sql-schema-tab {
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.sql-schema-tab:hover {
+  color: #0f172a;
+}
+
+.sql-schema-tab.active {
+  background: var(--main-color);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 90, 213, 0.24);
+}
+
+.sql-schema-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.sql-schema-action-btn:hover {
+  border-color: var(--main-color);
+  color: var(--main-color);
+  background: #eff6ff;
+}
+
+.sql-tables-tip {
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.sql-er-statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 9px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  min-height: 40px;
+}
+
+.sql-er-hint {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sql-er-rel-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sql-er-rel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+}
+
+.sql-er-rel-chip code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #005ad5;
+  background: transparent;
+  padding: 0;
+}
+
+.sql-er-rel-arrow {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.sql-er-rel-role {
+  color: #475569;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.sql-er-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.sql-er-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sql-er-card-badge {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.sql-er-viewport {
+  padding: 14px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.sql-er-svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* SVG table card styles */
+.sql-er-svg .er-table {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.18s ease;
+}
+
+.sql-er-svg .er-table-bg {
+  fill: #ffffff;
+  transition: fill 0.16s ease;
+}
+
+.sql-er-svg .er-table-border {
+  stroke: #cbd5e1;
+  stroke-width: 1.5;
+  transition: stroke 0.16s ease, stroke-width 0.16s ease;
+}
+
+.sql-er-svg .er-table-name {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sql-er-svg .er-table-count-bg {
+  fill: rgba(255, 255, 255, 0.22);
+}
+
+.sql-er-svg .er-table-count {
+  fill: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sql-er-svg .er-col-sep {
+  stroke: #f1f5f9;
+  stroke-width: 1;
+}
+
+.sql-er-svg .er-col-name {
+  fill: #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.sql-er-svg .er-col-name.is-pk {
+  fill: #0f172a;
+  font-weight: 700;
+}
+
+.sql-er-svg .er-col-name.is-fk {
+  fill: #1e3a8a;
+  font-weight: 600;
+}
+
+.sql-er-svg .er-col-type {
+  fill: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.sql-er-svg .er-badge-pk-bg {
+  fill: #fef3c7;
+  stroke: #f59e0b;
+  stroke-width: 0.7;
+}
+
+.sql-er-svg .er-badge-pk-text {
+  fill: #92400e;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.sql-er-svg .er-badge-fk-bg {
+  fill: #e0e7ff;
+  stroke: #818cf8;
+  stroke-width: 0.7;
+}
+
+.sql-er-svg .er-badge-fk-text {
+  fill: #3730a3;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* SVG relationship edges */
+.sql-er-svg .er-edge {
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+
+.sql-er-svg .er-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+}
+
+.sql-er-svg .er-edge-line {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: stroke 0.16s ease, stroke-width 0.16s ease;
+}
+
+.sql-er-svg .er-port-one {
+  fill: #ffffff;
+  stroke: #64748b;
+  stroke-width: 1.8;
+  transition: stroke 0.16s ease, fill 0.16s ease;
+}
+
+.sql-er-svg .er-port-many {
+  fill: #64748b;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  transition: stroke 0.16s ease, fill 0.16s ease;
+}
+
+.sql-er-svg .er-card-mark {
+  fill: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: #f8fafc;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  transition: fill 0.16s ease;
+}
+
+.sql-er-svg .er-edge-pill {
+  fill: #ffffff;
+  stroke: #cbd5e1;
+  stroke-width: 1.1;
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+
+.sql-er-svg .er-edge-pill-text {
+  fill: #475569;
+  font-size: 9.5px;
+  font-weight: 700;
+  transition: fill 0.16s ease;
+}
+
+/* Hover & Selection Highlighting */
+.sql-er-svg.has-hover .er-table {
+  opacity: 0.34;
+}
+
+.sql-er-svg.has-hover .er-edge {
+  opacity: 0.16;
+}
+
+.sql-er-svg.has-hover .er-table.is-hovered,
+.sql-er-svg.has-hover .er-table.is-related,
+.sql-er-svg.has-hover .er-edge.is-highlighted {
+  opacity: 1;
+}
+
+.sql-er-svg .er-table.is-hovered .er-table-border,
+.sql-er-svg .er-table:focus-visible .er-table-border {
+  stroke: #005ad5;
+  stroke-width: 2.5;
+}
+
+.sql-er-svg .er-table.is-related .er-table-border {
+  stroke: #3b82f6;
+  stroke-width: 2;
+}
+
+.sql-er-svg .er-table.is-selected .er-table-border {
+  stroke: #005ad5;
+  stroke-width: 2.6;
+}
+
+.sql-er-svg .er-table.is-selected .er-table-bg {
+  fill: #f8fbff;
+}
+
+.sql-er-svg .er-edge.is-highlighted .er-edge-line {
+  stroke: #005ad5;
+  stroke-width: 2.6;
+}
+
+.sql-er-svg .er-edge.is-highlighted .er-port-one {
+  stroke: #005ad5;
+}
+
+.sql-er-svg .er-edge.is-highlighted .er-port-many {
+  fill: #005ad5;
+}
+
+.sql-er-svg .er-edge.is-highlighted .er-card-mark {
+  fill: #005ad5;
+}
+
+.sql-er-svg .er-edge.is-highlighted .er-edge-pill {
+  fill: #eff6ff;
+  stroke: #005ad5;
+}
+
+.sql-er-svg .er-edge.is-highlighted .er-edge-pill-text {
+  fill: #005ad5;
+}
+
+/* Inline 5-row Preview Drawer below ER Diagram */
+.sql-er-preview {
+  border-top: 1.5px solid #dbeafe;
+  background: #ffffff;
+}
+
+.sql-er-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  background: #f1f6fd;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.sql-er-preview-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sql-er-preview-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--main-color);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sql-er-preview-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  background: transparent;
+  padding: 0;
+}
+
+.sql-er-preview-desc {
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.sql-er-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sql-er-preview-close {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sql-er-preview-close:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.sql-er-preview-cols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #fafcff;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.sql-er-preview-cols-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  margin-right: 2px;
+}
+
+.sql-er-preview-table .sql-result-table {
+  font-size: 12.5px;
+}
+
+.sql-er-preview-table .sql-result-table th,
+.sql-er-preview-table .sql-result-table td {
+  padding: 6px 10px;
+}
+
+/* Fullscreen ER Modal */
+body.sql-er-modal-open {
+  overflow: hidden;
+}
+
+.sql-er-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.sql-er-modal[hidden] {
+  display: none;
+}
+
+.sql-er-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.sql-er-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1400px, 96vw);
+  max-height: 92vh;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sql-er-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sql-er-modal-head-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sql-er-modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.sql-er-modal-close {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sql-er-modal-close:hover {
+  border-color: var(--main-color);
+  color: var(--main-color);
+  background: #eff6ff;
+}
+
+.sql-er-modal-body {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sql-er-modal-viewport {
+  padding: 20px 18px;
+  flex: 1 1 auto;
+}
+
+.sql-er-modal-viewport .sql-er-svg {
+  width: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 991px) {
+  .sql-er-viewport .sql-er-svg {
+    width: auto;
+    max-width: none;
+    min-width: 860px;
+  }
+
+  .sql-er-modal {
+    padding: 8px;
+  }
+
+  .sql-er-modal-dialog {
+    width: 100%;
+    max-height: 96vh;
+  }
+}
+
 
