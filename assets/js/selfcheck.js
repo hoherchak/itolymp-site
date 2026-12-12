@@ -151,7 +151,6 @@
     allTipsOpen: false,
     openTips: {},
     checklistOpen: false,
-    aiMenuOpen: false,
   };
 
   function saveState() {
@@ -896,80 +895,6 @@
     );
   }
 
-  function renderAiHandoffDropdown(app) {
-    var sparkleSvg =
-      '<svg class="sc-ai-trigger-icon" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">' +
-      '<path d="M8 1.2l1.45 4.05L13.5 6.7l-4.05 1.45L8 12.2 6.55 8.15 2.5 6.7l4.05-1.45L8 1.2zm4.3 9.1l.65 1.75 1.75.65-1.75.65-.65 1.75-.65-1.75-1.75-.65 1.75-.65.65-1.75z"/>' +
-      "</svg>";
-
-    var chatgptSvg =
-      '<svg class="sc-ai-opt-icon sc-ai-icon-chatgpt" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">' +
-      '<circle cx="8" cy="8" r="7" fill="#10a37f" fill-opacity="0.12"/>' +
-      '<path d="M8 3.6c1.55 0 2.86 1.01 3.31 2.41a3.48 3.48 0 0 1-.82 6.69 3.48 3.48 0 0 1-5.8-.71A3.48 3.48 0 0 1 5.5 5.3a3.47 3.47 0 0 1 2.5-1.7Z" stroke="#0d8c6d" stroke-width="1.25" stroke-linejoin="round"/>' +
-      '<circle cx="8" cy="8" r="1.45" fill="#0d8c6d"/>' +
-      "</svg>";
-
-    var claudeSvg =
-      '<svg class="sc-ai-opt-icon sc-ai-icon-claude" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">' +
-      '<circle cx="8" cy="8" r="7" fill="#d97757" fill-opacity="0.14"/>' +
-      '<path d="M8 3.2v9.6M3.2 8h9.6M4.6 4.6l6.8 6.8M11.4 4.6l-6.8 6.8" stroke="#c85f3c" stroke-width="1.35" stroke-linecap="round"/>' +
-      "</svg>";
-
-    var geminiSvg =
-      '<svg class="sc-ai-opt-icon sc-ai-icon-gemini" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">' +
-      '<circle cx="8" cy="8" r="7" fill="#2563eb" fill-opacity="0.11"/>' +
-      '<path d="M8 2.9c.55 2.65 2.45 4.55 5.1 5.1-2.65.55-4.55 2.45-5.1 5.1-.55-2.65-2.45-4.55-5.1-5.1 2.65-.55 4.55-2.45 5.1-5.1Z" fill="#2563eb"/>' +
-      "</svg>";
-
-    var copySvg =
-      '<svg class="sc-ai-opt-icon sc-ai-icon-copy" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">' +
-      '<rect x="5.5" y="5.5" width="7.5" height="8" rx="1.4" stroke="#475569" stroke-width="1.3"/>' +
-      '<path d="M10.5 5.5V4.2A1.2 1.2 0 0 0 9.3 3H4.2A1.2 1.2 0 0 0 3 4.2v6.1a1.2 1.2 0 0 0 1.2 1.2h1.3" stroke="#475569" stroke-width="1.3" stroke-linecap="round"/>' +
-      "</svg>";
-
-    return (
-      '<div id="sc-ai-dropdown" class="sc-ai-dropdown">' +
-      '  <button type="button" id="sc-ai-trigger" class="sc-ai-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="sc-ai-menu" title="Підготувати промпт із критеріями ' +
-      esc(app.name) +
-      ' для перевірки у ШІ-чаті">' +
-      sparkleSvg +
-      '    <span>Перевірити з ШІ</span>' +
-      '    <span class="sc-ai-caret" aria-hidden="true">▾</span>' +
-      "  </button>" +
-      '  <div id="sc-ai-menu" class="sc-ai-menu" role="menu" aria-labelledby="sc-ai-trigger">' +
-      '    <button type="button" class="sc-ai-option" role="menuitem" data-ai-provider="chatgpt">' +
-      chatgptSvg +
-      '      <span class="sc-ai-opt-text">' +
-      '        <span class="sc-ai-opt-name">ChatGPT</span>' +
-      '        <span class="sc-ai-opt-sub">відкриє і відправить</span>' +
-      "      </span>" +
-      "    </button>" +
-      '    <button type="button" class="sc-ai-option" role="menuitem" data-ai-provider="claude">' +
-      claudeSvg +
-      '      <span class="sc-ai-opt-text">' +
-      '        <span class="sc-ai-opt-name">Claude</span>' +
-      '        <span class="sc-ai-opt-sub">заповнить поле чату</span>' +
-      "      </span>" +
-      "    </button>" +
-      '    <button type="button" class="sc-ai-option" role="menuitem" data-ai-provider="gemini">' +
-      geminiSvg +
-      '      <span class="sc-ai-opt-text">' +
-      '        <span class="sc-ai-opt-name">Gemini</span>' +
-      '        <span class="sc-ai-opt-sub">скопіює промпт + відкриє чат</span>' +
-      "      </span>" +
-      "    </button>" +
-      '    <div class="sc-ai-divider" role="separator"></div>' +
-      '    <button type="button" class="sc-ai-option sc-ai-option-copy" role="menuitem" data-ai-provider="copy">' +
-      copySvg +
-      '      <span class="sc-ai-opt-text">' +
-      '        <span class="sc-ai-opt-name">Скопіювати промпт</span>' +
-      "      </span>" +
-      "    </button>" +
-      "  </div>" +
-      "</div>"
-    );
-  }
-
   function renderCriteriaPanel(round, app, appStats) {
     var rScores = getRoundScores(round.id);
 
@@ -1161,7 +1086,14 @@
       "</button>" +
       '        <button type="button" class="sc-ghost-action" id="sc-mark-app-max">Усі макс.</button>' +
       '        <button type="button" class="sc-ghost-action" id="sc-clear-app">Очистити</button>' +
-      renderAiHandoffDropdown(app) +
+      (window.ItolympAiHandoff
+        ? window.ItolympAiHandoff.renderHtml({
+            id: "sc-ai-dropdown",
+            triggerId: "sc-ai-trigger",
+            label: "Перевірити з ШІ",
+            align: "left",
+          })
+        : "") +
       "      </div>" +
       "    </div>" +
       "  </div>" +
@@ -1408,174 +1340,43 @@
     return lines.join("\n");
   }
 
-  var AI_MAX_URL_LEN = 5500;
-  var AI_ROLE_TEXT =
-    "Ти — член журі Всеукраїнської олімпіади з інформаційних технологій (ОІТ). Допоможи перевірити мою роботу за офіційними критеріями.";
-  var AI_ATTACH_INSTRUCTION =
-    "Я прикріплю свій файл роботи у цьому чаті. Якщо я ще не додав файл у цьому повідомленні — не оцінюй роботу навмання, а просто коротко підтвердь, що критерії прийнято, і попроси мене прикріпити файл. Після отримання файлу оціни кожен критерій окремо (бал / макс, що зроблено правильно, що виправити) і підрахуй підсумковий бал.";
-
-  function buildAiPromptHeader(round, app) {
-    var lines = [AI_ROLE_TEXT, ""];
-    lines.push("Тур: " + round.title);
-    var appLine = "Додаток: " + app.name;
-    if (app.task_title) {
-      appLine += " — " + app.task_title;
-    }
-    lines.push(appLine);
-    if (app.output_file) {
-      lines.push("Файл роботи: " + app.output_file);
-    }
-    var scoreLine = "Максимальний бал: " + fmtNum(app.max_points) + " б.";
+  function buildAiPrompt(round, app) {
+    var fileName = app.output_file || app.file || "";
+    var scoreMeta = "макс. " + fmtNum(app.max_points) + " б.";
     if (app.raw_max) {
-      scoreLine +=
-        " (сирі бали: " +
-        fmtNum(app.raw_max) +
-        " → " +
-        fmtNum(app.max_points) +
-        " б.)";
+      scoreMeta += " (сирих " + fmtNum(app.raw_max) + " б.)";
     }
-    lines.push(scoreLine);
+    var lines = [
+      "Ти — член журі ОІТ. Допоможи перевірити мою роботу (" +
+        round.title +
+        ", " +
+        app.name +
+        (fileName ? ", файл " + fileName : "") +
+        ", " +
+        scoreMeta +
+        ").",
+    ];
     if (round.links && round.links.tasks_url) {
-      lines.push("Умови завдань: " + round.links.tasks_url);
+      lines.push("Умова: " + round.links.tasks_url);
     }
-    return lines.join("\n");
-  }
+    lines.push("");
+    lines.push(
+      "Я прикріплю файл роботи у цьому чаті. Якщо файлу ще немає — не оцінюй навмання, а коротко підтвердь, що критерії прийнято, і попроси прикріпити файл. Після отримання файлу оціни кожен критерій окремо (бал/макс + що виправити) і підрахуй суму."
+    );
+    lines.push("");
+    lines.push("Критерії оцінювання:");
 
-  function buildAiFullPrompt(round, app) {
-    var header = buildAiPromptHeader(round, app);
-    var criteriaLines = ["Офіційні критерії журі:"];
-    var num = 0;
-    app.groups.forEach(function (g) {
-      g.items.forEach(function (it) {
-        num++;
-        criteriaLines.push(
-          num +
-            ". [" +
-            g.title +
-            "] " +
-            it.text +
-            " (макс. " +
-            fmtNum(it.max) +
-            " б.)"
-        );
-      });
-    });
-    return header + "\n\n" + criteriaLines.join("\n") + "\n\n" + AI_ATTACH_INSTRUCTION;
-  }
-
-  function buildAiUrlPrompt(round, app, baseUrl) {
-    var full = buildAiFullPrompt(round, app);
-    if (baseUrl.length + encodeURIComponent(full).length <= AI_MAX_URL_LEN) {
-      return full;
-    }
-
-    var header = buildAiPromptHeader(round, app);
-    var flatItems = [];
     var idx = 0;
     app.groups.forEach(function (g) {
-      g.items.forEach(function (it) {
+      lines.push("");
+      lines.push(g.title + ":");
+      g.items.forEach(function (item) {
         idx++;
-        flatItems.push({
-          num: idx,
-          group: g.title,
-          text: it.text,
-          max: it.max,
-        });
+        lines.push(idx + ". " + item.text + " (" + fmtNum(item.max) + " б.)");
       });
     });
 
-    function compose(critLines, footerNote) {
-      var body = "Критерії:\n" + critLines.join("\n");
-      if (footerNote) {
-        body += "\n" + footerNote;
-      }
-      return header + "\n\n" + body + "\n\n" + AI_ATTACH_INSTRUCTION;
-    }
-
-    function fits(candidate) {
-      return baseUrl.length + encodeURIComponent(candidate).length <= AI_MAX_URL_LEN;
-    }
-
-    // Attempt 1: grouped compact without repeating group title on every line
-    var groupedLines = [];
-    var lastGroup = null;
-    flatItems.forEach(function (item) {
-      if (item.group !== lastGroup) {
-        groupedLines.push("[" + item.group + "]");
-        lastGroup = item.group;
-      }
-      groupedLines.push(item.num + ". " + item.text + " (" + fmtNum(item.max) + " б.)");
-    });
-    var groupedCand = compose(groupedLines, "");
-    if (fits(groupedCand)) {
-      return groupedCand;
-    }
-
-    // Attempt 2: progressive compact list (full text first, then gently trimmed if too few fit)
-    var clipModes = [null, 90, 60];
-    var total = flatItems.length;
-    var bestPrompt = null;
-    var bestCount = -1;
-
-    for (var m = 0; m < clipModes.length; m++) {
-      var clipLen = clipModes[m];
-      var built = [];
-      var included = 0;
-
-      for (var i = 0; i < total; i++) {
-        var it = flatItems[i];
-        var txt = it.text;
-        if (clipLen && txt.length > clipLen) {
-          txt = txt.slice(0, clipLen - 1).replace(/\s+$/, "") + "…";
-        }
-        var line = it.num + ". " + txt + " (" + fmtNum(it.max) + " б.)";
-        var rem = total - (included + 1);
-        var note =
-          rem > 0
-            ? "… (+ще " + rem + " із " + total + " критеріїв — повний список у буфері, Ctrl+V)"
-            : "";
-        var trial = built.concat([line]);
-        if (fits(compose(trial, note))) {
-          built.push(line);
-          included++;
-        } else {
-          break;
-        }
-      }
-
-      if (included > bestCount) {
-        var finalRem = total - included;
-        var finalNote =
-          finalRem > 0
-            ? "… (+ще " + finalRem + " із " + total + " критеріїв — повний список у буфері, Ctrl+V)"
-            : "";
-        bestPrompt = compose(built, finalNote);
-        bestCount = included;
-      }
-      if (included >= Math.min(total, 5)) {
-        return bestPrompt;
-      }
-    }
-
-    if (bestPrompt && fits(bestPrompt)) {
-      return bestPrompt;
-    }
-
-    // Final hard guard so URL never exceeds AI_MAX_URL_LEN
-    var minimal =
-      header +
-      "\n\nПовний список критеріїв (" +
-      total +
-      " шт.) скопійовано в буфер обміну.\n\n" +
-      AI_ATTACH_INSTRUCTION;
-    if (fits(minimal)) {
-      return minimal;
-    }
-    var trimmed = minimal;
-    while (trimmed.length > 40 && !fits(trimmed)) {
-      trimmed = trimmed.slice(0, Math.floor(trimmed.length * 0.85));
-    }
-    return trimmed;
+    return lines.join("\n");
   }
 
   function copyToClipboard(text, opts) {
@@ -1621,79 +1422,10 @@
     document.body.removeChild(ta);
   }
 
-  function setAiMenuOpen(isOpen, opts) {
-    var options = opts || {};
-    ui.aiMenuOpen = !!isOpen;
-    var dropdown = document.getElementById("sc-ai-dropdown");
-    var trigger = document.getElementById("sc-ai-trigger");
-    var menu = document.getElementById("sc-ai-menu");
-    if (!dropdown || !trigger || !menu) {
-      ui.aiMenuOpen = false;
-      return;
-    }
-
-    dropdown.classList.toggle("open", ui.aiMenuOpen);
-    trigger.setAttribute("aria-expanded", ui.aiMenuOpen ? "true" : "false");
-
-    if (ui.aiMenuOpen) {
-      menu.classList.remove("align-left");
-      if (window.innerWidth > 575) {
-        var rect = menu.getBoundingClientRect();
-        if (rect.left < 12) {
-          menu.classList.add("align-left");
-        }
-      }
-      if (options.focusItem) {
-        var items = menu.querySelectorAll('[role="menuitem"]');
-        if (items.length) {
-          var target =
-            options.focusItem === "last" ? items[items.length - 1] : items[0];
-          target.focus();
-        }
-      }
-    } else if (options.returnFocus) {
-      trigger.focus();
-    }
-  }
-
-  function handleAiHandoff(provider, round, app) {
-    var fullPrompt = buildAiFullPrompt(round, app);
-    setAiMenuOpen(false);
-
-    if (provider === "copy") {
-      copyToClipboard(fullPrompt, {
-        successMsg: "Промпт для ШІ скопійовано в буфер",
-      });
-      return;
-    }
-
-    // Always copy the full unabridged prompt to clipboard first
-    copyToClipboard(fullPrompt, { silent: true });
-
-    if (provider === "chatgpt") {
-      var chatgptBase = "https://chatgpt.com/?q=";
-      var chatgptPrompt = buildAiUrlPrompt(round, app, chatgptBase);
-      window.open(chatgptBase + encodeURIComponent(chatgptPrompt), "_blank", "noopener");
-      showToast("Відкрито ChatGPT із промптом (також скопійовано в буфер)");
-      return;
-    }
-
-    if (provider === "claude") {
-      var claudeBase = "https://claude.ai/new?q=";
-      var claudePrompt = buildAiUrlPrompt(round, app, claudeBase);
-      window.open(claudeBase + encodeURIComponent(claudePrompt), "_blank", "noopener");
-      showToast("Відкрито Claude із заповненим промптом — натисніть Enter");
-      return;
-    }
-
-    if (provider === "gemini") {
-      window.open("https://gemini.google.com/app", "_blank", "noopener");
-      showToast("Промпт скопійовано — вставте в Gemini (Ctrl+V / ⌘V)");
-    }
-  }
-
   function render() {
-    ui.aiMenuOpen = false;
+    if (window.ItolympAiHandoff) {
+      window.ItolympAiHandoff.closeAll();
+    }
     var round = getRound();
     var mode = getRoundMode(round.id);
     var activeAppId = getActiveAppId(round);
@@ -1894,56 +1626,10 @@
       });
     }
 
-    var aiTrigger = document.getElementById("sc-ai-trigger");
-    var aiMenu = document.getElementById("sc-ai-menu");
-    if (aiTrigger && aiMenu) {
-      aiTrigger.addEventListener("click", function (e) {
-        e.stopPropagation();
-        setAiMenuOpen(!ui.aiMenuOpen);
-      });
-
-      aiTrigger.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          setAiMenuOpen(true, { focusItem: "first" });
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          setAiMenuOpen(true, { focusItem: "last" });
-        }
-      });
-
-      aiMenu.addEventListener("keydown", function (e) {
-        var items = Array.prototype.slice.call(
-          aiMenu.querySelectorAll('[role="menuitem"]')
-        );
-        if (!items.length) return;
-        var cur = items.indexOf(document.activeElement);
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          items[(cur + 1) % items.length].focus();
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          items[(cur - 1 + items.length) % items.length].focus();
-        } else if (e.key === "Home") {
-          e.preventDefault();
-          items[0].focus();
-        } else if (e.key === "End") {
-          e.preventDefault();
-          items[items.length - 1].focus();
-        } else if (e.key === "Escape") {
-          e.preventDefault();
-          setAiMenuOpen(false, { returnFocus: true });
-        } else if (e.key === "Tab") {
-          setAiMenuOpen(false);
-        }
-      });
-
-      aiMenu.querySelectorAll("[data-ai-provider]").forEach(function (optBtn) {
-        optBtn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var provider = optBtn.getAttribute("data-ai-provider");
-          handleAiHandoff(provider, round, activeApp);
-        });
+    var aiRoot = document.getElementById("sc-ai-dropdown");
+    if (aiRoot && window.ItolympAiHandoff) {
+      window.ItolympAiHandoff.bind(aiRoot, function () {
+        return buildAiPrompt(round, activeApp);
       });
     }
 
@@ -1989,21 +1675,6 @@
       });
     }
   }
-
-  // Global close handlers for AI handoff popover (registered once)
-  document.addEventListener("click", function (e) {
-    if (!ui.aiMenuOpen) return;
-    var dropdown = document.getElementById("sc-ai-dropdown");
-    if (dropdown && !dropdown.contains(e.target)) {
-      setAiMenuOpen(false);
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && ui.aiMenuOpen) {
-      setAiMenuOpen(false, { returnFocus: true });
-    }
-  });
 
   render();
 })();

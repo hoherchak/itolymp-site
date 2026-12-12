@@ -655,10 +655,17 @@ def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
     root = "../"
     sc_css_path = ROOT_DIR / "assets" / "css" / "selfcheck.css"
     sc_js_path = ROOT_DIR / "assets" / "js" / "selfcheck.js"
+    ai_css_path = ROOT_DIR / "assets" / "css" / "ai-handoff.css"
+    ai_js_path = ROOT_DIR / "assets" / "js" / "ai-handoff.js"
     sc_css_ver = hashlib.sha256(sc_css_path.read_bytes()).hexdigest()[:8]
     sc_js_ver = hashlib.sha256(sc_js_path.read_bytes()).hexdigest()[:8]
+    ai_css_ver = hashlib.sha256(ai_css_path.read_bytes()).hexdigest()[:8]
+    ai_js_ver = hashlib.sha256(ai_js_path.read_bytes()).hexdigest()[:8]
 
-    extra_css = f'    <link rel="stylesheet" href="{root}assets/css/selfcheck.css?v={sc_css_ver}">'
+    extra_css = (
+        f'    <link rel="stylesheet" href="{root}assets/css/selfcheck.css?v={sc_css_ver}">\n'
+        f'    <link rel="stylesheet" href="{root}assets/css/ai-handoff.css?v={ai_css_ver}">'
+    )
     head = render_head(
         site,
         selfcheck_data["title"],
@@ -691,7 +698,10 @@ def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
     <div id="sc-toast" class="sc-toast" role="status" aria-live="polite"></div>
     <script id="selfcheck-data" type="application/json">{embedded_json}</script>"""
 
-    extra_js = f'    <script src="{root}assets/js/selfcheck.js?v={sc_js_ver}"></script>'
+    extra_js = (
+        f'    <script src="{root}assets/js/ai-handoff.js?v={ai_js_ver}"></script>\n'
+        f'    <script src="{root}assets/js/selfcheck.js?v={sc_js_ver}"></script>'
+    )
     footer = render_footer(site, root, is_home=False, extra_js=extra_js)
     return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
 
