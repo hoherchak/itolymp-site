@@ -19,7 +19,7 @@ def esc(val: str) -> str:
     return htmllib.escape(str(val or ""), quote=True)
 
 
-def render_head(site: dict, title: str, description: str, canonical_path: str, root: str) -> str:
+def render_head(site: dict, title: str, description: str, canonical_path: str, root: str, extra_css: str = "") -> str:
     domain = site["domain"].rstrip("/")
     canonical_url = f"{domain}{canonical_path}"
     ga_id = site.get("ga_id", "")
@@ -37,6 +37,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     ads_block = ""
     if adsense:
         ads_block = f'    <script data-ad-client="{esc(adsense)}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>'
+    extra_css_block = f"\n{extra_css}" if extra_css else ""
 
     return f"""<!doctype html>
 <html lang="uk">
@@ -69,7 +70,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">{extra_css_block}
 {ads_block}
 {ga_block}
 </head>"""
@@ -189,7 +190,7 @@ def render_hero(title_html: str, subtitle: str, buttons_html: str, root: str) ->
         </div>"""
 
 
-def render_footer(site: dict, root: str, is_home: bool = False) -> str:
+def render_footer(site: dict, root: str, is_home: bool = False, extra_js: str = "") -> str:
     soc = site["socials"]
     email = site["email"]
     portals_html = "\n".join(
@@ -199,6 +200,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
     about_href = "#about" if is_home else f"{root}#about"
     portfolio_href = "#portfolio" if is_home else f"{root}#portfolio"
     news_href = "#news" if is_home else f"{root}#news"
+    extra_js_block = f"\n{extra_js}" if extra_js else ""
 
     return f"""    <footer id="footer" class="contact-area">
         <div class="footer-widget pt-70 pb-100">
@@ -263,7 +265,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
     <script src="{root}assets/js/ajax-contact.js"></script>
     <script src="{root}assets/js/slick.min.js"></script>
     <script src="{root}assets/js/jquery.magnific-popup.min.js"></script>
-    <script src="{root}assets/js/main.js"></script>
+    <script src="{root}assets/js/main.js"></script>{extra_js_block}
 </body>
 </html>
 """
@@ -649,6 +651,70 @@ def build_subpage(site: dict, meta: dict) -> str:
     return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{body}\n\n{footer}"
 
 
+def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
+    root = "../"
+    soc = site["socials"]
+    sc_css_path = ROOT_DIR / "assets" / "css" / "selfcheck.css"
+    sc_js_path = ROOT_DIR / "assets" / "js" / "selfcheck.js"
+    sc_css_ver = hashlib.sha256(sc_css_path.read_bytes()).hexdigest()[:8]
+    sc_js_ver = hashlib.sha256(sc_js_path.read_bytes()).hexdigest()[:8]
+
+    extra_css = f'    <link rel="stylesheet" href="{root}assets/css/selfcheck.css?v={sc_css_ver}">'
+    head = render_head(
+        site,
+        selfcheck_data["title"],
+        selfcheck_data["description"],
+        "/selfcheck/",
+        root,
+        extra_css=extra_css,
+    )
+    navbar = render_navbar(site, root, is_home=False, active="selfcheck")
+    hero_btns = f"""                                <div class="header-actions">
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one page-scroll" href="#content">До самоперевірки</a>
+                                    </div>
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
+                                    </div>
+                                </div>"""
+    hero = render_hero(
+        esc(selfcheck_data["hero_title"]),
+        selfcheck_data["hero_subtitle"],
+        hero_btns,
+        root,
+    )
+    embedded_json = json.dumps(selfcheck_data, ensure_ascii=False).replace("</", "<\\/")
+
+    content = f"""    <section id="content" class="selfcheck-section pt-80 pb-100">
+        <div class="container">
+            <div id="selfcheck-app" data-root="{root}">
+                <noscript>
+                    <div class="sc-card">
+                        <p class="mb-0">Для роботи інтерактивної самоперевірки та таймера потрібен JavaScript. Увімкніть JavaScript у браузері та оновіть сторінку.</p>
+                    </div>
+                </noscript>
+            </div>
+
+            <div class="tg-callout">
+                <div>
+                    <h4>Готуйтеся до наступного етапу разом із спільнотою</h4>
+                    <p>Публікуємо умови нових олімпіад, авторські розв'язки, шпаргалки та анонси відеорозборів у Telegram-каналі it:olymp.</p>
+                </div>
+                <div class="rounded-buttons">
+                    <a class="main-btn rounded-one" href="{esc(soc['telegram'])}" target="_blank" rel="noopener"><i class="lni-telegram"></i> Підписатися в Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="sc-toast" class="sc-toast" role="status" aria-live="polite"></div>
+    <script id="selfcheck-data" type="application/json">{embedded_json}</script>"""
+
+    extra_js = f'    <script src="{root}assets/js/selfcheck.js?v={sc_js_ver}"></script>'
+    footer = render_footer(site, root, is_home=False, extra_js=extra_js)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+
+
 def build_404(site: dict) -> str:
     root = "/"
     head = render_head(site, "Сторінку не знайдено :: it:olymp", "Сторінку не знайдено на порталі it:olymp.", "/404.html", root)
@@ -676,6 +742,14 @@ def main():
     (ROOT_DIR / "olympiads" / "index.html").write_text(build_olympiads(site, oly_data), encoding="utf-8")
 
     routes = ["/", "/olympiads/"]
+
+    selfcheck_path = DATA_DIR / "selfcheck.json"
+    if selfcheck_path.exists():
+        selfcheck_data = json.loads(selfcheck_path.read_text(encoding="utf-8"))
+        (ROOT_DIR / "selfcheck").mkdir(parents=True, exist_ok=True)
+        (ROOT_DIR / "selfcheck" / "index.html").write_text(build_selfcheck(site, selfcheck_data), encoding="utf-8")
+        routes.append("/selfcheck/")
+
     for slug, meta in subpages.items():
         out_dir = ROOT_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -687,7 +761,7 @@ def main():
 
     domain = site["domain"].rstrip("/")
     sitemap_urls = "\n".join(
-        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r == '/olympiads/' else '0.8'}</priority></url>"
+        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r in ('/olympiads/', '/selfcheck/') else '0.8'}</priority></url>"
         for r in routes
     )
     (ROOT_DIR / "sitemap.xml").write_text(
