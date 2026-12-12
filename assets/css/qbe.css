@@ -1467,6 +1467,7 @@
 
 /* Feedback Banner */
 .qbe-feedback {
+  position: relative;
   margin-bottom: 16px;
   padding: 13px 16px;
   border-radius: 10px;
@@ -1509,6 +1510,158 @@
 
 .qbe-feedback-body {
   line-height: 1.5;
+}
+
+.qbe-feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 10px;
+}
+
+.qbe-ai-wrap {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.qbe-ai-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qbe-ai-icon {
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+
+.qbe-feedback.is-warn .qbe-ai-trigger {
+  border-color: rgba(180, 83, 9, 0.3);
+}
+
+.qbe-feedback.is-warn .qbe-ai-trigger:hover,
+.qbe-feedback.is-warn .qbe-ai-trigger[aria-expanded="true"] {
+  background: #fff;
+  border-color: rgba(180, 83, 9, 0.55);
+  box-shadow: 0 1px 3px rgba(120, 53, 15, 0.12);
+}
+
+.qbe-feedback.is-error .qbe-ai-trigger {
+  border-color: rgba(185, 28, 28, 0.3);
+}
+
+.qbe-feedback.is-error .qbe-ai-trigger:hover,
+.qbe-feedback.is-error .qbe-ai-trigger[aria-expanded="true"] {
+  background: #fff;
+  border-color: rgba(185, 28, 28, 0.55);
+  box-shadow: 0 1px 3px rgba(127, 29, 29, 0.12);
+}
+
+.qbe-ai-trigger:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+
+.qbe-ai-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 256px;
+  max-width: calc(100vw - 48px);
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #0f172a;
+}
+
+.qbe-ai-menu[hidden] {
+  display: none;
+}
+
+.qbe-ai-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  border: 0;
+  background: transparent;
+  padding: 7px 9px;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  color: #0f172a;
+  transition: background-color 0.12s ease;
+}
+
+.qbe-ai-item:hover,
+.qbe-ai-item:focus-visible {
+  background: #eff6ff;
+  outline: none;
+}
+
+.qbe-ai-item:hover .qbe-ai-item-name,
+.qbe-ai-item:focus-visible .qbe-ai-item-name {
+  color: var(--main-color);
+}
+
+.qbe-ai-item-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+.qbe-ai-item-hint {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #64748b;
+}
+
+.qbe-ai-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 4px 6px;
+}
+
+.qbe-ai-item.is-copy {
+  padding: 6px 9px;
+}
+
+.qbe-ai-item.is-copy .qbe-ai-item-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.qbe-ai-toast {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+.qbe-ai-toast[hidden] {
+  display: none;
 }
 
 .qbe-next-task-btn {

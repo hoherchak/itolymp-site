@@ -963,11 +963,300 @@
         }
     }
 
+    var AI_URL_MAX_ENCODED = 5500;
+
+    var AI_TOTAL_LABELS = {
+        'GROUP BY': 'Групування',
+        'COUNT': 'Count',
+        'SUM': 'Sum',
+        'AVG': 'Avg',
+        'MIN': 'Min',
+        'MAX': 'Max',
+        'EXPRESSION': 'Вираз',
+        'WHERE': 'Умова',
+    };
+
+    var AI_SORT_LABELS = {
+        'ASC': 'За зростанням',
+        'DESC': 'За спаданням',
+    };
+
+    function extractPlainFeedbackText(bodyHtml) {
+        if (!bodyHtml) return '';
+        var cleaned = String(bodyHtml)
+            .replace(/<details\b[^>]*>[\s\S]*?<\/details>/gi, '')
+            .replace(/<br\s*\/?>/gi, '\n')
+            .replace(/<\/(p|div|li|tr)>/gi, '\n');
+        var text;
+        if (typeof document !== 'undefined') {
+            var tmp = document.createElement('div');
+            tmp.innerHTML = cleaned;
+            text = tmp.textContent || tmp.innerText || '';
+        } else {
+            text = cleaned.replace(/<[^>]+>/g, '');
+        }
+        return text
+            .replace(/[ \t]+\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+    }
+
+    function formatSchemaSummary(db, opts) {
+        var schema = (db && db.schema) || [];
+        var usedTables = opts && opts.usedTables ? opts.usedTables : null;
+        var namesOnlyUnused = !!(opts && opts.namesOnlyUnused);
+        var dropUnused = !!(opts && opts.dropUnused);
+        var shortFk = !!(opts && opts.shortFk);
+        var lines = [];
+        var unusedNames = [];
+        for (var i = 0; i < schema.length; i++) {
+            var tbl = schema[i];
+            if ((namesOnlyUnused || dropUnused) && usedTables && !usedTables[tbl.table]) {
+                if (!dropUnused) unusedNames.push(tbl.table);
+                continue;
+            }
+            var cols = (tbl.columns || []).map(function (c) {
+                var key = String(c.key || '').trim();
+                if (!key) return c.name;
+                var compactKey = key.replace(/,\s*/g, '/').replace(/\s*→\s*/g, '→');
+                if (shortFk) {
+                    compactKey = compactKey.replace(/→[^\s/,)]+/g, '');
+                }
+                return c.name + ' ' + compactKey;
+            });
+            lines.push('- ' + tbl.table + '(' + cols.join(', ') + ')');
+        }
+        if (unusedNames.length) {
+            lines.push('- Інші таблиці: ' + unusedNames.join(', '));
+        }
+        return lines.join('\n');
+    }
+
+    function formatQbeSetup(state, opts) {
+        var st = state || {};
+        var compact = !!(opts && opts.compact);
+        var sep = compact ? '|' : ' | ';
+        var lines = [];
+
+        var tables = Array.isArray(st.tables) ? st.tables : [];
+        if (!tables.length) {
+            lines.push('- Таблиці на схемі: (немає)');
+        } else {
+            var tblList = tables.map(function (t) {
+                if (t.alias && t.alias !== t.table) {
+                    return t.table + ' (' + t.alias + ')';
+                }
+                return t.table;
+            });
+            lines.push('- Таблиці на схемі: ' + tblList.join(', '));
+        }
+
+        var joins = Array.isArray(st.joins) ? st.joins : [];
+        if (!joins.length) {
+            lines.push('- Зв\'язки: (немає)');
+        } else {
+            var joinList = joins.map(function (j) {
+                var jType = String(j.type || 'INNER').toUpperCase();
+                return j.leftTable + '.' + j.leftCol + '=' + j.rightTable + '.' + j.rightCol + ' [' + jType + ' JOIN]';
+            });
+            lines.push('- Зв\'язки: ' + joinList.join('; '));
+        }
+
+        var settings = [
+            'Σ Підсумки: ' + (st.totalsEnabled ? 'увімк.' : 'вимк.'),
+            'Унікальні: ' + (st.distinct ? 'так' : 'ні'),
+            'Перші N: ' + (st.limit ? st.limit : '—'),
+        ];
+        lines.push('- Налаштування: ' + settings.join(sep));
+
+        var cols = Array.isArray(st.columns) ? st.columns : [];
+        var hasAnyFilledCol = cols.some(function (c) {
+            return !!(c && (c.field || c.table || c.criteria || c.orCriteria || c.sort));
+        });
+        if (!hasAnyFilledCol) {
+            lines.push('- Стовпці бланка QBE: (порожній бланк)');
+        } else {
+            var showTotals = !!st.totalsEnabled;
+            var showOr = !!st.showOrRow || cols.some(function (c) { return !!(c && c.orCriteria); });
+            var headers = compact ? ['Поле', 'Табл.'] : ['Поле', 'Таблиця'];
+            if (showTotals) headers.push(compact ? 'Груп.' : 'Групова операція');
+            headers.push(compact ? 'Сорт.' : 'Сортування', 'Вивід', 'Умова');
+            if (showOr) headers.push('Або');
+
+            lines.push('- Стовпці бланка QBE (' + headers.join(sep) + '):');
+            var colNum = 0;
+            for (var i = 0; i < cols.length; i++) {
+                var c = cols[i];
+                if (!c || (!c.field && !c.table && !c.criteria && !c.orCriteria && !c.sort)) continue;
+                colNum++;
+                var fieldText;
+                if (c.isCustom) {
+                    var exprVal = c.alias && String(c.field || '').indexOf(':') === -1
+                        ? (c.alias + ': ' + c.field)
+                        : (c.field || '—');
+                    fieldText = exprVal;
+                } else {
+                    fieldText = c.field || '—';
+                }
+                var tblText = c.isCustom ? '—' : (c.table || '—');
+                var totalKey = String(c.total || 'GROUP BY').toUpperCase();
+                var isWhereLocked = showTotals && totalKey === 'WHERE';
+                var showFlag = (!isWhereLocked && c.show !== false) ? (compact ? '+' : 'так') : (compact ? '-' : 'ні');
+                var sortKey = String(c.sort || '').toUpperCase();
+                var sortText = compact
+                    ? (sortKey || '-')
+                    : (AI_SORT_LABELS[sortKey] || '—');
+
+                var row = [fieldText, tblText];
+                if (showTotals) {
+                    row.push(compact ? totalKey : (AI_TOTAL_LABELS[totalKey] || totalKey));
+                }
+                row.push(sortText, showFlag, c.criteria || (compact ? '-' : '—'));
+                if (showOr) row.push(c.orCriteria || (compact ? '-' : '—'));
+                lines.push((compact ? '' : '  ') + colNum + '. ' + row.join(sep));
+            }
+        }
+
+        return lines.join('\n');
+    }
+
+    function buildAiErrorPrompt(ctx, opts) {
+        var db = ctx && ctx.db ? ctx.db : {};
+        var task = ctx && ctx.task ? ctx.task : {};
+        var state = ctx && ctx.state ? ctx.state : {};
+        var sql = ctx && ctx.sql ? String(ctx.sql).trim() : '';
+        var errorHeading = ctx && ctx.errorHeading ? String(ctx.errorHeading).trim() : '';
+        var errorDetail = ctx && ctx.errorDetail ? String(ctx.errorDetail).trim() : '';
+
+        var usedTables = null;
+        if (opts && (opts.namesOnlyUnused || opts.dropUnused) && Array.isArray(state.tables) && state.tables.length) {
+            usedTables = {};
+            for (var t = 0; t < state.tables.length; t++) {
+                if (state.tables[t] && state.tables[t].table) {
+                    usedTables[state.tables[t].table] = true;
+                }
+            }
+        }
+
+        var sections = [];
+        sections.push('Ти — ментор із MS Access (Конструктор запитів / QBE) для підготовки до олімпіади з ІТ.');
+
+        sections.push(
+            'БД: ' + (db.title || '—') + '\nСхема:\n' +
+            formatSchemaSummary(db, {
+                usedTables: usedTables,
+                namesOnlyUnused: !!(opts && opts.namesOnlyUnused),
+                dropUnused: !!(opts && opts.dropUnused),
+                shortFk: !!(opts && opts.shortFk),
+            })
+        );
+
+        var expectedCols = Array.isArray(task.expected_columns) && task.expected_columns.length
+            ? task.expected_columns.join(', ')
+            : '—';
+        var orderText = task.order_sensitive ? 'важливий' : 'довільний';
+        var taskPromptText = String(task.prompt || '—');
+        if (opts && opts.maxPromptChars && taskPromptText.length > opts.maxPromptChars) {
+            taskPromptText = taskPromptText.slice(0, opts.maxPromptChars).replace(/\s+$/, '') + '…';
+        }
+        var taskLines = [
+            'Завдання: ' + (task.title || '—'),
+            'Умова: ' + taskPromptText,
+        ];
+        if (task.note && !(opts && opts.omitNote)) {
+            taskLines.push('Примітка: ' + task.note);
+        }
+        taskLines.push('Очікувані стовпці: ' + expectedCols + ' (порядок: ' + orderText + ')');
+        sections.push(taskLines.join('\n'));
+
+        sections.push('Поточний бланк QBE:\n' + formatQbeSetup(state, { compact: !!(opts && opts.compactQbe) }));
+
+        if (sql) {
+            var sqlOut = (opts && opts.singleLineSql) ? sql.replace(/\s+/g, ' ').trim() : sql;
+            if (opts && opts.maxSqlChars && sqlOut.length > opts.maxSqlChars) {
+                sqlOut = sqlOut.slice(0, opts.maxSqlChars).replace(/\s+$/, '') + ' …';
+            }
+            sections.push('SQL (SQLite):\n```sql\n' + sqlOut + '\n```');
+        }
+
+        var errLines = ['Помилка:'];
+        if (errorHeading) errLines.push(errorHeading);
+        if (errorDetail) errLines.push(errorDetail);
+        sections.push(errLines.join('\n'));
+
+        var instruction = (opts && opts.shortInstruction)
+            ? 'Поясни українською, що неправильно в конструкторі MS Access (таблиці, зв\'язки, Σ Підсумки, умови чи сортування), і дай підказку для бланка QBE без повного готового рішення.'
+            : 'Поясни українською, що саме налаштовано неправильно в моєму конструкторі запитів MS Access (таблиці, зв\'язки, Σ Підсумки, умови відбору чи сортування), і підкажи, що змінити в бланку QBE. Не давай одразу повне готове рішення — спочатку поясни помилку і дай підказку саме для візуального конструктора Access.';
+        sections.push(instruction);
+
+        return sections.join('\n\n');
+    }
+
+    function buildAiUrlPrompt(ctx, fullPrompt, maxEncodedLen) {
+        var limit = maxEncodedLen || AI_URL_MAX_ENCODED;
+        var candidate = fullPrompt || buildAiErrorPrompt(ctx);
+        if (encodeURIComponent(candidate).length <= limit) {
+            return candidate;
+        }
+
+        // Progressive compaction stages that preserve QBE setup, SQL, error, and pedagogical instruction
+        var stages = [
+            { omitNote: true, shortFk: true, singleLineSql: true },
+            { omitNote: true, shortFk: true, singleLineSql: true, compactQbe: true },
+            { omitNote: true, shortFk: true, singleLineSql: true, compactQbe: true, namesOnlyUnused: true },
+            { omitNote: true, shortFk: true, singleLineSql: true, compactQbe: true, dropUnused: true, shortInstruction: true },
+            { omitNote: true, shortFk: true, singleLineSql: true, compactQbe: true, dropUnused: true, shortInstruction: true, maxPromptChars: 140 },
+            { omitNote: true, shortFk: true, singleLineSql: true, compactQbe: true, dropUnused: true, shortInstruction: true, maxPromptChars: 100, maxSqlChars: 240 },
+        ];
+        for (var s = 0; s < stages.length; s++) {
+            candidate = buildAiErrorPrompt(ctx, stages[s]);
+            if (encodeURIComponent(candidate).length <= limit) {
+                return candidate;
+            }
+        }
+
+        // Last-resort hard cap: keep head + tail (error + instruction) within encoded budget
+        var parts = candidate.split('\n\n');
+        var tail = parts.length >= 2 ? '\n\n' + parts.slice(-2).join('\n\n') : '';
+        var marker = '\n…';
+        var tailEncLen = encodeURIComponent(marker + tail).length;
+        if (tail && tailEncLen < limit - 200) {
+            var head = parts.slice(0, -2).join('\n\n');
+            var headBudget = limit - tailEncLen;
+            var loH = 0;
+            var hiH = head.length;
+            while (loH < hiH) {
+                var midH = Math.ceil((loH + hiH) / 2);
+                if (encodeURIComponent(head.slice(0, midH)).length <= headBudget) {
+                    loH = midH;
+                } else {
+                    hiH = midH - 1;
+                }
+            }
+            return head.slice(0, loH).replace(/\s+$/, '') + marker + tail;
+        }
+
+        var lo = 0;
+        var hi = candidate.length;
+        var budget = Math.max(0, limit - encodeURIComponent(marker).length);
+        while (lo < hi) {
+            var mid = Math.ceil((lo + hi) / 2);
+            if (encodeURIComponent(candidate.slice(0, mid)).length <= budget) {
+                lo = mid;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        return candidate.slice(0, lo).replace(/\s+$/, '') + marker;
+    }
+
     var publicApi = {
         extractSchemaRelations: extractSchemaRelations,
         translateCriteria: translateCriteria,
         compileQbeToSql: compileQbeToSql,
         compareResults: compareResults,
+        buildAiErrorPrompt: buildAiErrorPrompt,
+        buildAiUrlPrompt: buildAiUrlPrompt,
     };
 
     if (typeof module !== 'undefined' && module.exports) {
@@ -1014,6 +1303,9 @@
     var isTableMenuOpen = false;
     var isJoinPopoverOpen = false;
     var isSchemaModalOpen = false;
+    var isAiMenuOpen = false;
+    var activeFeedbackAiCtx = null;
+    var aiToastTimer = null;
     var openModalPreviews = {};
     var redrawRaf = null;
 
@@ -1578,6 +1870,14 @@
        6. Rendering: Toolbar, Popovers, Canvas & SVG Joins
        ============================================= */
 
+    function closeAiMenu() {
+        isAiMenuOpen = false;
+        var menu = document.getElementById('qbe-ai-menu');
+        var trigger = document.getElementById('qbe-ai-trigger');
+        if (menu) menu.hidden = true;
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+
     function closeAllPopovers() {
         isTableMenuOpen = false;
         isJoinPopoverOpen = false;
@@ -1585,6 +1885,7 @@
         if (elJoinPopover) elJoinPopover.hidden = true;
         if (elBtnAddTable) elBtnAddTable.setAttribute('aria-expanded', 'false');
         if (elBtnAddJoin) elBtnAddJoin.setAttribute('aria-expanded', 'false');
+        closeAiMenu();
     }
 
     function renderToolbar() {
@@ -2135,17 +2436,137 @@
        ============================================= */
 
     function clearFeedback() {
+        activeFeedbackAiCtx = null;
+        isAiMenuOpen = false;
+        if (aiToastTimer) {
+            clearTimeout(aiToastTimer);
+            aiToastTimer = null;
+        }
         elFeedback.hidden = true;
         elFeedback.className = 'qbe-feedback';
         elFeedback.innerHTML = '';
     }
 
-    function showFeedback(type, heading, bodyHtml) {
+    function fallbackCopyText(text) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function copyPromptToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+                var p = navigator.clipboard.writeText(text);
+                if (p && typeof p.catch === 'function') {
+                    p.catch(function () {
+                        fallbackCopyText(text);
+                    });
+                }
+                return;
+            } catch (e) {
+                // fall back to execCommand below
+            }
+        }
+        fallbackCopyText(text);
+    }
+
+    function showAiToast(msg) {
+        var elToast = document.getElementById('qbe-ai-toast');
+        if (!elToast) return;
+        elToast.textContent = msg;
+        elToast.hidden = false;
+        if (aiToastTimer) clearTimeout(aiToastTimer);
+        aiToastTimer = setTimeout(function () {
+            var t = document.getElementById('qbe-ai-toast');
+            if (t) t.hidden = true;
+            aiToastTimer = null;
+        }, 4500);
+    }
+
+    function handleAiProviderAction(provider) {
+        if (!activeFeedbackAiCtx) return;
+        var fullPrompt = buildAiErrorPrompt(activeFeedbackAiCtx);
+        var urlPrompt = buildAiUrlPrompt(activeFeedbackAiCtx, fullPrompt, AI_URL_MAX_ENCODED);
+
+        // Initiate clipboard copy synchronously while current tab has focus
+        copyPromptToClipboard(fullPrompt);
+
+        var toastMsg = 'Промпт скопійовано';
+        if (provider === 'chatgpt') {
+            window.open('https://chatgpt.com/?q=' + encodeURIComponent(urlPrompt), '_blank', 'noopener');
+            toastMsg = 'Відкрито ChatGPT із промптом';
+        } else if (provider === 'claude') {
+            window.open('https://claude.ai/new?q=' + encodeURIComponent(urlPrompt), '_blank', 'noopener');
+            toastMsg = 'Відкрито Claude — натисніть Enter';
+        } else if (provider === 'gemini') {
+            window.open('https://gemini.google.com/app', '_blank', 'noopener');
+            toastMsg = 'Промпт скопійовано — вставте в Gemini (Ctrl+V / ⌘V)';
+        }
+
+        closeAiMenu();
+        showAiToast(toastMsg);
+    }
+
+    function buildAiHandoffHtml() {
+        return (
+            '<div class="qbe-feedback-actions">' +
+            '<div class="qbe-ai-wrap">' +
+            '<button type="button" class="qbe-ai-trigger" id="qbe-ai-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="qbe-ai-menu">' +
+            '<svg class="qbe-ai-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>' +
+            '<path d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3z"/>' +
+            '</svg>' +
+            '<span>Розібрати помилку з ШІ ▾</span>' +
+            '</button>' +
+            '<div class="qbe-ai-menu" id="qbe-ai-menu" role="menu" aria-label="Вибір ШІ-чату" hidden>' +
+            '<button type="button" class="qbe-ai-item" role="menuitem" data-ai-provider="chatgpt">' +
+            '<span class="qbe-ai-item-name">ChatGPT</span>' +
+            '<span class="qbe-ai-item-hint">відкриє і відправить</span>' +
+            '</button>' +
+            '<button type="button" class="qbe-ai-item" role="menuitem" data-ai-provider="claude">' +
+            '<span class="qbe-ai-item-name">Claude</span>' +
+            '<span class="qbe-ai-item-hint">заповнить поле чату</span>' +
+            '</button>' +
+            '<button type="button" class="qbe-ai-item" role="menuitem" data-ai-provider="gemini">' +
+            '<span class="qbe-ai-item-name">Gemini</span>' +
+            '<span class="qbe-ai-item-hint">скопіює промпт + відкриє чат</span>' +
+            '</button>' +
+            '<div class="qbe-ai-divider" role="separator"></div>' +
+            '<button type="button" class="qbe-ai-item is-copy" role="menuitem" data-ai-provider="copy">' +
+            '<span class="qbe-ai-item-name">Скопіювати промпт</span>' +
+            '</button>' +
+            '</div>' +
+            '</div>' +
+            '<span class="qbe-ai-toast" id="qbe-ai-toast" role="status" aria-live="polite" hidden></span>' +
+            '</div>'
+        );
+    }
+
+    function showFeedback(type, heading, bodyHtml, aiContext) {
+        activeFeedbackAiCtx = aiContext || null;
+        isAiMenuOpen = false;
+        if (aiToastTimer) {
+            clearTimeout(aiToastTimer);
+            aiToastTimer = null;
+        }
         elFeedback.hidden = false;
         elFeedback.className = 'qbe-feedback is-' + type;
         elFeedback.innerHTML =
             '<div class="qbe-feedback-title">' + escHtml(heading) + '</div>' +
-            (bodyHtml ? '<div class="qbe-feedback-body">' + bodyHtml + '</div>' : '');
+            (bodyHtml ? '<div class="qbe-feedback-body">' + bodyHtml + '</div>' : '') +
+            (activeFeedbackAiCtx ? buildAiHandoffHtml() : '');
     }
 
     function renderQueryResults(resultSets, elapsedMs) {
@@ -2165,7 +2586,15 @@
         if (!dbInstance) return;
         var compiled = compileQbeToSql(qbeState);
         if (compiled.error) {
-            showFeedback('warn', 'Бланк запиту ще не заповнено', escHtml(compiled.error));
+            var compHeading = 'Бланк запиту ще не заповнено';
+            showFeedback('warn', compHeading, escHtml(compiled.error), {
+                db: getActiveDb(),
+                task: getActiveTask(),
+                state: cloneState(qbeState),
+                sql: '',
+                errorHeading: compHeading,
+                errorDetail: String(compiled.error),
+            });
             return;
         }
 
@@ -2177,7 +2606,16 @@
         try {
             userResults = dbInstance.exec(compiled.sql);
         } catch (err) {
-            showFeedback('error', 'Помилка виконання запиту', '<code>' + escHtml(err.message || String(err)) + '</code>');
+            var execHeading = 'Помилка виконання запиту';
+            var execMsg = err && err.message ? String(err.message) : String(err);
+            showFeedback('error', execHeading, '<code>' + escHtml(execMsg) + '</code>', {
+                db: getActiveDb(),
+                task: getActiveTask(),
+                state: cloneState(qbeState),
+                sql: compiled.sql,
+                errorHeading: execHeading,
+                errorDetail: execMsg,
+            });
             return;
         }
         var elapsed = performance.now() - t0;
@@ -2236,7 +2674,14 @@
                 });
             }
         } else {
-            showFeedback('warn', verdict.heading, verdict.body);
+            showFeedback('warn', verdict.heading, verdict.body, {
+                db: getActiveDb(),
+                task: getActiveTask(),
+                state: cloneState(qbeState),
+                sql: compiled.sql,
+                errorHeading: verdict.heading,
+                errorDetail: extractPlainFeedbackText(verdict.body),
+            });
         }
     }
 
@@ -2713,10 +3158,42 @@
         });
     }
 
+    // AI error handoff dropdown events (delegated on feedback banner)
+    if (elFeedback) {
+        elFeedback.addEventListener('click', function (e) {
+            var trigger = e.target.closest('#qbe-ai-trigger');
+            if (trigger) {
+                e.stopPropagation();
+                var menu = document.getElementById('qbe-ai-menu');
+                if (!menu) return;
+                var next = !isAiMenuOpen;
+                closeAllPopovers();
+                isAiMenuOpen = next;
+                menu.hidden = !next;
+                trigger.setAttribute('aria-expanded', next ? 'true' : 'false');
+                return;
+            }
+
+            var item = e.target.closest('[data-ai-provider]');
+            if (item) {
+                e.stopPropagation();
+                handleAiProviderAction(item.getAttribute('data-ai-provider'));
+            }
+        });
+    }
+
     // Close popovers on outside click / Escape
     document.addEventListener('click', function (e) {
         if ((isTableMenuOpen || isJoinPopoverOpen) && !e.target.closest('.qbe-dropdown-wrap')) {
-            closeAllPopovers();
+            isTableMenuOpen = false;
+            isJoinPopoverOpen = false;
+            if (elTablePopover) elTablePopover.hidden = true;
+            if (elJoinPopover) elJoinPopover.hidden = true;
+            if (elBtnAddTable) elBtnAddTable.setAttribute('aria-expanded', 'false');
+            if (elBtnAddJoin) elBtnAddJoin.setAttribute('aria-expanded', 'false');
+        }
+        if (isAiMenuOpen && !e.target.closest('.qbe-ai-wrap')) {
+            closeAiMenu();
         }
     });
 
@@ -2725,6 +3202,11 @@
             if (isSchemaModalOpen) {
                 e.preventDefault();
                 closeSchemaModal();
+            } else if (isAiMenuOpen) {
+                e.preventDefault();
+                closeAiMenu();
+                var aiTrigger = document.getElementById('qbe-ai-trigger');
+                if (aiTrigger) aiTrigger.focus();
             } else if (isTableMenuOpen || isJoinPopoverOpen) {
                 closeAllPopovers();
             }
