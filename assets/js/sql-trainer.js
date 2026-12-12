@@ -79,6 +79,70 @@
             },
             edgeTweaks: {},
         },
+        famous_people: {
+            width: 1144,
+            height: 276,
+            tables: {
+                Century: { x: 24, y: 66, w: 196 },
+                Countries: { x: 24, y: 158, w: 196 },
+                People: { x: 308, y: 42, w: 214 },
+                PersonSphere: { x: 610, y: 42, w: 204 },
+                SphereOfActivity: { x: 902, y: 68, w: 218 },
+            },
+            edgeTweaks: {},
+        },
+        michelin_stars: {
+            width: 864,
+            height: 324,
+            tables: {
+                Location: { x: 28, y: 102, w: 198 },
+                Restaurant: { x: 322, y: 24, w: 216 },
+                Currency: { x: 634, y: 92, w: 206 },
+                Cuisine: { x: 634, y: 206, w: 206 },
+            },
+            edgeTweaks: {},
+        },
+        lego_sport: {
+            width: 852,
+            height: 246,
+            tables: {
+                Series: { x: 28, y: 128, w: 196 },
+                LegoSets: { x: 320, y: 24, w: 216 },
+                Sports: { x: 632, y: 128, w: 196 },
+            },
+            edgeTweaks: {},
+        },
+        motogp: {
+            width: 1670,
+            height: 484,
+            tables: {
+                Country: { x: 24, y: 126, w: 178 },
+                Track: { x: 264, y: 20, w: 192 },
+                Rider: { x: 264, y: 158, w: 204 },
+                GrandPrixRaceWinner: { x: 536, y: 132, w: 232 },
+                Class: { x: 836, y: 44, w: 180 },
+                ConstructorWorldChampionship: { x: 1084, y: 44, w: 302 },
+                Constructor: { x: 1454, y: 224, w: 192 },
+            },
+            edgeTweaks: {
+                'Track.IDCountry->Country.IDCountry': {
+                    toYOffset: -5,
+                    oneOffset: { dx: 12, dy: -11 },
+                },
+                'Rider.IDCountry->Country.IDCountry': {
+                    toYOffset: 5,
+                    oneOffset: { dx: 12, dy: 12 },
+                },
+                'ConstructorWorldChampionship.IDConstructor->Constructor.IDConstructor': {
+                    toYOffset: -6,
+                    oneOffset: { dx: -12, dy: -11 },
+                },
+                'GrandPrixRaceWinner.IDConstructor->Constructor.IDConstructor': {
+                    toYOffset: 6,
+                    oneOffset: { dx: -12, dy: 12 },
+                },
+            },
+        },
     };
 
     function escXml(val) {
@@ -97,12 +161,23 @@
     function formatShortColType(typeStr) {
         var map = {
             'INTEGER': 'INT',
+            'REAL': 'REAL',
             'TEXT': 'TEXT',
             'TEXT (YYYY-MM-DD)': 'DATE',
             'TEXT (nullable)': 'TEXT?',
             'INTEGER (nullable)': 'INT?',
         };
         return map[typeStr] || String(typeStr || '');
+    }
+
+    function formatRowsWord(n) {
+        var num = Math.abs(Number(n) || 0);
+        var mod100 = num % 100;
+        var mod10 = num % 10;
+        if (mod100 >= 11 && mod100 <= 14) return 'рядків';
+        if (mod10 === 1) return 'рядок';
+        if (mod10 >= 2 && mod10 <= 4) return 'рядки';
+        return 'рядків';
     }
 
     function extractSchemaRelations(db) {
@@ -414,7 +489,7 @@
             parts.push(
                 '<g class="er-table" data-table="' + escXml(tbl.table) + '" tabindex="0" role="button" ' +
                 'aria-label="Таблиця ' + escXml(tbl.table) + ' (' + tbl.rows + ' рядків). Натисніть для перегляду 5 рядків">' +
-                '<title>' + escXml(tbl.table + ' — ' + tbl.description + ' (' + tbl.rows + ' рядків). Клікніть, щоб переглянути 5 рядків.') + '</title>' +
+                '<title>' + escXml(tbl.table + ' — ' + tbl.rows + ' ' + formatRowsWord(tbl.rows) + ' · клік для перегляду даних') + '</title>' +
                 '<rect class="er-table-bg" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" filter="url(#' + shadowId + ')"/>' +
                 '<path class="er-table-head" d="' + hdrPath + '" fill="url(#' + gradId + ')"/>' +
                 '<text class="er-table-name" x="' + (x + 11) + '" y="' + (y + hh / 2 + 0.5) + '" dominant-baseline="central">' + escXml(tbl.table) + '</text>' +
@@ -1511,7 +1586,7 @@
         var errorDetail = ctx && ctx.errorDetail ? String(ctx.errorDetail).trim() : '';
 
         var sections = [];
-        sections.push('Ти — ментор із MS Access (Конструктор запитів / QBE) для підготовки до олімпіади з ІТ.');
+        sections.push('Ти — ментор із візуального конструктора запитів (QBE) для підготовки до олімпіади з ІТ.');
         sections.push('БД: ' + (db.title || '—') + '\nСхема:\n' + formatCompactSchema(db));
 
         var expectedCols = Array.isArray(task.expected_columns) && task.expected_columns.length
@@ -1539,7 +1614,7 @@
         sections.push(errLines.join('\n'));
 
         sections.push(
-            'Поясни українською, що саме налаштовано неправильно в моєму конструкторі запитів MS Access (таблиці, зв\'язки, Σ Підсумки, умови відбору чи сортування), і підкажи, що змінити в бланку QBE. Не давай одразу повне готове рішення — спочатку поясни помилку і дай підказку саме для візуального конструктора Access.'
+            'Поясни українською, що саме налаштовано неправильно в моєму візуальному конструкторі запитів (таблиці, зв\'язки, Σ Підсумки, умови відбору чи сортування), і підкажи, що змінити в бланку QBE. Не давай одразу повне готове рішення — спочатку поясни помилку і дай підказку саме для візуального конструктора запитів.'
         );
 
         return sections.join('\n\n');
@@ -1611,17 +1686,22 @@
     if (typeof document === 'undefined') return;
 
     /* =============================================
-       4. Unified Access QBE + SQL UI Controller
+       4. Unified SQL + Query Builder UI Controller
        ============================================= */
 
     var STORAGE_SOLVED_KEY = 'itolymp_sql_trainer_solved_v1';
     var STORAGE_SQL_DRAFTS_KEY = 'itolymp_sql_trainer_drafts_v1';
     var STORAGE_QBE_DRAFTS_KEY = 'itolymp_qbe_trainer_drafts_v1';
-    var STORAGE_MODE_KEY = 'itolymp_sql_trainer_mode_v1';
+    var STORAGE_MODE_KEY = 'itolymp_query_trainer_mode_v2';
     var STORAGE_SOURCE_KEY = 'itolymp_sql_trainer_source_v1';
     var SQL_WASM_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
-    var DEFAULT_ER_HINT = 'Клік по таблиці — прев\'ю даних';
     var DEFAULT_SQL_STARTER = '-- Напишіть ваш SQL-запит тут\nSELECT ';
+
+    var DB_STAGE_GROUPS = [
+        { key: 'local', label: 'Міський / районний етап' },
+        { key: 'regional', label: 'Обласний етап' },
+        { key: 'national', label: 'Всеукраїнський етап' },
+    ];
 
     var dataEl = document.getElementById('sql-trainer-data');
     if (!dataEl) return;
@@ -1681,7 +1761,7 @@
         }
         var savedMode = loadString(STORAGE_MODE_KEY, '');
         if (savedMode === 'sql' || savedMode === 'qbe') return savedMode;
-        return 'qbe';
+        return 'sql';
     }
 
     function cloneState(st) {
@@ -1784,7 +1864,7 @@
     // ER Schema State
     var openSchemaPreviews = {};
     var activeSchemaView = 'diagram';
-    var isSchemaCollapsed = activeMode === 'qbe' || (typeof window !== 'undefined' && window.innerWidth < 768);
+    var isSchemaCollapsed = typeof window !== 'undefined' && window.innerWidth < 768;
     var selectedErTable = null;
     var isErModalOpen = false;
     var currentErRelations = [];
@@ -1799,7 +1879,7 @@
     var currentAiContext = null;
 
     // DOM Elements — Shared Shell
-    var elDbTabs = document.getElementById('sql-db-tabs');
+    var elDbSelect = document.getElementById('sql-db-select');
     var elProgressText = document.getElementById('sql-progress-text');
     var elProgressBar = document.getElementById('sql-progress-bar');
     var elResetProgress = document.getElementById('sql-reset-progress');
@@ -2030,28 +2110,83 @@
         }
     }
 
+    function formatDbOptionLabel(db, solved, total) {
+        var origin = String(db.origin || '');
+        var parts = origin.split(/\s*·\s*/).filter(Boolean);
+        var yearMatch = origin.match(/(\d{4})\/(\d{4})/);
+        var shortYear = yearMatch ? (yearMatch[1] + '/' + yearMatch[2].slice(2)) : '';
+        var detail = parts.length >= 3 ? parts[2] : '';
+        var regionText = '';
+        if (db.stage_group === 'national') {
+            regionText = detail ? ('всеукраїнський, ' + detail) : 'всеукраїнський';
+        } else if (detail) {
+            regionText = detail.replace(/^єдині завдання\s*/i, 'єдині ');
+        }
+        var metaParts = [];
+        if (shortYear) metaParts.push(shortYear);
+        if (regionText) metaParts.push(regionText);
+        var metaStr = metaParts.join(' · ');
+        var donePrefix = (solved === total && total > 0) ? '✓ ' : '';
+        return donePrefix + db.title + (metaStr ? (' — ' + metaStr) : '') + ' (' + solved + '/' + total + ')';
+    }
+
     function renderDbTabs() {
-        var html = [];
+        if (!elDbSelect) return;
+        var grouped = {};
+        var ungrouped = [];
         for (var i = 0; i < databases.length; i++) {
             var db = databases[i];
-            var solved = getSolvedCountForDb(db);
-            var total = db.tasks.length;
-            var isActive = i === activeDbIndex;
-            var allDone = solved === total && total > 0;
+            var grp = db.stage_group || '';
+            var matched = false;
+            for (var g = 0; g < DB_STAGE_GROUPS.length; g++) {
+                if (DB_STAGE_GROUPS[g].key === grp) {
+                    if (!grouped[grp]) grouped[grp] = [];
+                    grouped[grp].push(i);
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) ungrouped.push(i);
+        }
+
+        var html = [];
+        for (var k = 0; k < DB_STAGE_GROUPS.length; k++) {
+            var groupDef = DB_STAGE_GROUPS[k];
+            var indices = grouped[groupDef.key] || [];
+            if (!indices.length) continue;
+            html.push('<optgroup label="' + escHtml(groupDef.label) + '">');
+            for (var m = 0; m < indices.length; m++) {
+                var idx = indices[m];
+                var d = databases[idx];
+                var solved = getSolvedCountForDb(d);
+                var total = d.tasks.length;
+                html.push(
+                    '<option value="' + idx + '"' + (idx === activeDbIndex ? ' selected' : '') + '>' +
+                    escHtml(formatDbOptionLabel(d, solved, total)) +
+                    '</option>'
+                );
+            }
+            html.push('</optgroup>');
+        }
+        for (var u = 0; u < ungrouped.length; u++) {
+            var uIdx = ungrouped[u];
+            var uDb = databases[uIdx];
+            var uSolved = getSolvedCountForDb(uDb);
+            var uTotal = uDb.tasks.length;
             html.push(
-                '<button type="button" class="sql-db-tab' + (isActive ? ' active' : '') + '" data-db-idx="' + i + '" role="tab" aria-selected="' + (isActive ? 'true' : 'false') + '">' +
-                '<span class="sql-db-tab-title">' + escHtml(db.title) + '</span>' +
-                '<span class="sql-db-tab-count' + (allDone ? ' done' : '') + '">' + solved + '/' + total + '</span>' +
-                '</button>'
+                '<option value="' + uIdx + '"' + (uIdx === activeDbIndex ? ' selected' : '') + '>' +
+                escHtml(formatDbOptionLabel(uDb, uSolved, uTotal)) +
+                '</option>'
             );
         }
-        elDbTabs.innerHTML = html.join('');
+        elDbSelect.innerHTML = html.join('');
+        elDbSelect.value = String(activeDbIndex);
     }
 
     function renderDbMeta() {
         var db = getActiveDb();
         if (elDbOrigin) {
-            elDbOrigin.textContent = String(db.origin || '').replace(/\s*·\s*Єдині завдання$/i, '');
+            elDbOrigin.textContent = String(db.origin || '');
         }
         var linksHtml = [];
         for (var i = 0; i < db.links.length; i++) {
@@ -2059,9 +2194,9 @@
             var isVideo = lnk.kind === 'video';
             var cls = isVideo ? 'sql-origin-link video' : 'sql-origin-link';
             var label = String(lnk.label || '')
-                .replace(/^Умови олімпіади$/i, 'Умови')
-                .replace(/^Файл Access \(розбір\)$/i, 'Файл Access')
-                .replace(/^Відеорозбір Access$/i, 'Відеорозбір');
+                .replace(/^Умови олімпіади\b/i, 'Умови')
+                .replace(/^Файл Access \(розбір\)$/i, 'Файл БД (розбір)')
+                .replace(/^Відеорозбір Access$/i, 'Відеорозбір БД');
             linksHtml.push(
                 '<a class="' + cls + '" href="' + escHtml(lnk.url) + '" target="_blank" rel="noopener">' +
                 escHtml(label) +
@@ -2167,7 +2302,7 @@
 
     function setMode(nextMode, options) {
         var opts = options || {};
-        var targetMode = nextMode === 'sql' ? 'sql' : 'qbe';
+        var targetMode = nextMode === 'qbe' ? 'qbe' : 'sql';
         var prevMode = activeMode;
         var task = getActiveTask();
 
@@ -2214,15 +2349,6 @@
         if (elPaneQbe) elPaneQbe.hidden = activeMode !== 'qbe';
         if (elPaneSql) elPaneSql.hidden = activeMode !== 'sql';
         if (elSyntaxTip) elSyntaxTip.hidden = activeMode !== 'sql';
-
-        // Smart default ER schema collapse behavior per mode
-        if (opts.isInit || prevMode !== activeMode) {
-            if (activeMode === 'qbe') {
-                setSchemaCollapsed(true);
-            } else {
-                setSchemaCollapsed(typeof window !== 'undefined' && window.innerWidth < 768);
-            }
-        }
 
         if (!opts.isInit && prevMode !== activeMode) {
             closeAllPopovers();
@@ -3558,75 +3684,18 @@
         }
     }
 
-    function formatRelationPairHtml(rel) {
-        var labelHtml = rel.label
-            ? ' <span class="sql-er-rel-role">(' + escHtml(rel.label) + ')</span>'
-            : '';
-        return (
-            '<span class="sql-er-rel-chip">' +
-            '<code>' + escHtml(rel.toTable + '.' + rel.toCol) + '</code>' +
-            '<span class="sql-er-rel-arrow">←</span>' +
-            '<code>' + escHtml(rel.fromTable + '.' + rel.fromCol) + '</code>' +
-            labelHtml +
-            '</span>'
-        );
-    }
-
-    function buildTableHintHtml(tableName) {
-        var rels = [];
-        for (var i = 0; i < currentErRelations.length; i++) {
-            var r = currentErRelations[i];
-            if (r.fromTable === tableName || r.toTable === tableName) {
-                rels.push(r);
-            }
-        }
-        if (!rels.length) {
-            return '<strong>' + escHtml(tableName) + '</strong> · зовнішніх зв\'язків немає. Клікніть для перегляду 5 рядків.';
-        }
-        return (
-            '<strong>' + escHtml(tableName) + '</strong> · зв\'язки (' + rels.length + '): ' +
-            '<span class="sql-er-rel-list">' + rels.map(formatRelationPairHtml).join('') + '</span>'
-        );
-    }
-
-    function buildEdgeHintHtml(edgeEl) {
-        var rel = {
-            toTable: edgeEl.getAttribute('data-to-table') || '',
-            toCol: edgeEl.getAttribute('data-to-col') || '',
-            fromTable: edgeEl.getAttribute('data-from-table') || '',
-            fromCol: edgeEl.getAttribute('data-from-col') || '',
-            label: edgeEl.getAttribute('data-label') || '',
-        };
-        return '<strong>Зв\'язок (1 — ∞):</strong> ' + formatRelationPairHtml(rel);
-    }
-
-    function setHintHtml(hintEl, html) {
-        if (!hintEl) return;
-        hintEl.innerHTML = html;
-    }
-
-    function restoreDefaultHint(hintEl) {
-        if (!hintEl) return;
-        if (selectedErTable) {
-            hintEl.innerHTML = buildTableHintHtml(selectedErTable);
-        } else {
-            hintEl.textContent = DEFAULT_ER_HINT;
-        }
-    }
-
-    function clearSvgHoverState(svgEl, hintEl) {
+    function clearSvgHoverState(svgEl) {
         if (!svgEl) return;
         svgEl.classList.remove('has-hover');
         var actives = svgEl.querySelectorAll('.is-hovered, .is-related, .is-highlighted');
         for (var i = 0; i < actives.length; i++) {
             actives[i].classList.remove('is-hovered', 'is-related', 'is-highlighted');
         }
-        restoreDefaultHint(hintEl);
     }
 
-    function highlightTableInSvg(svgEl, tableName, hintEl) {
+    function highlightTableInSvg(svgEl, tableName) {
         if (!svgEl || !tableName) return;
-        clearSvgHoverState(svgEl, null);
+        clearSvgHoverState(svgEl);
         svgEl.classList.add('has-hover');
 
         var relatedTables = {};
@@ -3654,13 +3723,11 @@
                 tblEl.classList.add('is-related');
             }
         }
-
-        setHintHtml(hintEl, buildTableHintHtml(tableName));
     }
 
-    function highlightEdgeInSvg(svgEl, edgeEl, hintEl) {
+    function highlightEdgeInSvg(svgEl, edgeEl) {
         if (!svgEl || !edgeEl) return;
-        clearSvgHoverState(svgEl, null);
+        clearSvgHoverState(svgEl);
         svgEl.classList.add('has-hover');
         edgeEl.classList.add('is-highlighted');
 
@@ -3674,8 +3741,6 @@
                 tblEl.classList.add('is-related');
             }
         }
-
-        setHintHtml(hintEl, buildEdgeHintHtml(edgeEl));
     }
 
     function syncSelectedTableMarks() {
@@ -3766,8 +3831,6 @@
                     targets[i].innerHTML = '';
                 }
             }
-            restoreDefaultHint(elErHint);
-            restoreDefaultHint(elErModalHint);
             return;
         }
 
@@ -3780,8 +3843,6 @@
             elErModalPreview.innerHTML = html;
             elErModalPreview.hidden = false;
         }
-        restoreDefaultHint(elErHint);
-        restoreDefaultHint(elErModalHint);
     }
 
     function selectErTable(tableName) {
@@ -3790,7 +3851,7 @@
         renderErTablePreviews();
     }
 
-    function bindErViewportInteractions(viewportEl, hintEl) {
+    function bindErViewportInteractions(viewportEl) {
         if (!viewportEl || viewportEl.getAttribute('data-er-bound') === '1') return;
         viewportEl.setAttribute('data-er-bound', '1');
 
@@ -3799,36 +3860,36 @@
             if (!svgEl) return;
             var tblEl = e.target.closest('.er-table');
             if (tblEl) {
-                highlightTableInSvg(svgEl, tblEl.getAttribute('data-table'), hintEl);
+                highlightTableInSvg(svgEl, tblEl.getAttribute('data-table'));
                 return;
             }
             var edgeEl = e.target.closest('.er-edge');
             if (edgeEl) {
-                highlightEdgeInSvg(svgEl, edgeEl, hintEl);
+                highlightEdgeInSvg(svgEl, edgeEl);
                 return;
             }
             if (e.target === svgEl || e.target === viewportEl) {
-                clearSvgHoverState(svgEl, hintEl);
+                clearSvgHoverState(svgEl);
             }
         });
 
         viewportEl.addEventListener('mouseleave', function () {
             var svgEl = viewportEl.querySelector('.sql-er-svg');
-            clearSvgHoverState(svgEl, hintEl);
+            clearSvgHoverState(svgEl);
         });
 
         viewportEl.addEventListener('focusin', function (e) {
             var svgEl = viewportEl.querySelector('.sql-er-svg');
             var tblEl = e.target.closest('.er-table');
             if (svgEl && tblEl) {
-                highlightTableInSvg(svgEl, tblEl.getAttribute('data-table'), hintEl);
+                highlightTableInSvg(svgEl, tblEl.getAttribute('data-table'));
             }
         });
 
         viewportEl.addEventListener('focusout', function (e) {
             if (!viewportEl.contains(e.relatedTarget)) {
                 var svgEl = viewportEl.querySelector('.sql-er-svg');
-                clearSvgHoverState(svgEl, hintEl);
+                clearSvgHoverState(svgEl);
             }
         });
 
@@ -3881,7 +3942,6 @@
         if (elErViewport) {
             elErViewport.innerHTML = built.svg;
         }
-        restoreDefaultHint(elErHint);
 
         if (isErModalOpen) {
             renderErModalContent();
@@ -3901,7 +3961,6 @@
             elErModalCount.textContent = db.schema.length + ' табл. · ' + (built.layout.relations || []).length + ' зв\'язк.';
         }
         syncSelectedTableMarks();
-        restoreDefaultHint(elErModalHint);
         if (selectedErTable && elErModalPreview) {
             elErModalPreview.innerHTML = buildErPreviewInnerHtml(selectedErTable);
             elErModalPreview.hidden = false;
@@ -3928,9 +3987,10 @@
         if (elErFullscreenBtn) elErFullscreenBtn.focus();
     }
 
-    function setSchemaView(view) {
+    function setSchemaView(view, options) {
+        var opts = options || {};
         activeSchemaView = view === 'tables' ? 'tables' : 'diagram';
-        if (isSchemaCollapsed) {
+        if (isSchemaCollapsed && !opts.keepCollapsed) {
             setSchemaCollapsed(false);
         }
         if (elSchemaTabs) {
@@ -3990,12 +4050,15 @@
         renderActiveTask();
     }
 
-    // DB tabs & Task list
-    elDbTabs.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-db-idx]');
-        if (!btn) return;
-        selectDatabase(parseInt(btn.getAttribute('data-db-idx'), 10));
-    });
+    // DB selector & Task list
+    if (elDbSelect) {
+        elDbSelect.addEventListener('change', function () {
+            var idx = parseInt(elDbSelect.value, 10);
+            if (!isNaN(idx)) {
+                selectDatabase(idx);
+            }
+        });
+    }
 
     elTaskList.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-task-idx]');
@@ -4106,8 +4169,8 @@
         });
     }
 
-    bindErViewportInteractions(elErViewport, elErHint);
-    bindErViewportInteractions(elErModalViewport, elErModalHint);
+    bindErViewportInteractions(elErViewport);
+    bindErViewportInteractions(elErModalViewport);
     bindErPreviewInteractions(elErPreview, false);
     bindErPreviewInteractions(elErModalPreview, true);
 
@@ -4509,7 +4572,8 @@
     renderTaskList();
     renderSchemaExplorer();
     renderErDiagram();
-    setSchemaView('diagram');
+    setSchemaView('diagram', { keepCollapsed: true });
+    setSchemaCollapsed(isSchemaCollapsed);
     renderActiveTask();
     setMode(activeMode, { isInit: true });
 

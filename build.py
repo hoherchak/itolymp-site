@@ -151,7 +151,7 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
                                             <li{sub_cls({"word/0"})}><a href="{root}word/0/">Word (Текстовий процесор)</a></li>
                                             <li{sub_cls({"powerpoint/0"})}><a href="{root}powerpoint/0/">PowerPoint (Презентації)</a></li>
                                             <li{sub_cls({"access", "access/0", "access/1", "access/2"})}><a href="{root}access/">Бази даних (Access)</a></li>
-                                            <li{sub_cls({"sql"})}><a href="{root}sql/">Тренажер Access та SQL</a></li>
+                                            <li{sub_cls({"sql"})}><a href="{root}sql/">Тренажер SQL та запитів</a></li>
                                             <li{sub_cls({"python/0"})}><a href="{root}python/0/">Python</a></li>
                                             <li{sub_cls({"robotics/0"})}><a href="{root}robotics/0/">Робототехніка (LEGO)</a></li>
                                             <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
@@ -257,7 +257,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             <h6 class="footer-title">it:olymp</h6>
                             <ul>
                                 <li><a href="{root}olympiads/">Архів олімпіад</a></li>
-                                <li><a href="{root}sql/">Тренажер Access та SQL</a></li>
+                                <li><a href="{root}sql/">Тренажер SQL та запитів</a></li>
                                 <li><a href="{about_href}">Про нас</a></li>
                                 <li><a href="{portfolio_href}">Проєкти</a></li>
                                 <li><a href="{news_href}">Спільнота</a></li>
@@ -721,19 +721,23 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
     navbar = render_navbar(site, root, is_home=False, active="sql")
     tool_header = f"""        <div id="home" class="sql-tool-header">
             <div class="container">
-                <h1 class="sql-tool-title">{esc(sql_data.get("hero_title", "Тренажер запитів: Access та SQL"))}</h1>
-                <p class="sql-tool-subtitle">{esc(sql_data.get("hero_subtitle", "Будуйте запити візуально в конструкторі MS Access або пишіть SQL напряму — на реальних базах олімпіад з ІТ"))}</p>
+                <h1 class="sql-tool-title">{esc(sql_data.get("hero_title", "Тренажер запитів: SQL та конструктор"))}</h1>
+                <p class="sql-tool-subtitle">{esc(sql_data.get("hero_subtitle", "Будуйте запити візуально в конструкторі запитів (подібно до MS Access) або пишіть SQL напряму — на реальних базах олімпіад з ІТ"))}</p>
             </div>
         </div>"""
 
+    total_tasks = sum(len(db.get("tasks", [])) for db in sql_data.get("databases", []))
     embedded_json = json.dumps(sql_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     content = f"""    <section id="trainer" class="sql-trainer-section">
         <div class="container">
             <div class="sql-topbar">
-                <div class="sql-db-tabs" id="sql-db-tabs" role="tablist" aria-label="Вибір олімпіадної бази даних"></div>
+                <div class="sql-db-picker">
+                    <label for="sql-db-select" class="sql-db-picker-label">База даних:</label>
+                    <select id="sql-db-select" class="sql-db-select" aria-label="Вибір олімпіадної бази даних"></select>
+                </div>
                 <div class="sql-progress-inline">
-                    <span class="sql-progress-text" id="sql-progress-text">0 / 18</span>
+                    <span class="sql-progress-text" id="sql-progress-text">0 / {total_tasks}</span>
                     <div class="sql-progress-track">
                         <div class="sql-progress-fill" id="sql-progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
                     </div>
@@ -750,7 +754,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                 <span class="sql-engine-pill is-loading" id="sql-engine-status">Завантаження SQLite…</span>
             </div>
 
-            <div class="sql-panel sql-schema-panel is-collapsed" id="sql-schema-panel">
+            <div class="sql-panel sql-schema-panel" id="sql-schema-panel">
                 <div class="sql-panel-head sql-schema-panel-head">
                     <div class="sql-schema-head-left">
                         <h5 class="sql-schema-title">Схема БД <span class="sql-schema-count" id="sql-schema-count"></span></h5>
@@ -764,11 +768,11 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                         </div>
                         <button type="button" class="sql-schema-ghost-btn" id="sql-btn-reset-db" title="Відновити початковий стан таблиць" hidden>Скинути БД</button>
                         <button type="button" class="sql-schema-ghost-btn" id="sql-er-fullscreen-btn" title="Відкрити схему на весь екран">На весь екран</button>
-                        <button type="button" class="sql-schema-ghost-btn sql-schema-collapse-btn" id="sql-schema-collapse-btn" aria-expanded="false" aria-controls="sql-schema-panel-body">Розгорнути ▾</button>
+                        <button type="button" class="sql-schema-ghost-btn sql-schema-collapse-btn" id="sql-schema-collapse-btn" aria-expanded="true" aria-controls="sql-schema-panel-body">Згорнути ▴</button>
                     </div>
                 </div>
 
-                <div class="sql-schema-panel-body" id="sql-schema-panel-body" hidden>
+                <div class="sql-schema-panel-body" id="sql-schema-panel-body">
                     <div class="sql-schema-view" id="sql-schema-view-diagram" role="tabpanel">
                         <div class="sql-er-viewport" id="sql-er-viewport" aria-label="Візуальна схема зв'язків таблиць бази даних"></div>
                         <div class="sql-er-preview" id="sql-er-preview" hidden></div>
@@ -810,8 +814,8 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                                     <span class="sql-badge sql-badge-solved" id="sql-task-solved-badge" hidden>✓ Розв'язано</span>
                                 </div>
                                 <div class="sql-mode-switcher" id="sql-mode-switcher" role="tablist" aria-label="Режим побудови запиту">
-                                    <button type="button" class="sql-mode-btn active" data-mode="qbe" role="tab" aria-selected="true" aria-controls="sql-pane-qbe">Конструктор (Access)</button>
-                                    <button type="button" class="sql-mode-btn" data-mode="sql" role="tab" aria-selected="false" aria-controls="sql-pane-sql">SQL</button>
+                                    <button type="button" class="sql-mode-btn active" data-mode="sql" role="tab" aria-selected="true" aria-controls="sql-pane-sql">SQL</button>
+                                    <button type="button" class="sql-mode-btn" data-mode="qbe" role="tab" aria-selected="false" aria-controls="sql-pane-qbe">Конструктор запитів</button>
                                 </div>
                             </div>
                             <h4 class="sql-task-title" id="sql-task-title"></h4>
@@ -820,7 +824,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                             <div class="sql-task-expected-meta" id="sql-task-expected-meta"></div>
                         </div>
 
-                        <div class="sql-mode-pane" id="sql-pane-qbe" role="tabpanel">
+                        <div class="sql-mode-pane" id="sql-pane-qbe" role="tabpanel" hidden>
                             <div class="qbe-manual-sql-notice" id="qbe-manual-sql-notice" hidden>
                                 <span class="qbe-notice-text">
                                     <span class="qbe-notice-dot" aria-hidden="true"></span>
@@ -894,7 +898,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                             </div>
                         </div>
 
-                        <div class="sql-mode-pane" id="sql-pane-sql" role="tabpanel" hidden>
+                        <div class="sql-mode-pane" id="sql-pane-sql" role="tabpanel">
                             <div class="sql-editor-body">
                                 <label for="sql-editor" class="sr-only">Поле для введення SQL-запиту</label>
                                 <textarea id="sql-editor" class="sql-editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
@@ -936,12 +940,12 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                         <div id="sql-results-wrap"></div>
                     </div>
 
-                    <details class="sql-syntax-tip" id="sql-syntax-tip" hidden>
-                        <summary class="sql-syntax-tip-summary">Шпаргалка: SQLite vs MS Access</summary>
+                    <details class="sql-syntax-tip" id="sql-syntax-tip">
+                        <summary class="sql-syntax-tip-summary">Шпаргалка з SQLite</summary>
                         <ul>
-                            <li><strong>Шаблони <code>LIKE</code>:</strong> у SQLite використовуйте <code>%</code> і <code>_</code> замість <code>*</code> та <code>?</code> в MS Access (наприклад, <code>LIKE '%iPhone%'</code>).</li>
-                            <li><strong>Обмеження й дати:</strong> замість <code>SELECT TOP 5</code> пишіть <code>LIMIT 5</code> наприкінці; рік і місяць витягуйте через <code>strftime('%Y', date)</code> / <code>strftime('%m', date)</code> замість <code>Year()</code> / <code>Month()</code>.</li>
-                            <li><strong>Параметри та <code>JOIN</code>:</strong> замість вікон-параметрів <code>[Введіть ...]</code> підставляйте значення з умови; вкладені дужки навколо кількох <code>JOIN</code> у SQLite не потрібні.</li>
+                            <li><strong>Шаблони <code>LIKE</code>:</strong> використовуйте <code>%</code> для будь-якої послідовності символів і <code>_</code> для одного символу (наприклад, <code>LIKE '%iPhone%'</code>).</li>
+                            <li><strong>Обмеження й дати:</strong> для перших N рядків додавайте <code>LIMIT N</code> наприкінці; рік і місяць витягуйте через <code>strftime('%Y', date)</code> / <code>strftime('%m', date)</code>, а різницю дат у днях — через <code>julianday()</code>.</li>
+                            <li><strong>З'єднання та фільтрація:</strong> кілька <code>JOIN</code> поспіль не потребують вкладених дужок; рядки пишіть в одинарних лапках (<code>'значення'</code>), а порожні значення перевіряйте через <code>IS NULL</code> / <code>IS NOT NULL</code>.</li>
                         </ul>
                     </details>
                 </div>

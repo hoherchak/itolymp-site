@@ -1,14 +1,15 @@
 {
-  "title": "Тренажер запитів: Access та SQL :: it:olymp",
-  "description": "Будуйте запити візуально в конструкторі MS Access або пишіть SQL напряму — на реальних базах олімпіад з ІТ із миттєвою автоперевіркою у браузері.",
-  "hero_title": "Тренажер запитів: Access та SQL",
-  "hero_subtitle": "Будуйте запити візуально в конструкторі MS Access або пишіть SQL напряму — на реальних базах олімпіад з ІТ",
+  "title": "Тренажер запитів: SQL та конструктор :: it:olymp",
+  "description": "Будуйте запити візуально в конструкторі запитів або пишіть SQL напряму — на реальних базах олімпіад з ІТ із миттєвою автоперевіркою у браузері.",
+  "hero_title": "Тренажер запитів: SQL та конструктор",
+  "hero_subtitle": "Будуйте запити візуально в конструкторі запитів (подібно до MS Access) або пишіть SQL напряму — на реальних базах олімпіад з ІТ",
   "databases": [
     {
       "id": "mechanisms",
+      "stage_group": "local",
       "title": "Еволюція механізмів",
       "short_title": "Механізми (2026/27)",
-      "origin": "ОІТ 2026/2027 · І етап · Єдині завдання",
+      "origin": "ОІТ 2026/2027 · I етап (міський/районний) · єдині завдання (дніпровський колектив)",
       "summary": "Реляційна база даних із 8 таблиць про 50 історичних механізмів від важеля Архімеда до колаборативних роботів, включно зі зв'язками «багато-до-багатьох» (винахідники) та графом еволюції механізмів.",
       "links": [
         {
@@ -17,12 +18,12 @@
           "kind": "doc"
         },
         {
-          "label": "Файл Access (розбір)",
+          "label": "Файл БД (розбір)",
           "url": "https://drive.google.com/file/d/1ru_rPuK5g5faxJ7GFZBU3VgHe7RsYG1T/view?usp=sharing",
           "kind": "doc"
         },
         {
-          "label": "Відеорозбір Access",
+          "label": "Відеорозбір БД",
           "url": "https://www.youtube.com/watch?v=v8pj3hm9wyU",
           "kind": "video"
         }
@@ -199,7 +200,7 @@
           ],
           "title": "Механізми заданої епохи та типу",
           "prompt": "Виведіть назви механізмів (mechanism), які належать до епохи «Стародавній світ» і мають тип «Гідравлічні та водяні». Відсортуйте результат за назвою механізму в алфавітному порядку.",
-          "note": "В оригінальному завданні MS Access епоха й тип задавалися параметрами з клавіатури — тут зафіксовані конкретні значення для автоперевірки.",
+          "note": "В оригінальному олімпіадному завданні епоха й тип задавалися параметрами з клавіатури — тут зафіксовані конкретні значення для автоперевірки.",
           "expected_columns": [
             "mechanism"
           ],
@@ -275,7 +276,7 @@
             ]
           },
           "qbe_hint": "Додайте на схему таблиці Mechanism, Age та MechanismType. Додайте в бланк поля Mechanism.mechanism (сортування «За зростанням»), Age.age (зніміть «Вивід», умова \"Стародавній світ\") та MechanismType.mechanismType (зніміть «Вивід», умова \"Гідравлічні та водяні\").",
-          "qbe_note": "В оригінальному завданні MS Access епоха й тип задавалися параметрами з клавіатури — тут зафіксовані конкретні значення для автоперевірки."
+          "qbe_note": "В оригінальному олімпіадному завданні епоха й тип задавалися параметрами з клавіатури — тут зафіксовані конкретні значення для автоперевірки."
         },
         {
           "id": "mech-2",
@@ -421,7 +422,7 @@
               }
             ]
           },
-          "qbe_hint": "Додайте MechanismType і Mechanism, увімкніть «Σ Підсумки» та задайте «Перші: 5». Оскільки в Access сортування працює зліва направо, додайте зліва прихований стовпець Count(idMechanism) із сортуванням «За спаданням», потім mechanismType («За зростанням») і видимий Count(idMechanism)."
+          "qbe_hint": "Додайте MechanismType і Mechanism, увімкніть «Σ Підсумки» та задайте «Перші: 5». Оскільки в конструкторі запитів сортування працює зліва направо, додайте зліва прихований стовпець Count(idMechanism) із сортуванням «За спаданням», потім mechanismType («За зростанням») і видимий Count(idMechanism)."
         },
         {
           "id": "mech-4",
@@ -434,7 +435,7 @@
           ],
           "title": "Механізми винахідників на ім'я «Чарльз»",
           "prompt": "Виведіть назву механізму (mechanism) та ім'я винахідника (inventor) для всіх винахідників, у імені яких міститься підрядок «Чарльз».",
-          "note": "У SQLite шаблон LIKE використовує % замість access-івського *, а для кирилиці чутливий до регістру.",
+          "note": "У SQLite шаблон LIKE використовує % для довільного рядка, а для кирилиці чутливий до регістру.",
           "expected_columns": [
             "mechanism",
             "inventor"
@@ -501,7 +502,7 @@
             ]
           },
           "qbe_hint": "Додайте таблиці Mechanism, MechanismInventor та Inventor. Виведіть Mechanism.mechanism та Inventor.inventor, а для inventor задайте умову відбору Like \"*Чарльз*\".",
-          "qbe_note": "У бланку QBE можна писати шаблон як в Access — Like \"*Чарльз*\" (або SQL-варіант Like \"%Чарльз%\")."
+          "qbe_note": "У бланку конструктора запитів можна писати шаблон із * — Like \"*Чарльз*\" (або SQL-варіант Like \"%Чарльз%\")."
         },
         {
           "id": "mech-5",
@@ -694,9 +695,10 @@
     },
     {
       "id": "apple_sales",
+      "stage_group": "local",
       "title": "Продажі Apple (2024)",
       "short_title": "Продажі Apple (2025/26)",
-      "origin": "ОІТ 2025/2026 · І етап · Єдині завдання",
+      "origin": "ОІТ 2025/2026 · I етап (міський/районний) · єдині завдання (дніпровський колектив)",
       "summary": "Багатотаблична база даних роздрібних продажів техніки Apple: 10 категорій, 19 країн, 75 магазинів, 89 продуктів та детермінована вибірка з 420 продажів за всі 12 місяців 2024 року (із 185 542 записів оригіналу).",
       "links": [
         {
@@ -1333,9 +1335,10 @@
     },
     {
       "id": "video_game_films",
+      "stage_group": "regional",
       "title": "Екранізації відеоігор",
       "short_title": "Екранізації ігор (2023/24)",
-      "origin": "ОІТ 2023/2024 · ІІІ етап · Єдині завдання",
+      "origin": "ОІТ 2023/2024 · III етап (обласний) · єдині завдання (дніпровський колектив)",
       "summary": "База даних із 5 таблиць про 42 фільми-адаптації відеоігор (1993–2021), їхні касові збори, кіностудії, видавців ігор та оцінки Rotten Tomatoes і Metacritic (із реальними NULL-значеннями).",
       "links": [
         {
@@ -1771,7 +1774,7 @@
           ],
           "title": "Найшвидші екранізації відеоігор",
           "prompt": "Знайдіть 5 фільмів із найменшою кількістю повних років між датою випуску гри та датою випуску фільму (вважаємо, що у році 365 днів; фільми без дати гри не враховуємо). Виведіть назву фільму (title) та кількість повних років у порядку зростання, а при рівності — за назвою фільму.",
-          "note": "У SQLite різницю дат у днях обчислює julianday(releaseFilmDate) - julianday(releaseGameDate). В Access аналог 10% із урахуванням однакових значень дає ті самі 5 фільмів.",
+          "note": "У SQLite різницю дат у днях обчислює julianday(releaseFilmDate) - julianday(releaseGameDate). Перші 10% із урахуванням однакових значень дають ті самі 5 фільмів.",
           "expected_columns": [
             "title",
             "full_years"
@@ -1928,6 +1931,2290 @@
           },
           "qbe_hint": "Додайте таблиці Films, FilmRating і Ratings. Натисніть «+ Або» в бланку QBE: у рядку «Умова відбору» задайте \"Rotten Tomatoes\" для rating і >= 60 для score; у рядку «Або» — \"Metacritic\" і >= 50. Відсортуйте score «За спаданням».",
           "qbe_note": "У бланку QBE умови в одному рядку поєднуються через І (AND), а умови в різних рядках («Умова відбору» та «Або») — через АБО (OR)."
+        }
+      ]
+    },
+    {
+      "id": "famous_people",
+      "stage_group": "regional",
+      "title": "Видатні особистості",
+      "short_title": "Видатні особистості",
+      "origin": "ОІТ 2024/2025 · III етап (обласний) · м. Київ",
+      "summary": "Реляційна база даних із 5 таблиць про 63 видатних діячів XV–XXI століть із 15 країн світу та зв'язок «багато-до-багатьох» із 39 сферами діяльності.",
+      "links": [
+        {
+          "label": "Умови олімпіади",
+          "url": "https://drive.google.com/file/d/1wvCL04d0Ak9MDChrBsbktv8_qUHaTwIg/view?usp=sharing",
+          "kind": "doc"
+        },
+        {
+          "label": "Авторські розв'язки",
+          "url": "https://drive.google.com/file/d/1W8IyLPUporHk5X4pncGclYIpwiYTSzGu/view?usp=sharing",
+          "kind": "doc"
+        }
+      ],
+      "schema": [
+        {
+          "table": "People",
+          "rows": 63,
+          "description": "Видатні особистості (народжені у рік Змії, XV–XXI ст.)",
+          "columns": [
+            {
+              "name": "idPerson",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "person",
+              "type": "TEXT",
+              "key": ""
+            },
+            {
+              "name": "yearsOfLife",
+              "type": "TEXT",
+              "key": ""
+            },
+            {
+              "name": "century",
+              "type": "INTEGER",
+              "key": "FK → Century"
+            },
+            {
+              "name": "idCountry",
+              "type": "INTEGER",
+              "key": "FK → Countries"
+            }
+          ]
+        },
+        {
+          "table": "Countries",
+          "rows": 15,
+          "description": "Країни походження",
+          "columns": [
+            {
+              "name": "idCountry",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "country",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Century",
+          "rows": 7,
+          "description": "Довідник століть народження (15–21)",
+          "columns": [
+            {
+              "name": "century",
+              "type": "INTEGER",
+              "key": "PK"
+            }
+          ]
+        },
+        {
+          "table": "SphereOfActivity",
+          "rows": 37,
+          "description": "Сфери діяльності",
+          "columns": [
+            {
+              "name": "idSphere",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "sphere",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "PersonSphere",
+          "rows": 118,
+          "description": "Зв’язок багато-до-багатьох між особистостями та сферами діяльності",
+          "columns": [
+            {
+              "name": "idPerson",
+              "type": "INTEGER",
+              "key": "PK, FK → People"
+            },
+            {
+              "name": "idSphere",
+              "type": "INTEGER",
+              "key": "PK, FK → SphereOfActivity"
+            }
+          ]
+        }
+      ],
+      "seed_sql": "PRAGMA foreign_keys = ON;\nCREATE TABLE Countries (\n    idCountry INTEGER PRIMARY KEY,\n    country TEXT NOT NULL\n);\nCREATE TABLE Century (\n    century INTEGER PRIMARY KEY\n);\nCREATE TABLE SphereOfActivity (\n    idSphere INTEGER PRIMARY KEY,\n    sphere TEXT NOT NULL\n);\nCREATE TABLE People (\n    idPerson INTEGER PRIMARY KEY,\n    person TEXT NOT NULL,\n    yearsOfLife TEXT NOT NULL,\n    century INTEGER NOT NULL REFERENCES Century(century),\n    idCountry INTEGER NOT NULL REFERENCES Countries(idCountry)\n);\nCREATE TABLE PersonSphere (\n    idPerson INTEGER NOT NULL REFERENCES People(idPerson),\n    idSphere INTEGER NOT NULL REFERENCES SphereOfActivity(idSphere),\n    PRIMARY KEY (idPerson, idSphere)\n);\nINSERT INTO Countries VALUES\n(1, 'Індія'),\n(2, 'Іспанія'),\n(3, 'Італія'),\n(4, 'Австралія'),\n(5, 'Австрія'),\n(6, 'Бельгія'),\n(7, 'Велика Британія'),\n(8, 'Німеччина'),\n(9, 'Польша'),\n(10, 'Португалія'),\n(11, 'США'),\n(12, 'Туреччина'),\n(13, 'Угорщина'),\n(14, 'Україна'),\n(15, 'Франція');\nINSERT INTO Century VALUES\n(15),\n(16),\n(17),\n(18),\n(19),\n(20),\n(21);\nINSERT INTO SphereOfActivity VALUES\n(1, 'автогонщик'),\n(2, 'актор'),\n(3, 'акторка'),\n(4, 'астроном'),\n(5, 'бізнесмен'),\n(6, 'викладач'),\n(7, 'винахідник'),\n(8, 'драматург'),\n(9, 'економіст'),\n(10, 'журналіст'),\n(11, 'композитор'),\n(12, 'лікар'),\n(13, 'математик'),\n(14, 'модельєр'),\n(15, 'музикант'),\n(16, 'педагог'),\n(17, 'перекладач'),\n(18, 'письменник'),\n(19, 'поет'),\n(20, 'політик'),\n(21, 'продюсер'),\n(22, 'проповідник'),\n(23, 'підприємець'),\n(24, 'режисер'),\n(25, 'садівник'),\n(26, 'спортсмен'),\n(27, 'співак'),\n(28, 'сценарист'),\n(29, 'сценаріст'),\n(30, 'фотограф'),\n(31, 'фізик'),\n(32, 'філософ'),\n(33, 'художник'),\n(34, 'хімик'),\n(35, 'юрист'),\n(36, 'інженер'),\n(37, 'інформатик');\nINSERT INTO People VALUES\n(1, 'Авраам Лінкольн', '1809-1865', 19, 11),\n(2, 'Александер Флемінг', '1881-1955', 19, 7),\n(3, 'Альберт Сент-Дьйорді', '1893-1986', 19, 11),\n(4, 'Альдо Гуччі', '1905-1990', 20, 3),\n(5, 'Артур Чарльз Кларк', '1917-2008', 20, 7),\n(6, 'Бела Барток', '1881-1945', 19, 13),\n(7, 'Бенджамін Гаррісон', '1833-1901', 19, 11),\n(8, 'Брі Ларсон', '1989-', 20, 11),\n(9, 'Вільгельм Конрад Рентген', '1845-1923', 19, 8),\n(10, 'Габрієль Ліппман', '1845-1921', 19, 15),\n(11, 'Габрієль Форе', '1845-1924', 19, 15),\n(12, 'Гарольд Клейтон Юрі', '1893-1981', 19, 11),\n(13, 'Гарольд Ллойд', '1893-1971', 19, 11),\n(14, 'Генріх Герц', '1857-1894', 19, 8),\n(15, 'Георг Кантор', '1845-1918', 19, 8),\n(16, 'Герман фон Гельмгольц', '1821-1894', 19, 8),\n(17, 'Грем Гілл', '1929-1975', 20, 7),\n(18, 'Денніс Мак-Алістер Рітчі', '1941-2011', 20, 11),\n(19, 'Джон Майкл Райт', '1617-1694', 17, 7),\n(20, 'Джон Фіцджеральд Кеннеді', '1917-1963', 20, 11),\n(21, 'Джонас Мур', '1617-1679', 17, 7),\n(22, 'Ед Робертс', '1941-2010', 20, 11),\n(23, 'Едвард Емерсон Барнард', '1857-1923', 19, 11),\n(24, 'Едгар Аллан По', '1809-1849', 19, 11),\n(25, 'Енгаурі Райс', '2001-', 21, 4),\n(26, 'Етторе Бугатті', '1881-1947', 19, 3),\n(27, 'Єлизавета Тереза Марія Єлена Бельгійська', '2001-', 21, 6),\n(28, 'Жозеф Ліувіль', '1809-1882', 19, 15),\n(29, 'Йоганнес Брамс', '1833-1897', 19, 8),\n(30, 'Іван Карпенко-Карий', '1845-1907', 19, 14),\n(31, 'Індіра Ганді', '1917-1984', 20, 1),\n(32, 'Катерина Медічі', '1593-1629', 16, 3),\n(33, 'Крістіан Діор', '1905-1957', 20, 15),\n(34, 'Леонід Гурвич', '1917-2008', 20, 11),\n(35, 'Лів Тайлер', '1977-', 20, 11),\n(36, 'Лінда Маккартні', '1941-1998', 20, 11),\n(37, 'Луї Брайль', '1809-1852', 19, 15),\n(38, 'Марко Вовчок', '1833-1907', 19, 14),\n(39, 'Мартін Лютер Кінг', '1929-1968', 20, 11),\n(40, 'Мері Шеллі', '1797-1851', 18, 7);\nINSERT INTO People VALUES\n(41, 'Микола Васильович Гоголь', '1809-1852', 19, 14),\n(42, 'Миколай Коперник', '1473-1543', 15, 9),\n(43, 'Мішина Ксенія', '1989-', 20, 14),\n(44, 'Мустафа Кемаль Ататюрк', '1881-1938', 19, 12),\n(45, 'Найджел Менселл', '1953-', 20, 7),\n(46, 'Невілл Френсіс Мотт', '1905-1996', 20, 7),\n(47, 'Невілл Чемберлен', '1869-1940', 19, 7),\n(48, 'Орландо Блум', '1977-', 20, 7),\n(49, 'Платон Федорович Симиренко', '1821-1863', 19, 14),\n(50, 'Пол Робін Круґман', '1953-', 20, 11),\n(51, 'Принц Джордж Уельський', '2013-', 21, 7),\n(52, 'Роберт Бернс Вудворд', '1917-1979', 20, 11),\n(53, 'Роже Мартен дю Гар', '1881-1958', 19, 15),\n(54, 'Рональд Росс', '1857-1932', 19, 7),\n(55, 'Руджеро Леонкавалло', '1857-1919', 19, 3),\n(56, 'Салвадор Собрал', '1989-', 20, 10),\n(57, 'Стейнвей Генрі-Енґельгард', '1797-1871', 18, 11),\n(58, 'Фелікс Мендельсон', '1809-1847', 19, 8),\n(59, 'Франц Петер Шуберт', '1797-1828', 18, 5),\n(60, 'Хуан Рамон Хіменес', '1881-1958', 19, 2),\n(61, 'Чад Герлі', '1977-', 20, 11),\n(62, 'Шарль П''єр Бодлер', '1821-1867', 19, 15),\n(63, 'Ярослава Магучіх', '2001-', 21, 14);\nINSERT INTO PersonSphere VALUES\n(1, 20),\n(1, 35),\n(2, 7),\n(2, 12),\n(3, 12),\n(3, 34),\n(4, 14),\n(4, 23),\n(5, 7),\n(5, 18),\n(6, 11),\n(6, 15),\n(7, 20),\n(8, 2),\n(8, 21),\n(8, 27),\n(8, 28),\n(9, 31),\n(9, 36),\n(10, 7),\n(10, 30),\n(10, 31),\n(11, 11),\n(11, 16),\n(12, 4),\n(12, 31),\n(12, 34),\n(13, 2),\n(13, 24),\n(13, 29),\n(14, 7),\n(14, 31),\n(15, 13),\n(16, 12),\n(16, 31),\n(16, 32),\n(17, 1),\n(18, 13),\n(18, 18),\n(18, 37);\nINSERT INTO PersonSphere VALUES\n(19, 33),\n(20, 20),\n(21, 13),\n(22, 7),\n(22, 12),\n(22, 36),\n(22, 37),\n(23, 4),\n(24, 18),\n(25, 2),\n(26, 1),\n(26, 7),\n(26, 23),\n(26, 36),\n(28, 4),\n(28, 6),\n(28, 13),\n(28, 20),\n(28, 35),\n(28, 36),\n(29, 11),\n(29, 15),\n(30, 2),\n(30, 8),\n(30, 18),\n(31, 20),\n(32, 20),\n(33, 14),\n(34, 9),\n(35, 3),\n(36, 15),\n(36, 27),\n(36, 30),\n(37, 15),\n(37, 16),\n(38, 17),\n(38, 18),\n(39, 20),\n(39, 22),\n(40, 18);\nINSERT INTO PersonSphere VALUES\n(41, 18),\n(42, 4),\n(42, 12),\n(42, 13),\n(42, 31),\n(43, 2),\n(44, 18),\n(44, 20),\n(45, 1),\n(46, 31),\n(47, 20),\n(48, 2),\n(49, 5),\n(49, 25),\n(50, 9),\n(50, 10),\n(50, 18),\n(52, 34),\n(53, 8),\n(53, 18),\n(54, 12),\n(54, 13),\n(54, 19),\n(55, 11),\n(56, 27),\n(57, 23),\n(58, 11),\n(58, 16),\n(58, 18),\n(58, 33),\n(59, 11),\n(60, 19),\n(61, 23),\n(62, 10),\n(62, 17),\n(62, 18),\n(62, 19),\n(63, 26);",
+      "tasks": [
+        {
+          "id": "fp-1",
+          "number": 1,
+          "olympiad_ref": "Олімпіадний Search By Name",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "LIKE",
+            "ORDER BY"
+          ],
+          "title": "Пошук особистостей за частиною імені «Джон»",
+          "prompt": "Виведіть ім’я (person), країну (country) та роки життя (yearsOfLife) усіх видатних особистостей, у імені яких зустрічається підрядок «Джон». Відсортуйте результат за ім’ям (person) за зростанням.",
+          "note": "В оригінальному завданні рядок пошуку вводився у формі в реальному часі — тут зафіксовано шаблон «Джон» для автоперевірки.",
+          "expected_columns": [
+            "person",
+            "country",
+            "yearsOfLife"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте People і Countries за полем idCountry, застосуйте фільтр p.person LIKE '%Джон%' і відсортуйте за p.person ASC.",
+          "qbe_hint": "Додайте таблиці People та Countries у конструкторі запитів. Виведіть People.person (сортування «За зростанням», умова відбору Like \"*Джон*\"), Countries.country та People.yearsOfLife.",
+          "qbe_note": "У конструкторі запитів можна писати шаблон Like \"*Джон*\" або SQL-варіант Like \"%Джон%\".",
+          "solution_sql": "SELECT p.person, c.country, p.yearsOfLife\nFROM People p\nJOIN Countries c ON c.idCountry = p.idCountry\nWHERE p.person LIKE '%Джон%'\nORDER BY p.person ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "People",
+                "alias": "People"
+              },
+              {
+                "table": "Countries",
+                "alias": "Countries"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Countries",
+                "leftCol": "idCountry",
+                "rightTable": "People",
+                "rightCol": "idCountry",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "People",
+                "field": "person",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "Like \"*Джон*\"",
+                "orCriteria": ""
+              },
+              {
+                "table": "Countries",
+                "field": "country",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "People",
+                "field": "yearsOfLife",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "fp-2",
+          "number": 2,
+          "olympiad_ref": "Олімпіадний Search by Century",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "WHERE",
+            "ORDER BY"
+          ],
+          "title": "Видатні особистості XXI століття",
+          "prompt": "Виведіть ім’я (person), країну (country) та роки життя (yearsOfLife) видатних особистостей, які народилися у 21 столітті (century = 21). Відсортуйте результат за ім’ям (person) за зростанням.",
+          "note": "В оригінальній формі століття обиралося зі списку (15–21) — тут зафіксовано 21 століття.",
+          "expected_columns": [
+            "person",
+            "country",
+            "yearsOfLife"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте People, Countries та Century, відфільтруйте century = 21 і відсортуйте за person ASC.",
+          "qbe_hint": "Додайте таблиці People, Countries і Century у конструкторі запитів. Виведіть People.person («За зростанням»), Countries.country, People.yearsOfLife і додайте приховане поле Century.century з умовою відбору 21.",
+          "solution_sql": "SELECT p.person, c.country, p.yearsOfLife\nFROM People p\nJOIN Countries c ON c.idCountry = p.idCountry\nJOIN Century ct ON ct.century = p.century\nWHERE ct.century = 21\nORDER BY p.person ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "People",
+                "alias": "People"
+              },
+              {
+                "table": "Countries",
+                "alias": "Countries"
+              },
+              {
+                "table": "Century",
+                "alias": "Century"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Countries",
+                "leftCol": "idCountry",
+                "rightTable": "People",
+                "rightCol": "idCountry",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Century",
+                "leftCol": "century",
+                "rightTable": "People",
+                "rightCol": "century",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "People",
+                "field": "person",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Countries",
+                "field": "country",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "People",
+                "field": "yearsOfLife",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Century",
+                "field": "century",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": false,
+                "criteria": "21",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "fp-3",
+          "number": 3,
+          "olympiad_ref": "Олімпіадний звіт Sphere",
+          "difficulty": "Середній",
+          "topics": [
+            "JOIN",
+            "GROUP BY",
+            "COUNT",
+            "LIMIT"
+          ],
+          "title": "Топ-3 найпоширеніші сфери діяльності",
+          "prompt": "Визначте 3 сфери діяльності (sphere), які найчастіше зустрічаються серед видатних особистостей у базі, та кількість людей у кожній із них (people_count). Відсортуйте за спаданням кількості.",
+          "expected_columns": [
+            "sphere",
+            "people_count"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте SphereOfActivity і PersonSphere, згрупуйте за сферою, порахуйте COUNT(ps.idPerson) AS people_count, відсортуйте за спаданням і обмежте LIMIT 3.",
+          "qbe_hint": "Додайте SphereOfActivity та PersonSphere у конструкторі запитів, увімкніть «Σ Підсумки» і задайте «Перші: 3». Для SphereOfActivity.sphere оберіть «Групування», для PersonSphere.idPerson — «Count», псевдонім people_count і сортування «За спаданням».",
+          "solution_sql": "SELECT s.sphere, COUNT(ps.idPerson) AS people_count\nFROM SphereOfActivity s\nJOIN PersonSphere ps ON ps.idSphere = s.idSphere\nGROUP BY s.idSphere, s.sphere\nORDER BY people_count DESC\nLIMIT 3;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "SphereOfActivity",
+                "alias": "SphereOfActivity"
+              },
+              {
+                "table": "PersonSphere",
+                "alias": "PersonSphere"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "SphereOfActivity",
+                "leftCol": "idSphere",
+                "rightTable": "PersonSphere",
+                "rightCol": "idSphere",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "3",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "SphereOfActivity",
+                "field": "sphere",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "PersonSphere",
+                "field": "idPerson",
+                "alias": "people_count",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "fp-4",
+          "number": 4,
+          "olympiad_ref": "Олімпіадний звіт People With MAX Spheres",
+          "difficulty": "Середній",
+          "topics": [
+            "M:N JOIN",
+            "GROUP BY",
+            "COUNT",
+            "LIMIT"
+          ],
+          "title": "Топ-7 особистостей із найбільшою кількістю сфер діяльності",
+          "prompt": "Знайдіть 7 видатних особистостей (person), які мають найбільшу кількість сфер діяльності (sphere_count). Відсортуйте за спаданням sphere_count, а за однакової кількості — за person в алфавітному порядку.",
+          "expected_columns": [
+            "person",
+            "sphere_count"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте People і PersonSphere, згрупуйте за p.idPerson, p.person, порахуйте COUNT(ps.idSphere) AS sphere_count, відсортуйте ORDER BY sphere_count DESC, p.person ASC та обмежте LIMIT 7.",
+          "qbe_hint": "Додайте People та PersonSphere у конструкторі запитів, увімкніть «Σ Підсумки» і задайте «Перші: 7». Оскільки сортування в конструкторі запитів працює зліва направо, додайте зліва прихований стовпець PersonSphere.idSphere (Count, «За спаданням»), далі People.person (Групування, «За зростанням») і видимий PersonSphere.idSphere (Count, псевдонім sphere_count).",
+          "solution_sql": "SELECT p.person, COUNT(ps.idSphere) AS sphere_count\nFROM People p\nJOIN PersonSphere ps ON ps.idPerson = p.idPerson\nGROUP BY p.idPerson, p.person\nORDER BY sphere_count DESC, p.person ASC\nLIMIT 7;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "People",
+                "alias": "People"
+              },
+              {
+                "table": "PersonSphere",
+                "alias": "PersonSphere"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "People",
+                "leftCol": "idPerson",
+                "rightTable": "PersonSphere",
+                "rightCol": "idPerson",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "7",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "PersonSphere",
+                "field": "idSphere",
+                "alias": "",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": false,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "People",
+                "field": "person",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "PersonSphere",
+                "field": "idSphere",
+                "alias": "sphere_count",
+                "total": "COUNT",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "fp-5",
+          "number": 5,
+          "olympiad_ref": "Додаткова практика",
+          "difficulty": "Складний",
+          "topics": [
+            "JOIN",
+            "GROUP BY",
+            "HAVING",
+            "ORDER BY"
+          ],
+          "title": "Країни з щонайменше 5 видатними особистостями",
+          "prompt": "Виведіть назву країни (country) та кількість видатних особистостей (people_count) лише для тих країн, з яких у базі представлено не менше 5 особистостей. Відсортуйте за спаданням people_count, а за однакової кількості — за country за зростанням.",
+          "expected_columns": [
+            "country",
+            "people_count"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте Countries і People, згрупуйте за країною, відфільтруйте групи умовою HAVING COUNT(p.idPerson) >= 5 та відсортуйте за people_count DESC, c.country ASC.",
+          "qbe_hint": "Додайте Countries та People у конструкторі запитів і увімкніть «Σ Підсумки». Додайте зліва прихований стовпець People.idPerson (Count, «За спаданням»), далі Countries.country (Групування, «За зростанням») і видимий People.idPerson (Count, псевдонім people_count, умова відбору >= 5).",
+          "solution_sql": "SELECT c.country, COUNT(p.idPerson) AS people_count\nFROM Countries c\nJOIN People p ON p.idCountry = c.idCountry\nGROUP BY c.idCountry, c.country\nHAVING COUNT(p.idPerson) >= 5\nORDER BY people_count DESC, c.country ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Countries",
+                "alias": "Countries"
+              },
+              {
+                "table": "People",
+                "alias": "People"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Countries",
+                "leftCol": "idCountry",
+                "rightTable": "People",
+                "rightCol": "idCountry",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "People",
+                "field": "idPerson",
+                "alias": "",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": false,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Countries",
+                "field": "country",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "People",
+                "field": "idPerson",
+                "alias": "people_count",
+                "total": "COUNT",
+                "sort": "",
+                "show": true,
+                "criteria": ">= 5",
+                "orCriteria": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "michelin_stars",
+      "stage_group": "regional",
+      "title": "Ресторани Мішлен",
+      "short_title": "Ресторани Мішлен",
+      "origin": "ОІТ 2025/2026 · II етап (обласний) · єдині завдання (дніпровський колектив)",
+      "summary": "Реляційна база даних із 4 таблиць про 100 ресторанів із зірками Michelin у 54 містах світу, 25 видів кухонь та 12 валют із курсами перерахунку в євро.",
+      "links": [
+        {
+          "label": "Умови олімпіади",
+          "url": "https://drive.google.com/drive/folders/13hPehA2Kr0WhesvopZEVRMxWff_wXTOJ?usp=sharing",
+          "kind": "doc"
+        },
+        {
+          "label": "Авторські розв'язки",
+          "url": "https://drive.google.com/drive/folders/1acbGSwnAbUThGq1el5DeIy4YnSUg4CPV?usp=sharing",
+          "kind": "doc"
+        }
+      ],
+      "schema": [
+        {
+          "table": "Restaurant",
+          "rows": 100,
+          "description": "100 ресторанів із відзнакою Michelin (ціни, адреси, зірки)",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Restaurant",
+              "type": "TEXT",
+              "key": ""
+            },
+            {
+              "name": "Address",
+              "type": "TEXT",
+              "key": ""
+            },
+            {
+              "name": "IDLocation",
+              "type": "INTEGER",
+              "key": "FK → Location"
+            },
+            {
+              "name": "MinPrice",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "MaxPrice",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "Currency",
+              "type": "TEXT",
+              "key": "FK → Currency"
+            },
+            {
+              "name": "IDCuisine",
+              "type": "INTEGER",
+              "key": "FK → Cuisine"
+            },
+            {
+              "name": "StarNumbers",
+              "type": "INTEGER",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Location",
+          "rows": 54,
+          "description": "Міста та локації ресторанів",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Location",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Cuisine",
+          "rows": 25,
+          "description": "Види кухонь світу",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Cuisine",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Currency",
+          "rows": 12,
+          "description": "Курси валют для перерахунку цін у євро",
+          "columns": [
+            {
+              "name": "Currency",
+              "type": "TEXT",
+              "key": "PK"
+            },
+            {
+              "name": "ExchangeRate",
+              "type": "REAL",
+              "key": ""
+            }
+          ]
+        }
+      ],
+      "seed_sql": "PRAGMA foreign_keys = ON;\nCREATE TABLE Cuisine (\n    ID INTEGER PRIMARY KEY,\n    Cuisine TEXT NOT NULL\n);\nCREATE TABLE Currency (\n    Currency TEXT PRIMARY KEY,\n    ExchangeRate REAL NOT NULL\n);\nCREATE TABLE Location (\n    ID INTEGER PRIMARY KEY,\n    Location TEXT NOT NULL\n);\nCREATE TABLE Restaurant (\n    ID INTEGER PRIMARY KEY,\n    Restaurant TEXT NOT NULL,\n    Address TEXT NOT NULL,\n    IDLocation INTEGER NOT NULL REFERENCES Location(ID),\n    MinPrice INTEGER NOT NULL,\n    MaxPrice INTEGER NOT NULL,\n    Currency TEXT NOT NULL REFERENCES Currency(Currency),\n    IDCuisine INTEGER NOT NULL REFERENCES Cuisine(ID),\n    StarNumbers INTEGER NOT NULL\n);\nINSERT INTO Cuisine VALUES\n(1, 'Cantonese'),\n(2, 'Chinese'),\n(3, 'Classic Cuisine'),\n(4, 'Classic French'),\n(5, 'Contemporary'),\n(6, 'Country cooking'),\n(7, 'Creative'),\n(8, 'Creative British'),\n(9, 'Creative French'),\n(10, 'French'),\n(11, 'French Contemporary'),\n(12, 'Indian'),\n(13, 'Innovative'),\n(14, 'Italian'),\n(15, 'Japanese'),\n(16, 'Korean'),\n(17, 'Mediterranean Cuisine'),\n(18, 'Mexican'),\n(19, 'Modern British'),\n(20, 'Modern Cuisine'),\n(21, 'Modern French'),\n(22, 'Seafood'),\n(23, 'Sushi'),\n(24, 'Traditional British'),\n(25, 'Vegetarian');\nINSERT INTO Currency VALUES\n('CAD', 0.62),\n('CNY', 0.12),\n('DKK', 0.13),\n('EUR', 1.0),\n('GBP', 1.15),\n('HKD', 0.11),\n('JPY', 0.0054),\n('KRW', 0.00058),\n('SEK', 0.093),\n('SGD', 0.66),\n('TWD', 0.027),\n('USD', 0.85);\nINSERT INTO Location VALUES\n(1, 'Amstelveen'),\n(2, 'Amsterdam'),\n(3, 'Antwerpen'),\n(4, 'Athens'),\n(5, 'Baiersbronn'),\n(6, 'Barcelona'),\n(7, 'Beijing'),\n(8, 'Birmingham'),\n(9, 'Bordeaux'),\n(10, 'Bray'),\n(11, 'Cadzand-Bad'),\n(12, 'Cartmel'),\n(13, 'Copenhagen'),\n(14, 'Cromvoirt'),\n(15, 'Dijon'),\n(16, 'Dreis'),\n(17, 'Dublin'),\n(18, 'Gernsbach'),\n(19, 'Girona'),\n(20, 'Henne'),\n(21, 'Hong Kong'),\n(22, 'Kruiningen'),\n(23, 'La Rochelle'),\n(24, 'Lagoa'),\n(25, 'Larrabetzu'),\n(26, 'Leipzig'),\n(27, 'Lisbon'),\n(28, 'Ljubljana'),\n(29, 'London'),\n(30, 'Madrid'),\n(31, 'Malmo'),\n(32, 'Menton'),\n(33, 'Milan'),\n(34, 'Modena'),\n(35, 'Munich'),\n(36, 'New York'),\n(37, 'Nuenen'),\n(38, 'Oosterhout'),\n(39, 'Overveen'),\n(40, 'Paris');\nINSERT INTO Location VALUES\n(41, 'Passos de Silgueiros'),\n(42, 'Patalavaca'),\n(43, 'Penarth'),\n(44, 'Roeselare'),\n(45, 'Rotterdam'),\n(46, 'Seoul'),\n(47, 'Singapore'),\n(48, 'Stockholm'),\n(49, 'Taipei'),\n(50, 'Tokyo'),\n(51, 'Toronto'),\n(52, 'Veyrier-du-Lac'),\n(53, 'Whitebrook'),\n(54, 'Zwolle');\nINSERT INTO Restaurant VALUES\n(1, 'Home', '1 Royal Buildings, Stanwell Road, Penarth, CF64 3EB, United Kingdom', 43, 50, 90, 'GBP', 20, 1),\n(2, 'Aida', '1 rue Pierre-Leroux, Paris, 75007, France', 40, 280, 280, 'EUR', 15, 1),\n(3, 'Ikoyi', '1 St. James''s Market, London, SW1Y 4AH, United Kingdom', 29, 60, 170, 'GBP', 7, 2),\n(4, 'Hytra', '107-109 Syngrou Avenue, Athens, 11 745, Greece', 4, 70, 90, 'EUR', 20, 1),\n(5, 'Guy Savoy', '11 quai de Conti, Paris, 75006, France', 40, 250, 570, 'EUR', 7, 3),\n(6, 'Automne', '11 rue Richard-Lenoir, Paris, 75011, France', 40, 45, 125, 'EUR', 20, 1),\n(7, 'Maison Nouvelle', '11 rue Rode, Bordeaux, 33000, France', 9, 200, 210, 'EUR', 7, 1),\n(8, 'Restaurant H', '13 rue Jean-Beausire, Paris, 75004, France', 40, 85, 105, 'EUR', 7, 1),\n(9, 'Yoann Conte', '13 Vieille-Route-des-Pensiares, Veyrier-du-Lac, 74290, France', 52, 210, 350, 'EUR', 7, 2),\n(10, 'Le Taillevent', '15 rue Lamennais, Paris, 75008, France', 40, 90, 275, 'EUR', 3, 2),\n(11, 'Le Bernardin', '155 W. 51st St., New York, 10019, USA', 36, 93, 228, 'USD', 22, 3),\n(12, 'Adam''s', '16 Waterloo Street, Birmingham, B2 5UG, United Kingdom', 8, 45, 125, 'GBP', 20, 1),\n(13, 'Alo', '163 Spadina Ave., Toronto, M5V 2L6, Canada', 51, 195, 195, 'CAD', 5, 1),\n(14, 'Le Palais', '17F, Palais de Chine Hotel, 3, Section 1, Chengde Road, Datong District, Taipei, 103, Taipei & Taichung', 49, 5000, 6000, 'TWD', 1, 3),\n(15, 'Story', '199 Tooley Street, London, SE1 2JX, United Kingdom', 29, 185, 185, 'GBP', 20, 2),\n(16, 'Forum', '1F, Sino Plaza, 255-257 Gloucester Road, Hong Kong', 21, 2000, 2000, 'HKD', 1, 3),\n(17, 'King''s Joy', '2 Wudaoying Hutong, Beijing, China Mainland', 7, 699, 1999, 'CNY', 25, 3),\n(18, 'Simpsons', '20 Highfield Road, Edgbaston, Birmingham, B15 3DU, United Kingdom', 8, 55, 115, 'GBP', 20, 1),\n(19, 'La Dame de Pic', '20 rue du Louvre, Paris, 75001, France', 40, 90, 165, 'EUR', 7, 1),\n(20, 'Maison Rostang', '20 rue Rennequin, Paris, 75017, France', 40, 90, 203, 'EUR', 3, 2),\n(21, 'Patrick Guilbaud', '21 Upper Merrion Street, Dublin, D02 KF79, Ireland', 17, 80, 225, 'EUR', 21, 2),\n(22, 'Enigma Yorkville', '23 St. Thomas St., Toronto, M5S 3E7, Canada', 51, 230, 230, 'CAD', 5, 1),\n(23, 'Botrini''s', '24b Vasileos Georgiou, Athens, 152 33, Greece', 4, 90, 130, 'EUR', 17, 1),\n(24, 'Carters of Moseley', '2c St. Mary''s Row, Wake Green Road, Moseley, Birmingham, B13 9EZ, United Kingdom', 8, 90, 130, 'GBP', 19, 1),\n(25, 'NESO', '3 rue Papillon, Paris, 75009, France', 40, 135, 180, 'EUR', 7, 1);\nINSERT INTO Restaurant VALUES\n(26, 'Mirazur', '30 avenue Aristide-Briand, Menton, 06500, France', 32, 380, 380, 'EUR', 7, 3),\n(27, 'Le Clarence', '31 avenue Franklin-D.-Roosevelt, Paris, 75008, France', 40, 110, 320, 'EUR', 20, 2),\n(28, 'Les Climats', '41 rue de Lille, Paris, 75007, France', 40, 56, 140, 'EUR', 20, 1),\n(29, 'Quetzal', '419 College St., Toronto, M5T 1T1, Canada', 51, 86, 240, 'CAD', 18, 1),\n(30, 'Le Gavroche', '43 Upper Brook Street, London, W1K 7QR, United Kingdom', 29, 130, 180, 'GBP', 10, 2),\n(31, 'Sazenka', '4-7-5 Minamiazabu, Minato-ku, Tokyo, 106-0047, Japan', 50, 37000, 73000, 'JPY', 2, 3),\n(32, 'Opheem', '48 Summer Row, Birmingham, B3 1JJ, United Kingdom', 8, 55, 115, 'GBP', 12, 1),\n(33, 'Spondi', '5 Pyrronos Street, Athens, 116 36, Greece', 4, 125, 170, 'EUR', 10, 1),\n(34, 'L''Arcane', '52 rue Lamarck, Paris, 75018, France', 40, 55, 165, 'EUR', 20, 1),\n(35, 'Kagurazaka Ishikawa', '5-37 Kagurazaka, Shinjuku-ku, Tokyo, 162-0825, Japan', 50, 44000, 44000, 'JPY', 15, 3),\n(36, 'Varoulko Seaside', '54-56 Koumoundourou Coast, Athens, 10435, Greece', 4, 60, 90, 'EUR', 22, 1),\n(37, 'Purnell''s', '55 Cornwall Street, Birmingham, B3 2DH, United Kingdom', 8, 45, 99, 'GBP', 20, 1),\n(38, 'Kaiseki Yu-zen Hashimoto', '6 Garamond Ct., Toronto, M3C 1Z5, Canada', 51, 200, 300, 'CAD', 15, 1),\n(39, 'Yukashi', '643 Mount Pleasant Rd., Toronto, M4S 2M9, Canada', 51, 195, 195, 'CAD', 15, 1),\n(40, 'Dinner by Heston Blumenthal', '66 Knightsbridge, London, SW1X 7LA, United Kingdom', 29, 120, 120, 'GBP', 24, 2),\n(41, 'Restaurant Gordon Ramsay', '68-69 Royal Hospital Road, London, SW3 4HP, United Kingdom', 29, 120, 220, 'GBP', 10, 3),\n(42, 'L''OSIER', '7-5-5 Ginza, Chuo-ku, Tokyo, 104-0061, Japan', 50, 16000, 51000, 'JPY', 10, 3),\n(43, 'Frilu', '7713 Yonge St., Toronto, L3T 2C4, Canada', 51, 150, 150, 'CAD', 5, 1),\n(44, 'Sushi Shikon', '7F, The Landmark Mandarin Oriental Hotel, 15 Queen''s Road Central, Hong Kong', 21, 2000, 3500, 'HKD', 23, 3),\n(45, 'Da Terra', '8 Patriot Square, London, E2 9NF, United Kingdom', 29, 90, 185, 'GBP', 7, 2),\n(46, 'Cloudstreet', '84 Amoy Street, Singapore', 47, 218, 338, 'SGD', 13, 2),\n(47, 'Sushi Masaki Saito', '88 Avenue Rd., Toronto, M5R 2H2, Canada', 51, 680, 680, 'CAD', 15, 2),\n(48, 'Thevar', '9 Keong Saik Road, Singapore', 47, 238, 238, 'SGD', 13, 2),\n(49, 'CORE by Clare Smyth', '92 Kensington Park Road, London, W11 2PN, United Kingdom', 29, 125, 195, 'GBP', 19, 3),\n(50, 'Restaurant 212', 'Amstel 212, Amsterdam, 1017 AH, Netherlands', 2, 119, 188, 'EUR', 7, 2);\nINSERT INTO Restaurant VALUES\n(51, 'Gastrologik', 'Artillerigatan 14, Stockholm, 114 51, Sweden', 48, 2500, 2500, 'SEK', 7, 2),\n(52, 'Waldhotel Sonnora', 'Auf''m Eichelfeld 1, Dreis, 54518, Germany', 16, 258, 275, 'EUR', 4, 3),\n(53, 'Stadtpfeiffer', 'Augustusplatz 8, Leipzig, 04109, Germany', 26, 120, 150, 'EUR', 21, 1),\n(54, 'Kabuki', 'Avenida Presidente Carmona 2, Madrid, 28020, Spain', 30, 90, 95, 'EUR', 15, 1),\n(55, 'La Aquarela', 'Barranco de la Verga, Patalavaca, 35129, Spain', 42, 110, 120, 'EUR', 7, 1),\n(56, 'Oaxen Krog', 'BeckholmsvÃ¤gen 26, Stockholm, 115 21, Sweden', 48, 2750, 2750, 'SEK', 6, 2),\n(57, 'De Lindehof', 'Beekstraat 1, Nuenen, 5671 CS, Netherlands', 37, 105, 175, 'EUR', 7, 2),\n(58, 'Pure C', 'Boulevard de Wielingen 49, Cadzand-Bad, 4506 JK, Netherlands', 11, 145, 250, 'EUR', 7, 2),\n(59, 'El Celler de Can Roca', 'Can Sunyer 48, Girona, 17007, Spain', 19, 190, 350, 'EUR', 7, 3),\n(60, 'L''Enclume', 'Cavendish Street, Cartmel, LA11 6PZ, United Kingdom', 12, 250, 250, 'GBP', 7, 3),\n(61, 'Noble Kitchen', 'Deutersestraat 39B, Cromvoirt, 5266 AW, Netherlands', 14, 37, 90, 'EUR', 23, 1),\n(62, 'Bon Bon', 'Estrada de Sesmarias, Lagoa, 8400-525, Portugal', 24, 78, 155, 'EUR', 20, 1),\n(63, 'Ciel Bleu', 'Ferdinand Bolstraat 333, Amsterdam, 1072 LH, Netherlands', 2, 205, 595, 'EUR', 7, 2),\n(64, 'Le Cinq', 'Four Seasons George V, 31 avenue George-V, Paris, 75008, France', 40, 450, 530, 'EUR', 20, 3),\n(65, 'Restavracija Strelec', 'Grajska planota 1, Ljubljana, 1000, Slovenia', 28, 55, 100, 'EUR', 20, 1),\n(66, 'Aan de Poel', 'Handweg 1, Amstelveen, 1185 TS, Netherlands', 1, 79, 149, 'EUR', 7, 2),\n(67, 'Zilte', 'Hanzestedenplaats 5, Antwerpen, 2000, Belgium', 3, 169, 330, 'EUR', 7, 3),\n(68, 'Spectrum', 'Herengracht 542, Amsterdam, 1017 CG, Netherlands', 2, 200, 210, 'EUR', 7, 2),\n(69, 'Restaurant Bareiss', 'Hermine-Bareiss-Weg 1, Baiersbronn, 72270, Germany', 5, 150, 335, 'EUR', 4, 3),\n(70, 'Fat Duck', 'High Street, Bray, SL6 2AQ, United Kingdom', 10, 275, 375, 'GBP', 7, 3),\n(71, 'Fred', 'Honingerdijk 263, Rotterdam, 3063 AM, Netherlands', 45, 84, 188, 'EUR', 9, 2),\n(72, 'William Frachot', 'Hostellerie du Chapeau Rouge, 5 rue Michelet, Dijon, 21000, France', 15, 65, 182, 'EUR', 7, 2),\n(73, 'FG - Franois Geurds', 'Katshoek 37B, Rotterdam, 3032 AE, Netherlands', 45, 100, 210, 'EUR', 7, 2),\n(74, 'EPUR', 'Largo da Academia Nacional de Belas Artes 14, Lisbon, 1200-005, Portugal', 27, 115, 140, 'EUR', 7, 1),\n(75, 'Restaurant Le Meurice Alain Ducasse', 'Le Meurice, 228 rue de Rivoli, Paris, 75001, France', 40, 280, 340, 'EUR', 7, 2);\nINSERT INTO Restaurant VALUES\n(76, 'Azurmendi', 'Legina Auzoa, Larrabetzu, 48195, Spain', 25, 250, 250, 'EUR', 7, 3),\n(77, 'Azurmendi', 'Legina Auzoa, Larrabetzu, 48195, Spain', 25, 240, 250, 'EUR', 7, 3),\n(78, 'Gaon', 'M Floor Horim Art Center, 317 Dosan-daero, Gangnam-gu, Seoul, South Korea', 46, 130000, 260000, 'KRW', 16, 3),\n(79, 'Lasarte', 'Mallorca 259, Barcelona, 08008, Spain', 6, 150, 250, 'EUR', 7, 3),\n(80, 'Odette', 'National Gallery, #01-04, 1 St. Andrew''s Road (entrance via Supreme Court wing''s foyer), Singapore', 47, 298, 428, 'SGD', 11, 3),\n(81, 'Flore', 'Nieuwe Doelenstraat 2, Amsterdam, 1012 CP, Netherlands', 2, 100, 125, 'EUR', 5, 2),\n(82, 'Saint Pierre', 'One Fullerton, #02-02B, 1 Fullerton Road, Singapore', 47, 168, 388, 'SGD', 11, 2),\n(83, 'Christopher Coutanceau', 'Plage de la Concurrence, La Rochelle, 17000, France', 23, 210, 280, 'EUR', 22, 3),\n(84, 'Atelier', 'Promenadeplatz 2, Munich, 80331, Germany', 35, 205, 235, 'EUR', 9, 2),\n(85, 'Mesa de Lemos', 'Quinta de Lemos, Passos de Silgueiros, 3500-541, Portugal', 41, 80, 135, 'EUR', 7, 1),\n(86, 'Alchemist', 'Refshalevej 173C, Copenhagen, 1432 K, Denmark', 13, 3500, 3500, 'DKK', 13, 2),\n(87, 'noma', 'Refshalevej 96, Copenhagen, 1432 K, Denmark', 13, 3000, 3000, 'DKK', 7, 3),\n(88, 'Zout & Citroen', 'Ridderstraat 86, Oosterhout, 4902 AC, Netherlands', 38, 37, 99, 'EUR', 7, 1),\n(89, 'Boury', 'Rumbeeksesteenweg 300, Roeselare, 8800, Belgium', 44, 100, 160, 'EUR', 9, 3),\n(90, 'Werners Restaurant', 'Schloss Eberstein 1, Gernsbach, 76593, Germany', 18, 98, 135, 'EUR', 4, 1),\n(91, 'Les Amis', 'Shaw Centre, #01-16, 1 Scotts Road, Singapore', 47, 225, 460, 'SGD', 10, 3),\n(92, '8 1/2 Otto e Mezzo - Bombana', 'Shop 202, 2F, Alexandra House, 18 Chater Road, Hong Kong', 21, 700, 2080, 'HKD', 14, 3),\n(93, 'De Librije', 'Spinhuisplein 1, Zwolle, 8011 ZZ, Netherlands', 54, 232, 232, 'EUR', 20, 3),\n(94, 'Henne Kirkeby Kro', 'Strandvejen 234, Henne, 6854, Denmark', 20, 675, 1595, 'DKK', 3, 2),\n(95, 'Vollmers', 'TegelgÃ¥rdsgatan 5, Malmo, 211 33, Sweden', 31, 2500, 2500, 'SEK', 7, 2),\n(96, 'Osteria Francescana', 'via Stella 22, Modena, 41121, Italy', 34, 320, 320, 'EUR', 7, 3),\n(97, 'Enrico Bartolini al Mudec', 'via Tortona 56, Milan, 20144, Italy', 33, 200, 300, 'EUR', 7, 3),\n(98, 'The Whitebrook', 'Michelin House, 81 Fulham Road, Whitebrook, NP25 4TX, United Kingdom', 53, 49, 110, 'GBP', 8, 1),\n(99, 'Inter Scaldes', 'Zandweg 2, Kruiningen, 4416 NA, Netherlands', 22, 165, 380, 'EUR', 20, 3),\n(100, 'De Bokkedoorns', 'Zeeweg 53, Overveen, 2051 EB, Netherlands', 39, 75, 155, 'EUR', 20, 2);",
+      "tasks": [
+        {
+          "id": "mich-1",
+          "number": 1,
+          "olympiad_ref": "Олімпіадний SearchRestaraunt",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "WHERE",
+            "ORDER BY"
+          ],
+          "title": "Ресторани японської кухні з 1 зіркою Мішлен",
+          "prompt": "Виведіть назву локації (Location) та назву ресторану (Restaurant) для всіх ресторанів із кухнею «Japanese» та 1 зіркою Мішлен (StarNumbers = 1). Відсортуйте за Location за зростанням, а в межах локації — за Restaurant за зростанням.",
+          "note": "В оригінальній формі «SearchRestaraunt» вид кухні й кількість зірок обиралися зі списків — тут зафіксовані «Japanese» та 1 зірка.",
+          "expected_columns": [
+            "Location",
+            "Restaurant"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте Restaurant, Location і Cuisine, відфільтруйте c.Cuisine = 'Japanese' AND r.StarNumbers = 1 та відсортуйте за l.Location ASC, r.Restaurant ASC.",
+          "qbe_hint": "Додайте Restaurant, Location і Cuisine у конструкторі запитів. Виведіть Location.Location («За зростанням») і Restaurant.Restaurant («За зростанням»), а для прихованих полів Cuisine.Cuisine і Restaurant.StarNumbers задайте умови відбору \"Japanese\" та 1.",
+          "solution_sql": "SELECT l.Location, r.Restaurant\nFROM Restaurant r\nJOIN Location l ON l.ID = r.IDLocation\nJOIN Cuisine c ON c.ID = r.IDCuisine\nWHERE c.Cuisine = 'Japanese'\n  AND r.StarNumbers = 1\nORDER BY l.Location ASC, r.Restaurant ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Restaurant",
+                "alias": "Restaurant"
+              },
+              {
+                "table": "Location",
+                "alias": "Location"
+              },
+              {
+                "table": "Cuisine",
+                "alias": "Cuisine"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Location",
+                "leftCol": "ID",
+                "rightTable": "Restaurant",
+                "rightCol": "IDLocation",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Cuisine",
+                "leftCol": "ID",
+                "rightTable": "Restaurant",
+                "rightCol": "IDCuisine",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Location",
+                "field": "Location",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Restaurant",
+                "field": "Restaurant",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Cuisine",
+                "field": "Cuisine",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": false,
+                "criteria": "\"Japanese\"",
+                "orCriteria": ""
+              },
+              {
+                "table": "Restaurant",
+                "field": "StarNumbers",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": false,
+                "criteria": "1",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "mich-2",
+          "number": 2,
+          "olympiad_ref": "Олімпіадний RestorauntByLocation",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "WHERE",
+            "ORDER BY"
+          ],
+          "title": "Ресторани Мішлен у Лондоні за зірками",
+          "prompt": "Виведіть кількість зірок (StarNumbers), назву ресторану (Restaurant) та вид кухні (Cuisine) для всіх ресторанів у локації «London». Відсортуйте за спаданням StarNumbers, а за однакової кількості зірок — за Restaurant в алфавітному порядку.",
+          "note": "В оригінальній формі «RestorauntByLocation» локація обиралася зі списку — тут зафіксовано «London».",
+          "expected_columns": [
+            "StarNumbers",
+            "Restaurant",
+            "Cuisine"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте Restaurant, Location та Cuisine, відфільтруйте l.Location = 'London' і відсортуйте за r.StarNumbers DESC, r.Restaurant ASC.",
+          "qbe_hint": "Додайте Restaurant, Location і Cuisine у конструкторі запитів. Виведіть Restaurant.StarNumbers («За спаданням»), Restaurant.Restaurant («За зростанням»), Cuisine.Cuisine та додайте приховане поле Location.Location з умовою \"London\".",
+          "solution_sql": "SELECT r.StarNumbers, r.Restaurant, c.Cuisine\nFROM Restaurant r\nJOIN Location l ON l.ID = r.IDLocation\nJOIN Cuisine c ON c.ID = r.IDCuisine\nWHERE l.Location = 'London'\nORDER BY r.StarNumbers DESC, r.Restaurant ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Restaurant",
+                "alias": "Restaurant"
+              },
+              {
+                "table": "Location",
+                "alias": "Location"
+              },
+              {
+                "table": "Cuisine",
+                "alias": "Cuisine"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Location",
+                "leftCol": "ID",
+                "rightTable": "Restaurant",
+                "rightCol": "IDLocation",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Cuisine",
+                "leftCol": "ID",
+                "rightTable": "Restaurant",
+                "rightCol": "IDCuisine",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Restaurant",
+                "field": "StarNumbers",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Restaurant",
+                "field": "Restaurant",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Cuisine",
+                "field": "Cuisine",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Location",
+                "field": "Location",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": false,
+                "criteria": "\"London\"",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "mich-3",
+          "number": 3,
+          "olympiad_ref": "Олімпіадний Top3 (Кухні)",
+          "difficulty": "Середній",
+          "topics": [
+            "JOIN",
+            "GROUP BY",
+            "COUNT",
+            "LIMIT"
+          ],
+          "title": "Топ-3 кухонь світу за кількістю ресторанів",
+          "prompt": "Визначте 3 кухні світу (Cuisine) із найбільшою кількістю ресторанів Мішлен у базі та кількість ресторанів для кожної (restaurant_count). Відсортуйте за спаданням restaurant_count.",
+          "expected_columns": [
+            "Cuisine",
+            "restaurant_count"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте Cuisine і Restaurant, згрупуйте за c.Cuisine, порахуйте COUNT(r.ID) AS restaurant_count, відсортуйте за спаданням і додайте LIMIT 3.",
+          "qbe_hint": "Додайте Cuisine та Restaurant у конструкторі запитів, увімкніть «Σ Підсумки» і задайте «Перші: 3». Для Cuisine.Cuisine оберіть «Групування», для Restaurant.ID — «Count», псевдонім restaurant_count і сортування «За спаданням».",
+          "solution_sql": "SELECT c.Cuisine, COUNT(r.ID) AS restaurant_count\nFROM Cuisine c\nJOIN Restaurant r ON r.IDCuisine = c.ID\nGROUP BY c.ID, c.Cuisine\nORDER BY restaurant_count DESC\nLIMIT 3;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Cuisine",
+                "alias": "Cuisine"
+              },
+              {
+                "table": "Restaurant",
+                "alias": "Restaurant"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Cuisine",
+                "leftCol": "ID",
+                "rightTable": "Restaurant",
+                "rightCol": "IDCuisine",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "3",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Cuisine",
+                "field": "Cuisine",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Restaurant",
+                "field": "ID",
+                "alias": "restaurant_count",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "mich-4",
+          "number": 4,
+          "olympiad_ref": "Олімпіадний Top3 (Середній чек)",
+          "difficulty": "Складний",
+          "topics": [
+            "JOIN",
+            "Обчислення",
+            "ROUND",
+            "LIMIT"
+          ],
+          "title": "Топ-3 найдорожчих ресторани за середнім чеком у євро",
+          "prompt": "Для кожного ресторану обчисліть середній чек у євро як ROUND((MinPrice + MaxPrice) / 2.0 * ExchangeRate, 2) під назвою avg_eur (використовуючи курс валюти з таблиці Currency). Виведіть назву ресторану (Restaurant), локацію (Location) та avg_eur для 3 найдорожчих ресторанів за спаданням avg_eur.",
+          "expected_columns": [
+            "Restaurant",
+            "Location",
+            "avg_eur"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте Restaurant, Location та Currency, обчисліть ROUND((r.MinPrice + r.MaxPrice) / 2.0 * cur.ExchangeRate, 2) AS avg_eur, відсортуйте за avg_eur DESC і обмежте LIMIT 3.",
+          "qbe_hint": "Додайте Restaurant, Location і Currency у конструкторі запитів та задайте «Перші: 3». Виведіть Restaurant.Restaurant, Location.Location та обчислюване поле ROUND((Restaurant.MinPrice + Restaurant.MaxPrice) / 2.0 * Currency.ExchangeRate, 2) із псевдонімом avg_eur і сортуванням «За спаданням».",
+          "solution_sql": "SELECT r.Restaurant,\n       l.Location,\n       ROUND((r.MinPrice + r.MaxPrice) / 2.0 * cur.ExchangeRate, 2) AS avg_eur\nFROM Restaurant r\nJOIN Location l ON l.ID = r.IDLocation\nJOIN Currency cur ON cur.Currency = r.Currency\nORDER BY avg_eur DESC\nLIMIT 3;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Restaurant",
+                "alias": "Restaurant"
+              },
+              {
+                "table": "Location",
+                "alias": "Location"
+              },
+              {
+                "table": "Currency",
+                "alias": "Currency"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Location",
+                "leftCol": "ID",
+                "rightTable": "Restaurant",
+                "rightCol": "IDLocation",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Currency",
+                "leftCol": "Currency",
+                "rightTable": "Restaurant",
+                "rightCol": "Currency",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "3",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Restaurant",
+                "field": "Restaurant",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Location",
+                "field": "Location",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "",
+                "field": "ROUND((Restaurant.MinPrice + Restaurant.MaxPrice) / 2.0 * Currency.ExchangeRate, 2)",
+                "alias": "avg_eur",
+                "total": "GROUP BY",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "mich-5",
+          "number": 5,
+          "olympiad_ref": "Олімпіадний Top3 (Локації)",
+          "difficulty": "Середній",
+          "topics": [
+            "JOIN",
+            "GROUP BY",
+            "COUNT",
+            "LIMIT"
+          ],
+          "title": "Топ-3 локації за кількістю ресторанів Мішлен",
+          "prompt": "Знайдіть 3 локації (Location) із найбільшою кількістю ресторанів у базі (restaurant_count). Відсортуйте за спаданням restaurant_count, а за однакової кількості — за Location в алфавітному порядку.",
+          "expected_columns": [
+            "Location",
+            "restaurant_count"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте Location і Restaurant, згрупуйте за локацією, порахуйте COUNT(r.ID) AS restaurant_count, відсортуйте ORDER BY restaurant_count DESC, l.Location ASC і обмежте LIMIT 3.",
+          "qbe_hint": "Додайте Location і Restaurant у конструкторі запитів, увімкніть «Σ Підсумки» і задайте «Перші: 3». Додайте зліва прихований стовпець Restaurant.ID (Count, «За спаданням»), далі Location.Location (Групування, «За зростанням») і видимий Restaurant.ID (Count, псевдонім restaurant_count).",
+          "solution_sql": "SELECT l.Location, COUNT(r.ID) AS restaurant_count\nFROM Location l\nJOIN Restaurant r ON r.IDLocation = l.ID\nGROUP BY l.ID, l.Location\nORDER BY restaurant_count DESC, l.Location ASC\nLIMIT 3;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Location",
+                "alias": "Location"
+              },
+              {
+                "table": "Restaurant",
+                "alias": "Restaurant"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Location",
+                "leftCol": "ID",
+                "rightTable": "Restaurant",
+                "rightCol": "IDLocation",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "3",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Restaurant",
+                "field": "ID",
+                "alias": "",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": false,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Location",
+                "field": "Location",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Restaurant",
+                "field": "ID",
+                "alias": "restaurant_count",
+                "total": "COUNT",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lego_sport",
+      "stage_group": "national",
+      "title": "Lego Sport",
+      "short_title": "Lego Sport",
+      "origin": "ОІТ 2025/2026 · III етап (всеукраїнський) · I тур",
+      "summary": "Реляційна база даних із 3 таблиць про 55 спортивних наборів LEGO у 12 серіях та 10 видах спорту (від Формули 1 до футбольних стадіонів).",
+      "links": [
+        {
+          "label": "Умови олімпіади (I тур)",
+          "url": "https://drive.google.com/file/d/1OuvMIEjRWfPaFSVUyv4RANEKTufyCDCI/view?usp=sharing",
+          "kind": "doc"
+        }
+      ],
+      "schema": [
+        {
+          "table": "LegoSets",
+          "rows": 55,
+          "description": "55 спортивних конструкторів LEGO (артикул, деталі, мінімальний вік у роках)",
+          "columns": [
+            {
+              "name": "idSet",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "nameSet",
+              "type": "TEXT",
+              "key": ""
+            },
+            {
+              "name": "pieces",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "age",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "idSeries",
+              "type": "INTEGER",
+              "key": "FK → Series"
+            },
+            {
+              "name": "idSport",
+              "type": "INTEGER",
+              "key": "FK → Sports"
+            }
+          ]
+        },
+        {
+          "table": "Series",
+          "rows": 12,
+          "description": "Серії конструкторів LEGO",
+          "columns": [
+            {
+              "name": "idSeries",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "series",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Sports",
+          "rows": 10,
+          "description": "Види спорту",
+          "columns": [
+            {
+              "name": "idSport",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Sport",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        }
+      ],
+      "seed_sql": "PRAGMA foreign_keys = ON;\nCREATE TABLE Sports (\n    idSport INTEGER PRIMARY KEY,\n    Sport TEXT NOT NULL\n);\nCREATE TABLE Series (\n    idSeries INTEGER PRIMARY KEY,\n    series TEXT NOT NULL\n);\nCREATE TABLE LegoSets (\n    idSet INTEGER PRIMARY KEY,\n    nameSet TEXT NOT NULL,\n    pieces INTEGER NOT NULL,\n    age INTEGER NOT NULL,\n    idSeries INTEGER NOT NULL REFERENCES Series(idSeries),\n    idSport INTEGER NOT NULL REFERENCES Sports(idSport)\n);\nINSERT INTO Sports VALUES\n(1, 'Формула 1'),\n(2, 'Футбол'),\n(3, 'Авто перегони'),\n(4, 'Настільні ігри'),\n(5, 'Спортивна авіація'),\n(6, 'Хокей'),\n(7, 'Баскетбол'),\n(8, 'Мото перегони'),\n(9, 'Формула E'),\n(10, 'Перегони на яхтах');\nINSERT INTO Series VALUES\n(1, 'Technic'),\n(2, 'Speed Champions'),\n(3, 'Editions'),\n(4, 'Icons'),\n(5, 'City'),\n(6, 'Creator 3in1'),\n(7, 'Creator Expert'),\n(8, 'Creator'),\n(9, 'Iconic'),\n(10, 'Harry Potter'),\n(11, 'Sports'),\n(12, 'Nike');\nINSERT INTO LegoSets VALUES\n(3432, 'Виклик NBA', 441, 7, 11, 7),\n(3433, 'Арена змагань NBA', 481, 8, 11, 7),\n(3578, 'Чемпіонат NHL', 376, 7, 11, 6),\n(10284, 'Барселона - Стадіон Камп Ноу', 5509, 18, 4, 2),\n(10299, 'Реал Мадрид – Стадіон Сантьяго Бернабеу', 5876, 18, 7, 2),\n(10330, 'McLaren MP4/4 і Айртон Сенна', 693, 18, 4, 1),\n(10353, 'Williams Racing FW14B і Найджел Менселл', 799, 18, 4, 1),\n(11375, 'Ferrari F2004 та Michael Schumacher', 735, 18, 4, 1),\n(30719, 'Гонщик на картингу', 48, 5, 5, 3),\n(31160, 'Авіація: спортивний літак', 178, 7, 6, 5),\n(40174, 'Шахи', 1450, 9, 9, 4),\n(40634, 'Зірки гри', 899, 10, 4, 2),\n(40719, 'Традиційний шаховий набір', 743, 9, 8, 4),\n(42074, 'Перегонова яхта', 330, 8, 1, 10),\n(42117, 'Спортивний літак', 154, 7, 1, 5),\n(42164, 'Позашляховик багі для перегонів', 219, 8, 1, 3),\n(42165, 'Mercedes-AMG F1 W14 E Performance Pull-Back', 240, 7, 1, 1),\n(42166, 'Автомобіль для перегонів NEOM McLaren Extreme E', 252, 7, 1, 3),\n(42169, 'Автомобіль для перегонів NEOM McLaren Formula E', 452, 9, 1, 9),\n(42170, 'Мотоцикл Kawasaki Ninja H2R', 643, 10, 1, 8),\n(42174, 'Emirates Team New Zealand AC75', 962, 18, 1, 10),\n(42176, 'Автомобіль для перегонів Porsche GT4 e-Performance', 836, 10, 1, 3),\n(42207, 'Автомобіль F1 Ferrari SF-24', 1361, 18, 1, 1),\n(42208, 'Aston Martin Valkyrie', 707, 9, 1, 3),\n(43008, 'Nike Dunk', 1180, 10, 12, 7),\n(43010, 'Nike Slam Dunk', 809, 10, 12, 7),\n(43014, 'Шолом Шарля Леклера з команди Scuderia Ferrari HP', 886, 14, 3, 1),\n(43019, 'Футбольний м''яч', 1498, 10, 3, 2),\n(43020, 'Офіційний трофей чемпіонату світу з футболу FIFA', 2842, 12, 3, 2),\n(43021, 'Nike Dunk Trickshot', 454, 10, 12, 7);\nINSERT INTO LegoSets VALUES\n(43022, 'Шолом Льюїса Гамільтона з команди Scuderia Ferrari HP', 884, 14, 3, 1),\n(60399, 'Зелений автомобіль для перегонів', 56, 4, 5, 3),\n(60400, 'Картинг і гонщики', 99, 5, 5, 3),\n(60408, 'Вантажівка-транспортер зі спортивними авто', 998, 7, 5, 3),\n(60435, 'Евакуатор і ремонт спортивних авто', 101, 4, 5, 3),\n(60448, 'Червоний спортивний автомобіль', 109, 5, 5, 3),\n(60460, 'Жодних обмежень: Автодром для гоночних автомобілів', 436, 7, 5, 3),\n(60491, 'Транспортер мотоциклів', 88, 4, 5, 8),\n(60493, 'Вантажівка для демонстрації F1® із перегоновим автомобілем Audi F1®', 508, 7, 5, 1),\n(76392, 'Хогвартс: чарівні шахи, Гаррі Поттер', 876, 10, 10, 4),\n(76925, 'Сейфті-кар Aston Martin і AMR23', 564, 9, 2, 1),\n(76934, 'Суперкар Ferrari F40', 318, 9, 2, 3),\n(77240, 'Спортивний гіперкар Bugatti Centodieci', 291, 9, 2, 3),\n(77242, 'Ferrari SF-24 F1® Race Car', 275, 10, 2, 1),\n(77243, 'Oracle Red Bull Racing RB20 F1® Race Car', 251, 10, 2, 1),\n(77244, 'Mercedes-AMG F1® W15 Race Car', 267, 10, 2, 1),\n(77245, 'Aston Martin Aramco F1® AMR24 Race Car', 269, 10, 2, 1),\n(77246, 'Visa Cash App RB VCARB 01 F1® Race Car', 248, 10, 2, 1),\n(77247, 'KICK Sauber F1® Team C44 Race Car', 259, 10, 2, 1),\n(77248, 'BWT Alpine F1® Team A524 Race Car', 258, 10, 2, 1),\n(77249, 'Williams Racing FW46 F1® Race Car', 263, 10, 2, 1),\n(77250, 'MoneyGram Haas F1® Team VF-24 Race Car', 242, 10, 2, 1),\n(77251, 'McLaren F1® Team MCL38 Race Car', 269, 10, 2, 1),\n(77254, 'Спортивний автомобіль Ferrari SF90 XX Stradale', 339, 9, 2, 3),\n(77259, 'Audi Revolut F1® Team R26 Race Car', 216, 10, 2, 1);",
+      "tasks": [
+        {
+          "id": "lego-1",
+          "number": 1,
+          "olympiad_ref": "Олімпіадний Search",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "LIKE",
+            "ORDER BY"
+          ],
+          "title": "Пошук наборів Lego зі словом «Ferrari»",
+          "prompt": "Виведіть артикул (idSet), назву набору (nameSet), кількість деталей (pieces) та назву серії (series) для всіх наборів, у назві яких (nameSet) міститься «Ferrari». Відсортуйте за спаданням pieces.",
+          "note": "В оригінальній формі «Search» фрагмент назви вводився користувачем — тут зафіксовано «Ferrari».",
+          "expected_columns": [
+            "idSet",
+            "nameSet",
+            "pieces",
+            "series"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте LegoSets і Series за idSeries, застосуйте фільтр ls.nameSet LIKE '%Ferrari%' та відсортуйте за ls.pieces DESC.",
+          "qbe_hint": "Додайте LegoSets і Series у конструкторі запитів. Виведіть LegoSets.idSet, LegoSets.nameSet (умова відбору Like \"*Ferrari*\"), LegoSets.pieces («За спаданням») та Series.series.",
+          "solution_sql": "SELECT ls.idSet, ls.nameSet, ls.pieces, s.series\nFROM LegoSets ls\nJOIN Series s ON s.idSeries = ls.idSeries\nWHERE ls.nameSet LIKE '%Ferrari%'\nORDER BY ls.pieces DESC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "LegoSets",
+                "alias": "LegoSets"
+              },
+              {
+                "table": "Series",
+                "alias": "Series"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Series",
+                "leftCol": "idSeries",
+                "rightTable": "LegoSets",
+                "rightCol": "idSeries",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "LegoSets",
+                "field": "idSet",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "LegoSets",
+                "field": "nameSet",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "Like \"*Ferrari*\"",
+                "orCriteria": ""
+              },
+              {
+                "table": "LegoSets",
+                "field": "pieces",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Series",
+                "field": "series",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "lego-2",
+          "number": 2,
+          "olympiad_ref": "Олімпіадний SetsBySeries",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "GROUP BY",
+            "COUNT",
+            "ORDER BY"
+          ],
+          "title": "Види спорту в серії «Technic»",
+          "prompt": "Для серії «Technic» виведіть види спорту (Sport), представлені в цій серії, та кількість наборів у кожному виді спорту (set_count). Відсортуйте за спаданням set_count, а за однакової кількості — за Sport в алфавітному порядку.",
+          "note": "В оригінальній формі «SetsBySeries» серія обиралася зі списку — тут зафіксовано серію «Technic».",
+          "expected_columns": [
+            "Sport",
+            "set_count"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте LegoSets, Series і Sports, відфільтруйте s.series = 'Technic', згрупуйте за sp.Sport, порахуйте COUNT(ls.idSet) AS set_count та відсортуйте ORDER BY set_count DESC, sp.Sport ASC.",
+          "qbe_hint": "Додайте LegoSets, Series та Sports у конструкторі запитів і увімкніть «Σ Підсумки». Додайте зліва прихований стовпець LegoSets.idSet (Count, «За спаданням»), далі Sports.Sport (Групування, «За зростанням»), видимий LegoSets.idSet (Count, псевдонім set_count) і Series.series (Умова, \"Technic\").",
+          "solution_sql": "SELECT sp.Sport, COUNT(ls.idSet) AS set_count\nFROM LegoSets ls\nJOIN Series s ON s.idSeries = ls.idSeries\nJOIN Sports sp ON sp.idSport = ls.idSport\nWHERE s.series = 'Technic'\nGROUP BY sp.idSport, sp.Sport\nORDER BY set_count DESC, sp.Sport ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "LegoSets",
+                "alias": "LegoSets"
+              },
+              {
+                "table": "Series",
+                "alias": "Series"
+              },
+              {
+                "table": "Sports",
+                "alias": "Sports"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Series",
+                "leftCol": "idSeries",
+                "rightTable": "LegoSets",
+                "rightCol": "idSeries",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Sports",
+                "leftCol": "idSport",
+                "rightTable": "LegoSets",
+                "rightCol": "idSport",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "LegoSets",
+                "field": "idSet",
+                "alias": "",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": false,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Sports",
+                "field": "Sport",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "LegoSets",
+                "field": "idSet",
+                "alias": "set_count",
+                "total": "COUNT",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Series",
+                "field": "series",
+                "alias": "",
+                "total": "WHERE",
+                "sort": "",
+                "show": false,
+                "criteria": "\"Technic\"",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "lego-3",
+          "number": 3,
+          "olympiad_ref": "Олімпіадний Facts (Топ-3)",
+          "difficulty": "Середній",
+          "topics": [
+            "ORDER BY",
+            "LIMIT"
+          ],
+          "title": "Топ-3 найбільших наборів за кількістю деталей",
+          "prompt": "Виведіть артикул (idSet), назву (nameSet) та кількість деталей (pieces) для 3 конструкторів із найбільшою кількістю деталей, відсортованих за спаданням pieces.",
+          "expected_columns": [
+            "idSet",
+            "nameSet",
+            "pieces"
+          ],
+          "order_sensitive": true,
+          "hint": "Виберіть idSet, nameSet, pieces із таблиці LegoSets, відсортуйте за pieces DESC та обмежте LIMIT 3.",
+          "qbe_hint": "Додайте таблицю LegoSets у конструкторі запитів і задайте «Перші: 3». Виведіть idSet, nameSet і pieces (сортування «За спаданням»).",
+          "solution_sql": "SELECT idSet, nameSet, pieces\nFROM LegoSets\nORDER BY pieces DESC\nLIMIT 3;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "LegoSets",
+                "alias": "LegoSets"
+              }
+            ],
+            "joins": [],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "3",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "LegoSets",
+                "field": "idSet",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "LegoSets",
+                "field": "nameSet",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "LegoSets",
+                "field": "pieces",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "lego-4",
+          "number": 4,
+          "olympiad_ref": "Олімпіадний Facts (Вік)",
+          "difficulty": "Середній",
+          "topics": [
+            "WHERE",
+            "OR",
+            "ORDER BY"
+          ],
+          "title": "Набори для найстарших (18+) та наймолодших (4+) користувачів",
+          "prompt": "Виведіть вік (age), артикул (idSet) та назву конструктора (nameSet) для наборів, розрахованих на найстарших (age = 18) або наймолодших (age = 4) користувачів. Відсортуйте за спаданням age, а в межах однакового віку — за зростанням idSet.",
+          "expected_columns": [
+            "age",
+            "idSet",
+            "nameSet"
+          ],
+          "order_sensitive": true,
+          "hint": "У таблиці LegoSets відфільтруйте WHERE age = 18 OR age = 4 та відсортуйте ORDER BY age DESC, idSet ASC.",
+          "qbe_hint": "Додайте LegoSets у конструкторі запитів і натисніть «+ Або». Виведіть age («За спаданням», умова відбору 18, у рядку «Або» — 4), idSet («За зростанням») та nameSet.",
+          "solution_sql": "SELECT age, idSet, nameSet\nFROM LegoSets\nWHERE age = 18 OR age = 4\nORDER BY age DESC, idSet ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "LegoSets",
+                "alias": "LegoSets"
+              }
+            ],
+            "joins": [],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": true,
+            "columns": [
+              {
+                "table": "LegoSets",
+                "field": "age",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "18",
+                "orCriteria": "4"
+              },
+              {
+                "table": "LegoSets",
+                "field": "idSet",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "LegoSets",
+                "field": "nameSet",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "lego-5",
+          "number": 5,
+          "olympiad_ref": "Олімпіадний Facts (Середні деталі)",
+          "difficulty": "Складний",
+          "topics": [
+            "JOIN",
+            "GROUP BY",
+            "AVG",
+            "ROUND"
+          ],
+          "title": "Середня кількість деталей у кожній серії",
+          "prompt": "Для кожної серії конструкторів (series) обчисліть середню кількість деталей, округлену до цілого (ROUND(AVG(pieces))), під назвою avg_pieces. Відсортуйте результат за спаданням avg_pieces.",
+          "expected_columns": [
+            "series",
+            "avg_pieces"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте Series і LegoSets, згрупуйте за s.series, обчисліть ROUND(AVG(ls.pieces)) AS avg_pieces та відсортуйте за avg_pieces DESC.",
+          "qbe_hint": "Додайте Series і LegoSets у конструкторі запитів та увімкніть «Σ Підсумки». Для Series.series оберіть «Групування», а в другому стовпці задайте обчислюване поле ROUND(AVG(LegoSets.pieces)) із типом «Вираз», псевдонімом avg_pieces і сортуванням «За спаданням».",
+          "solution_sql": "SELECT s.series, ROUND(AVG(ls.pieces)) AS avg_pieces\nFROM Series s\nJOIN LegoSets ls ON ls.idSeries = s.idSeries\nGROUP BY s.idSeries, s.series\nORDER BY avg_pieces DESC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Series",
+                "alias": "Series"
+              },
+              {
+                "table": "LegoSets",
+                "alias": "LegoSets"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Series",
+                "leftCol": "idSeries",
+                "rightTable": "LegoSets",
+                "rightCol": "idSeries",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Series",
+                "field": "series",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "",
+                "field": "ROUND(AVG(LegoSets.pieces))",
+                "alias": "avg_pieces",
+                "total": "EXPRESSION",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "motogp",
+      "stage_group": "national",
+      "title": "MotoGP (1949–2022)",
+      "short_title": "MotoGP",
+      "origin": "ОІТ 2025/2026 · III етап (всеукраїнський) · II тур",
+      "summary": "Масштабна реляційна база даних із 7 таблиць про чемпіонат світу з мотоперегонів MotoGP: 391 гонщик, 90 команд, 72 траси у 34 країнах, 284 чемпіонства конструкторів (1949–2021) і 624 переможці етапів Гран-прі (сезони 2010–2022).",
+      "links": [
+        {
+          "label": "Умови олімпіади (II тур)",
+          "url": "https://drive.google.com/file/d/1W3MFkQmHVuLoFHksEMQw5DZghhMVYgvD/view?usp=sharing",
+          "kind": "doc"
+        }
+      ],
+      "schema": [
+        {
+          "table": "Country",
+          "rows": 34,
+          "description": "Коди країн (ISO-2)",
+          "columns": [
+            {
+              "name": "IDCountry",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Country",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Class",
+          "rows": 9,
+          "description": "Класи мотоциклів (MotoGP, Moto2, Moto3, 250cc тощо)",
+          "columns": [
+            {
+              "name": "IDClass",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Class",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Constructor",
+          "rows": 90,
+          "description": "Команди-виробники мотоциклів",
+          "columns": [
+            {
+              "name": "IDConstructor",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Constructor",
+              "type": "TEXT",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "Track",
+          "rows": 72,
+          "description": "Гоночні траси та країни їх розташування",
+          "columns": [
+            {
+              "name": "IDTrack",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Track",
+              "type": "TEXT",
+              "key": ""
+            },
+            {
+              "name": "IDCountry",
+              "type": "INTEGER",
+              "key": "FK → Country"
+            }
+          ]
+        },
+        {
+          "table": "Rider",
+          "rows": 391,
+          "description": "Гонщики: статистика фінішів (1–6 місця) і титули чемпіона світу",
+          "columns": [
+            {
+              "name": "IDRider",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "Rider",
+              "type": "TEXT",
+              "key": ""
+            },
+            {
+              "name": "IDCountry",
+              "type": "INTEGER (nullable)",
+              "key": "FK → Country"
+            },
+            {
+              "name": "Victories",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "NumberofSecond",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "NumberofThird",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "Numberof4th",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "Numberof5th",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "Numberof6th",
+              "type": "INTEGER",
+              "key": ""
+            },
+            {
+              "name": "WorldChampionships",
+              "type": "INTEGER",
+              "key": ""
+            }
+          ]
+        },
+        {
+          "table": "ConstructorWorldChampionship",
+          "rows": 284,
+          "description": "Чемпіони світу серед конструкторів (1949–2021)",
+          "columns": [
+            {
+              "name": "IDConstructor",
+              "type": "INTEGER",
+              "key": "PK, FK → Constructor"
+            },
+            {
+              "name": "IDClass",
+              "type": "INTEGER",
+              "key": "PK, FK → Class"
+            },
+            {
+              "name": "Season",
+              "type": "INTEGER",
+              "key": "PK"
+            }
+          ]
+        },
+        {
+          "table": "GrandPrixRaceWinner",
+          "rows": 624,
+          "description": "Переможці етапів Гран-прі (сезони 2010–2022, 624 гонки)",
+          "columns": [
+            {
+              "name": "IDRace",
+              "type": "INTEGER",
+              "key": "PK"
+            },
+            {
+              "name": "IDTrack",
+              "type": "INTEGER",
+              "key": "FK → Track"
+            },
+            {
+              "name": "IDClass",
+              "type": "INTEGER",
+              "key": "FK → Class"
+            },
+            {
+              "name": "IDConstructor",
+              "type": "INTEGER",
+              "key": "FK → Constructor"
+            },
+            {
+              "name": "IDRider",
+              "type": "INTEGER",
+              "key": "FK → Rider"
+            },
+            {
+              "name": "Season",
+              "type": "INTEGER",
+              "key": ""
+            }
+          ]
+        }
+      ],
+      "seed_sql": "PRAGMA foreign_keys = ON;\nCREATE TABLE Country (\n    IDCountry INTEGER PRIMARY KEY,\n    Country TEXT NOT NULL\n);\nCREATE TABLE Class (\n    IDClass INTEGER PRIMARY KEY,\n    Class TEXT NOT NULL\n);\nCREATE TABLE Constructor (\n    IDConstructor INTEGER PRIMARY KEY,\n    Constructor TEXT NOT NULL\n);\nCREATE TABLE Track (\n    IDTrack INTEGER PRIMARY KEY,\n    Track TEXT NOT NULL,\n    IDCountry INTEGER NOT NULL REFERENCES Country(IDCountry)\n);\nCREATE TABLE Rider (\n    IDRider INTEGER PRIMARY KEY,\n    Rider TEXT NOT NULL,\n    IDCountry INTEGER REFERENCES Country(IDCountry),\n    Victories INTEGER NOT NULL,\n    NumberofSecond INTEGER NOT NULL,\n    NumberofThird INTEGER NOT NULL,\n    Numberof4th INTEGER NOT NULL,\n    Numberof5th INTEGER NOT NULL,\n    Numberof6th INTEGER NOT NULL,\n    WorldChampionships INTEGER NOT NULL\n);\nCREATE TABLE ConstructorWorldChampionship (\n    IDConstructor INTEGER NOT NULL REFERENCES Constructor(IDConstructor),\n    IDClass INTEGER NOT NULL REFERENCES Class(IDClass),\n    Season INTEGER NOT NULL,\n    PRIMARY KEY (IDConstructor, IDClass, Season)\n);\nCREATE TABLE GrandPrixRaceWinner (\n    IDRace INTEGER PRIMARY KEY,\n    IDTrack INTEGER NOT NULL REFERENCES Track(IDTrack),\n    IDClass INTEGER NOT NULL REFERENCES Class(IDClass),\n    IDConstructor INTEGER NOT NULL REFERENCES Constructor(IDConstructor),\n    IDRider INTEGER NOT NULL REFERENCES Rider(IDRider),\n    Season INTEGER NOT NULL\n);\nINSERT INTO Country VALUES\n(1,'NL'),(2,'BR'),(3,'GB'),(4,'ZA'),\n(5,'ES'),(6,'IT'),(7,'SM'),(8,'FR'),\n(9,'AU'),(10,'DE'),(11,'IE'),(12,'AT'),\n(13,'US'),(14,'AR'),(15,'SE'),(16,'CH'),\n(17,'TR'),(18,'VE'),(19,'JP'),(20,'NZ'),\n(21,'BE'),(22,'HU'),(23,'FI'),(24,'CZ'),\n(25,'MT'),(26,'PT'),(27,'CA'),(28,'TH'),\n(29,'IR'),(30,'MY'),(31,'QA'),(32,'YU'),\n(33,'ID'),(34,'CN');\nINSERT INTO Class VALUES\n(1,'Moto2'),(2,'Moto3'),(3,'MotoE'),(4,'MotoGP'),\n(5,'125cc'),(6,'250cc'),(7,'80cc'),(8,'50cc'),\n(9,'350cc');\nINSERT INTO Constructor VALUES\n(1,'Kalex'),(2,'KTM'),(3,'Ducati'),(4,'Honda'),\n(5,'GASGAS'),(6,'Aprilia'),(7,'Yamaha'),(8,'Energica'),\n(9,'Husqvarna'),(10,'Suzuki'),(11,'NTS'),(12,'Speed Up'),\n(13,'Peugeot'),(14,'Mahindra'),(15,'Suter'),(16,'FTR Honda'),\n(17,'Kalex KTM'),(18,'FTR'),(19,'Moriwaki'),(20,'Derbi'),\n(21,'Motobi'),(22,'Tech 3'),(23,'Gilera'),(24,'TSR'),\n(25,'Cagiva'),(26,'Rotax'),(27,'JJ Cobas'),(28,'Krauser'),\n(29,'Garelli'),(30,'Unknown'),(31,'AGV'),(32,'Real'),\n(33,'Bartol'),(34,'Ducados'),(35,'Monnet Bartol'),(36,'MBA'),\n(37,'MBA/Garelli'),(38,'Huvo-Casal'),(39,'Zundapp'),(40,'Kawasaki'),\n(41,'Chevallier'),(42,'Rotax Real'),(43,'Chevallier-Yamaha'),(44,'Sanvenero'),\n(45,'Motul'),(46,'Motul Bultaco'),(47,'Minarelli'),(48,'Kreidler Van Veen'),\n(49,'Bimota-Yamaha'),(50,'Motobecane');\nINSERT INTO Constructor VALUES\n(51,'Iprem'),(52,'Bultaco'),(53,'Morbidelli'),(54,'XX'),\n(55,'Bultaco-Minarelli'),(56,'Harley Davidson'),(57,'Kreidler'),(58,'MV Agusta'),\n(59,'Piovaticci'),(60,'Dugdale Maxton Yamaha'),(61,'Bridgestone'),(62,'Maico'),\n(63,'Malanca'),(64,'Jamathi'),(65,'Koenig'),(66,'Piovaticci-Maico-Maico Piovaticci'),\n(67,'HD-Yamaha'),(68,'Aermacchi'),(69,'h'),(70,'Yamsel'),\n(71,'MZ'),(72,'MZ-MZ-RE'),(73,'Tomos'),(74,'Linto'),\n(75,'Ossa'),(76,'Benelli'),(77,'Jawa'),(78,'Norton'),\n(79,'Jawa-CZ'),(80,'Matchless'),(81,'Morini'),(82,'EMC'),\n(83,'Moto Guzzi'),(84,'Bianchi'),(85,'Mondial'),(86,'NSU'),\n(87,'AJS'),(88,'DKW'),(89,'Velocette'),(90,'Van Veen-Kreidler');\nINSERT INTO Track VALUES\n(1,'Albi',8),(2,'Anderstorp',15),(3,'Autodromo Internacional do Algarve',26),(4,'Autodromo Internazionale del Mugello',6),\n(5,'Automotodrom Brno',24),(6,'Belfast',29),(7,'Berne',16),(8,'Chang International Circuit',28),\n(9,'Circuit de Barcelona-Catalunya',5),(10,'Circuit Of The Americas',13),(11,'Circuit Ricardo Tormo',5),(12,'Circuito de Jerez - Angel Nieto',5),\n(13,'Clermont-Ferrand',8),(14,'Daytona',13),(15,'Donington Park',3),(16,'Eastern Creek',9),\n(17,'Estoril Circuit',26),(18,'Fisco',19),(19,'Goiania',2),(20,'Hedemora',15),\n(21,'Hockenheim',10),(22,'Hungaroring',22),(23,'Imatra',23),(24,'Imola',6),\n(25,'Indianapolis Motor Speedway',13),(26,'Interlagos',2),(27,'Isle of Man',3),(28,'Istanbul Park Circuit',17),\n(29,'Jarama',5),(30,'Johor',30),(31,'Karlskoga',15),(32,'Kristianstad',15),\n(33,'Kyalami',4),(34,'KymiRing',23),(35,'Le Mans',8),(36,'Lusail International Circuit',31),\n(37,'Magny Cours',8),(38,'Mazda Raceway',13),(39,'Misano World Circuit Marco Simoncelli',6),(40,'Mobility Resort Motegi',19),\n(41,'Montjuich',5),(42,'Monza',6),(43,'Mosport',27),(44,'MotorLand Aragon',5),\n(45,'Nelson Piquet',2),(46,'Nogaro',8),(47,'Nurburgring',10),(48,'Opatija',32),\n(49,'Oscar A. Galvez',14),(50,'Paul Ricard',8);\nINSERT INTO Track VALUES\n(51,'Pertamina Mandalika Circuit',33),(52,'Phakisa Freeway',4),(53,'Phillip Island',9),(54,'Red Bull Ring - Spielberg',12),\n(55,'Reims',8),(56,'Rijeka',32),(57,'Rouen',8),(58,'Sachsenring',10),\n(59,'Salzburgring',12),(60,'San Carlos',18),(61,'Schotten',10),(62,'Sentul',33),\n(63,'Sepang International Circuit',30),(64,'Shah Alam',30),(65,'Shanghai Circuit',34),(66,'Silverstone Circuit',3),\n(67,'Solitude',10),(68,'Spa-Francorchamps',21),(69,'Suzuka',19),(70,'Tampere',23),\n(71,'Termas de Rio Hondo',14),(72,'TT Circuit Assen',1);\nINSERT INTO Rider VALUES\n(1,'Aalt Toersen',1,6,7,8,8,7,7,0),(2,'Adu Celso-santos',2,1,2,3,3,3,3,0),(3,'Alan Carter',3,1,2,3,3,3,3,0),(4,'Alan North',4,1,3,3,3,4,3,0),\n(5,'Alan Shepherd',3,2,4,4,5,5,4,0),(6,'Albert Arenas',5,6,8,8,8,7,7,1),(7,'Alberto Gandossi',6,2,4,4,5,5,4,0),(8,'Alberto Pagani',6,3,4,4,5,5,4,0),\n(9,'Alberto Puig',5,1,2,2,2,3,3,0),(10,'Aleix Espargaro',5,1,1,2,2,2,3,0),(11,'Alessandro Gramigni',6,3,5,5,5,5,5,1),(12,'Alessandro Zaccone',6,1,2,3,3,3,3,0),\n(13,'Alex Barros',2,7,9,9,9,8,8,0),(14,'Alex Criville',5,20,17,15,13,13,13,2),(15,'Alex De Angelis',7,4,6,6,6,6,6,0),(16,'Alex Debon',5,2,3,4,4,4,4,0),\n(17,'Alex Marquez',5,12,12,11,10,10,10,2),(18,'Alex Rins',5,15,14,13,11,11,10,0),(19,'Alexis Masbou',8,2,3,4,4,4,4,0),(20,'Alfredo Milani',6,3,4,4,5,5,4,0),\n(21,'Alvaro Bautista',5,16,15,13,12,12,11,1),(22,'Andrea Ballerini',6,1,2,3,3,3,3,0),(23,'Andrea Dovizioso',6,24,21,17,15,15,14,1),(24,'Andrea Iannone',6,13,13,12,11,10,10,0),\n(25,'Andrea Migno',6,2,3,4,4,4,4,0),(26,'Angel Nieto',5,90,51,40,35,25,21,13),(27,'Angelo Bergamonti',6,2,3,4,4,4,4,0),(28,'Angelo Copeta',6,1,1,2,2,2,3,0),\n(29,'Anthony West',9,2,3,4,4,4,4,0),(30,'Anton Mang',10,42,33,20,19,18,16,5),(31,'Arnaud Vincent',8,7,8,8,8,7,7,1),(32,'Aron Canet',5,6,8,8,8,7,7,0),\n(33,'Arthur Wheeler',3,2,4,4,5,4,4,0),(34,'Artie Bell',11,1,2,3,3,3,3,0),(35,'August Auinger',12,5,6,6,7,6,6,0),(36,'Augusto Fernandez',5,3,5,5,6,5,5,0),\n(37,'Barry Sheene',3,23,20,17,15,14,14,2),(38,'Barry Smith',9,4,5,6,6,5,5,0),(39,'Ben Spies',13,1,2,3,3,3,3,0),(40,'Benedicto Caldarella',14,1,2,2,2,3,3,0),\n(41,'Benjamin Grau',5,1,2,2,2,3,3,0),(42,'Bert Schneider',12,1,2,3,3,3,3,0),(43,'Bill Ivy',3,21,17,16,14,14,13,1),(44,'Bill Lomas',3,9,10,10,10,9,8,2),\n(45,'Bob Foster',3,3,4,4,5,5,4,0),(46,'Bob Mcintyre',3,5,7,7,7,6,6,0),(47,'Boet Van Dulmen',1,1,1,2,2,2,3,0),(48,'Borje Jansson',15,4,5,6,6,6,5,0),\n(49,'Brad Binder',4,17,15,14,12,12,12,1),(50,'Bradley Smith',3,3,4,5,5,5,5,0),(51,'Bruno Casanova',6,1,2,3,3,3,3,0),(52,'Bruno Kneubuehler',16,5,6,7,7,6,6,0),\n(53,'Bruno Ruffo',6,4,5,6,6,5,5,3),(54,'Bruno Spaggiari',6,1,2,2,3,3,3,0),(55,'Cal Crutchlow',3,3,4,5,5,5,5,0),(56,'Can Alexander Oncu',17,1,1,2,2,2,2,0),\n(57,'Carlo Ubbiali',6,39,31,20,19,18,16,9),(58,'Carlos Cardus',5,5,6,7,7,6,6,0),(59,'Carlos Checa',5,2,3,4,4,4,4,0),(60,'Carlos Lavado',18,19,16,14,13,13,12,2);\nINSERT INTO Rider VALUES\n(61,'Casey Stoner',9,45,35,25,21,20,17,2),(62,'Cecyl Sandford',3,5,7,7,8,7,7,2),(63,'Cees Van Dongen',1,1,3,3,3,4,3,0),(64,'Celestino Vietti',6,4,6,5,7,8,9,0),\n(65,'Charlie Williams',3,3,5,5,5,5,5,0),(66,'Chas Mortimer',3,7,8,9,9,7,7,0),(67,'Chris Vermeulen',9,1,2,2,2,3,3,0),(68,'Christian Sarron',8,7,9,9,9,8,8,1),\n(69,'Cromie Mccandless',11,2,3,4,4,4,4,0),(70,'Daijiro Kato',19,17,15,14,12,12,12,1),(71,'Dani Pedrosa',5,54,35,26,22,21,19,3),(72,'Danilo Petrucci',6,2,4,4,4,4,4,0),\n(73,'Danny Kent',3,8,9,9,9,8,8,0),(74,'Dario Ambrosini',6,5,6,6,7,6,6,0),(75,'Darryn Binder',4,1,2,3,3,3,3,0),(76,'Daryl Beattie',9,3,4,5,5,5,5,0),\n(77,'Dave Simmonds',3,11,11,11,10,9,9,1),(78,'Dennis Foggia',6,7,9,9,9,8,8,0),(79,'Dennis Ireland',20,1,1,2,2,2,3,0),(80,'Derek Minter',3,1,1,2,2,2,2,0),\n(81,'Dickie Dale',3,2,4,4,4,4,4,0),(82,'Didier De Radigues',21,4,6,6,6,6,6,0),(83,'Dieter Braun',10,14,13,12,11,11,10,2),(84,'Dirk Raudies',10,14,13,12,11,10,10,1),\n(85,'Domenico Brigaglia',6,1,3,4,4,4,4,0),(86,'Dominique Aegerter',16,3,5,5,6,5,5,0),(87,'Dominique Sarron',8,4,6,6,6,6,6,0),(88,'Doriano Romboni',6,6,7,8,8,7,7,0),\n(89,'Duilio Agostini',6,1,1,2,2,2,3,0),(90,'Eddie Lawson',13,31,25,19,17,17,15,4),(91,'Edi Stoellinger',12,1,2,3,3,3,3,0),(92,'Edmund Czihak',10,1,2,3,3,3,3,0),\n(93,'Efren Vazquez',5,2,4,4,5,4,4,0),(94,'Emilio Alzamora',5,4,5,6,6,5,5,1),(95,'Emilio Mendogni',6,3,4,5,5,5,5,0),(96,'Enea Bastianini',6,8,10,10,9,9,8,1),\n(97,'Enrico Lorenzetti',6,7,9,9,9,8,8,1),(98,'Eric Granado',2,5,6,7,7,6,6,0),(99,'Eric Saul',8,2,4,4,4,4,4,0),(100,'Ernst Degner',10,15,14,13,11,11,11,1),\n(101,'Eugenio Lazzarini',6,27,23,17,16,16,14,3),(102,'Ezio Gianola',6,9,10,10,9,9,8,0),(103,'Fabio Di Giannantonio',6,3,4,4,5,5,4,0),(104,'Fabio Quartararo',8,10,11,11,10,9,9,1),\n(105,'Fausto Gresini',6,21,17,16,14,13,13,2),(106,'Fausto Ricci',6,1,2,2,2,3,3,0),(107,'Fergus Anderson',3,12,12,11,10,9,9,2),(108,'Fonsi Nieto',5,5,6,7,7,6,6,0),\n(109,'Francesco Bagnaia',6,14,14,13,11,11,10,1),(110,'Franco Morbidelli',6,11,11,11,10,9,9,1),(111,'Franco Uncini',6,7,9,9,9,8,8,1),(112,'Frank Perris',3,3,5,5,5,5,5,0),\n(113,'Franta Stastny',NULL,4,6,6,6,6,6,0),(114,'Freddie Frith',3,5,7,7,7,6,6,1),(115,'Freddie Spencer',13,27,23,18,16,16,14,3),(116,'Fritz Reitmaier',10,1,1,2,2,3,3,0),\n(117,'Fumio Ito',19,1,1,2,2,3,3,0),(118,'Gabor Talmacsi',22,9,10,10,9,9,8,1),(119,'Garry Mccoy',9,5,7,7,7,7,7,0),(120,'Gary Hocking',NULL,19,17,15,13,13,13,2);\nINSERT INTO Rider VALUES\n(121,'Geoff Duke',3,33,25,19,17,17,15,6),(122,'Gerd Kafka',12,1,1,2,2,2,3,0),(123,'Gerhard Thurow',10,1,2,3,3,3,3,0),(124,'Gerhard Waibel',10,4,6,6,6,6,6,0),\n(125,'Giacomo Agostini',6,122,67,53,48,34,24,15),(126,'Gianfranco Bonera',6,2,3,4,4,4,4,0),(127,'Gianluigi Scalvini',6,2,4,4,4,4,4,0),(128,'Gianni Leoni',6,3,5,5,5,5,5,0),\n(129,'Gilberto Parlotti',6,4,6,6,6,6,6,0),(130,'Ginger Molloy',20,1,3,3,3,4,4,0),(131,'Godfrey Nash',3,1,2,2,3,3,3,0),(132,'Graziano Rossi',6,3,4,5,5,5,5,0),\n(133,'Greg Hansford',9,10,10,10,10,9,9,0),(134,'Guido Leoni',6,1,3,3,3,4,4,0),(135,'Guido Sala',6,1,2,2,3,3,3,0),(136,'Guy Bertin',8,6,8,8,8,7,7,0),\n(137,'Gyula Marsovszky',16,1,1,2,2,2,2,0),(138,'Hans Spaan',1,9,10,10,9,9,8,0),(139,'Hans-Georg Anscheidt',10,14,13,12,11,11,10,3),(140,'Harold Daniell',3,1,3,3,4,4,4,0),\n(141,'Haruchika Aoki',19,9,10,10,9,9,8,2),(142,'Hector Barbera',5,10,11,11,10,9,9,0),(143,'Hector Faubel',5,8,9,9,9,8,8,0),(144,'Helmut Bradl',10,5,6,6,7,6,6,0),\n(145,'Helmut Kassner',10,2,3,4,4,4,4,0),(146,'Henk Van Kessel',1,7,9,9,9,7,7,1),(147,'Herbert Rittberger',10,4,6,6,7,6,6,0),(148,'Hermann Paul Muller',10,1,2,2,2,3,3,0),\n(149,'Herri Torrontegui',5,2,4,4,5,5,4,0),(150,'Herve Guilleux',8,1,3,4,4,4,4,0),(151,'Hideo Kanaya',19,3,4,5,5,5,5,0),(152,'Hiroshi Aoyama',19,9,10,10,9,9,8,1),\n(153,'Horoshi Hasegawa',19,1,2,2,3,3,3,0),(154,'Horst Fugner',10,1,3,3,3,4,3,0),(155,'Hugh Anderson',20,25,22,17,16,15,14,4),(156,'Ian Mcconnachie',3,1,2,3,3,3,3,0),\n(157,'Ingo Emmerich',10,1,1,2,2,2,3,0),(158,'Isao Morishita',19,1,2,3,3,3,3,0),(159,'Ivan Goi',6,1,2,3,3,3,3,0),(160,'Ivan Palazzese',18,2,4,4,4,4,4,0),\n(161,'Izan Guevara',5,1,2,3,3,3,3,0),(162,'Jack Ahearn',9,1,1,2,2,2,3,0),(163,'Jack Brett',3,1,2,3,3,3,3,0),(164,'Jack Findlay',9,3,4,5,5,5,5,0),\n(165,'Jack Middelburg',1,2,3,4,4,4,4,0),(166,'Jack Miller',9,9,10,10,9,9,8,0),(167,'Jacques Bolle',8,1,2,2,3,3,3,0),(168,'Jacques Cornu',16,3,4,5,5,5,5,0),\n(169,'Jan Bruins',1,1,2,3,3,3,3,0),(170,'Jan De Vries',1,14,14,13,11,11,10,2),(171,'Jan Huberts',1,2,3,4,4,4,4,0),(172,'Janos Drapal',22,4,6,6,6,6,6,0),\n(173,'Jarno Saarinen',23,15,14,13,11,11,11,1),(174,'Jaume Masia',5,5,6,6,7,6,6,0),(175,'Jean Aureal',8,1,3,4,4,4,4,0),(176,'Jean Claude Selini',8,1,2,3,3,3,3,0),\n(177,'Jean Francois Balde',8,5,6,7,7,6,6,0),(178,'Jean Louis Tournadre',8,1,1,2,2,2,3,1),(179,'Jean Philippe Ruggia',8,3,4,5,5,5,5,0),(180,'Jeremy Mcwilliams',3,1,2,2,3,3,3,0);\nINSERT INTO Rider VALUES\n(181,'Jim Filice',13,1,1,2,2,3,3,0),(182,'Jim Redman',NULL,45,34,25,20,19,17,6),(183,'Joan Mir',5,12,12,11,10,9,9,2),(184,'Johann Zarco',8,16,14,13,11,12,11,2),\n(185,'John Dodds',9,4,5,6,6,6,5,0),(186,'John Hartle',3,5,7,7,7,7,6,0),(187,'John Kocinski',13,13,13,12,11,10,10,1),(188,'John Mcphee',3,3,5,6,6,5,5,0),\n(189,'John Newbold',3,1,3,3,3,3,3,0),(190,'John Surtees',3,38,31,20,19,17,16,7),(191,'John Williams',3,1,1,2,2,2,3,0),(192,'Johnny Cecotto',18,14,13,12,11,11,10,1),\n(193,'Jonas Folger',10,5,7,7,8,7,7,0),(194,'Jonnie Ekerold',4,7,8,9,8,7,7,1),(195,'Jordi Torres',5,3,4,5,5,5,5,0),(196,'Jorge Kissling',14,1,2,3,3,3,3,0),\n(197,'Jorge Lorenzo',5,68,39,28,25,22,20,5),(198,'Jorge Martin',5,11,12,11,10,9,9,1),(199,'Jorge Martinez',5,37,27,20,19,17,16,4),(200,'Jorge Navarro',5,2,4,4,5,5,4,0),\n(201,'Jos Schurgers',1,1,2,3,3,3,3,0),(202,'Juan Garriga',5,3,4,5,5,5,5,0),(203,'Jules Cluzel',8,1,3,3,3,4,3,0),(204,'Julian Simon',5,8,9,9,9,8,8,1),\n(205,'Julien Van Zeebroeck',21,3,5,6,6,5,5,0),(206,'Kaito Toba',19,1,2,3,3,3,3,0),(207,'Karel Abraham',24,1,3,4,4,4,4,0),(208,'Kazuto Sakata',19,11,12,11,10,9,9,2),\n(209,'Keith Campbell',9,3,4,4,5,5,4,0),(210,'Kel Carruthers',9,7,9,9,9,7,7,1),(211,'Ken Kavanagh',9,5,6,6,7,6,6,0),(212,'Ken Mudford',20,1,2,3,3,3,3,0),\n(213,'Kenjiro Tanaka',19,1,3,3,4,4,4,0),(214,'Kenny Roberts',13,24,21,17,15,15,14,3),(215,'Kenny Roberts Jr',13,8,9,9,9,8,8,0),(216,'Kent Andersson',15,18,16,14,13,13,12,2),\n(217,'Kevin Magee',9,1,2,3,3,3,3,0),(218,'Kevin Schwantz',13,25,22,17,15,15,14,1),(219,'Khairul Idham Pawi',25,2,3,4,4,4,4,0),(220,'Kim Newcombe',20,1,1,2,2,2,3,0),\n(221,'Kork Ballington',4,31,25,19,17,16,15,4),(222,'Kuninitsu Takahashi',19,4,5,6,6,5,5,0),(223,'Leif Gustafsson',15,1,3,3,3,4,3,0),(224,'Leslie Graham',3,8,9,9,9,8,8,0),\n(225,'Libero Liberati',6,6,8,8,8,7,7,1),(226,'Livio Loi',21,1,1,2,2,2,3,0),(227,'Lorenzo Baldassarri',6,5,6,7,7,6,6,0),(228,'Lorenzo Dalla Porta',6,5,7,7,7,7,6,1),\n(229,'Loris Capirossi',6,29,23,18,16,16,15,3),(230,'Loris Reggiani',6,8,9,9,9,8,8,0),(231,'Louis Rossi',8,1,2,3,3,3,3,0),(232,'Luca Cadalora',6,34,26,19,18,17,16,3),\n(233,'Luca Marini',6,6,8,8,8,7,7,0),(234,'Lucio Cecchinello',6,7,9,9,9,7,7,0),(235,'Luigi Taveri',16,30,24,19,16,16,15,3),(236,'Luis Salom',5,9,10,10,9,9,8,0),\n(237,'Lukas Pesek',24,2,4,4,4,4,4,0),(238,'Lukas Tulovic',10,1,3,3,3,4,3,0),(239,'Makoto Tamada',19,2,3,4,4,4,4,0),(240,'Manfred Herweh',10,6,7,8,8,7,7,0);\nINSERT INTO Rider VALUES\n(241,'Manliefe Barrington',11,1,2,2,3,3,3,0),(242,'Manuel Herreros',5,2,3,4,4,4,4,1),(243,'Manuel Poggiali',7,12,12,11,10,9,9,2),(244,'Marc Marquez',5,85,44,36,28,23,21,8),\n(245,'Marco Bezzecchi',6,6,8,8,8,7,7,0),(246,'Marco Lucchinelli',6,6,8,8,8,7,7,1),(247,'Marco Melandri',6,22,19,16,14,14,13,1),(248,'Marco Simoncelli',6,14,13,12,11,10,10,1),\n(249,'Marcos Ramirez',5,2,3,4,4,4,4,0),(250,'Mario Lega',6,1,2,3,3,3,3,1),(251,'Martin Wimmer',10,3,4,5,5,5,5,0),(252,'Masaki Tokudome',19,5,7,7,7,7,6,0),\n(253,'Masao Azuma',19,10,11,10,10,9,9,0),(254,'Masaru Kobayashi',19,1,2,2,2,3,3,0),(255,'Matteo Ferrari',6,5,6,6,7,6,6,0),(256,'Mattia Pasini',6,12,12,11,10,10,10,0),\n(257,'Maurice Cann',3,3,5,5,5,5,5,0),(258,'Maurizio Vitali',6,2,4,4,5,4,4,0),(259,'Maverick Vinales',5,25,22,17,15,15,14,1),(260,'Max Biaggi',6,42,33,22,20,18,16,4),\n(261,'Michel Frutschi',16,1,2,3,3,3,3,0),(262,'Michel Rougerie',8,3,5,6,6,5,5,0),(263,'Michele Pirro',6,1,2,2,2,3,3,0),(264,'Mick Doohan',9,54,36,27,24,22,19,5),\n(265,'Miguel Oliveira',26,16,15,13,12,12,11,0),(266,'Mika Kallio',23,16,15,13,12,12,11,0),(267,'Mike Di Meglio',8,6,7,7,8,7,7,1),(268,'Mike Duff',27,3,4,5,5,5,5,0),\n(269,'Mike Grant',3,3,4,5,5,5,5,0),(270,'Mike Hailwood',3,76,41,33,26,22,20,9),(271,'Miquel Pons',5,1,2,2,2,3,3,0),(272,'Mitsuo Itoh',19,2,3,4,4,4,4,0),\n(273,'Nello Pagani',6,4,6,6,7,6,6,1),(274,'Niccolo Antonelli',6,4,5,6,6,5,5,0),(275,'Nicky Hayden',13,3,4,5,5,5,5,1),(276,'Nicolas Terol',5,16,15,13,12,12,11,1),\n(277,'Niki Tuuli',23,2,3,4,4,4,4,0),(278,'Noboru Ueda',19,13,13,12,11,10,10,0),(279,'Nobuatsu Aoki',19,1,3,3,3,4,3,0),(280,'Norick Abe',19,3,5,6,6,5,5,0),\n(281,'Olivier Chevallier',8,1,1,2,2,3,3,0),(282,'Olivier Jacque',8,7,8,9,8,7,7,1),(283,'Osamu Miyazaki',19,1,2,3,3,3,3,0),(284,'Otello Buscherini',6,3,4,5,5,5,5,0),\n(285,'Pablo Nieto',5,1,2,2,3,3,3,0),(286,'Paolo Casoli',6,1,3,3,3,3,3,0),(287,'Paolo Pileri',6,8,9,9,9,8,8,0),(288,'Pat Hennen',13,3,4,5,5,5,5,0),\n(289,'Patrick Fernandez',8,3,4,5,5,5,5,0),(290,'Paul Lodewijkx',1,4,6,6,6,6,6,0),(291,'Pedro Acosta',5,6,7,8,8,7,7,1),(292,'Pentti Korhonen',23,1,2,3,3,3,3,0),\n(293,'Peter Oettl',10,5,7,7,7,6,6,0),(294,'Peter Williams',3,1,3,3,3,4,3,0),(295,'Phil Carpenter',3,1,1,2,2,2,3,0),(296,'Phil Read',3,52,35,25,22,21,18,7),\n(297,'Philipp Oettl',10,1,1,2,2,2,3,0),(298,'Pier Luigi Conforti',6,1,2,3,3,3,3,0),(299,'Pierfrancesco Chili',6,5,7,7,7,6,6,0),(300,'Pierpaolo Bianchi',6,27,23,18,16,16,14,3);\nINSERT INTO Rider VALUES\n(301,'Pierre Monneret',8,2,3,4,4,4,4,0),(302,'Pol Espargaro',5,15,14,13,11,12,11,1),(303,'R. Creith',11,1,1,2,2,2,2,0),(304,'Ralf Waldmann',10,20,17,16,14,13,13,0),\n(305,'Ralph Bryans',11,10,10,10,10,9,9,1),(306,'Randy De Puniet',8,5,6,6,7,6,6,0),(307,'Randy Mamola',13,13,13,12,11,10,10,0),(308,'Raul Fernandez',5,10,11,11,10,9,9,0),\n(309,'Ray Amm',NULL,6,8,8,8,7,7,0),(310,'Ray Mccullough',11,1,3,4,4,4,4,0),(311,'Reg Armstrong',11,7,8,8,8,7,7,0),(312,'Regis Laconi',8,1,1,2,2,2,2,0),\n(313,'Reinhold Roth',10,3,5,5,6,5,5,0),(314,'Remo Venturi',6,1,2,3,3,3,3,0),(315,'Remy Gardner',9,6,8,8,8,7,7,1),(316,'Renzo Pasolini',6,6,8,8,8,7,7,0),\n(317,'Ricardo Tormo',5,19,17,15,13,13,13,2),(318,'Roberto Locatelli',6,9,10,10,9,9,8,1),(319,'Roberto Rolfo',6,4,5,6,6,5,5,0),(320,'Rod Coleman',20,1,3,4,4,4,4,0),\n(321,'Rodney Gould',3,10,10,10,10,9,9,1),(322,'Roland Felgenheier',10,1,2,3,3,3,3,0),(323,'Roland Freymond',16,1,1,2,2,3,3,0),(324,'Romano Fenati',6,13,13,12,10,10,10,0),\n(325,'Romolo Ferri',6,1,1,2,2,2,3,0),(326,'Rupert Hollaus',12,5,7,7,7,6,6,0),(327,'Salvador Canellas',5,2,4,4,4,4,4,0),(328,'Sam Lowes',3,9,10,10,9,9,8,0),\n(329,'Sandro Cortese',10,7,8,9,8,7,7,1),(330,'Santiago Herrero',5,4,5,6,6,6,5,0),(331,'Scott Redding',3,4,5,6,6,5,5,0),(332,'Sebastian Porto',14,7,8,8,8,7,7,0),\n(333,'Sergio Gadea',5,3,5,5,5,5,5,0),(334,'Sergio Garcia',5,6,8,8,8,7,7,0),(335,'Sete Gibernau',5,9,10,10,10,9,8,0),(336,'Shinya Nakano',19,6,8,8,8,7,7,0),\n(337,'Shoya Tomizawa',19,1,2,2,3,3,3,0),(338,'Silvio Grassetti',6,3,5,6,6,5,5,0),(339,'Simon Crafar',20,1,2,3,3,3,3,0),(340,'Simone Corsi',6,5,7,7,7,7,7,0),\n(341,'Simone Sanna',6,3,5,6,6,5,5,0),(342,'Sito Pons',5,15,14,13,11,11,11,2),(343,'Somkiat Chantra',28,1,1,2,2,3,3,0),(344,'Stefan Bradl',10,7,8,9,8,7,7,1),\n(345,'Stefan Dorflinger',16,18,16,14,13,12,12,4),(346,'Stefan Prein',10,1,2,2,2,3,3,0),(347,'Stefano Perugini',6,5,6,6,7,6,6,0),(348,'Steve Jenkner',10,1,3,4,4,4,4,0),\n(349,'Stuart Graham',3,2,3,4,4,4,4,0),(350,'Tadahiko Taira',19,1,2,2,3,3,3,0),(351,'Tadayuki Okada',19,6,7,8,8,7,7,0),(352,'Takaaki Nakagami',19,2,3,4,4,4,4,0),\n(353,'Takazumi Katayama',19,11,11,11,10,9,9,1),(354,'Takeshi Tsujimura',19,5,6,7,7,6,6,0),(355,'Tarquinio Provini',6,20,17,15,14,13,13,2),(356,'Tatsuki Suzuki',19,2,4,4,4,4,4,0),\n(357,'Tetsuta Nagashima',19,1,1,2,2,2,2,0),(358,'Tetsuya Harada',19,17,15,13,12,12,11,1),(359,'Teuvo Lansivuori',23,8,10,9,9,8,8,0),(360,'Theo Timmer',1,3,5,5,6,5,5,0);\nINSERT INTO Rider VALUES\n(361,'Thomas Luthi',16,17,15,13,12,12,11,1),(362,'Tito Rabat',5,13,13,12,11,10,10,1),(363,'Tohru Ukawa',19,5,7,7,7,6,6,0),(364,'Tom Herron',11,2,3,4,4,4,4,0),\n(365,'Tom Phillis',9,6,7,8,8,7,7,1),(366,'Tommy Robb',11,3,4,5,5,5,5,0),(367,'Tommy Wood',3,2,3,4,4,4,4,0),(368,'Tomomi Manako',19,6,7,7,8,7,7,0),\n(369,'Tomoyoshi Koyama',19,1,2,2,2,3,3,0),(370,'Toni Elias',5,17,15,14,12,12,12,1),(371,'Tony Arbolino',6,4,5,6,6,6,5,0),(372,'Tony Jefferies',3,1,1,2,2,2,3,0),\n(373,'Tony Rutter',3,2,3,4,4,4,4,0),(374,'Troy Bayliss',9,1,2,2,3,3,3,0),(375,'Ulrich Graf',16,1,2,3,3,3,3,0),(376,'Umberto Masetti',6,6,7,7,8,7,7,2),\n(377,'Valentino Rossi',6,115,52,47,38,30,21,9),(378,'Victor Palomo',5,1,2,3,3,3,3,0),(379,'Virginio Ferrari',6,2,3,4,4,4,4,0),(380,'Walter Villa',6,24,20,17,15,14,14,4),\n(381,'Wayne Gardner',9,18,16,14,12,12,12,1),(382,'Wayne Rainey',13,24,20,17,15,15,14,3),(383,'Werner Haas',10,11,11,11,10,9,9,3),(384,'Wil Hartog',1,5,6,7,7,6,6,0),\n(385,'Wilco Zeelenberg',1,1,2,3,3,3,3,0),(386,'William Doran',3,2,4,4,5,4,4,0),(387,'Xavier Artigas',5,1,2,2,2,3,3,0),(388,'Xavier Simeon',21,1,2,3,3,3,3,0),\n(389,'Yoshimi Katayama',19,4,6,6,6,6,6,0),(390,'Youichi Ui',19,11,11,11,10,9,9,0),(391,'Yuki Takahashi',19,3,4,5,5,5,5,0);\nINSERT INTO ConstructorWorldChampionship VALUES\n(87,4,1949),(85,5,1949),(83,6,1949),(89,9,1949),\n(23,4,1950),(85,5,1950),(76,6,1950),(89,9,1950),\n(78,4,1951),(85,5,1951),(83,6,1951),(78,9,1951),\n(23,4,1952),(58,5,1952),(83,6,1952),(78,9,1952),\n(23,4,1953),(86,5,1953),(86,6,1953),(83,9,1953),\n(23,4,1954),(86,5,1954),(86,6,1954),(83,9,1954),\n(23,4,1955),(58,5,1955),(86,6,1955),(83,9,1955),\n(58,4,1956),(58,5,1956),(58,6,1956),(83,9,1956),\n(23,4,1957),(85,5,1957),(85,6,1957),(83,9,1957),\n(58,4,1958),(58,5,1958),(58,6,1958),(58,9,1958),\n(58,4,1959),(58,5,1959),(58,6,1959),(58,9,1959),\n(58,4,1960),(58,5,1960),(58,6,1960),(58,9,1960),\n(58,4,1961),(4,5,1961),(4,6,1961),(58,9,1961),\n(58,4,1962),(4,5,1962),(4,6,1962),(10,8,1962),\n(4,9,1962),(58,4,1963),(10,5,1963),(4,6,1963),\n(10,8,1963),(4,9,1963),(58,4,1964),(4,5,1964),\n(7,6,1964),(10,8,1964),(4,9,1964),(58,4,1965),\n(10,5,1965),(7,6,1965),(4,8,1965),(4,9,1965),\n(58,4,1966),(4,5,1966),(4,6,1966),(10,8,1966),\n(4,9,1966),(4,4,1967),(7,5,1967),(4,6,1967);\nINSERT INTO ConstructorWorldChampionship VALUES\n(10,8,1967),(4,9,1967),(58,4,1968),(7,5,1968),\n(7,6,1968),(10,8,1968),(58,9,1968),(58,4,1969),\n(40,5,1969),(76,6,1969),(20,8,1969),(58,9,1969),\n(58,4,1970),(10,5,1970),(7,6,1970),(20,8,1970),\n(76,9,1970),(58,4,1971),(20,5,1971),(7,6,1971),\n(57,8,1971),(58,9,1971),(4,4,1972),(20,5,1972),\n(7,6,1972),(57,8,1972),(58,9,1972),(58,4,1973),\n(7,5,1973),(7,6,1973),(57,8,1973),(58,9,1973),\n(58,4,1974),(7,5,1974),(56,6,1974),(90,8,1974),\n(7,9,1974),(7,4,1975),(53,5,1975),(56,6,1975),\n(57,8,1975),(7,9,1975),(10,4,1976),(53,5,1976),\n(56,6,1976),(52,8,1976),(56,9,1976),(10,4,1977),\n(53,5,1977),(53,6,1977),(52,8,1977),(7,9,1977),\n(7,4,1978),(36,5,1978),(40,6,1978),(52,8,1978),\n(40,9,1978),(7,4,1979),(47,5,1979),(40,6,1979),\n(57,8,1979),(40,9,1979),(7,4,1980),(36,5,1980),\n(40,6,1980),(48,8,1980),(49,9,1980),(10,4,1981),\n(47,5,1981),(40,6,1981),(46,8,1981),(40,9,1981),\n(10,4,1982),(29,5,1982),(7,6,1982),(57,8,1982),\n(40,9,1982),(4,4,1983),(29,5,1983),(7,6,1983);\nINSERT INTO ConstructorWorldChampionship VALUES\n(28,8,1983),(7,4,1984),(29,5,1984),(41,6,1984),\n(39,7,1984),(4,4,1985),(29,5,1985),(4,6,1985),\n(28,7,1985),(7,4,1986),(29,5,1986),(7,6,1986),\n(20,7,1986),(4,4,1987),(29,5,1987),(4,6,1987),\n(20,7,1987),(7,4,1988),(20,5,1988),(4,6,1988),\n(20,7,1988),(4,4,1989),(27,5,1989),(4,6,1989),\n(20,7,1989),(7,4,1990),(4,5,1990),(7,6,1990),\n(7,4,1991),(4,5,1991),(4,6,1991),(7,4,1992),\n(6,5,1992),(4,6,1992),(10,4,1993),(4,5,1993),\n(7,6,1993),(4,4,1994),(6,5,1994),(6,6,1994),\n(4,4,1995),(4,5,1995),(6,6,1995),(4,4,1996),\n(4,5,1996),(6,6,1996),(4,4,1997),(6,5,1997),\n(4,6,1997),(4,4,1998),(4,5,1998),(6,6,1998),\n(4,4,1999),(4,5,1999),(6,6,1999),(10,4,2000),\n(6,5,2000),(7,6,2000),(4,4,2001),(23,5,2001),\n(4,6,2001),(4,4,2002),(6,5,2002),(6,6,2002),\n(4,4,2003),(4,5,2003),(6,6,2003),(7,4,2004),\n(4,5,2004),(4,6,2004),(7,4,2005),(4,5,2005),\n(4,6,2005),(4,4,2006),(6,5,2006),(6,6,2006),\n(3,4,2007),(6,5,2007),(6,6,2007),(7,4,2008);\nINSERT INTO ConstructorWorldChampionship VALUES\n(20,5,2008),(23,6,2008),(7,4,2009),(6,5,2009),\n(4,6,2009),(19,1,2010),(7,4,2010),(20,5,2010),\n(1,1,2011),(4,4,2011),(6,5,2011),(15,1,2012),\n(2,2,2012),(7,4,2012),(1,1,2013),(2,2,2013),\n(4,4,2013),(1,1,2014),(4,2,2014),(4,4,2014),\n(1,1,2015),(4,2,2015),(7,4,2015),(1,1,2016),\n(2,2,2016),(4,4,2016),(1,1,2017),(4,2,2017),\n(4,4,2017),(1,1,2018),(4,2,2018),(4,4,2018),\n(1,1,2019),(4,2,2019),(8,3,2019),(4,4,2019),\n(1,1,2020),(2,2,2020),(8,3,2020),(10,4,2020),\n(1,1,2021),(2,2,2021),(8,3,2021),(7,4,2021);\nINSERT INTO GrandPrixRaceWinner VALUES\n(1,10,1,1,371,2022),(2,10,2,2,174,2022),(3,10,4,3,96,2022),(4,36,1,1,64,2022),\n(5,36,2,4,25,2022),(6,36,4,3,96,2022),(7,51,1,1,343,2022),(8,51,2,4,78,2022),\n(9,51,4,2,265,2022),(10,71,1,1,64,2022),(11,71,2,5,334,2022),(12,71,4,6,10,2022),\n(13,3,1,1,308,2021),(14,3,1,1,315,2021),(15,3,2,2,291,2021),(16,3,2,2,291,2021),\n(17,3,4,7,104,2021),(18,3,4,3,109,2021),(19,4,1,1,315,2021),(20,4,2,4,78,2021),\n(21,4,4,7,104,2021),(22,9,1,1,315,2021),(23,9,2,5,334,2021),(24,9,3,8,271,2021),\n(25,9,4,2,265,2021),(26,10,1,1,308,2021),(27,10,2,5,161,2021),(28,10,4,4,244,2021),\n(29,11,1,1,308,2021),(30,11,2,4,387,2021),(31,11,4,3,109,2021),(32,12,1,1,103,2021),\n(33,12,2,2,291,2021),(34,12,3,8,12,2021),(35,12,4,3,166,2021),(36,35,1,1,308,2021),\n(37,35,2,5,334,2021),(38,35,3,8,98,2021),(39,35,4,3,166,2021),(40,36,1,1,328,2021),\n(41,36,1,1,328,2021),(42,36,2,2,174,2021),(43,36,2,2,291,2021),(44,36,4,7,104,2021),\n(45,36,4,7,259,2021),(46,39,1,1,308,2021),(47,39,1,1,328,2021),(48,39,2,4,78,2021),\n(49,39,2,4,78,2021),(50,39,3,8,195,2021),(51,39,3,8,255,2021),(52,39,4,3,109,2021),\n(53,39,4,4,244,2021),(54,44,1,1,308,2021),(55,44,2,4,78,2021),(56,44,4,3,109,2021),\n(57,54,1,1,245,2021),(58,54,1,1,308,2021),(59,54,2,2,291,2021),(60,54,2,5,334,2021),\n(61,54,3,8,238,2021),(62,54,4,2,49,2021),(63,54,4,3,198,2021),(64,58,1,1,315,2021),\n(65,58,2,2,291,2021),(66,58,4,4,244,2021),(67,66,1,1,315,2021),(68,66,2,9,324,2021),\n(69,66,4,7,104,2021),(70,72,1,1,308,2021),(71,72,2,4,78,2021),(72,72,3,8,98,2021),\n(73,72,4,7,104,2021),(74,3,1,1,315,2020),(75,3,2,2,308,2020),(76,3,4,2,265,2020),\n(77,5,1,1,96,2020),(78,5,2,4,78,2020),(79,5,4,2,49,2020),(80,9,1,1,233,2020),\n(81,9,2,2,75,2020),(82,9,4,7,104,2020),(83,11,1,1,198,2020),(84,11,1,1,245,2020),\n(85,11,2,2,308,2020),(86,11,2,4,371,2020),(87,11,4,7,110,2020),(88,11,4,10,183,2020),\n(89,12,1,1,96,2020),(90,12,1,1,233,2020),(91,12,2,2,6,2020),(92,12,2,4,356,2020),\n(93,12,3,11,86,2020),(94,12,3,8,98,2020),(95,12,4,7,104,2020),(96,12,4,7,104,2020),\n(97,35,1,1,328,2020),(98,35,2,2,64,2020),(99,35,3,8,195,2020),(100,35,3,8,277,2020),\n(101,35,4,3,72,2020),(102,36,1,1,357,2020),(103,36,2,2,6,2020),(104,39,1,1,96,2020),\n(105,39,1,1,233,2020),(106,39,2,4,188,2020),(107,39,2,9,324,2020),(108,39,3,11,86,2020),\n(109,39,3,8,255,2020),(110,39,3,8,255,2020),(111,39,4,7,110,2020),(112,39,4,7,259,2020),\n(113,44,1,1,328,2020),(114,44,1,1,328,2020),(115,44,2,4,174,2020),(116,44,2,4,174,2020),\n(117,44,4,10,18,2020),(118,44,4,7,110,2020),(119,54,1,1,198,2020),(120,54,1,1,245,2020);\nINSERT INTO GrandPrixRaceWinner VALUES\n(121,54,2,2,6,2020),(122,54,2,2,64,2020),(123,54,4,3,23,2020),(124,54,4,2,265,2020),\n(125,4,1,1,17,2019),(126,4,2,4,371,2019),(127,4,4,3,72,2019),(128,5,1,1,17,2019),\n(129,5,2,2,32,2019),(130,5,4,4,244,2019),(131,8,1,1,233,2019),(132,8,2,2,6,2019),\n(133,8,4,4,244,2019),(134,9,1,1,17,2019),(135,9,2,4,249,2019),(136,9,4,4,244,2019),\n(137,10,1,1,361,2019),(138,10,2,2,32,2019),(139,10,4,10,18,2019),(140,11,1,2,49,2019),\n(141,11,2,4,334,2019),(142,11,3,8,98,2019),(143,11,3,8,98,2019),(144,11,4,4,244,2019),\n(145,12,1,1,227,2019),(146,12,2,4,274,2019),(147,12,4,4,244,2019),(148,35,1,1,17,2019),\n(149,35,2,4,188,2019),(150,35,4,4,244,2019),(151,36,1,1,227,2019),(152,36,2,4,206,2019),\n(153,36,4,3,23,2019),(154,39,1,1,36,2019),(155,39,2,4,356,2019),(156,39,3,8,255,2019),\n(157,39,3,8,255,2019),(158,39,4,4,244,2019),(159,40,1,1,233,2019),(160,40,2,4,228,2019),\n(161,40,4,4,244,2019),(162,44,1,2,49,2019),(163,44,2,2,32,2019),(164,44,4,4,244,2019),\n(165,53,1,2,49,2019),(166,53,2,4,228,2019),(167,53,4,4,244,2019),(168,54,1,2,49,2019),\n(169,54,2,4,324,2019),(170,54,3,8,267,2019),(171,54,4,3,23,2019),(172,58,1,1,17,2019),\n(173,58,2,4,228,2019),(174,58,3,8,277,2019),(175,58,4,4,244,2019),(176,63,1,2,49,2019),\n(177,63,2,4,228,2019),(178,63,4,7,259,2019),(179,66,1,1,36,2019),(180,66,2,4,249,2019),\n(181,66,4,10,18,2019),(182,71,1,1,227,2019),(183,71,2,2,174,2019),(184,71,4,4,244,2019),\n(185,72,1,1,36,2019),(186,72,2,4,371,2019),(187,72,4,7,259,2019),(188,4,1,2,265,2018),\n(189,4,2,4,198,2018),(190,4,4,3,197,2018),(191,5,1,2,265,2018),(192,5,2,4,103,2018),\n(193,5,4,3,23,2018),(194,8,1,1,109,2018),(195,8,2,4,103,2018),(196,8,4,4,244,2018),\n(197,9,1,12,104,2018),(198,9,2,4,96,2018),(199,9,4,3,197,2018),(200,10,1,1,109,2018),\n(201,10,2,4,198,2018),(202,10,4,4,244,2018),(203,11,1,2,265,2018),(204,11,2,2,56,2018),\n(205,11,4,3,23,2018),(206,12,1,1,227,2018),(207,12,2,2,297,2018),(208,12,4,4,244,2018),\n(209,35,1,1,109,2018),(210,35,2,2,6,2018),(211,35,4,4,244,2018),(212,36,1,1,109,2018),\n(213,36,2,4,198,2018),(214,36,4,3,23,2018),(215,39,1,1,109,2018),(216,39,2,4,228,2018),\n(217,39,4,3,23,2018),(218,40,1,1,109,2018),(219,40,2,2,245,2018),(220,40,4,4,244,2018),\n(221,44,1,2,49,2018),(222,44,2,4,198,2018),(223,44,4,4,244,2018),(224,53,1,2,49,2018),\n(225,53,2,2,6,2018),(226,53,4,7,259,2018),(227,54,1,1,109,2018),(228,54,2,2,245,2018),\n(229,54,4,3,197,2018),(230,58,1,2,49,2018),(231,58,2,4,198,2018),(232,58,4,4,244,2018),\n(233,63,1,1,233,2018),(234,63,2,4,198,2018),(235,63,4,4,244,2018),(236,71,1,1,256,2018),\n(237,71,2,2,245,2018),(238,71,4,4,55,2018),(239,72,1,1,109,2018),(240,72,2,4,198,2018);\nINSERT INTO GrandPrixRaceWinner VALUES\n(241,72,4,4,244,2018),(242,4,1,1,256,2017),(243,4,2,2,25,2017),(244,4,4,3,23,2017),\n(245,5,1,1,361,2017),(246,5,2,4,183,2017),(247,5,4,4,244,2017),(248,9,1,1,17,2017),\n(249,9,2,4,183,2017),(250,9,4,3,23,2017),(251,11,1,2,265,2017),(252,11,2,4,198,2017),\n(253,11,4,4,71,2017),(254,39,1,1,361,2017),(255,39,2,4,324,2017),(256,39,4,4,244,2017),\n(257,40,1,1,17,2017),(258,40,2,4,324,2017),(259,40,4,3,23,2017),(260,44,1,1,110,2017),\n(261,44,2,4,183,2017),(262,44,4,4,244,2017),(263,53,1,2,265,2017),(264,53,2,4,183,2017),\n(265,53,4,4,244,2017),(266,54,1,1,110,2017),(267,54,2,4,183,2017),(268,54,4,3,23,2017),\n(269,58,1,1,110,2017),(270,58,2,4,183,2017),(271,58,4,4,244,2017),(272,63,1,2,265,2017),\n(273,63,2,4,183,2017),(274,63,4,3,23,2017),(275,66,1,1,352,2017),(276,66,2,4,32,2017),\n(277,66,4,3,23,2017),(278,72,1,1,110,2017),(279,72,2,4,32,2017),(280,72,4,7,377,2017),\n(281,4,1,1,184,2016),(282,4,2,2,49,2016),(283,4,4,7,197,2016),(284,5,1,1,193,2016),\n(285,5,2,13,188,2016),(286,5,4,4,55,2016),(287,9,1,1,184,2016),(288,9,2,4,200,2016),\n(289,9,4,7,377,2016),(290,10,1,1,18,2016),(291,10,2,2,324,2016),(292,10,4,4,244,2016),\n(293,12,1,1,328,2016),(294,12,2,2,49,2016),(295,12,4,7,377,2016),(296,35,1,1,18,2016),\n(297,35,2,2,49,2016),(298,35,4,7,197,2016),(299,36,1,1,361,2016),(300,36,2,4,274,2016),\n(301,36,4,7,197,2016),(302,39,1,1,227,2016),(303,39,2,2,49,2016),(304,39,4,4,71,2016),\n(305,40,1,1,361,2016),(306,40,2,4,96,2016),(307,40,4,4,244,2016),(308,44,1,1,328,2016),\n(309,44,2,4,200,2016),(310,44,4,4,244,2016),(311,53,1,1,361,2016),(312,53,2,2,49,2016),\n(313,53,4,4,55,2016),(314,54,1,1,184,2016),(315,54,2,2,183,2016),(316,54,4,3,24,2016),\n(317,58,1,1,184,2016),(318,58,2,4,219,2016),(319,58,4,4,244,2016),(320,63,1,1,184,2016),\n(321,66,1,1,361,2016),(322,66,2,2,49,2016),(323,66,4,10,259,2016),(324,71,1,1,184,2016),\n(325,71,2,4,219,2016),(326,71,4,4,244,2016),(327,72,1,1,352,2016),(328,72,2,14,109,2016),\n(329,72,4,4,166,2016),(330,4,1,1,362,2015),(331,4,2,2,265,2015),(332,4,4,7,197,2015),\n(333,5,1,1,184,2015),(334,5,2,4,274,2015),(335,5,4,7,197,2015),(336,9,1,1,184,2015),\n(337,9,2,4,73,2015),(338,9,4,7,197,2015),(339,10,1,12,328,2015),(340,10,2,4,73,2015),\n(341,10,4,4,244,2015),(342,11,1,1,362,2015),(343,11,2,2,265,2015),(344,11,4,7,197,2015),\n(345,12,1,1,193,2015),(346,12,2,4,73,2015),(347,12,4,7,197,2015),(348,25,1,1,18,2015),\n(349,25,2,4,226,2015),(350,25,4,4,244,2015),(351,35,1,1,361,2015),(352,35,2,2,324,2015),\n(353,35,4,7,197,2015),(354,39,1,1,184,2015),(355,39,2,4,96,2015),(356,39,4,4,244,2015),\n(357,40,1,1,184,2015),(358,40,2,4,274,2015),(359,40,4,4,71,2015),(360,44,1,1,362,2015);\nINSERT INTO GrandPrixRaceWinner VALUES\n(361,44,2,2,265,2015),(362,44,4,7,197,2015),(363,53,1,1,18,2015),(364,53,2,2,265,2015),\n(365,53,4,4,244,2015),(366,58,1,1,388,2015),(367,58,2,4,73,2015),(368,58,4,4,244,2015),\n(369,63,1,1,184,2015),(370,63,2,2,265,2015),(371,63,4,4,71,2015),(372,66,1,1,184,2015),\n(373,66,2,4,73,2015),(374,66,4,7,377,2015),(375,71,1,1,184,2015),(376,71,2,4,73,2015),\n(377,71,4,7,377,2015),(378,72,1,1,184,2015),(379,72,2,2,265,2015),(380,72,4,7,377,2015),\n(381,4,1,1,362,2014),(382,4,2,2,324,2014),(383,4,4,4,244,2014),(384,5,1,1,362,2014),\n(385,5,2,4,19,2014),(386,5,4,4,71,2014),(387,9,1,1,362,2014),(388,9,2,4,17,2014),\n(389,9,4,4,244,2014),(390,10,1,1,259,2014),(391,10,2,2,166,2014),(392,10,4,4,244,2014),\n(393,12,1,1,266,2014),(394,12,2,2,324,2014),(395,12,4,4,244,2014),(396,25,1,1,266,2014),\n(397,25,2,4,93,2014),(398,25,4,4,244,2014),(399,35,1,1,266,2014),(400,35,2,2,166,2014),\n(401,35,4,4,244,2014),(402,36,1,1,362,2014),(403,36,2,2,166,2014),(404,36,4,4,244,2014),\n(405,39,4,7,377,2014),(406,58,1,15,86,2014),(407,58,2,2,166,2014),(408,58,4,4,244,2014),\n(409,66,1,1,362,2014),(410,66,2,4,18,2014),(411,66,4,4,244,2014),(412,71,1,1,362,2014),\n(413,71,2,2,324,2014),(414,71,4,4,244,2014),(415,72,1,12,29,2014),(416,72,2,4,17,2014),\n(417,72,4,4,244,2014),(418,4,1,1,331,2013),(419,4,2,2,236,2013),(420,4,4,7,197,2013),\n(421,5,1,1,266,2013),(422,5,2,2,236,2013),(423,5,4,4,244,2013),(424,9,1,1,302,2013),\n(425,9,2,2,236,2013),(426,9,4,7,197,2013),(427,10,1,15,276,2013),(428,10,2,2,18,2013),\n(429,10,4,4,244,2013),(430,11,1,15,276,2013),(431,11,2,2,259,2013),(432,11,4,7,197,2013),\n(433,12,1,1,362,2013),(434,12,2,2,259,2013),(435,12,4,4,71,2013),(436,25,1,1,362,2013),\n(437,25,2,2,18,2013),(438,25,4,4,244,2013),(439,35,1,1,331,2013),(440,35,2,2,259,2013),\n(441,35,4,4,71,2013),(442,36,1,1,302,2013),(443,36,2,2,236,2013),(444,36,4,7,197,2013),\n(445,38,4,4,244,2013),(446,39,1,1,302,2013),(447,39,2,2,18,2013),(448,39,4,7,197,2013),\n(449,40,1,1,302,2013),(450,40,2,2,17,2013),(451,40,4,7,197,2013),(452,44,1,15,276,2013),\n(453,44,2,2,18,2013),(454,44,4,4,244,2013),(455,53,1,1,302,2013),(456,53,2,2,18,2013),\n(457,53,4,7,197,2013),(458,58,1,15,195,2013),(459,58,2,2,18,2013),(460,58,4,4,244,2013),\n(461,63,1,1,362,2013),(462,63,2,2,236,2013),(463,63,4,4,71,2013),(464,66,1,1,331,2013),\n(465,66,2,2,236,2013),(466,66,4,7,197,2013),(467,72,1,1,302,2013),(468,72,2,2,236,2013),\n(469,72,4,7,377,2013),(470,4,1,12,24,2012),(471,4,2,16,259,2012),(472,4,4,7,197,2012),\n(473,5,1,15,244,2012),(474,5,2,17,193,2012),(475,5,4,4,71,2012),(476,9,1,12,24,2012),\n(477,9,2,16,259,2012),(478,9,4,7,197,2012),(479,11,1,15,244,2012),(480,11,2,2,73,2012);\nINSERT INTO GrandPrixRaceWinner VALUES\n(481,11,4,4,71,2012),(482,12,1,1,302,2012),(483,12,2,16,324,2012),(484,12,4,4,61,2012),\n(485,17,1,15,244,2012),(486,17,2,2,329,2012),(487,17,4,4,61,2012),(488,25,1,15,244,2012),\n(489,25,2,17,236,2012),(490,25,4,4,71,2012),(491,35,1,15,361,2012),(492,35,2,16,231,2012),\n(493,35,4,7,197,2012),(494,36,1,15,244,2012),(495,36,2,16,259,2012),(496,36,4,7,197,2012),\n(497,38,4,4,61,2012),(498,39,1,15,244,2012),(499,39,2,2,329,2012),(500,39,4,7,197,2012),\n(501,40,1,15,244,2012),(502,40,2,2,73,2012),(503,40,4,4,71,2012),(504,44,1,1,302,2012),\n(505,44,2,17,236,2012),(506,44,4,4,71,2012),(507,53,1,1,302,2012),(508,53,2,2,329,2012),\n(509,53,4,4,61,2012),(510,58,1,15,244,2012),(511,58,2,2,329,2012),(512,58,4,4,71,2012),\n(513,63,1,18,15,2012),(514,63,2,2,329,2012),(515,63,4,4,71,2012),(516,66,1,1,302,2012),\n(517,66,2,16,259,2012),(518,66,4,7,197,2012),(519,72,1,15,244,2012),(520,72,2,16,259,2012),\n(521,72,4,4,61,2012),(522,4,1,7,197,2011),(523,4,1,6,276,2011),(524,4,4,15,244,2011),\n(525,5,1,15,24,2011),(526,5,1,6,329,2011),(527,5,4,4,61,2011),(528,9,1,4,61,2011),\n(529,9,1,1,344,2011),(530,9,4,6,276,2011),(531,11,1,4,61,2011),(532,11,1,19,263,2011),\n(533,11,4,6,259,2011),(534,12,1,6,276,2011),(535,12,4,15,24,2011),(536,12,4,7,197,2011),\n(537,17,1,4,71,2011),(538,17,1,1,344,2011),(539,17,4,6,276,2011),(540,25,1,4,61,2011),\n(541,25,4,15,244,2011),(542,25,4,6,276,2011),(543,35,1,4,61,2011),(544,35,4,15,244,2011),\n(545,35,4,6,259,2011),(546,36,1,6,276,2011),(547,36,1,1,344,2011),(548,36,4,4,61,2011),\n(549,38,4,4,61,2011),(550,39,1,7,197,2011),(551,39,1,6,276,2011),(552,39,4,15,244,2011),\n(553,40,1,4,71,2011),(554,40,1,20,184,2011),(555,40,4,15,24,2011),(556,44,1,4,61,2011),\n(557,44,4,15,244,2011),(558,44,4,6,276,2011),(559,53,1,6,329,2011),(560,53,4,21,15,2011),\n(561,53,4,4,61,2011),(562,58,1,15,244,2011),(563,58,4,4,71,2011),(564,58,4,6,143,2011),\n(565,63,1,15,361,2011),(566,63,4,6,259,2011),(567,66,1,1,344,2011),(568,66,4,4,61,2011),\n(569,66,4,6,193,2011),(570,72,1,15,244,2011),(571,72,1,6,259,2011),(572,72,4,7,39,2011),\n(573,4,4,12,24,2010),(574,4,4,4,71,2010),(575,4,4,20,244,2010),(576,5,4,7,197,2010),\n(577,5,4,6,276,2010),(578,5,4,19,370,2010),(579,9,4,7,197,2010),(580,9,4,20,244,2010),\n(581,9,4,22,391,2010),(582,11,4,6,50,2010),(583,11,4,7,197,2010),(584,11,4,18,207,2010),\n(585,12,4,7,197,2010),(586,12,4,20,302,2010),(587,12,4,19,370,2010),(588,17,1,7,197,2010),\n(589,17,1,20,244,2010),(590,17,4,15,344,2010),(591,25,4,4,71,2010),(592,25,4,6,276,2010),\n(593,25,4,19,370,2010),(594,35,4,7,197,2010),(595,35,4,20,302,2010),(596,35,4,19,370,2010),\n(597,36,4,6,276,2010),(598,36,4,15,337,2010),(599,36,4,7,377,2010),(600,38,4,7,197,2010);\nINSERT INTO GrandPrixRaceWinner VALUES\n(601,39,4,4,71,2010),(602,39,4,20,244,2010),(603,39,4,19,370,2010),(604,40,1,3,61,2010),\n(605,40,1,20,244,2010),(606,40,4,19,370,2010),(607,44,1,20,302,2010),(608,44,4,12,24,2010),\n(609,44,4,3,61,2010),(610,53,1,20,244,2010),(611,53,4,4,15,2010),(612,53,4,3,61,2010),\n(613,58,4,4,71,2010),(614,58,4,20,244,2010),(615,58,4,19,370,2010),(616,63,1,20,244,2010),\n(617,63,1,7,377,2010),(618,63,4,15,319,2010),(619,66,4,7,197,2010),(620,66,4,15,203,2010),\n(621,66,4,20,244,2010),(622,72,4,12,24,2010),(623,72,4,7,197,2010),(624,72,4,20,244,2010);",
+      "tasks": [
+        {
+          "id": "motogp-1",
+          "number": 1,
+          "olympiad_ref": "Олімпіадний Query1",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "LIKE",
+            "ORDER BY"
+          ],
+          "title": "Чемпіонські сезони команд із «Yamaha» у назві",
+          "prompt": "Виведіть сезон (Season), клас (Class) та назву команди (Constructor) для всіх чемпіонатів, які виграли команди з підрядком «Yamaha» у назві. Відсортуйте за спаданням Season, а в межах сезону — за Class за зростанням.",
+          "note": "В оригінальному Query1 частина назви команди вводилася з клавіатури — тут зафіксовано шаблон «Yamaha» (до вибірки потрапляють і Yamaha, і Bimota-Yamaha).",
+          "expected_columns": [
+            "Season",
+            "Class",
+            "Constructor"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте ConstructorWorldChampionship, Constructor і Class, застосуйте фільтр con.Constructor LIKE '%Yamaha%' та відсортуйте за cwc.Season DESC, cl.Class ASC.",
+          "qbe_hint": "Додайте ConstructorWorldChampionship, Class та Constructor у конструкторі запитів. Виведіть Season («За спаданням»), Class («За зростанням») і Constructor з умовою відбору Like \"*Yamaha*\".",
+          "solution_sql": "SELECT cwc.Season, cl.Class, con.Constructor\nFROM ConstructorWorldChampionship cwc\nJOIN Class cl ON cl.IDClass = cwc.IDClass\nJOIN Constructor con ON con.IDConstructor = cwc.IDConstructor\nWHERE con.Constructor LIKE '%Yamaha%'\nORDER BY cwc.Season DESC, cl.Class ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "ConstructorWorldChampionship",
+                "alias": "ConstructorWorldChampionship"
+              },
+              {
+                "table": "Class",
+                "alias": "Class"
+              },
+              {
+                "table": "Constructor",
+                "alias": "Constructor"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Class",
+                "leftCol": "IDClass",
+                "rightTable": "ConstructorWorldChampionship",
+                "rightCol": "IDClass",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Constructor",
+                "leftCol": "IDConstructor",
+                "rightTable": "ConstructorWorldChampionship",
+                "rightCol": "IDConstructor",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "ConstructorWorldChampionship",
+                "field": "Season",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Class",
+                "field": "Class",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Constructor",
+                "field": "Constructor",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "Like \"*Yamaha*\"",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "motogp-2",
+          "number": 2,
+          "olympiad_ref": "Олімпіадний Query2",
+          "difficulty": "Базовий",
+          "topics": [
+            "JOIN",
+            "GROUP BY",
+            "COUNT",
+            "ORDER BY"
+          ],
+          "title": "Кількість чемпіонатів команд у класі MotoGP",
+          "prompt": "Порахуйте кількість чемпіонатів конструкторів (titles), які виграла кожна команда (Constructor) у класі «MotoGP». Відсортуйте за спаданням titles, а за однакової кількості — за Constructor в алфавітному порядку.",
+          "note": "В оригінальному Query2 клас вводився з клавіатури — тут зафіксовано клас «MotoGP».",
+          "expected_columns": [
+            "Constructor",
+            "titles"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте ConstructorWorldChampionship, Constructor і Class, відфільтруйте cl.Class = 'MotoGP', згрупуйте за командою, порахуйте COUNT(cwc.Season) AS titles і відсортуйте за titles DESC, con.Constructor ASC.",
+          "qbe_hint": "Додайте ConstructorWorldChampionship, Constructor і Class у конструкторі запитів та увімкніть «Σ Підсумки». Додайте зліва прихований стовпець ConstructorWorldChampionship.Season (Count, «За спаданням»), далі Constructor.Constructor (Групування, «За зростанням»), видимий ConstructorWorldChampionship.Season (Count, псевдонім titles) і Class.Class (Умова, \"MotoGP\").",
+          "solution_sql": "SELECT con.Constructor, COUNT(cwc.Season) AS titles\nFROM ConstructorWorldChampionship cwc\nJOIN Constructor con ON con.IDConstructor = cwc.IDConstructor\nJOIN Class cl ON cl.IDClass = cwc.IDClass\nWHERE cl.Class = 'MotoGP'\nGROUP BY con.IDConstructor, con.Constructor\nORDER BY titles DESC, con.Constructor ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "ConstructorWorldChampionship",
+                "alias": "ConstructorWorldChampionship"
+              },
+              {
+                "table": "Constructor",
+                "alias": "Constructor"
+              },
+              {
+                "table": "Class",
+                "alias": "Class"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Constructor",
+                "leftCol": "IDConstructor",
+                "rightTable": "ConstructorWorldChampionship",
+                "rightCol": "IDConstructor",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Class",
+                "leftCol": "IDClass",
+                "rightTable": "ConstructorWorldChampionship",
+                "rightCol": "IDClass",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "ConstructorWorldChampionship",
+                "field": "Season",
+                "alias": "",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": false,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Constructor",
+                "field": "Constructor",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "ConstructorWorldChampionship",
+                "field": "Season",
+                "alias": "titles",
+                "total": "COUNT",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Class",
+                "field": "Class",
+                "alias": "",
+                "total": "WHERE",
+                "sort": "",
+                "show": false,
+                "criteria": "\"MotoGP\"",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "motogp-3",
+          "number": 3,
+          "olympiad_ref": "Олімпіадний Query3",
+          "difficulty": "Середній",
+          "topics": [
+            "Обчислення",
+            "ORDER BY",
+            "LIMIT"
+          ],
+          "title": "Топ-10 гонщиків за кількістю подіумів",
+          "prompt": "Визначте 10 гонщиків (Rider) із найбільшою сумарною кількістю подіумів (Victories + NumberofSecond + NumberofThird) під назвою podiums. Відсортуйте за спаданням podiums.",
+          "expected_columns": [
+            "Rider",
+            "podiums"
+          ],
+          "order_sensitive": true,
+          "hint": "У таблиці Rider обчисліть (Victories + NumberofSecond + NumberofThird) AS podiums, відсортуйте за podiums DESC і додайте LIMIT 10.",
+          "qbe_hint": "Додайте таблицю Rider у конструкторі запитів і задайте «Перші: 10». Виведіть Rider.Rider та обчислюване поле Rider.Victories + Rider.NumberofSecond + Rider.NumberofThird із псевдонімом podiums і сортуванням «За спаданням».",
+          "solution_sql": "SELECT Rider,\n       (Victories + NumberofSecond + NumberofThird) AS podiums\nFROM Rider\nORDER BY podiums DESC\nLIMIT 10;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "Rider",
+                "alias": "Rider"
+              }
+            ],
+            "joins": [],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "10",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Rider",
+                "field": "Rider",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "",
+                "field": "Rider.Victories + Rider.NumberofSecond + Rider.NumberofThird",
+                "alias": "podiums",
+                "total": "GROUP BY",
+                "sort": "DESC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "motogp-4",
+          "number": 4,
+          "olympiad_ref": "Олімпіадний Query4",
+          "difficulty": "Складний",
+          "topics": [
+            "Multi-JOIN",
+            "WHERE",
+            "ORDER BY"
+          ],
+          "title": "Переможці гонок сезону 2021 у класі MotoGP",
+          "prompt": "Виведіть ім’я гонщика (Rider), код його країни (Country), назву траси (Track) та команду (Constructor) для всіх переможців гонок сезону 2021 у класі «MotoGP». Відсортуйте за Rider за зростанням, а далі за Track за зростанням.",
+          "note": "В оригінальному Query4 сезон і клас вводилися з клавіатури — тут зафіксовані сезон 2021 та клас «MotoGP». Зверніть увагу: таблицю Country потрібно з’єднати саме з Rider (країна гонщика), а не з Track.",
+          "expected_columns": [
+            "Rider",
+            "Country",
+            "Track",
+            "Constructor"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте GrandPrixRaceWinner із Rider, Country (через Rider.IDCountry), Track, Constructor і Class. Відфільтруйте g.Season = 2021 AND cl.Class = 'MotoGP' та відсортуйте ORDER BY r.Rider ASC, t.Track ASC.",
+          "qbe_hint": "Додайте GrandPrixRaceWinner, Rider, Country (зв’яжіть її з Rider.IDCountry, а не з Track), Track, Constructor і Class у конструкторі запитів. Виведіть Rider.Rider («За зростанням»), Country.Country, Track.Track («За зростанням») і Constructor.Constructor. Додайте приховані умови: GrandPrixRaceWinner.Season = 2021 та Class.Class = \"MotoGP\".",
+          "solution_sql": "SELECT r.Rider, ct.Country, t.Track, con.Constructor\nFROM GrandPrixRaceWinner g\nJOIN Rider r ON r.IDRider = g.IDRider\nJOIN Country ct ON ct.IDCountry = r.IDCountry\nJOIN Track t ON t.IDTrack = g.IDTrack\nJOIN Constructor con ON con.IDConstructor = g.IDConstructor\nJOIN Class cl ON cl.IDClass = g.IDClass\nWHERE g.Season = 2021\n  AND cl.Class = 'MotoGP'\nORDER BY r.Rider ASC, t.Track ASC;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "GrandPrixRaceWinner",
+                "alias": "GrandPrixRaceWinner"
+              },
+              {
+                "table": "Rider",
+                "alias": "Rider"
+              },
+              {
+                "table": "Country",
+                "alias": "Country"
+              },
+              {
+                "table": "Track",
+                "alias": "Track"
+              },
+              {
+                "table": "Constructor",
+                "alias": "Constructor"
+              },
+              {
+                "table": "Class",
+                "alias": "Class"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Rider",
+                "leftCol": "IDRider",
+                "rightTable": "GrandPrixRaceWinner",
+                "rightCol": "IDRider",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Country",
+                "leftCol": "IDCountry",
+                "rightTable": "Rider",
+                "rightCol": "IDCountry",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Track",
+                "leftCol": "IDTrack",
+                "rightTable": "GrandPrixRaceWinner",
+                "rightCol": "IDTrack",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Constructor",
+                "leftCol": "IDConstructor",
+                "rightTable": "GrandPrixRaceWinner",
+                "rightCol": "IDConstructor",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Class",
+                "leftCol": "IDClass",
+                "rightTable": "GrandPrixRaceWinner",
+                "rightCol": "IDClass",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": false,
+            "distinct": false,
+            "limit": "",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "Rider",
+                "field": "Rider",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Country",
+                "field": "Country",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Track",
+                "field": "Track",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Constructor",
+                "field": "Constructor",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "GrandPrixRaceWinner",
+                "field": "Season",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": false,
+                "criteria": "2021",
+                "orCriteria": ""
+              },
+              {
+                "table": "Class",
+                "field": "Class",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "",
+                "show": false,
+                "criteria": "\"MotoGP\"",
+                "orCriteria": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "motogp-5",
+          "number": 5,
+          "olympiad_ref": "Олімпіадний Query5",
+          "difficulty": "Складний",
+          "topics": [
+            "Multi-JOIN",
+            "GROUP BY",
+            "COUNT",
+            "LIMIT"
+          ],
+          "title": "Топ-5 країн за кількістю проведених гонок",
+          "prompt": "Визначте 5 країн (Country), на трасах яких проведено найбільше гонок (race_count) у таблиці GrandPrixRaceWinner. Відсортуйте за спаданням race_count, а за однакової кількості — за Country в алфавітному порядку.",
+          "expected_columns": [
+            "Country",
+            "race_count"
+          ],
+          "order_sensitive": true,
+          "hint": "З'єднайте GrandPrixRaceWinner → Track → Country, згрупуйте за країною, порахуйте COUNT(g.IDRace) AS race_count, відсортуйте за race_count DESC, ct.Country ASC і обмежте LIMIT 5.",
+          "qbe_hint": "Додайте GrandPrixRaceWinner, Track і Country у конструкторі запитів, увімкніть «Σ Підсумки» і задайте «Перші: 5». Додайте зліва прихований стовпець GrandPrixRaceWinner.IDRace (Count, «За спаданням»), далі Country.Country (Групування, «За зростанням») і видимий GrandPrixRaceWinner.IDRace (Count, псевдонім race_count).",
+          "solution_sql": "SELECT ct.Country, COUNT(g.IDRace) AS race_count\nFROM GrandPrixRaceWinner g\nJOIN Track t ON t.IDTrack = g.IDTrack\nJOIN Country ct ON ct.IDCountry = t.IDCountry\nGROUP BY ct.IDCountry, ct.Country\nORDER BY race_count DESC, ct.Country ASC\nLIMIT 5;",
+          "reference_qbe": {
+            "tables": [
+              {
+                "table": "GrandPrixRaceWinner",
+                "alias": "GrandPrixRaceWinner"
+              },
+              {
+                "table": "Track",
+                "alias": "Track"
+              },
+              {
+                "table": "Country",
+                "alias": "Country"
+              }
+            ],
+            "joins": [
+              {
+                "leftTable": "Track",
+                "leftCol": "IDTrack",
+                "rightTable": "GrandPrixRaceWinner",
+                "rightCol": "IDTrack",
+                "type": "INNER"
+              },
+              {
+                "leftTable": "Country",
+                "leftCol": "IDCountry",
+                "rightTable": "Track",
+                "rightCol": "IDCountry",
+                "type": "INNER"
+              }
+            ],
+            "totalsEnabled": true,
+            "distinct": false,
+            "limit": "5",
+            "showOrRow": false,
+            "columns": [
+              {
+                "table": "GrandPrixRaceWinner",
+                "field": "IDRace",
+                "alias": "",
+                "total": "COUNT",
+                "sort": "DESC",
+                "show": false,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "Country",
+                "field": "Country",
+                "alias": "",
+                "total": "GROUP BY",
+                "sort": "ASC",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              },
+              {
+                "table": "GrandPrixRaceWinner",
+                "field": "IDRace",
+                "alias": "race_count",
+                "total": "COUNT",
+                "sort": "",
+                "show": true,
+                "criteria": "",
+                "orCriteria": ""
+              }
+            ]
+          }
         }
       ]
     }
