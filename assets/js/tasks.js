@@ -15,6 +15,8 @@
     var TAXONOMY = catalog.taxonomy || {};
     var APPS = ['Excel', 'Word', 'PowerPoint', 'Access'];
     var LEVELS = ['Базова', 'Середня', 'Висока'];
+    var PAGE_SIZE = 12;
+    var MAX_CARD_TAGS = 3;
 
     var state = {
         app: 'all',
@@ -27,21 +29,30 @@
         q: ''
     };
 
+    var tagsDrawerOpen = false;
+    var visibleLimit = PAGE_SIZE;
+    var lastFiltered = ALL_TASKS;
+
     var appPillsEl = document.getElementById('tasks-app-pills');
-    var levelPillsEl = document.getElementById('tasks-level-pills');
+    var levelSelectEl = document.getElementById('tasks-level-select');
     var yearSelectEl = document.getElementById('tasks-year-select');
     var searchInputEl = document.getElementById('tasks-search-input');
     var searchClearEl = document.getElementById('tasks-search-clear');
-    var chkSolEl = document.getElementById('tasks-chk-sol');
-    var chkVideoEl = document.getElementById('tasks-chk-video');
-    var chkCriteriaEl = document.getElementById('tasks-chk-criteria');
+    var toggleSolEl = document.getElementById('tasks-toggle-sol');
+    var toggleVideoEl = document.getElementById('tasks-toggle-video');
+    var toggleCriteriaEl = document.getElementById('tasks-toggle-criteria');
+    var tagsToggleEl = document.getElementById('tasks-tags-toggle');
+    var tagsToggleLabelEl = document.getElementById('tasks-tags-toggle-label');
+    var tagsDrawerEl = document.getElementById('tasks-tags-drawer');
     var tagChipsEl = document.getElementById('tasks-tag-chips');
-    var tagsHintEl = document.getElementById('tasks-tags-hint');
+    var activeTagsEl = document.getElementById('tasks-active-tags');
     var countEl = document.getElementById('tasks-results-count');
     var resetBtnEl = document.getElementById('tasks-reset-btn');
     var shareBtnEl = document.getElementById('tasks-share-btn');
     var toastEl = document.getElementById('tasks-toast');
     var gridEl = document.getElementById('tasks-grid');
+    var loadMoreWrapEl = document.getElementById('tasks-load-more-wrap');
+    var loadMoreBtnEl = document.getElementById('tasks-load-more-btn');
     var emptyEl = document.getElementById('tasks-empty-state');
     var emptyResetBtnEl = document.getElementById('tasks-empty-reset');
 
@@ -54,6 +65,14 @@
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
+    }
+
+    function pluralTasks(n) {
+        var mod10 = n % 10;
+        var mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return 'задача';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'задачі';
+        return 'задач';
     }
 
     function normalizeAppParam(val) {
@@ -107,16 +126,34 @@
         state.onlyCriteria = params.get('criteria') === '1';
         state.q = (params.get('q') || '').trim();
 
+        // Support both ?tags=a,b and ?tag=a query styles
+        var rawTags = [];
         var tagsParam = params.get('tags');
         if (tagsParam) {
-            var valid = getAvailableTags(state.app);
-            state.tags = tagsParam
-                .split(',')
-                .map(function (s) { return s.trim(); })
-                .filter(function (t) { return t && valid.indexOf(t) !== -1; });
-        } else {
-            state.tags = [];
+            tagsParam.split(',').forEach(function (s) {
+                var trimmed = s.trim();
+                if (trimmed) rawTags.push(trimmed);
+            });
         }
+        var singleTags = params.getAll('tag');
+        singleTags.forEach(function (entry) {
+            entry.split(',').forEach(function (s) {
+                var trimmed = s.trim();
+                if (trimmed) rawTags.push(trimmed);
+            });
+        });
+
+        var valid = getAvailableTags(state.app);
+        var unique = [];
+        rawTags.forEach(function (t) {
+            if (valid.indexOf(t) !== -1 && unique.indexOf(t) === -1) {
+                unique.push(t);
+            }
+        });
+        state.tags = unique;
+
+        // Progressive disclosure: collapsed on 'all', auto-expanded on specific app
+        tagsDrawerOpen = state.app !== 'all';
     }
 
     function syncToURL() {
@@ -202,31 +239,58 @@
         );
     }
 
+    function syncTagsDrawerUI() {
+        if (tagsDrawerEl) {
+            tagsDrawerEl.hidden = !tagsDrawerOpen;
+        }
+        if (tagsToggleEl) {
+            tagsToggleEl.setAttribute('aria-expanded', tagsDrawerOpen ? 'true' : 'false');
+            tagsToggleEl.classList.toggle('has-active', state.tags.length > 0);
+        }
+        if (tagsToggleLabelEl) {
+            tagsToggleLabelEl.textContent = state.tags.length > 0
+                ? 'Навички (' + state.tags.length + ')'
+                : 'Навички';
+        }
+    }
+
     function syncControlsUI() {
-        if (yearSelectEl) yearSelectEl.value = state.year;
-        if (searchInputEl && searchInputEl.value !== state.q) searchInputEl.value = state.q;
-        if (searchClearEl) searchClearEl.classList.toggle('visible', state.q.length > 0);
+        if (levelSelectEl) {
+            levelSelectEl.value = state.level;
+            levelSelectEl.classList.toggle('active', state.level !== 'all');
+        }
+        if (yearSelectEl) {
+            yearSelectEl.value = state.year;
+            yearSelectEl.classList.toggle('active', state.year !== 'all');
+        }
+        if (searchInputEl && searchInputEl.value !== state.q) {
+            searchInputEl.value = state.q;
+        }
+        if (searchClearEl) {
+            searchClearEl.classList.toggle('visible', state.q.length > 0);
+        }
 
         [
-            [chkSolEl, state.onlySol],
-            [chkVideoEl, state.onlyVideo],
-            [chkCriteriaEl, state.onlyCriteria]
+            [toggleSolEl, state.onlySol],
+            [toggleVideoEl, state.onlyVideo],
+            [toggleCriteriaEl, state.onlyCriteria]
         ].forEach(function (pair) {
             var el = pair[0];
-            var checked = pair[1];
+            var active = pair[1];
             if (!el) return;
-            el.checked = checked;
-            if (el.parentElement) el.parentElement.classList.toggle('checked', checked);
+            el.classList.toggle('active', active);
+            el.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
 
         if (resetBtnEl) {
             resetBtnEl.style.display = hasActiveFilters() ? '' : 'none';
         }
+
+        syncTagsDrawerUI();
     }
 
-    function renderAppPills() {
+    function renderAppTabs() {
         if (!appPillsEl) return;
-        // Count tasks matching all filters EXCEPT app and app-specific tags
         var baseList = filterTasks({ app: 'all', tags: [] });
         var counts = { all: baseList.length };
         APPS.forEach(function (a) { counts[a] = 0; });
@@ -234,45 +298,19 @@
             if (counts[t.app] !== undefined) counts[t.app]++;
         });
 
-        var items = [{ key: 'all', label: 'Усі', dot: '' }].concat(
+        var items = [{ key: 'all', label: 'Усі' }].concat(
             APPS.map(function (a) {
-                return { key: a, label: a, dot: a.toLowerCase() };
+                return { key: a, label: a };
             })
         );
 
         appPillsEl.innerHTML = items.map(function (it) {
-            var active = state.app === it.key ? ' active' : '';
-            var dotHtml = it.dot ? '<span class="app-dot ' + it.dot + '"></span>' : '';
+            var isActive = state.app === it.key;
+            var cls = 'tasks-app-tab' + (isActive ? ' active' : '');
             return (
-                '<button type="button" class="tasks-pill' + active + '" data-app="' + esc(it.key) + '">' +
-                dotHtml + esc(it.label) +
-                ' <span class="tasks-pill-count">' + counts[it.key] + '</span></button>'
-            );
-        }).join('');
-    }
-
-    function renderLevelPills() {
-        if (!levelPillsEl) return;
-        var baseList = filterTasks({ level: 'all' });
-        var counts = { all: baseList.length, 'Базова': 0, 'Середня': 0, 'Висока': 0 };
-        baseList.forEach(function (t) {
-            if (counts[t.difficulty] !== undefined) counts[t.difficulty]++;
-        });
-
-        var items = [
-            { key: 'all', label: 'Усі', dot: '' },
-            { key: 'Базова', label: 'Базова', dot: 'lvl-basic' },
-            { key: 'Середня', label: 'Середня', dot: 'lvl-medium' },
-            { key: 'Висока', label: 'Висока', dot: 'lvl-high' }
-        ];
-
-        levelPillsEl.innerHTML = items.map(function (it) {
-            var active = state.level === it.key ? ' active' : '';
-            var dotHtml = it.dot ? '<span class="app-dot ' + it.dot + '"></span>' : '';
-            return (
-                '<button type="button" class="tasks-pill' + active + '" data-level="' + esc(it.key) + '">' +
-                dotHtml + esc(it.label) +
-                ' <span class="tasks-pill-count">' + counts[it.key] + '</span></button>'
+                '<button type="button" role="tab" aria-selected="' + (isActive ? 'true' : 'false') + '" class="' + cls + '" data-app="' + esc(it.key) + '">' +
+                esc(it.label) +
+                '<span class="tasks-tab-count">' + counts[it.key] + '</span></button>'
             );
         }).join('');
     }
@@ -280,7 +318,6 @@
     function renderTagChips(currentFiltered) {
         if (!tagChipsEl) return;
         var available = getAvailableTags(state.app);
-        // Count how many tasks would remain if this tag is active
         var counts = {};
         available.forEach(function (tag) {
             if (state.tags.indexOf(tag) !== -1) {
@@ -294,19 +331,29 @@
             }
         });
 
-        if (tagsHintEl) {
-            tagsHintEl.textContent = state.app === 'all'
-                ? 'Усі навички (оберіть програму вище, щоб звузити список)'
-                : 'Навички для ' + state.app + ' (можна обрати кілька)';
-        }
-
         tagChipsEl.innerHTML = available.map(function (tag) {
             var isSelected = state.tags.indexOf(tag) !== -1;
             var cnt = counts[tag] || 0;
             var cls = 'tasks-tag-chip' + (isSelected ? ' active' : '') + (!isSelected && cnt === 0 ? ' dimmed' : '');
             return (
-                '<button type="button" class="' + cls + '" data-tag="' + esc(tag) + '">' +
+                '<button type="button" class="' + cls + '" data-tag="' + esc(tag) + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '">' +
                 esc(tag) + ' <span class="tasks-tag-chip-count">' + cnt + '</span></button>'
+            );
+        }).join('');
+    }
+
+    function renderActiveTagsBar() {
+        if (!activeTagsEl) return;
+        if (state.tags.length === 0) {
+            activeTagsEl.innerHTML = '';
+            activeTagsEl.style.display = 'none';
+            return;
+        }
+        activeTagsEl.style.display = '';
+        activeTagsEl.innerHTML = state.tags.map(function (tag) {
+            return (
+                '<button type="button" class="tasks-active-chip" data-remove-tag="' + esc(tag) + '" title="Прибрати навичку">' +
+                esc(tag) + ' <span class="tasks-active-chip-x" aria-hidden="true">&times;</span></button>'
             );
         }).join('');
     }
@@ -321,12 +368,17 @@
         if (!gridEl || !emptyEl) return;
 
         if (countEl) {
-            countEl.textContent = 'Знайдено: ' + tasks.length + ' із ' + ALL_TASKS.length + ' задач';
+            if (hasActiveFilters()) {
+                countEl.textContent = tasks.length + ' із ' + ALL_TASKS.length + ' ' + pluralTasks(ALL_TASKS.length);
+            } else {
+                countEl.textContent = tasks.length + ' ' + pluralTasks(tasks.length);
+            }
         }
 
         if (tasks.length === 0) {
             gridEl.innerHTML = '';
             gridEl.style.display = 'none';
+            if (loadMoreWrapEl) loadMoreWrapEl.style.display = 'none';
             emptyEl.style.display = '';
             return;
         }
@@ -334,73 +386,87 @@
         gridEl.style.display = '';
         emptyEl.style.display = 'none';
 
-        gridEl.innerHTML = tasks.map(function (t) {
+        var visibleTasks = tasks.slice(0, visibleLimit);
+
+        gridEl.innerHTML = visibleTasks.map(function (t) {
             var appCls = 'app-' + t.app.toLowerCase();
             var dCls = diffClass(t.difficulty);
             var metaText = [t.year, t.stage, t.region].filter(Boolean).join(' · ');
 
-            var tagsHtml = (t.tags || []).map(function (tag) {
+            // Prioritize currently selected tags in the 3 visible slots
+            var allTags = (t.tags || []).slice();
+            if (state.tags.length > 0 && allTags.length > MAX_CARD_TAGS) {
+                allTags.sort(function (a, b) {
+                    var aSel = state.tags.indexOf(a) !== -1 ? 0 : 1;
+                    var bSel = state.tags.indexOf(b) !== -1 ? 0 : 1;
+                    return aSel - bSel;
+                });
+            }
+            var shownTags = allTags.slice(0, MAX_CARD_TAGS);
+            var hiddenTags = allTags.slice(MAX_CARD_TAGS);
+
+            var tagsHtml = shownTags.map(function (tag) {
                 var active = state.tags.indexOf(tag) !== -1 ? ' active' : '';
                 return '<button type="button" class="task-skill-btn' + active + '" data-card-tag="' + esc(tag) + '" title="Фільтрувати за навичкою">' + esc(tag) + '</button>';
             }).join('');
 
-            var featsHtml = '';
-            if (t.detected_features && t.detected_features.length > 0) {
-                featsHtml =
-                    '<div class="task-features-row">' +
-                    '<span class="task-features-label">Виявлено у файлах:</span>' +
-                    t.detected_features.map(function (f) {
-                        return '<span class="task-feature-chip">' + esc(f) + '</span>';
-                    }).join('') +
-                    '</div>';
+            if (hiddenTags.length > 0) {
+                tagsHtml += '<span class="task-skill-more" title="' + esc(hiddenTags.join(', ')) + '">+' + hiddenTags.length + '</span>';
             }
 
             var actions = [];
             if (t.task_url) {
-                actions.push('<a class="task-action-btn" href="' + esc(t.task_url) + '" target="_blank" rel="noopener"><i class="lni-files"></i> Умова</a>');
+                actions.push('<a class="task-action-btn primary" href="' + esc(t.task_url) + '" target="_blank" rel="noopener"><i class="lni-files" aria-hidden="true"></i> Умова</a>');
             }
             if (t.criteria_url) {
-                actions.push('<a class="task-action-btn" href="' + esc(t.criteria_url) + '" target="_blank" rel="noopener"><i class="lni-list"></i> Критерії</a>');
+                actions.push('<a class="task-action-btn" href="' + esc(t.criteria_url) + '" target="_blank" rel="noopener"><i class="lni-list" aria-hidden="true"></i> Критерії</a>');
             }
             if (t.solution_url) {
-                actions.push('<a class="task-action-btn sol" href="' + esc(t.solution_url) + '" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторський</a>');
+                actions.push('<a class="task-action-btn" href="' + esc(t.solution_url) + '" target="_blank" rel="noopener"><i class="lni-check-mark-circle task-icon-sol" aria-hidden="true"></i> Розв\'язок</a>');
             }
             if (t.video_url) {
-                actions.push('<a class="task-action-btn video" href="' + esc(t.video_url) + '" target="_blank" rel="noopener"><i class="lni-youtube"></i> Відеорозбір</a>');
+                actions.push('<a class="task-action-btn" href="' + esc(t.video_url) + '" target="_blank" rel="noopener"><i class="lni-youtube task-icon-video" aria-hidden="true"></i> Відео</a>');
             }
 
             return (
                 '<article class="task-card" data-id="' + esc(t.id) + '">' +
-                '  <div>' +
-                '    <div class="task-card-top">' +
-                '      <div class="task-card-badges">' +
-                '        <span class="task-app-badge ' + appCls + '">' + esc(t.app) + '</span>' +
-                '        <span class="task-round-meta">' + esc(metaText) + '</span>' +
-                '      </div>' +
-                '      <span class="task-diff-pill ' + dCls + '" tabindex="0" data-tooltip="' + esc(t.difficulty_reason) + '" title="' + esc(t.difficulty_reason) + '">' +
-                '        ' + esc(t.difficulty) + ' <span class="diff-info-icon" aria-hidden="true">ⓘ</span>' +
-                '      </span>' +
+                '  <div class="task-card-top">' +
+                '    <div class="task-card-badges">' +
+                '      <span class="task-app-badge ' + appCls + '">' + esc(t.app) + '</span>' +
+                '      <span class="task-round-meta">' + esc(metaText) + '</span>' +
                 '    </div>' +
-                '    <h5 class="task-card-title">' + esc(t.title) + '</h5>' +
-                '    <p class="task-card-summary">' + esc(t.summary) + '</p>' +
-                '    <div class="task-card-tags">' + tagsHtml + '</div>' +
+                '    <span class="task-diff-indicator ' + dCls + '" title="' + esc(t.difficulty_reason || t.difficulty) + '">' +
+                '      <span class="task-diff-dot" aria-hidden="true"></span>' + esc(t.difficulty) +
+                '    </span>' +
                 '  </div>' +
-                '  <div>' +
-                     featsHtml +
-                '    <div class="task-card-actions">' + actions.join('') + '</div>' +
-                '  </div>' +
+                '  <h5 class="task-card-title">' + esc(t.title) + '</h5>' +
+                '  <p class="task-card-summary">' + esc(t.summary) + '</p>' +
+                '  <div class="task-card-tags">' + tagsHtml + '</div>' +
+                '  <div class="task-card-actions">' + actions.join('') + '</div>' +
                 '</article>'
             );
         }).join('');
+
+        if (loadMoreWrapEl && loadMoreBtnEl) {
+            var remaining = tasks.length - visibleTasks.length;
+            if (remaining > 0) {
+                loadMoreWrapEl.style.display = '';
+                loadMoreBtnEl.textContent = 'Показати ще (' + remaining + ')';
+            } else {
+                loadMoreWrapEl.style.display = 'none';
+            }
+        }
     }
 
     function renderAll() {
+        visibleLimit = PAGE_SIZE;
         syncControlsUI();
         syncToURL();
         var filtered = filterTasks();
-        renderAppPills();
-        renderLevelPills();
+        lastFiltered = filtered;
+        renderAppTabs();
         renderTagChips(filtered);
+        renderActiveTagsBar();
         renderCards(filtered);
     }
 
@@ -423,6 +489,7 @@
         state.onlyVideo = false;
         state.onlyCriteria = false;
         state.q = '';
+        tagsDrawerOpen = false;
         renderAll();
     }
 
@@ -444,7 +511,7 @@
                 shareBtnEl.classList.add('copied');
                 var orig = shareBtnEl.getAttribute('data-orig-html') || shareBtnEl.innerHTML;
                 shareBtnEl.setAttribute('data-orig-html', orig);
-                shareBtnEl.innerHTML = '<i class="lni-checkmark"></i> Скопійовано!';
+                shareBtnEl.innerHTML = '<i class="lni-checkmark" aria-hidden="true"></i> Скопійовано';
                 setTimeout(function () {
                     shareBtnEl.classList.remove('copied');
                     shareBtnEl.innerHTML = orig;
@@ -483,16 +550,51 @@
             state.app = nextApp;
             var valid = getAvailableTags(state.app);
             state.tags = state.tags.filter(function (t) { return valid.indexOf(t) !== -1; });
+            // Auto-expand compact ~8 app-specific tags; collapse when returning to 'all'
+            tagsDrawerOpen = state.app !== 'all';
             renderAll();
         });
     }
 
-    if (levelPillsEl) {
-        levelPillsEl.addEventListener('click', function (e) {
-            var btn = e.target.closest('[data-level]');
-            if (!btn) return;
-            state.level = btn.getAttribute('data-level');
+    if (levelSelectEl) {
+        levelSelectEl.addEventListener('change', function () {
+            state.level = levelSelectEl.value;
             renderAll();
+        });
+    }
+
+    if (yearSelectEl) {
+        yearSelectEl.addEventListener('change', function () {
+            state.year = yearSelectEl.value;
+            renderAll();
+        });
+    }
+
+    if (toggleSolEl) {
+        toggleSolEl.addEventListener('click', function () {
+            state.onlySol = !state.onlySol;
+            renderAll();
+        });
+    }
+
+    if (toggleVideoEl) {
+        toggleVideoEl.addEventListener('click', function () {
+            state.onlyVideo = !state.onlyVideo;
+            renderAll();
+        });
+    }
+
+    if (toggleCriteriaEl) {
+        toggleCriteriaEl.addEventListener('click', function () {
+            state.onlyCriteria = !state.onlyCriteria;
+            renderAll();
+        });
+    }
+
+    if (tagsToggleEl) {
+        tagsToggleEl.addEventListener('click', function () {
+            tagsDrawerOpen = !tagsDrawerOpen;
+            syncTagsDrawerUI();
         });
     }
 
@@ -504,18 +606,19 @@
         });
     }
 
+    if (activeTagsEl) {
+        activeTagsEl.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-remove-tag]');
+            if (!btn) return;
+            toggleTag(btn.getAttribute('data-remove-tag'));
+        });
+    }
+
     if (gridEl) {
         gridEl.addEventListener('click', function (e) {
             var btn = e.target.closest('[data-card-tag]');
             if (!btn) return;
             toggleTag(btn.getAttribute('data-card-tag'));
-        });
-    }
-
-    if (yearSelectEl) {
-        yearSelectEl.addEventListener('change', function () {
-            state.year = yearSelectEl.value;
-            renderAll();
         });
     }
 
@@ -537,22 +640,10 @@
         });
     }
 
-    if (chkSolEl) {
-        chkSolEl.addEventListener('change', function () {
-            state.onlySol = chkSolEl.checked;
-            renderAll();
-        });
-    }
-    if (chkVideoEl) {
-        chkVideoEl.addEventListener('change', function () {
-            state.onlyVideo = chkVideoEl.checked;
-            renderAll();
-        });
-    }
-    if (chkCriteriaEl) {
-        chkCriteriaEl.addEventListener('change', function () {
-            state.onlyCriteria = chkCriteriaEl.checked;
-            renderAll();
+    if (loadMoreBtnEl) {
+        loadMoreBtnEl.addEventListener('click', function () {
+            visibleLimit += PAGE_SIZE;
+            renderCards(lastFiltered);
         });
     }
 

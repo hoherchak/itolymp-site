@@ -676,7 +676,6 @@ def build_404(site: dict) -> str:
 
 def build_tasks(site: dict, tasks_data: dict) -> str:
     root = "../"
-    soc = site["socials"]
     tasks_css_path = ROOT_DIR / "assets" / "css" / "tasks.css"
     tasks_js_path = ROOT_DIR / "assets" / "js" / "tasks.js"
     tasks_css_ver = hashlib.sha256(tasks_css_path.read_bytes()).hexdigest()[:8] if tasks_css_path.exists() else "1"
@@ -691,26 +690,25 @@ def build_tasks(site: dict, tasks_data: dict) -> str:
         extra_head_html=f'    <link rel="stylesheet" href="{root}assets/css/tasks.css?v={tasks_css_ver}">',
     )
     navbar = render_navbar(site, root, is_home=False, active="tasks")
-    hero_btns = f"""                                <div class="header-actions">
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one page-scroll" href="#tasks-catalog">До каталогу задач</a>
-                                    </div>
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
-                                    </div>
-                                </div>"""
-    hero = render_hero(esc(tasks_data["hero_title"]), tasks_data["hero_subtitle"], hero_btns, root)
 
     stats = tasks_data.get("stats", {})
     total_tasks = stats.get("total_tasks", len(tasks_data.get("tasks", [])))
-    total_rounds = stats.get("total_rounds", 0)
     years = stats.get("years", [])
-    years_span = f"{years[-1][:4]}–{years[0][-4:]}" if len(years) >= 2 else (years[0] if years else "")
-    sol_count = sum(1 for t in tasks_data.get("tasks", []) if t.get("solution_url"))
-    vid_count = sum(1 for t in tasks_data.get("tasks", []) if t.get("video_url"))
+
+    compact_header = f"""        <div class="tasks-compact-header">
+            <div class="container">
+                <div class="tasks-header-inner">
+                    <div class="tasks-header-text">
+                        <h1 class="tasks-header-title">Каталог задач</h1>
+                        <p class="tasks-header-subtitle">{total_tasks} олімпіадних задач з Excel, Word, PowerPoint та Access — фільтруйте за навичками та діліться добіркою</p>
+                    </div>
+                    <a class="tasks-header-link" href="{root}olympiads/">Архів олімпіад &rarr;</a>
+                </div>
+            </div>
+        </div>"""
 
     year_options = "\n".join(
-        f'                                    <option value="{esc(y)}">{esc(y)}</option>'
+        f'                        <option value="{esc(y)}">{esc(y)}</option>'
         for y in years
     )
 
@@ -724,40 +722,18 @@ def build_tasks(site: dict, tasks_data: dict) -> str:
         separators=(",", ":"),
     ).replace("</", "<\\/")
 
-    content = f"""    <section id="tasks-catalog" class="tasks-catalog-section pt-80 pb-100">
+    content = f"""    <section id="tasks-catalog" class="tasks-catalog-section">
         <div class="container">
-            <div class="tasks-stats-bar" aria-label="Статистика каталогу">
-                <div class="tasks-stat-item">
-                    <div class="tasks-stat-value">{total_tasks}</div>
-                    <div class="tasks-stat-label">олімпіадних задач у каталозі</div>
-                </div>
-                <div class="tasks-stat-item">
-                    <div class="tasks-stat-value">{total_rounds}</div>
-                    <div class="tasks-stat-label">турів ({esc(years_span)})</div>
-                </div>
-                <div class="tasks-stat-item">
-                    <div class="tasks-stat-value">{sol_count}</div>
-                    <div class="tasks-stat-label">із авторськими розв'язками</div>
-                </div>
-                <div class="tasks-stat-item">
-                    <div class="tasks-stat-value">{vid_count}</div>
-                    <div class="tasks-stat-label">із відеорозборами YouTube</div>
-                </div>
-            </div>
-
             <div class="tasks-filter-panel" role="region" aria-label="Фільтри каталогу задач">
-                <div class="tasks-filter-row">
-                    <div class="tasks-filter-group">
-                        <span class="tasks-filter-title">Програма:</span>
-                        <div class="tasks-pills" id="tasks-app-pills" role="group" aria-label="Фільтр за програмою"></div>
-                    </div>
+                <div class="tasks-filter-primary">
+                    <div class="tasks-app-tabs" id="tasks-app-pills" role="tablist" aria-label="Фільтр за програмою"></div>
                     <div class="tasks-search-wrap">
                         <i class="lni-search" aria-hidden="true"></i>
                         <input
                             type="search"
                             id="tasks-search-input"
                             class="tasks-search-input"
-                            placeholder="Пошук: ATAN2, VLOOKUP, тригери, 2026..."
+                            placeholder="Пошук: ATAN2, VLOOKUP, тригери..."
                             aria-label="Пошук задач за назвою, тегами, функціями або роком"
                             autocomplete="off"
                         >
@@ -765,57 +741,58 @@ def build_tasks(site: dict, tasks_data: dict) -> str:
                     </div>
                 </div>
 
-                <div class="tasks-filter-row">
-                    <div class="tasks-filter-group">
-                        <span class="tasks-filter-title">Складність:</span>
-                        <div class="tasks-pills" id="tasks-level-pills" role="group" aria-label="Фільтр за складністю"></div>
-                    </div>
-                    <div class="tasks-filter-group">
-                        <div class="tasks-checks">
-                            <label class="tasks-check-label">
-                                <input type="checkbox" id="tasks-chk-sol">
-                                З авторським розв'язком
-                            </label>
-                            <label class="tasks-check-label">
-                                <input type="checkbox" id="tasks-chk-video">
-                                З відеорозбором
-                            </label>
-                            <label class="tasks-check-label">
-                                <input type="checkbox" id="tasks-chk-criteria">
-                                З критеріями
-                            </label>
-                        </div>
-                        <select id="tasks-year-select" class="archive-select" aria-label="Фільтр за навчальним роком">
-                            <option value="all">Усі роки</option>
+                <div class="tasks-filter-secondary">
+                    <select id="tasks-level-select" class="tasks-compact-select" aria-label="Фільтр за складністю">
+                        <option value="all">Будь-яка складність</option>
+                        <option value="Базова">Базова</option>
+                        <option value="Середня">Середня</option>
+                        <option value="Висока">Висока</option>
+                    </select>
+                    <select id="tasks-year-select" class="tasks-compact-select" aria-label="Фільтр за навчальним роком">
+                        <option value="all">Усі роки</option>
 {year_options}
-                        </select>
+                    </select>
+                    <div class="tasks-toggles" role="group" aria-label="Наявність матеріалів">
+                        <button type="button" id="tasks-toggle-sol" class="tasks-toggle-pill" aria-pressed="false">З розв'язком</button>
+                        <button type="button" id="tasks-toggle-video" class="tasks-toggle-pill" aria-pressed="false">З відео</button>
+                        <button type="button" id="tasks-toggle-criteria" class="tasks-toggle-pill" aria-pressed="false">З критеріями</button>
                     </div>
+                    <button
+                        type="button"
+                        id="tasks-tags-toggle"
+                        class="tasks-tags-toggle-btn"
+                        aria-expanded="false"
+                        aria-controls="tasks-tags-drawer"
+                    >
+                        <span id="tasks-tags-toggle-label">Навички</span>
+                        <span class="tasks-tags-chevron" aria-hidden="true">▾</span>
+                    </button>
                 </div>
 
-                <div class="tasks-filter-row">
-                    <div class="tasks-tags-block">
-                        <div class="tasks-tags-header">
-                            <span class="tasks-filter-title">Теми та навички:</span>
-                            <span class="tasks-tags-hint" id="tasks-tags-hint">Оберіть одну або кілька навичок</span>
-                        </div>
-                        <div class="tasks-tag-chips" id="tasks-tag-chips" role="group" aria-label="Фільтр за навичками"></div>
-                    </div>
+                <div class="tasks-tags-drawer" id="tasks-tags-drawer" hidden>
+                    <div class="tasks-tag-chips" id="tasks-tag-chips" role="group" aria-label="Фільтр за навичками"></div>
                 </div>
             </div>
 
             <div class="tasks-toolbar">
                 <div class="tasks-results-meta">
-                    <span id="tasks-results-count">Знайдено: {total_tasks} із {total_tasks} задач</span>
-                    <button type="button" id="tasks-reset-btn" class="tasks-reset-btn" style="display:none;">Скинути фільтри</button>
+                    <span id="tasks-results-count">{total_tasks} задач</span>
+                    <button type="button" id="tasks-reset-btn" class="tasks-reset-link" style="display:none;">Скинути</button>
                 </div>
                 <div class="tasks-share-wrap">
                     <button type="button" id="tasks-share-btn" class="tasks-share-btn">
-                        <i class="lni-link" aria-hidden="true"></i> Скопіювати посилання на добірку
+                        <i class="lni-link" aria-hidden="true"></i> Поділитися
                     </button>
                 </div>
             </div>
 
+            <div class="tasks-active-tags" id="tasks-active-tags" style="display:none;" aria-label="Обрані навички"></div>
+
             <div class="tasks-grid" id="tasks-grid" aria-live="polite"></div>
+
+            <div class="tasks-load-more-wrap" id="tasks-load-more-wrap" style="display:none;">
+                <button type="button" id="tasks-load-more-btn" class="tasks-load-more-btn">Показати ще</button>
+            </div>
 
             <div class="tasks-empty-state" id="tasks-empty-state" style="display:none;">
                 <h5>За вибраними фільтрами задач не знайдено</h5>
@@ -829,16 +806,6 @@ def build_tasks(site: dict, tasks_data: dict) -> str:
                     <p>Для інтерактивної фільтрації каталогу задач увімкніть JavaScript у браузері або перейдіть до <a href="{root}olympiads/">зведеного архіву олімпіад</a>.</p>
                 </div>
             </noscript>
-
-            <div class="tg-callout">
-                <div>
-                    <h4>Потрібна допомога з розбором задач?</h4>
-                    <p>У Telegram-каналі it:olymp публікуємо свіжі умови, авторські розв'язки, шпаргалки з формул Excel та анонси відеорозборів.</p>
-                </div>
-                <div class="rounded-buttons">
-                    <a class="main-btn rounded-one" href="{esc(soc['telegram'])}" target="_blank" rel="noopener"><i class="lni-telegram"></i> Підписатися в Telegram</a>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -847,7 +814,7 @@ def build_tasks(site: dict, tasks_data: dict) -> str:
     <script src="{root}assets/js/tasks.js?v={tasks_js_ver}"></script>"""
 
     footer = render_footer(site, root, is_home=False)
-    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{compact_header}\n    </header>\n\n{content}\n\n{footer}"
 
 
 def main():
