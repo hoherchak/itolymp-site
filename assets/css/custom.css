@@ -1573,6 +1573,168 @@
   margin-bottom: 6px;
 }
 
+/* AI Error Handoff Dropdown (only inside error / mismatch banners) */
+.sql-feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.sql-ai-dropdown {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.sql-ai-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sql-ai-trigger:hover {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
+.sql-ai-trigger:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+
+.sql-feedback.is-error .sql-ai-trigger {
+  border-color: #f8b4b4;
+  color: #7f1d1d;
+}
+
+.sql-feedback.is-error .sql-ai-trigger:hover,
+.sql-feedback.is-error .sql-ai-trigger[aria-expanded="true"] {
+  background: #fff5f5;
+  border-color: #f87171;
+}
+
+.sql-feedback.is-warn .sql-ai-trigger {
+  border-color: #f6c959;
+  color: #78350f;
+}
+
+.sql-feedback.is-warn .sql-ai-trigger:hover,
+.sql-feedback.is-warn .sql-ai-trigger[aria-expanded="true"] {
+  background: #fef9e7;
+  border-color: #f59e0b;
+}
+
+.sql-ai-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.sql-ai-caret {
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.78;
+  transition: transform 0.15s ease;
+}
+
+.sql-ai-trigger[aria-expanded="true"] .sql-ai-caret {
+  transform: rotate(180deg);
+}
+
+.sql-ai-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 248px;
+  max-width: min(296px, calc(100vw - 56px));
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+}
+
+.sql-ai-menu[hidden] {
+  display: none;
+}
+
+.sql-ai-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.sql-ai-item:hover,
+.sql-ai-item:focus-visible {
+  background: #f1f5f9;
+  outline: none;
+}
+
+.sql-ai-item-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.sql-ai-item-hint {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+.sql-ai-item-copy {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.sql-ai-item-copy .sql-ai-item-name {
+  font-size: 13px;
+  color: #334155;
+}
+
+.sql-ai-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: #e2e8f0;
+}
+
+.sql-ai-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+.sql-ai-status[hidden] {
+  display: none;
+}
+
 /* Result Table */
 .sql-result-table {
   margin-bottom: 0;
@@ -2434,6 +2596,15 @@ body.sql-er-modal-open {
 
   .sql-toolbar {
     gap: 10px;
+  }
+
+  .sql-feedback {
+    padding: 12px 14px;
+  }
+
+  .sql-ai-menu {
+    min-width: 236px;
+    max-width: calc(100vw - 60px);
   }
 }
 
