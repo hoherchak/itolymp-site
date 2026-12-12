@@ -19,7 +19,14 @@ def esc(val: str) -> str:
     return htmllib.escape(str(val or ""), quote=True)
 
 
-def render_head(site: dict, title: str, description: str, canonical_path: str, root: str) -> str:
+def render_head(
+    site: dict,
+    title: str,
+    description: str,
+    canonical_path: str,
+    root: str,
+    extra_head_html: str = "",
+) -> str:
     domain = site["domain"].rstrip("/")
     canonical_url = f"{domain}{canonical_path}"
     ga_id = site.get("ga_id", "")
@@ -37,6 +44,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     ads_block = ""
     if adsense:
         ads_block = f'    <script data-ad-client="{esc(adsense)}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>'
+    extra_block = f"\n{extra_head_html}" if extra_head_html else ""
 
     return f"""<!doctype html>
 <html lang="uk">
@@ -69,7 +77,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">{extra_block}
 {ads_block}
 {ga_block}
 </head>"""
@@ -666,6 +674,182 @@ def build_404(site: dict) -> str:
     return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{footer}"
 
 
+def build_tasks(site: dict, tasks_data: dict) -> str:
+    root = "../"
+    soc = site["socials"]
+    tasks_css_path = ROOT_DIR / "assets" / "css" / "tasks.css"
+    tasks_js_path = ROOT_DIR / "assets" / "js" / "tasks.js"
+    tasks_css_ver = hashlib.sha256(tasks_css_path.read_bytes()).hexdigest()[:8] if tasks_css_path.exists() else "1"
+    tasks_js_ver = hashlib.sha256(tasks_js_path.read_bytes()).hexdigest()[:8] if tasks_js_path.exists() else "1"
+
+    head = render_head(
+        site,
+        tasks_data["title"],
+        tasks_data["description"],
+        "/tasks/",
+        root,
+        extra_head_html=f'    <link rel="stylesheet" href="{root}assets/css/tasks.css?v={tasks_css_ver}">',
+    )
+    navbar = render_navbar(site, root, is_home=False, active="tasks")
+    hero_btns = f"""                                <div class="header-actions">
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one page-scroll" href="#tasks-catalog">До каталогу задач</a>
+                                    </div>
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
+                                    </div>
+                                </div>"""
+    hero = render_hero(esc(tasks_data["hero_title"]), tasks_data["hero_subtitle"], hero_btns, root)
+
+    stats = tasks_data.get("stats", {})
+    total_tasks = stats.get("total_tasks", len(tasks_data.get("tasks", [])))
+    total_rounds = stats.get("total_rounds", 0)
+    years = stats.get("years", [])
+    years_span = f"{years[-1][:4]}–{years[0][-4:]}" if len(years) >= 2 else (years[0] if years else "")
+    sol_count = sum(1 for t in tasks_data.get("tasks", []) if t.get("solution_url"))
+    vid_count = sum(1 for t in tasks_data.get("tasks", []) if t.get("video_url"))
+
+    year_options = "\n".join(
+        f'                                    <option value="{esc(y)}">{esc(y)}</option>'
+        for y in years
+    )
+
+    # Safe inline JSON embedding (escape </ to prevent premature script close)
+    embedded_json = json.dumps(
+        {
+            "taxonomy": tasks_data.get("taxonomy", {}),
+            "tasks": tasks_data.get("tasks", []),
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+
+    content = f"""    <section id="tasks-catalog" class="tasks-catalog-section pt-80 pb-100">
+        <div class="container">
+            <div class="tasks-stats-bar" aria-label="Статистика каталогу">
+                <div class="tasks-stat-item">
+                    <div class="tasks-stat-value">{total_tasks}</div>
+                    <div class="tasks-stat-label">олімпіадних задач у каталозі</div>
+                </div>
+                <div class="tasks-stat-item">
+                    <div class="tasks-stat-value">{total_rounds}</div>
+                    <div class="tasks-stat-label">турів ({esc(years_span)})</div>
+                </div>
+                <div class="tasks-stat-item">
+                    <div class="tasks-stat-value">{sol_count}</div>
+                    <div class="tasks-stat-label">із авторськими розв'язками</div>
+                </div>
+                <div class="tasks-stat-item">
+                    <div class="tasks-stat-value">{vid_count}</div>
+                    <div class="tasks-stat-label">із відеорозборами YouTube</div>
+                </div>
+            </div>
+
+            <div class="tasks-filter-panel" role="region" aria-label="Фільтри каталогу задач">
+                <div class="tasks-filter-row">
+                    <div class="tasks-filter-group">
+                        <span class="tasks-filter-title">Програма:</span>
+                        <div class="tasks-pills" id="tasks-app-pills" role="group" aria-label="Фільтр за програмою"></div>
+                    </div>
+                    <div class="tasks-search-wrap">
+                        <i class="lni-search" aria-hidden="true"></i>
+                        <input
+                            type="search"
+                            id="tasks-search-input"
+                            class="tasks-search-input"
+                            placeholder="Пошук: ATAN2, VLOOKUP, тригери, 2026..."
+                            aria-label="Пошук задач за назвою, тегами, функціями або роком"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="tasks-search-clear" class="tasks-search-clear" aria-label="Очистити пошук">&times;</button>
+                    </div>
+                </div>
+
+                <div class="tasks-filter-row">
+                    <div class="tasks-filter-group">
+                        <span class="tasks-filter-title">Складність:</span>
+                        <div class="tasks-pills" id="tasks-level-pills" role="group" aria-label="Фільтр за складністю"></div>
+                    </div>
+                    <div class="tasks-filter-group">
+                        <div class="tasks-checks">
+                            <label class="tasks-check-label">
+                                <input type="checkbox" id="tasks-chk-sol">
+                                З авторським розв'язком
+                            </label>
+                            <label class="tasks-check-label">
+                                <input type="checkbox" id="tasks-chk-video">
+                                З відеорозбором
+                            </label>
+                            <label class="tasks-check-label">
+                                <input type="checkbox" id="tasks-chk-criteria">
+                                З критеріями
+                            </label>
+                        </div>
+                        <select id="tasks-year-select" class="archive-select" aria-label="Фільтр за навчальним роком">
+                            <option value="all">Усі роки</option>
+{year_options}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tasks-filter-row">
+                    <div class="tasks-tags-block">
+                        <div class="tasks-tags-header">
+                            <span class="tasks-filter-title">Теми та навички:</span>
+                            <span class="tasks-tags-hint" id="tasks-tags-hint">Оберіть одну або кілька навичок</span>
+                        </div>
+                        <div class="tasks-tag-chips" id="tasks-tag-chips" role="group" aria-label="Фільтр за навичками"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tasks-toolbar">
+                <div class="tasks-results-meta">
+                    <span id="tasks-results-count">Знайдено: {total_tasks} із {total_tasks} задач</span>
+                    <button type="button" id="tasks-reset-btn" class="tasks-reset-btn" style="display:none;">Скинути фільтри</button>
+                </div>
+                <div class="tasks-share-wrap">
+                    <button type="button" id="tasks-share-btn" class="tasks-share-btn">
+                        <i class="lni-link" aria-hidden="true"></i> Скопіювати посилання на добірку
+                    </button>
+                </div>
+            </div>
+
+            <div class="tasks-grid" id="tasks-grid" aria-live="polite"></div>
+
+            <div class="tasks-empty-state" id="tasks-empty-state" style="display:none;">
+                <h5>За вибраними фільтрами задач не знайдено</h5>
+                <p>Спробуйте зняти частину тегів, змінити рівень складності або очистити пошуковий запит.</p>
+                <button type="button" id="tasks-empty-reset" class="main-btn rounded-one">Скинути всі фільтри</button>
+            </div>
+
+            <noscript>
+                <div class="tasks-empty-state">
+                    <h5>Потрібен JavaScript</h5>
+                    <p>Для інтерактивної фільтрації каталогу задач увімкніть JavaScript у браузері або перейдіть до <a href="{root}olympiads/">зведеного архіву олімпіад</a>.</p>
+                </div>
+            </noscript>
+
+            <div class="tg-callout">
+                <div>
+                    <h4>Потрібна допомога з розбором задач?</h4>
+                    <p>У Telegram-каналі it:olymp публікуємо свіжі умови, авторські розв'язки, шпаргалки з формул Excel та анонси відеорозборів.</p>
+                </div>
+                <div class="rounded-buttons">
+                    <a class="main-btn rounded-one" href="{esc(soc['telegram'])}" target="_blank" rel="noopener"><i class="lni-telegram"></i> Підписатися в Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tasks-toast" id="tasks-toast" role="status" aria-live="polite"></div>
+    <script id="tasks-catalog-data" type="application/json">{embedded_json}</script>
+    <script src="{root}assets/js/tasks.js?v={tasks_js_ver}"></script>"""
+
+    footer = render_footer(site, root, is_home=False)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+
+
 def main():
     site = json.loads((DATA_DIR / "site.json").read_text(encoding="utf-8"))
     oly_data = json.loads((DATA_DIR / "olympiads.json").read_text(encoding="utf-8"))
@@ -676,6 +860,13 @@ def main():
     (ROOT_DIR / "olympiads" / "index.html").write_text(build_olympiads(site, oly_data), encoding="utf-8")
 
     routes = ["/", "/olympiads/"]
+    tasks_json_path = DATA_DIR / "tasks_catalog.json"
+    if tasks_json_path.exists():
+        tasks_data = json.loads(tasks_json_path.read_text(encoding="utf-8"))
+        (ROOT_DIR / "tasks").mkdir(parents=True, exist_ok=True)
+        (ROOT_DIR / "tasks" / "index.html").write_text(build_tasks(site, tasks_data), encoding="utf-8")
+        routes.append("/tasks/")
+
     for slug, meta in subpages.items():
         out_dir = ROOT_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -687,7 +878,7 @@ def main():
 
     domain = site["domain"].rstrip("/")
     sitemap_urls = "\n".join(
-        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r == '/olympiads/' else '0.8'}</priority></url>"
+        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r in ('/olympiads/', '/tasks/') else '0.8'}</priority></url>"
         for r in routes
     )
     (ROOT_DIR / "sitemap.xml").write_text(
