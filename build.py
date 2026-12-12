@@ -13,13 +13,25 @@ ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 SRC_DIR = ROOT_DIR / "src"
 CUSTOM_CSS_VERSION = hashlib.sha256((ROOT_DIR / "assets" / "css" / "custom.css").read_bytes()).hexdigest()[:8]
+QBE_CSS_PATH = ROOT_DIR / "assets" / "css" / "qbe.css"
+QBE_CSS_VERSION = (
+    hashlib.sha256(QBE_CSS_PATH.read_bytes()).hexdigest()[:8]
+    if QBE_CSS_PATH.exists()
+    else "dev"
+)
+QBE_JS_PATH = ROOT_DIR / "assets" / "js" / "qbe-trainer.js"
+QBE_JS_VERSION = (
+    hashlib.sha256(QBE_JS_PATH.read_bytes()).hexdigest()[:8]
+    if QBE_JS_PATH.exists()
+    else "dev"
+)
 
 
 def esc(val: str) -> str:
     return htmllib.escape(str(val or ""), quote=True)
 
 
-def render_head(site: dict, title: str, description: str, canonical_path: str, root: str) -> str:
+def render_head(site: dict, title: str, description: str, canonical_path: str, root: str, extra_css: str = "") -> str:
     domain = site["domain"].rstrip("/")
     canonical_url = f"{domain}{canonical_path}"
     ga_id = site.get("ga_id", "")
@@ -37,6 +49,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     ads_block = ""
     if adsense:
         ads_block = f'    <script data-ad-client="{esc(adsense)}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>'
+    extra_css_block = f"\n    {extra_css}" if extra_css else ""
 
     return f"""<!doctype html>
 <html lang="uk">
@@ -69,7 +82,7 @@ def render_head(site: dict, title: str, description: str, canonical_path: str, r
     <link rel="stylesheet" href="{root}assets/css/default.css">
     <link rel="stylesheet" href="{root}assets/css/style.css">
     <link rel="stylesheet" href="{root}assets/css/disabled.css">
-    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">
+    <link rel="stylesheet" href="{root}assets/css/custom.css?v={CUSTOM_CSS_VERSION}">{extra_css_block}
 {ads_block}
 {ga_block}
 </head>"""
@@ -87,7 +100,7 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
     course_slugs = {
         "excel/0", "word/0", "powerpoint/0",
         "access", "access/0", "access/1", "access/2",
-        "python/0", "robotics/0", "web/0",
+        "qbe", "python/0", "robotics/0", "web/0",
     }
     courses_active = " active" if active in course_slugs else ""
 
@@ -114,6 +127,7 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
                                             <li{sub_cls({"word/0"})}><a href="{root}word/0/">Word (Текстовий процесор)</a></li>
                                             <li{sub_cls({"powerpoint/0"})}><a href="{root}powerpoint/0/">PowerPoint (Презентації)</a></li>
                                             <li{sub_cls({"access", "access/0", "access/1", "access/2"})}><a href="{root}access/">Бази даних (Access)</a></li>
+                                            <li{sub_cls({"qbe"})}><a href="{root}qbe/">Конструктор запитів (Access)</a></li>
                                             <li{sub_cls({"python/0"})}><a href="{root}python/0/">Python</a></li>
                                             <li{sub_cls({"robotics/0"})}><a href="{root}robotics/0/">Робототехніка (LEGO)</a></li>
                                             <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
@@ -219,6 +233,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             <h6 class="footer-title">it:olymp</h6>
                             <ul>
                                 <li><a href="{root}olympiads/">Архів олімпіад</a></li>
+                                <li><a href="{root}qbe/">Конструктор запитів</a></li>
                                 <li><a href="{about_href}">Про нас</a></li>
                                 <li><a href="{portfolio_href}">Проєкти</a></li>
                                 <li><a href="{news_href}">Спільнота</a></li>
@@ -666,16 +681,196 @@ def build_404(site: dict) -> str:
     return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{footer}"
 
 
+def build_qbe_trainer(site: dict, qbe_data: dict) -> str:
+    root = "../"
+    extra_css = f'<link rel="stylesheet" href="{root}assets/css/qbe.css?v={QBE_CSS_VERSION}">'
+    head = render_head(site, qbe_data["title"], qbe_data["description"], "/qbe/", root, extra_css=extra_css)
+    navbar = render_navbar(site, root, is_home=False, active="qbe")
+    tool_header = f"""        <div id="home" class="qbe-tool-header">
+            <div class="container">
+                <h1 class="qbe-tool-title">{esc(qbe_data["hero_title"])}</h1>
+                <p class="qbe-tool-subtitle">{esc(qbe_data["hero_subtitle"])}</p>
+            </div>
+        </div>"""
+
+    embedded_json = json.dumps(qbe_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    content = f"""    <section id="qbe-trainer" class="qbe-section">
+        <div class="container">
+            <div class="qbe-topbar">
+                <div class="qbe-db-tabs" id="qbe-db-tabs" role="tablist" aria-label="Вибір олімпіадної бази даних"></div>
+                <div class="qbe-progress-inline">
+                    <span class="qbe-progress-text" id="qbe-progress-text">0 / 18</span>
+                    <div class="qbe-progress-track">
+                        <div class="qbe-progress-fill" id="qbe-progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                    </div>
+                    <button type="button" class="qbe-reset-progress-btn" id="qbe-reset-progress" hidden>Скинути</button>
+                </div>
+            </div>
+
+            <div class="qbe-meta-bar">
+                <div class="qbe-meta-left">
+                    <span class="qbe-origin-text" id="qbe-db-origin"></span>
+                    <span class="qbe-meta-sep" aria-hidden="true">·</span>
+                    <div class="qbe-origin-links" id="qbe-db-links"></div>
+                </div>
+                <div class="qbe-meta-right">
+                    <button type="button" class="qbe-schema-open-btn" id="qbe-schema-open-btn">Схема БД</button>
+                    <span class="qbe-engine-pill is-loading" id="qbe-engine-status">Завантаження SQLite…</span>
+                </div>
+            </div>
+
+            <div class="qbe-layout">
+                <aside class="qbe-sidebar">
+                    <div class="qbe-panel qbe-tasks-panel" id="qbe-tasks-panel">
+                        <div class="qbe-panel-head qbe-tasks-head-desktop">
+                            <h5>Завдання</h5>
+                        </div>
+                        <div class="qbe-mobile-taskbar" id="qbe-mobile-taskbar">
+                            <button type="button" class="qbe-mobile-task-toggle" id="qbe-mobile-task-toggle" aria-expanded="false" aria-controls="qbe-task-list">
+                                <span class="qbe-mobile-task-label" id="qbe-mobile-task-label">Завдання</span>
+                                <span class="qbe-mobile-task-caret" aria-hidden="true">▾</span>
+                            </button>
+                            <div class="qbe-mobile-task-nav">
+                                <button type="button" class="qbe-mobile-nav-btn" id="qbe-mobile-prev-task" aria-label="Попереднє завдання" title="Попереднє завдання">‹</button>
+                                <button type="button" class="qbe-mobile-nav-btn" id="qbe-mobile-next-task" aria-label="Наступне завдання" title="Наступне завдання">›</button>
+                            </div>
+                        </div>
+                        <div class="qbe-task-list" id="qbe-task-list"></div>
+                    </div>
+                </aside>
+
+                <div class="qbe-main">
+                    <div class="qbe-panel qbe-workspace-panel" id="qbe-workspace-panel">
+                        <div class="qbe-task-card-body">
+                            <div class="qbe-task-meta-line">
+                                <span class="qbe-task-meta-text" id="qbe-task-meta-text"></span>
+                                <span class="qbe-badge-solved" id="qbe-task-solved-badge" hidden>✓ Розв'язано</span>
+                            </div>
+                            <h4 class="qbe-task-title" id="qbe-task-title"></h4>
+                            <p class="qbe-task-prompt" id="qbe-task-prompt"></p>
+                            <p class="qbe-task-note" id="qbe-task-note" hidden></p>
+                            <div class="qbe-task-expected-meta" id="qbe-task-expected-meta"></div>
+                        </div>
+
+                        <div class="qbe-designer-frame">
+                            <div class="qbe-designer-toolbar">
+                                <div class="qbe-designer-tools-left">
+                                    <div class="qbe-dropdown-wrap">
+                                        <button type="button" class="qbe-tool-btn qbe-tool-btn-primary-soft" id="qbe-btn-add-table" aria-expanded="false" aria-controls="qbe-table-popover">+ Таблиця ▾</button>
+                                        <div class="qbe-popover" id="qbe-table-popover" hidden>
+                                            <div class="qbe-popover-title">Додати таблицю на схему</div>
+                                            <div class="qbe-table-menu-list" id="qbe-table-menu-list"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="qbe-dropdown-wrap">
+                                        <button type="button" class="qbe-tool-btn" id="qbe-btn-add-join" aria-expanded="false" aria-controls="qbe-join-popover" hidden>+ Зв'язок</button>
+                                        <div class="qbe-popover qbe-join-popover" id="qbe-join-popover" hidden>
+                                            <div id="qbe-join-popover-body"></div>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="qbe-tool-btn" id="qbe-btn-totals" aria-pressed="false" title="Увімкнути рядок «Групова операція» (GROUP BY / SUM / COUNT)">Σ Підсумки</button>
+                                    <button type="button" class="qbe-tool-btn" id="qbe-btn-distinct" aria-pressed="false" title="Виводити лише унікальні рядки (DISTINCT)">Унікальні</button>
+
+                                    <label class="qbe-limit-group" for="qbe-limit-input">
+                                        <span>Перші:</span>
+                                        <input type="text" inputmode="numeric" id="qbe-limit-input" class="qbe-limit-input" placeholder="усі" maxlength="4" aria-label="Обмеження кількості рядків (LIMIT)">
+                                    </label>
+                                </div>
+
+                                <div class="qbe-designer-tools-right">
+                                    <button type="button" class="qbe-clear-link" id="qbe-btn-clear">Очистити бланк</button>
+                                </div>
+                            </div>
+
+                            <div class="qbe-canvas-pane" id="qbe-canvas-pane" aria-label="Схема запиту (таблиці та зв'язки)"></div>
+
+                            <div class="qbe-grid-pane">
+                                <div class="qbe-grid-scroll" id="qbe-grid-scroll" aria-label="Бланк запиту QBE"></div>
+                                <div class="qbe-grid-footer">
+                                    <div class="qbe-grid-footer-actions">
+                                        <button type="button" class="qbe-add-col-btn" id="qbe-btn-add-col">+ Додати поле</button>
+                                        <button type="button" class="qbe-or-toggle-btn" id="qbe-btn-toggle-or">+ Або</button>
+                                    </div>
+                                    <span class="qbe-grid-tip" id="qbe-grid-tip" hidden>Клік по полю → в бланк · клік по зв'язку → JOIN</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="qbe-actions-area">
+                            <div class="qbe-action-toolbar">
+                                <div class="qbe-toolbar-primary">
+                                    <button type="button" class="qbe-btn qbe-btn-check" id="qbe-btn-check">✓ Перевірити</button>
+                                    <button type="button" class="qbe-btn qbe-btn-run" id="qbe-btn-run">Запустити</button>
+                                </div>
+                                <div class="qbe-toolbar-links">
+                                    <button type="button" class="qbe-ghost-link" id="qbe-btn-hint">Підказка</button>
+                                    <button type="button" class="qbe-ghost-link" id="qbe-btn-reference">Еталон</button>
+                                    <button type="button" class="qbe-ghost-link qbe-sql-toggle-btn" id="qbe-btn-sql" aria-expanded="false" aria-controls="qbe-sql-preview">SQL ▾</button>
+                                </div>
+                            </div>
+
+                            <div class="qbe-hint-box" id="qbe-hint-box" hidden>
+                                <strong>Підказка:</strong> <span id="qbe-hint-text"></span>
+                            </div>
+
+                            <div class="qbe-sql-panel" id="qbe-sql-preview" hidden>
+                                <pre class="qbe-sql-code-pre"><code id="qbe-sql-preview-code"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qbe-feedback" id="qbe-feedback" role="status" aria-live="polite" hidden></div>
+
+                    <div class="qbe-panel" id="qbe-results-card" hidden>
+                        <div class="qbe-panel-head">
+                            <h5>Результат запиту</h5>
+                            <span class="qbe-panel-sub" id="qbe-results-meta"></span>
+                        </div>
+                        <div id="qbe-results-wrap"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="qbe-modal" id="qbe-schema-modal" role="dialog" aria-modal="true" aria-labelledby="qbe-schema-modal-title" hidden>
+        <div class="qbe-modal-backdrop" data-qbe-modal-close></div>
+        <div class="qbe-modal-dialog">
+            <div class="qbe-modal-head">
+                <div>
+                    <span class="qbe-modal-title" id="qbe-schema-modal-title">Схема бази даних</span>
+                    <span class="qbe-modal-sub" id="qbe-schema-modal-sub"></span>
+                </div>
+                <button type="button" class="qbe-modal-close" id="qbe-schema-modal-close" data-qbe-modal-close aria-label="Закрити схему БД">× Закрити</button>
+            </div>
+            <div class="qbe-modal-body" id="qbe-schema-modal-body"></div>
+        </div>
+    </div>
+
+    <script id="qbe-trainer-data" type="application/json">{embedded_json}</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="{root}assets/js/qbe-trainer.js?v={QBE_JS_VERSION}"></script>"""
+
+    footer = render_footer(site, root, is_home=False)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
+
+
 def main():
     site = json.loads((DATA_DIR / "site.json").read_text(encoding="utf-8"))
     oly_data = json.loads((DATA_DIR / "olympiads.json").read_text(encoding="utf-8"))
     subpages = json.loads((DATA_DIR / "subpages.json").read_text(encoding="utf-8"))
+    qbe_data = json.loads((DATA_DIR / "qbe_trainer.json").read_text(encoding="utf-8"))
 
     (ROOT_DIR / "index.html").write_text(build_home(site), encoding="utf-8")
     (ROOT_DIR / "olympiads").mkdir(parents=True, exist_ok=True)
     (ROOT_DIR / "olympiads" / "index.html").write_text(build_olympiads(site, oly_data), encoding="utf-8")
+    (ROOT_DIR / "qbe").mkdir(parents=True, exist_ok=True)
+    (ROOT_DIR / "qbe" / "index.html").write_text(build_qbe_trainer(site, qbe_data), encoding="utf-8")
 
-    routes = ["/", "/olympiads/"]
+    routes = ["/", "/olympiads/", "/qbe/"]
     for slug, meta in subpages.items():
         out_dir = ROOT_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -687,7 +882,7 @@ def main():
 
     domain = site["domain"].rstrip("/")
     sitemap_urls = "\n".join(
-        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r == '/olympiads/' else '0.8'}</priority></url>"
+        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r in ('/olympiads/', '/qbe/') else '0.8'}</priority></url>"
         for r in routes
     )
     (ROOT_DIR / "sitemap.xml").write_text(
