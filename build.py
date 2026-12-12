@@ -13,6 +13,12 @@ ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 SRC_DIR = ROOT_DIR / "src"
 CUSTOM_CSS_VERSION = hashlib.sha256((ROOT_DIR / "assets" / "css" / "custom.css").read_bytes()).hexdigest()[:8]
+SQL_TRAINER_JS_PATH = ROOT_DIR / "assets" / "js" / "sql-trainer.js"
+SQL_TRAINER_JS_VERSION = (
+    hashlib.sha256(SQL_TRAINER_JS_PATH.read_bytes()).hexdigest()[:8]
+    if SQL_TRAINER_JS_PATH.exists()
+    else "dev"
+)
 
 
 def esc(val: str) -> str:
@@ -87,7 +93,7 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
     course_slugs = {
         "excel/0", "word/0", "powerpoint/0",
         "access", "access/0", "access/1", "access/2",
-        "python/0", "robotics/0", "web/0",
+        "sql", "python/0", "robotics/0", "web/0",
     }
     courses_active = " active" if active in course_slugs else ""
 
@@ -114,6 +120,7 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
                                             <li{sub_cls({"word/0"})}><a href="{root}word/0/">Word (Текстовий процесор)</a></li>
                                             <li{sub_cls({"powerpoint/0"})}><a href="{root}powerpoint/0/">PowerPoint (Презентації)</a></li>
                                             <li{sub_cls({"access", "access/0", "access/1", "access/2"})}><a href="{root}access/">Бази даних (Access)</a></li>
+                                            <li{sub_cls({"sql"})}><a href="{root}sql/">SQL-тренажер (онлайн)</a></li>
                                             <li{sub_cls({"python/0"})}><a href="{root}python/0/">Python</a></li>
                                             <li{sub_cls({"robotics/0"})}><a href="{root}robotics/0/">Робототехніка (LEGO)</a></li>
                                             <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
@@ -219,6 +226,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             <h6 class="footer-title">it:olymp</h6>
                             <ul>
                                 <li><a href="{root}olympiads/">Архів олімпіад</a></li>
+                                <li><a href="{root}sql/">SQL-тренажер</a></li>
                                 <li><a href="{about_href}">Про нас</a></li>
                                 <li><a href="{portfolio_href}">Проєкти</a></li>
                                 <li><a href="{news_href}">Спільнота</a></li>
@@ -666,16 +674,174 @@ def build_404(site: dict) -> str:
     return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{footer}"
 
 
+def build_sql_trainer(site: dict, sql_data: dict) -> str:
+    root = "../"
+    soc = site["socials"]
+    head = render_head(site, sql_data["title"], sql_data["description"], "/sql/", root)
+    navbar = render_navbar(site, root, is_home=False, active="sql")
+    hero_btns = f"""                                <div class="header-actions">
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one page-scroll" href="#trainer">До тренажера</a>
+                                    </div>
+                                    <div class="header-btn rounded-buttons">
+                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
+                                    </div>
+                                </div>"""
+    hero = render_hero(esc(sql_data["hero_title"]), sql_data["hero_subtitle"], hero_btns, root)
+
+    embedded_json = json.dumps(sql_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    content = f"""    <section id="trainer" class="sql-trainer-section pt-70 pb-100">
+        <div class="container">
+            <div class="sql-topbar">
+                <div class="sql-db-tabs" id="sql-db-tabs" role="tablist" aria-label="Вибір олімпіадної бази даних"></div>
+                <div class="sql-progress-box">
+                    <div class="sql-progress-head">
+                        <span id="sql-progress-text">Розв'язано: 0 / 18</span>
+                        <button type="button" class="sql-reset-progress-btn" id="sql-reset-progress">Скинути прогрес</button>
+                    </div>
+                    <div class="sql-progress-track">
+                        <div class="sql-progress-fill" id="sql-progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sql-origin-card">
+                <div class="sql-origin-top">
+                    <span class="sql-origin-badge" id="sql-db-origin"></span>
+                    <span class="sql-engine-pill is-loading" id="sql-engine-status">Завантаження SQLite (WASM)…</span>
+                </div>
+                <h4 class="sql-origin-title" id="sql-db-title"></h4>
+                <p class="sql-origin-summary" id="sql-db-summary"></p>
+                <div class="sql-origin-links" id="sql-db-links"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="sql-panel">
+                        <div class="sql-panel-head">
+                            <h5>Завдання</h5>
+                            <span class="sql-panel-sub">прогрес зберігається локально</span>
+                        </div>
+                        <div class="sql-task-list" id="sql-task-list"></div>
+                    </div>
+
+                    <div class="sql-panel">
+                        <div class="sql-panel-head">
+                            <h5>Схема бази даних</h5>
+                            <span class="sql-panel-sub">клік вставляє назву</span>
+                        </div>
+                        <div class="sql-schema-list" id="sql-schema-list"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="sql-panel">
+                        <div class="sql-task-card-body">
+                            <div class="sql-task-badges">
+                                <span class="sql-badge sql-badge-num" id="sql-task-number"></span>
+                                <span class="sql-badge sql-badge-ref" id="sql-task-ref"></span>
+                                <span class="sql-badge" id="sql-task-difficulty"></span>
+                                <span class="sql-badge sql-badge-solved" id="sql-task-solved-badge" hidden>✓ Розв'язано</span>
+                            </div>
+                            <h4 class="sql-task-title" id="sql-task-title"></h4>
+                            <p class="sql-task-prompt" id="sql-task-prompt"></p>
+                            <p class="sql-task-note" id="sql-task-note" hidden></p>
+                            <div class="sql-task-footer-meta">
+                                <div class="sql-task-topics" id="sql-task-topics"></div>
+                                <div class="sql-task-expected-meta" id="sql-task-expected-meta"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sql-panel">
+                        <div class="sql-panel-head">
+                            <h5>SQL-редактор (SQLite)</h5>
+                            <div>
+                                <span class="sql-panel-sub mr-2" id="sql-run-time"></span>
+                                <span class="sql-shortcut-pill">Ctrl+Enter / ⌘+Enter</span>
+                            </div>
+                        </div>
+                        <div class="sql-editor-body">
+                            <label for="sql-editor" class="sr-only">Поле для введення SQL-запиту</label>
+                            <textarea id="sql-editor" class="sql-editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+
+                            <div class="sql-toolbar">
+                                <button type="button" class="sql-btn sql-btn-run" id="sql-btn-run">▶ Запустити</button>
+                                <button type="button" class="sql-btn sql-btn-check" id="sql-btn-check">✓ Перевірити</button>
+                                <button type="button" class="sql-btn sql-btn-secondary" id="sql-btn-reset-db">↺ Скинути БД</button>
+                                <button type="button" class="sql-btn sql-btn-secondary" id="sql-btn-hint">💡 Підказка</button>
+                                <button type="button" class="sql-btn sql-btn-secondary" id="sql-btn-solution">📄 Еталонний запит</button>
+                            </div>
+
+                            <div class="sql-collapsible sql-hint-box" id="sql-hint-box" hidden>
+                                <strong>Підказка:</strong> <span id="sql-hint-text"></span>
+                            </div>
+
+                            <div class="sql-collapsible sql-solution-box" id="sql-solution-box" hidden>
+                                <div class="sql-solution-head">
+                                    <span>Еталонний запит (SQLite)</span>
+                                    <button type="button" class="sql-preview-btn" id="sql-btn-use-solution">Вставити в редактор</button>
+                                </div>
+                                <pre class="sql-solution-pre"><code id="sql-solution-code"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sql-feedback" id="sql-feedback" role="status" aria-live="polite" hidden></div>
+
+                    <div class="sql-panel" id="sql-results-card" hidden>
+                        <div class="sql-panel-head">
+                            <h5>Результат запиту</h5>
+                            <span class="sql-panel-sub" id="sql-results-meta"></span>
+                        </div>
+                        <div id="sql-results-wrap"></div>
+                    </div>
+
+                    <div class="sql-syntax-tip">
+                        <div class="sql-syntax-tip-title">Шпаргалка: SQLite vs MS Access</div>
+                        <ul>
+                            <li><strong>Шаблони <code>LIKE</code>:</strong> у SQLite використовуйте <code>%</code> і <code>_</code> замість <code>*</code> та <code>?</code> в MS Access (наприклад, <code>LIKE '%iPhone%'</code>).</li>
+                            <li><strong>Обмеження й дати:</strong> замість <code>SELECT TOP 5</code> пишіть <code>LIMIT 5</code> наприкінці; рік і місяць витягуйте через <code>strftime('%Y', date)</code> / <code>strftime('%m', date)</code> замість <code>Year()</code> / <code>Month()</code>.</li>
+                            <li><strong>Параметри та <code>JOIN</code>:</strong> замість вікон-параметрів <code>[Введіть ...]</code> підставляйте значення з умови; вкладені дужки навколо кількох <code>JOIN</code> у SQLite не потрібні.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tg-callout">
+                <div>
+                    <h4>Готуєтеся до олімпіади з інформаційних технологій?</h4>
+                    <p>У нашому Telegram-каналі публікуємо розбори завдань з Access, Excel, Word і PowerPoint та свіжі архіви олімпіад.</p>
+                </div>
+                <div class="rounded-buttons">
+                    <a class="main-btn rounded-one" href="{esc(soc['telegram'])}" target="_blank" rel="noopener"><i class="lni-telegram"></i> Підписатися в Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script id="sql-trainer-data" type="application/json">{embedded_json}</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="{root}assets/js/sql-trainer.js?v={SQL_TRAINER_JS_VERSION}"></script>"""
+
+    footer = render_footer(site, root, is_home=False)
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+
+
 def main():
     site = json.loads((DATA_DIR / "site.json").read_text(encoding="utf-8"))
     oly_data = json.loads((DATA_DIR / "olympiads.json").read_text(encoding="utf-8"))
     subpages = json.loads((DATA_DIR / "subpages.json").read_text(encoding="utf-8"))
+    sql_data = json.loads((DATA_DIR / "sql_trainer.json").read_text(encoding="utf-8"))
 
     (ROOT_DIR / "index.html").write_text(build_home(site), encoding="utf-8")
     (ROOT_DIR / "olympiads").mkdir(parents=True, exist_ok=True)
     (ROOT_DIR / "olympiads" / "index.html").write_text(build_olympiads(site, oly_data), encoding="utf-8")
+    (ROOT_DIR / "sql").mkdir(parents=True, exist_ok=True)
+    (ROOT_DIR / "sql" / "index.html").write_text(build_sql_trainer(site, sql_data), encoding="utf-8")
 
-    routes = ["/", "/olympiads/"]
+    routes = ["/", "/olympiads/", "/sql/"]
     for slug, meta in subpages.items():
         out_dir = ROOT_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -687,7 +853,7 @@ def main():
 
     domain = site["domain"].rstrip("/")
     sitemap_urls = "\n".join(
-        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r == '/olympiads/' else '0.8'}</priority></url>"
+        f"  <url><loc>{domain}{r}</loc><priority>{'1.0' if r == '/' else '0.9' if r in ('/olympiads/', '/sql/') else '0.8'}</priority></url>"
         for r in routes
     )
     (ROOT_DIR / "sitemap.xml").write_text(
