@@ -2,7 +2,7 @@
   "title": "Тренувальний тур та самоперевірка за критеріями :: it:olymp",
   "description": "Пройдіть тренувальний тур олімпіади з інформаційних технологій з таймером і перевірте власні розв'язки за офіційними критеріями журі (Excel, Word, PowerPoint, Access) з підказками та відеорозборами.",
   "hero_title": "Тренувальний тур та самоперевірка",
-  "hero_subtitle": "Оберіть реальний етап олімпіади з ІТ, запустіть таймер і чесно оцініть свою роботу за офіційними критеріями журі — з підказками та таймкодами відеорозборів.",
+  "hero_subtitle": "Оберіть реальний етап олімпіади з ІТ, виконайте завдання з таймером без спойлерів, а потім перейдіть до самоперевірки за авторськими розв'язками, відеорозборами та офіційними критеріями журі.",
   "checklist": [
     {
       "id": "chk-names",
@@ -44,6 +44,23 @@
       "links": {
         "tasks_url": "https://drive.google.com/file/d/1NOPBvqrSPyyndTyHvGCEImxXE03F79QE/view?usp=sharing",
         "solutions_url": "https://drive.google.com/file/d/16x-6yOuUMDHAlACyYKHRbLUyhlzr66J_/view?usp=sharing",
+        "walkthrough_solutions": [
+          {
+            "app": "excel",
+            "label": "Excel (розбір)",
+            "url": "https://drive.google.com/file/d/1fZirJB7qEFR1bmGoYx7Th3IYt3WA7NOP/view?usp=sharing"
+          },
+          {
+            "app": "word",
+            "label": "Word (розбір)",
+            "url": "https://drive.google.com/file/d/1UTDdEw9RZR2e1XFQRzHfbtPGnMsJ2_fV/view?usp=sharing"
+          },
+          {
+            "app": "access",
+            "label": "Access (розбір)",
+            "url": "https://drive.google.com/file/d/1ru_rPuK5g5faxJ7GFZBU3VgHe7RsYG1T/view?usp=sharing"
+          }
+        ],
         "criteria_url": "https://drive.google.com/file/d/1bfK294kJni1zrNdq_LKgBns_jhWjeLBv/view?usp=sharing",
         "videos": [
           {

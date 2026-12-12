@@ -671,7 +671,7 @@ def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
     navbar = render_navbar(site, root, is_home=False, active="selfcheck")
     hero_btns = f"""                                <div class="header-actions">
                                     <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one page-scroll" href="#content">До самоперевірки</a>
+                                        <a class="main-btn rounded-one page-scroll" href="#content">Розпочати тур</a>
                                     </div>
                                     <div class="header-btn rounded-buttons">
                                         <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
