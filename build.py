@@ -653,7 +653,6 @@ def build_subpage(site: dict, meta: dict) -> str:
 
 def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
     root = "../"
-    soc = site["socials"]
     sc_css_path = ROOT_DIR / "assets" / "css" / "selfcheck.css"
     sc_js_path = ROOT_DIR / "assets" / "js" / "selfcheck.js"
     sc_css_ver = hashlib.sha256(sc_css_path.read_bytes()).hexdigest()[:8]
@@ -669,23 +668,15 @@ def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
         extra_css=extra_css,
     )
     navbar = render_navbar(site, root, is_home=False, active="selfcheck")
-    hero_btns = f"""                                <div class="header-actions">
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one page-scroll" href="#content">Розпочати тур</a>
-                                    </div>
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
-                                    </div>
-                                </div>"""
-    hero = render_hero(
-        esc(selfcheck_data["hero_title"]),
-        selfcheck_data["hero_subtitle"],
-        hero_btns,
-        root,
-    )
+    tool_header = f"""        <div id="home" class="sc-tool-header">
+            <div class="container">
+                <h1 class="sc-tool-title">{esc(selfcheck_data["hero_title"])}</h1>
+                <p class="sc-tool-subtitle">{esc(selfcheck_data["hero_subtitle"])}</p>
+            </div>
+        </div>"""
     embedded_json = json.dumps(selfcheck_data, ensure_ascii=False).replace("</", "<\\/")
 
-    content = f"""    <section id="content" class="selfcheck-section pt-80 pb-100">
+    content = f"""    <section id="content" class="selfcheck-section">
         <div class="container">
             <div id="selfcheck-app" data-root="{root}">
                 <noscript>
@@ -693,16 +684,6 @@ def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
                         <p class="mb-0">Для роботи інтерактивної самоперевірки та таймера потрібен JavaScript. Увімкніть JavaScript у браузері та оновіть сторінку.</p>
                     </div>
                 </noscript>
-            </div>
-
-            <div class="tg-callout">
-                <div>
-                    <h4>Готуйтеся до наступного етапу разом із спільнотою</h4>
-                    <p>Публікуємо умови нових олімпіад, авторські розв'язки, шпаргалки та анонси відеорозборів у Telegram-каналі it:olymp.</p>
-                </div>
-                <div class="rounded-buttons">
-                    <a class="main-btn rounded-one" href="{esc(soc['telegram'])}" target="_blank" rel="noopener"><i class="lni-telegram"></i> Підписатися в Telegram</a>
-                </div>
             </div>
         </div>
     </section>
@@ -712,7 +693,7 @@ def build_selfcheck(site: dict, selfcheck_data: dict) -> str:
 
     extra_js = f'    <script src="{root}assets/js/selfcheck.js?v={sc_js_ver}"></script>'
     footer = render_footer(site, root, is_home=False, extra_js=extra_js)
-    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
 
 
 def build_404(site: dict) -> str:

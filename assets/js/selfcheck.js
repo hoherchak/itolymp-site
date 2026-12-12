@@ -20,13 +20,6 @@
 
   var ROOT_PREFIX = appRoot.getAttribute("data-root") || "../";
 
-  var APP_ROLES = {
-    excel: "Електронні таблиці",
-    word: "Текстовий процесор",
-    powerpoint: "Презентації",
-    access: "Бази даних",
-  };
-
   function esc(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
@@ -54,6 +47,14 @@
       ":" +
       String(rem).padStart(2, "0")
     );
+  }
+
+  function ukCriteria(n) {
+    var m10 = n % 10;
+    var m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return "критерій";
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "критерії";
+    return "критеріїв";
   }
 
   function findRoundById(id) {
@@ -149,6 +150,7 @@
     filter: "all", // all | unrated | lost
     allTipsOpen: false,
     openTips: {},
+    checklistOpen: false,
   };
 
   function saveState() {
@@ -314,6 +316,7 @@
     var rScores = getRoundScores(round.id);
     var rawEarned = 0;
     var rawTotal = 0;
+    var rawRatedMax = 0;
     var totalItems = 0;
     var ratedItems = 0;
     var lostItems = 0;
@@ -324,6 +327,7 @@
         rawTotal += it.max;
         if (Object.prototype.hasOwnProperty.call(rScores, it.id)) {
           ratedItems++;
+          rawRatedMax += it.max;
           var v = Number(rScores[it.id]);
           rawEarned += v;
           if (v < it.max - 1e-6) lostItems++;
@@ -334,6 +338,7 @@
     var scale = app.raw_max ? app.max_points / app.raw_max : 1;
     var scaledEarned = Math.round(rawEarned * scale * 100) / 100;
     if (scaledEarned > app.max_points) scaledEarned = app.max_points;
+    var scaledLostOnRated = Math.round((rawRatedMax - rawEarned) * scale * 100) / 100;
     var pct = app.max_points > 0 ? (scaledEarned / app.max_points) * 100 : 0;
 
     return {
@@ -341,6 +346,7 @@
       rawTotal: Math.round(rawTotal * 100) / 100,
       earned: scaledEarned,
       max: app.max_points,
+      lostOnRated: Math.max(0, scaledLostOnRated),
       pct: Math.round(pct * 10) / 10,
       totalItems: totalItems,
       ratedItems: ratedItems,
@@ -396,14 +402,14 @@
     }
     if (snap.running) {
       if (snap.remainingSec <= 900) {
-        return { cls: "warning", label: "Залишилось < 15 хв" };
+        return { cls: "warning", label: "< 15 хв" };
       }
       return { cls: "running", label: "Йде відлік" };
     }
     if (snap.started) {
-      return { cls: "paused", label: "На паузі" };
+      return { cls: "paused", label: "Пауза" };
     }
-    return { cls: "", label: "Готовий" };
+    return { cls: "", label: "" };
   }
 
   function updateTimerDisplayOnly(round) {
@@ -411,12 +417,33 @@
     var dur = snap.durationSec || 1;
     var pct = Math.max(0, Math.min(100, (snap.remainingSec / dur) * 100));
     var status = getTimerStatusMeta(snap);
+    var isIdle = !snap.started && !snap.running;
 
     var statusPill = document.getElementById("sc-timer-status");
     if (statusPill) {
-      statusPill.textContent = status.label;
-      statusPill.className = "sc-drawer-pill" + (status.cls ? " " + status.cls : "");
+      if (status.label) {
+        statusPill.textContent = status.label;
+        statusPill.className = "sc-status-pill" + (status.cls ? " " + status.cls : "");
+        statusPill.style.display = "";
+      } else {
+        statusPill.textContent = "";
+        statusPill.style.display = "none";
+      }
     }
+
+    var stepperBadge = document.getElementById("sc-stepper-timer-badge");
+    if (stepperBadge) {
+      if (snap.running) {
+        stepperBadge.textContent = "⏱ " + fmtTime(snap.remainingSec);
+        stepperBadge.style.display = "";
+      } else if (snap.started) {
+        stepperBadge.textContent = "⏱ " + fmtTime(snap.elapsedSec);
+        stepperBadge.style.display = "";
+      } else {
+        stepperBadge.style.display = "none";
+      }
+    }
+
     var big = document.getElementById("sc-timer-big");
     if (big) {
       big.textContent = fmtTime(snap.remainingSec);
@@ -430,19 +457,30 @@
           ? " running"
           : "");
     }
+
     var elapsedEl = document.getElementById("sc-timer-elapsed-live");
     if (elapsedEl) {
-      elapsedEl.textContent = snap.started
-        ? "Витрачено часу: " + fmtTime(snap.elapsedSec)
-        : "Оберіть тривалість і натисніть «Старт»";
+      if (snap.started) {
+        elapsedEl.textContent = "Витрачено: " + fmtTime(snap.elapsedSec);
+        elapsedEl.style.display = "";
+      } else {
+        elapsedEl.textContent = "";
+        elapsedEl.style.display = "none";
+      }
+    }
+
+    var bar = document.getElementById("sc-timer-bar");
+    if (bar) {
+      bar.className = "sc-timer-bar" + (isIdle ? " idle" : "");
     }
     var fill = document.getElementById("sc-timer-bar-fill");
     if (fill) {
-      fill.style.width = pct.toFixed(1) + "%";
+      fill.style.width = (isIdle ? 0 : pct).toFixed(1) + "%";
       fill.className =
         "sc-timer-bar-fill" +
         (snap.remainingSec === 0 ? " done" : snap.remainingSec <= 900 ? " warning" : "");
     }
+
     var btn = document.getElementById("sc-timer-start-btn");
     if (btn) {
       btn.innerHTML = snap.running
@@ -450,7 +488,10 @@
         : snap.started && snap.remainingSec > 0 && snap.remainingSec < snap.durationSec
         ? '<i class="lni-play"></i> Продовжити'
         : '<i class="lni-play"></i> Старт';
+      btn.className =
+        "sc-btn sc-btn-timer-main " + (snap.running ? "sc-btn-outline" : "sc-btn-soft");
     }
+
     var proceedHint = document.getElementById("sc-proceed-timer-hint");
     if (proceedHint) {
       proceedHint.style.display = snap.running ? "" : "none";
@@ -471,16 +512,27 @@
   }
 
   function renderModeStepper(round, mode, stats, snap) {
-    var solveSub = snap.running
-      ? "Таймер іде · залишилось " + fmtTime(snap.remainingSec)
+    var timerBadgeText = snap.running
+      ? "⏱ " + fmtTime(snap.remainingSec)
       : snap.started
-      ? "Умови та таймер · витрачено " + fmtTime(snap.elapsedSec)
-      : "Умови, таймер і чекліст без спойлерів";
+      ? "⏱ " + fmtTime(snap.elapsedSec)
+      : "";
 
-    var checkSub =
+    var timerBadgeHtml =
+      '<span id="sc-stepper-timer-badge" class="sc-mode-badge"' +
+      (timerBadgeText ? "" : ' style="display:none"') +
+      ">" +
+      esc(timerBadgeText) +
+      "</span>";
+
+    var scoreBadgeHtml =
       stats.ratedItems > 0
-        ? "Оцінено: " + fmtNum(stats.earned) + " / " + fmtNum(stats.max) + " б."
-        : "Авторські розв'язки, відео та критерії";
+        ? '<span class="sc-mode-badge">' +
+          fmtNum(stats.earned) +
+          " / " +
+          fmtNum(stats.max) +
+          " б.</span>"
+        : "";
 
     return (
       '<div class="sc-mode-stepper" role="tablist" aria-label="Режим роботи">' +
@@ -489,26 +541,19 @@
       '" data-set-mode="solve" aria-selected="' +
       (mode === "solve" ? "true" : "false") +
       '">' +
-      '    <span class="sc-mode-num">1</span>' +
       '    <span class="sc-mode-text">' +
-      '      <span class="sc-mode-title">Виконання туру</span>' +
-      '      <span class="sc-mode-sub">' +
-      esc(solveSub) +
-      "</span>" +
+      '      <span class="sc-mode-title">1. Виконання туру</span>' +
+      timerBadgeHtml +
       "    </span>" +
       "  </button>" +
-      '  <span class="sc-mode-arrow" aria-hidden="true"><i class="lni-arrow-right"></i></span>' +
       '  <button type="button" role="tab" id="sc-mode-btn-check" class="sc-mode-step' +
       (mode === "check" ? " active" : "") +
       '" data-set-mode="check" aria-selected="' +
       (mode === "check" ? "true" : "false") +
       '">' +
-      '    <span class="sc-mode-num">2</span>' +
       '    <span class="sc-mode-text">' +
-      '      <span class="sc-mode-title">Самоперевірка</span>' +
-      '      <span class="sc-mode-sub">' +
-      esc(checkSub) +
-      "</span>" +
+      '      <span class="sc-mode-title">2. Самоперевірка</span>' +
+      scoreBadgeHtml +
       "    </span>" +
       "  </button>" +
       "</div>"
@@ -530,44 +575,39 @@
       );
     }).join("");
 
-    var pillsHtml = ROUNDS.map(function (r) {
-      return (
-        '<button type="button" class="sc-round-pill' +
-        (r.id === round.id ? " active" : "") +
-        '" data-pick-round="' +
-        esc(r.id) +
-        '">' +
-        esc(r.short_title) +
-        "</button>"
-      );
-    }).join("");
-
-    // 4-task overview: app names + max points ONLY (zero criteria spoilers!)
-    var tasksGridHtml = round.apps
-      .map(function (app, idx) {
-        var role = APP_ROLES[app.id] || "Олімпіадне завдання";
+    // Compact inline task summary strip (spoiler-free)
+    var inlineTasksHtml = round.apps
+      .map(function (app) {
         return (
-          '<div class="sc-task-tile">' +
-          '  <div class="sc-task-tile-top">' +
-          '    <span class="sc-task-idx">Завдання ' + (idx + 1) + "</span>" +
-          '    <span class="sc-task-pts">макс. ' + fmtNum(app.max_points) + " б.</span>" +
-          "  </div>" +
-          '  <div class="sc-task-app-name">' + esc(app.name) + "</div>" +
-          '  <div class="sc-task-app-role">' + esc(role) + "</div>" +
-          "</div>"
+          '<span class="sc-inline-task"><strong>' +
+          esc(app.name) +
+          "</strong> " +
+          fmtNum(app.max_points) +
+          " б.</span>"
         );
       })
-      .join("");
+      .join('<span class="sc-inline-sep" aria-hidden="true">·</span>');
 
-    // Built-in timer card (prominent, always visible)
+    var metaLine =
+      esc(round.stage) +
+      " · Тема «" +
+      esc(round.theme) +
+      "» · " +
+      fmtNum(stats.max) +
+      " балів · " +
+      esc(round.recommended_hours) +
+      " год";
+
+    // Built-in timer card
     var dur = snap.durationSec || 1;
     var pct = Math.max(0, Math.min(100, (snap.remainingSec / dur) * 100));
     var status = getTimerStatusMeta(snap);
+    var isIdle = !snap.started && !snap.running;
 
     var presets = [
-      { sec: 3 * 3600, label: "3 год" },
-      { sec: 4 * 3600, label: "4 год (повний тур)" },
       { sec: 1 * 3600, label: "1 год" },
+      { sec: 3 * 3600, label: "3 год" },
+      { sec: 4 * 3600, label: "4 год" },
     ];
     var presetsHtml = presets
       .map(function (p) {
@@ -589,7 +629,7 @@
       ? '<i class="lni-play"></i> Продовжити'
       : '<i class="lni-play"></i> Старт';
 
-    // Compact 5-item pre-submission checklist
+    // Collapsible 5-item pre-submission checklist
     var chkMap = getRoundChecklist(round.id);
     var chkDone = CHECKLIST.filter(function (c) {
       return !!chkMap[c.id];
@@ -607,7 +647,7 @@
         '"' +
         (isChecked ? " checked" : "") +
         ">" +
-        "    <span>" +
+        '    <span class="sc-chk-content">' +
         '      <span class="sc-chk-title">' +
         esc(c.title) +
         "</span>" +
@@ -622,66 +662,38 @@
 
     return (
       '<div class="sc-solve-view" data-mode-view="solve">' +
-      '  <div class="sc-card sc-solve-card">' +
-      '    <div class="sc-round-header">' +
+      '  <div class="sc-solve-main-grid">' +
+      '    <div class="sc-card sc-solve-card">' +
       '      <div class="sc-round-selector-wrap">' +
-      '        <label class="sc-label" for="sc-round-select">Оберіть тренувальний тур</label>' +
+      '        <label class="sc-label" for="sc-round-select">Тренувальний тур</label>' +
       '        <div class="sc-round-controls-row">' +
       '          <select id="sc-round-select" class="sc-round-select">' +
       optionsHtml +
       "          </select>" +
       '          <button type="button" id="sc-random-btn" class="sc-random-btn"><i class="lni-shuffle"></i> Випадковий тур</button>' +
       "        </div>" +
-      '        <div class="sc-round-pills">' +
-      pillsHtml +
-      "        </div>" +
+      '        <p class="sc-solve-meta-line">' +
+      metaLine +
+      "</p>" +
       "      </div>" +
-      "    </div>" +
-      '    <div class="sc-solve-round-body">' +
-      '      <h4 class="sc-solve-round-title">' +
-      esc(round.title) +
-      "</h4>" +
-      '      <div class="sc-round-meta">' +
-      '        <span class="sc-meta-chip accent"><i class="lni-cup"></i> ' +
-      esc(round.year) +
-      " · " +
-      esc(round.stage) +
-      "</span>" +
-      '        <span class="sc-meta-chip">' +
-      esc(round.region) +
-      "</span>" +
-      '        <span class="sc-meta-chip">Тема: «' +
-      esc(round.theme) +
-      "»</span>" +
-      '        <span class="sc-meta-chip accent">Максимум: ' +
-      fmtNum(stats.max) +
-      " балів</span>" +
-      '        <span class="sc-meta-chip">Рекомендований час: ' +
-      esc(round.recommended_hours) +
-      " год</span>" +
-      "      </div>" +
-      '      <div class="sc-label sc-tasks-heading">Склад туру (4 завдання)</div>' +
-      '      <div class="sc-tasks-grid">' +
-      tasksGridHtml +
+      '      <div class="sc-inline-tasks" aria-label="Склад туру">' +
+      inlineTasksHtml +
       "      </div>" +
       '      <div class="sc-solve-download-bar">' +
       '        <a id="sc-download-tasks-btn" class="sc-btn sc-btn-primary sc-btn-download" href="' +
       esc(round.links.tasks_url) +
       '" target="_blank" rel="noopener"><i class="lni-download"></i> Завантажити завдання (умови)</a>' +
-      '        <span class="sc-spoiler-note"><i class="lni-lock"></i> Лише умови — авторські розв\'язки, критерії та відео приховані до переходу в самоперевірку</span>' +
+      '        <span class="sc-spoiler-caption"><i class="lni-lock"></i> Без спойлерів — лише умови</span>' +
       "      </div>" +
       "    </div>" +
-      "  </div>" +
-      '  <div class="sc-solve-workspace">' +
       '    <div class="sc-card sc-timer-card">' +
-      '      <div class="sc-panel-head-row">' +
-      '        <div class="sc-drawer-title-group">' +
-      '          <span class="sc-drawer-icon"><i class="lni-timer"></i></span>' +
-      '          <span><span class="sc-drawer-title">Таймер олімпіади</span><span class="sc-drawer-sub">Автоматично зберігається у браузері</span></span>' +
-      "        </div>" +
-      '        <span id="sc-timer-status" class="sc-drawer-pill' +
+      '      <div class="sc-timer-head">' +
+      '        <span class="sc-timer-title"><i class="lni-timer"></i> Таймер туру</span>' +
+      '        <span id="sc-timer-status" class="sc-status-pill' +
       (status.cls ? " " + status.cls : "") +
-      '">' +
+      '"' +
+      (status.label ? "" : ' style="display:none"') +
+      ">" +
       esc(status.label) +
       "</span>" +
       "      </div>" +
@@ -696,54 +708,62 @@
       '">' +
       fmtTime(snap.remainingSec) +
       "</div>" +
-      '      <div id="sc-timer-elapsed-live" class="sc-timer-elapsed-live">' +
-      (snap.started
-        ? "Витрачено часу: " + fmtTime(snap.elapsedSec)
-        : "Оберіть тривалість і натисніть «Старт»") +
+      '      <div id="sc-timer-elapsed-live" class="sc-timer-elapsed-live"' +
+      (snap.started ? "" : ' style="display:none"') +
+      ">" +
+      (snap.started ? "Витрачено: " + fmtTime(snap.elapsedSec) : "") +
       "</div>" +
-      '      <div class="sc-timer-bar"><div id="sc-timer-bar-fill" class="sc-timer-bar-fill' +
+      '      <div id="sc-timer-bar" class="sc-timer-bar' +
+      (isIdle ? " idle" : "") +
+      '"><div id="sc-timer-bar-fill" class="sc-timer-bar-fill' +
       (snap.remainingSec === 0 ? " done" : snap.remainingSec <= 900 ? " warning" : "") +
       '" style="width:' +
-      pct.toFixed(1) +
+      (isIdle ? 0 : pct).toFixed(1) +
       '%"></div></div>' +
       '      <div class="sc-timer-presets">' +
       presetsHtml +
       "</div>" +
       '      <div class="sc-timer-actions">' +
-      '        <button type="button" id="sc-timer-start-btn" class="sc-btn sc-btn-primary sc-btn-timer-main">' +
+      '        <button type="button" id="sc-timer-start-btn" class="sc-btn sc-btn-timer-main ' +
+      (snap.running ? "sc-btn-outline" : "sc-btn-soft") +
+      '">' +
       startBtnHtml +
       "</button>" +
-      '        <button type="button" id="sc-timer-reset-btn" class="sc-btn sc-btn-outline"><i class="lni-reload"></i> Скинути</button>' +
+      '        <button type="button" id="sc-timer-reset-btn" class="sc-btn sc-btn-ghost"><i class="lni-reload"></i> Скинути</button>' +
       "      </div>" +
-      "    </div>" +
-      '    <div class="sc-card sc-checklist-card">' +
-      '      <div class="sc-panel-head-row">' +
-      '        <div class="sc-drawer-title-group">' +
-      '          <span class="sc-drawer-icon"><i class="lni-check-mark-circle"></i></span>' +
-      '          <span><span class="sc-drawer-title">Чекліст перед здачею</span><span class="sc-drawer-sub">5 універсальних перевірок олімпіадника</span></span>' +
-      "        </div>" +
-      '        <span class="sc-drawer-pill' +
-      (chkDone === CHECKLIST.length ? " running" : "") +
-      '">' +
-      chkDone +
-      " / " +
-      CHECKLIST.length +
-      "</span>" +
-      "      </div>" +
-      '      <ul class="sc-checklist sc-checklist-compact">' +
-      chkHtml +
-      "</ul>" +
       "    </div>" +
       "  </div>" +
+      '  <details id="sc-checklist-details" class="sc-checklist-details"' +
+      (ui.checklistOpen ? " open" : "") +
+      ">" +
+      '    <summary class="sc-checklist-summary">' +
+      '      <span class="sc-checklist-summary-left">' +
+      '        <i class="lni-check-mark-circle"></i>' +
+      '        <span class="sc-checklist-summary-title">Чекліст перед здачею</span>' +
+      '        <span class="sc-checklist-summary-count' +
+      (chkDone === CHECKLIST.length ? " done" : "") +
+      '">· ' +
+      chkDone +
+      "/" +
+      CHECKLIST.length +
+      "</span>" +
+      "      </span>" +
+      '      <span class="sc-checklist-caret" aria-hidden="true">▾</span>' +
+      "    </summary>" +
+      '    <ul class="sc-checklist">' +
+      chkHtml +
+      "</ul>" +
+      "  </details>" +
       '  <div class="sc-proceed-card">' +
       '    <div class="sc-proceed-text">' +
-      '      <h5>Завершили виконання завдань?</h5>' +
-      '      <p>Перейдіть до самоперевірки, щоб відкрити авторські розв\'язки, файли розборів, відеорозбори на YouTube та оцінити свою роботу за офіційними критеріями журі.</p>' +
-      '      <p id="sc-proceed-timer-hint" class="sc-proceed-hint"' +
+      '      <h5>Завершили тур?</h5>' +
+      '      <p>Відкрийте авторські розв\'язки, відеорозбори та оцініть роботу за критеріями журі.' +
+      '        <span id="sc-proceed-timer-hint" class="sc-proceed-hint"' +
       (snap.running ? "" : ' style="display:none"') +
-      '><i class="lni-timer"></i> Таймер автоматично стане на паузу й зафіксує витрачений час.</p>' +
+      "> Таймер стане на паузу автоматично.</span>" +
+      "      </p>" +
       "    </div>" +
-      '    <button type="button" id="sc-go-check-btn" class="sc-btn sc-btn-cta">Перейти до самоперевірки <i class="lni-arrow-right"></i></button>' +
+      '    <button type="button" id="sc-go-check-btn" class="sc-btn sc-btn-primary sc-btn-proceed">Перейти до самоперевірки →</button>' +
       "  </div>" +
       "</div>"
     );
@@ -752,8 +772,8 @@
   // ==================== MODE 2: SELF-CHECK ====================
 
   function renderCheckHeaderAndMaterials(round, stats, snap) {
-    var timeBadgeHtml = snap.started
-      ? '<span id="sc-elapsed-badge" class="sc-time-badge"><i class="lni-timer"></i> Витрачений час: <strong>' +
+    var timeInlineHtml = snap.started
+      ? ' · <span id="sc-elapsed-badge" class="sc-inline-elapsed"><i class="lni-timer"></i> Витрачений час: <strong>' +
         fmtTime(snap.elapsedSec) +
         "</strong></span>"
       : "";
@@ -762,7 +782,7 @@
     var walkthroughHtml = walkthroughLinks
       .map(function (ws) {
         return (
-          '<a class="sc-mat-btn walkthrough" href="' +
+          '<a class="sc-mat-link" href="' +
           esc(ws.url) +
           '" target="_blank" rel="noopener"><i class="lni-files"></i> ' +
           esc(ws.label) +
@@ -776,7 +796,7 @@
       videosHtml = round.links.videos
         .map(function (v) {
           return (
-            '<a class="sc-mat-btn video" href="' +
+            '<a class="sc-mat-link" href="' +
             esc(v.url) +
             '" target="_blank" rel="noopener"><i class="lni-youtube"></i> ' +
             esc(v.label) +
@@ -786,7 +806,7 @@
         .join("");
     } else {
       videosHtml =
-        '<a class="sc-mat-btn video" href="https://www.youtube.com/playlist?list=PL_iXyua4WefnqC9lgR4KRjEn7UQR5-GwD" target="_blank" rel="noopener"><i class="lni-youtube"></i> Усі відеорозбори @itolymp</a>';
+        '<a class="sc-mat-link" href="https://www.youtube.com/playlist?list=PL_iXyua4WefnqC9lgR4KRjEn7UQR5-GwD" target="_blank" rel="noopener"><i class="lni-youtube"></i> Усі відеорозбори @itolymp</a>';
     }
 
     var noteHtml = round.note
@@ -795,64 +815,41 @@
 
     return (
       '<div class="sc-card sc-check-card">' +
-      '  <div class="sc-check-topbar">' +
-      '    <button type="button" id="sc-back-to-solve-btn" class="sc-btn sc-btn-outline sc-back-btn"><i class="lni-arrow-left"></i> Повернутися до виконання</button>' +
-      timeBadgeHtml +
-      "  </div>" +
-      '  <h4 class="sc-check-round-title">' +
+      '  <div class="sc-check-head">' +
+      '    <h4 class="sc-check-round-title">' +
       esc(round.title) +
       "</h4>" +
-      '  <div class="sc-round-meta">' +
-      '    <span class="sc-meta-chip accent"><i class="lni-cup"></i> Тема: «' +
-      esc(round.theme) +
-      "»</span>" +
-      '    <span class="sc-meta-chip">' +
-      esc(round.stage) +
-      "</span>" +
-      '    <span class="sc-meta-chip">' +
-      esc(round.region) +
-      "</span>" +
-      '    <span class="sc-meta-chip">' +
+      '    <div class="sc-check-meta-line">' +
       stats.totalItems +
-      " офіційних критеріїв</span>" +
-      '    <span class="sc-meta-chip accent">Максимум: ' +
+      " " +
+      ukCriteria(stats.totalItems) +
+      " · макс. " +
       fmtNum(stats.max) +
-      " балів</span>" +
+      " балів" +
+      timeInlineHtml +
+      "    </div>" +
       "  </div>" +
-      '  <p class="sc-round-desc">' +
-      esc(round.summary) +
-      "</p>" +
       noteHtml +
       '  <div id="sc-check-materials" class="sc-materials-panel">' +
-      '    <div class="sc-materials-panel-head">' +
-      '      <span class="sc-materials-panel-title"><i class="lni-unlock"></i> Матеріали для самоперевірки</span>' +
-      "    </div>" +
-      '    <div class="sc-materials-groups">' +
-      '      <div class="sc-mat-group">' +
-      '        <span class="sc-mat-group-label">Розв\'язки</span>' +
-      '        <div class="sc-mat-group-links">' +
-      '          <a class="sc-mat-btn primary" href="' +
+      '    <div class="sc-mat-row">' +
+      '      <span class="sc-mat-group-label">Матеріали</span>' +
+      '      <div class="sc-mat-group-links">' +
+      '        <a class="sc-mat-link primary-tint" href="' +
       esc(round.links.solutions_url) +
-      '" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські розв\'язки (офіційні)</a>' +
+      '" target="_blank" rel="noopener"><i class="lni-check-mark-circle"></i> Авторські розв\'язки</a>' +
       walkthroughHtml +
-      "        </div>" +
-      "      </div>" +
-      '      <div class="sc-mat-group">' +
-      '        <span class="sc-mat-group-label">Критерії та умови</span>' +
-      '        <div class="sc-mat-group-links">' +
-      '          <a class="sc-mat-btn" href="' +
+      '        <a class="sc-mat-link" href="' +
       esc(round.links.criteria_url) +
-      '" target="_blank" rel="noopener"><i class="lni-list"></i> Офіційні критерії (оригінал)</a>' +
-      '          <a class="sc-mat-btn subtle" href="' +
+      '" target="_blank" rel="noopener"><i class="lni-list"></i> Офіційні критерії</a>' +
+      '        <a class="sc-mat-link" href="' +
       esc(round.links.tasks_url) +
       '" target="_blank" rel="noopener"><i class="lni-download"></i> Умови завдань</a>' +
-      "        </div>" +
       "      </div>" +
-      '      <div class="sc-mat-group">' +
-      '        <span class="sc-mat-group-label">Відеорозбори YouTube</span>' +
-      '        <div class="sc-mat-group-links">' +
+      "    </div>" +
+      '    <div class="sc-mat-row">' +
+      '      <span class="sc-mat-group-label">Відеорозбори</span>' +
+      '      <div class="sc-mat-group-links">' +
       videosHtml +
-      "        </div>" +
       "      </div>" +
       "    </div>" +
       "  </div>" +
@@ -919,26 +916,6 @@
         "</strong>" +
         "</div>";
     }
-
-    var walkthroughMatch = ((round.links && round.links.walkthrough_solutions) || []).filter(
-      function (ws) {
-        return ws.app === app.id;
-      }
-    )[0];
-
-    var walkthroughHeadBtn = walkthroughMatch
-      ? '<a class="sc-app-sol-chip" href="' +
-        esc(walkthroughMatch.url) +
-        '" target="_blank" rel="noopener"><i class="lni-files"></i> ' +
-        esc(walkthroughMatch.label) +
-        "</a>"
-      : "";
-
-    var videoHeadBtn = app.video_url
-      ? '<a class="sc-yt-ts" href="' +
-        esc(app.video_url) +
-        '" target="_blank" rel="noopener"><i class="lni-youtube"></i> Повний відеорозбір</a>'
-      : "";
 
     var filterBtns = [
       { id: "all", label: "Усі (" + appStats.totalItems + ")" },
@@ -1017,9 +994,9 @@
         var ytHtml = it.video_url
           ? '<a class="sc-yt-ts" href="' +
             esc(it.video_url) +
-            '" target="_blank" rel="noopener"><i class="lni-play"></i> ' +
+            '" target="_blank" rel="noopener">▶ ' +
             esc(it.video_time || "Відео") +
-            " · Відеорозбір</a>"
+            "</a>"
           : "";
 
         visibleRows.push(
@@ -1032,13 +1009,10 @@
             '  <div class="sc-item-main">' +
             '    <div class="sc-item-info">' +
             '      <div class="sc-item-text-line">' +
-            '        <span class="sc-item-num">#' +
+            '        <span class="sc-item-num">' +
             runningNum +
-            "</span>" +
+            ".</span>" +
             esc(it.text) +
-            '        <span class="sc-item-max-tag">макс. ' +
-            fmtNum(it.max) +
-            "</span>" +
             "      </div>" +
             '      <div class="sc-item-subactions">' +
             '        <button type="button" class="sc-tip-toggle" data-toggle-tip="' +
@@ -1097,13 +1071,9 @@
       ": " +
       esc(app.task_title) +
       "</h4>" +
-      '      <div class="d-flex align-items-center flex-wrap" style="gap:8px;">' +
-      '        <span class="sc-file-pill"><i class="lni-files"></i> ' +
+      '      <span class="sc-file-pill"><i class="lni-files"></i> ' +
       esc(app.output_file) +
       "</span>" +
-      walkthroughHeadBtn +
-      videoHeadBtn +
-      "      </div>" +
       "    </div>" +
       scaleHtml +
       '    <div class="sc-app-toolbar">' +
@@ -1111,11 +1081,11 @@
       filterBtns +
       "</div>" +
       '      <div class="sc-app-quick-actions">' +
-      '        <button type="button" class="sc-mini-btn" id="sc-toggle-all-tips">' +
+      '        <button type="button" class="sc-ghost-action" id="sc-toggle-all-tips">' +
       (ui.allTipsOpen ? "Згорнути підказки" : "Усі підказки") +
       "</button>" +
-      '        <button type="button" class="sc-mini-btn" id="sc-mark-app-max">Усі макс.</button>' +
-      '        <button type="button" class="sc-mini-btn" id="sc-clear-app">Очистити</button>' +
+      '        <button type="button" class="sc-ghost-action" id="sc-mark-app-max">Усі макс.</button>' +
+      '        <button type="button" class="sc-ghost-action" id="sc-clear-app">Очистити</button>' +
       "      </div>" +
       "    </div>" +
       "  </div>" +
@@ -1151,46 +1121,45 @@
         var barCls =
           st.ratedItems === 0 ? "" : st.pct >= 75 ? "high" : st.pct >= 45 ? "mid" : "low";
         return (
-          '<div class="sc-breakdown-row' +
+          '<button type="button" class="sc-breakdown-row' +
           (app.id === activeAppId ? " active" : "") +
           '" data-select-app="' +
           esc(app.id) +
           '">' +
-          '  <div class="sc-breakdown-head">' +
-          "    <span>" +
+          '  <span class="sc-breakdown-head">' +
+          '    <span class="sc-breakdown-name">' +
           esc(app.name) +
           "</span>" +
           '    <span class="sc-breakdown-val">' +
           fmtNum(st.earned) +
           " / " +
           fmtNum(st.max) +
-          " (" +
-          fmtNum(st.pct) +
-          "%)</span>" +
-          "  </div>" +
-          '  <div class="sc-mini-bar"><div class="sc-mini-bar-fill ' +
+          "</span>" +
+          "  </span>" +
+          '  <span class="sc-mini-bar"><span class="sc-mini-bar-fill ' +
           barCls +
           '" style="width:' +
           Math.min(100, st.pct) +
-          '%"></div></div>' +
-          "</div>"
+          '%"></span></span>' +
+          "</button>"
         );
       })
       .join("");
 
-    // Weakest app logic
+    // Show a single quiet recommendation ONLY after the student has scored criteria and lost points
     var weakestApp = null;
     if (stats.ratedItems > 0) {
       round.apps.forEach(function (app) {
         var st = stats.perApp[app.id];
+        if (st.ratedItems === 0 || st.lostItems === 0 || st.lostOnRated <= 1e-6) return;
         if (!weakestApp) {
           weakestApp = { app: app, st: st };
           return;
         }
         if (
-          st.pct < weakestApp.st.pct - 0.05 ||
-          (Math.abs(st.pct - weakestApp.st.pct) <= 0.05 &&
-            st.max - st.earned > weakestApp.st.max - weakestApp.st.earned)
+          st.lostOnRated > weakestApp.st.lostOnRated + 0.05 ||
+          (Math.abs(st.lostOnRated - weakestApp.st.lostOnRated) <= 0.05 &&
+            st.pct < weakestApp.st.pct)
         ) {
           weakestApp = { app: app, st: st };
         }
@@ -1198,65 +1167,21 @@
     }
 
     var weakHtml = "";
-    if (!weakestApp) {
-      weakHtml =
-        '<div class="sc-weak-box">' +
-        '  <div class="sc-weak-title">Підготовка до туру</div>' +
-        '  <p class="sc-weak-text">Оцініть виконані пункти у вкладках — і система автоматично визначить найслабший додаток та підкаже безкоштовний курс it:olymp.</p>' +
-        '  <div class="sc-weak-links">' +
-        '    <a class="sc-course-cta" href="' +
-        esc(courseHref("/excel/0/")) +
-        '">Excel</a>' +
-        '    <a class="sc-course-cta" href="' +
-        esc(courseHref("/word/0/")) +
-        '">Word</a>' +
-        '    <a class="sc-course-cta" href="' +
-        esc(courseHref("/powerpoint/0/")) +
-        '">PowerPoint</a>' +
-        '    <a class="sc-course-cta" href="' +
-        esc(courseHref("/access/")) +
-        '">Access</a>' +
-        "  </div>" +
-        "</div>";
-    } else if (weakestApp.st.pct >= 99.9) {
-      weakHtml =
-        '<div class="sc-weak-box">' +
-        '  <div class="sc-weak-title">Блискучий результат!</div>' +
-        '  <p class="sc-weak-text">Ви набрали максимум за всіма додатками цього туру. Поверніться до виконання та оберіть інший олімпіадний етап!</p>' +
-        "</div>";
-    } else {
+    if (weakestApp) {
       var wApp = weakestApp.app;
       var wSt = weakestApp.st;
-      var lostPts = Math.round((wSt.max - wSt.earned) * 100) / 100;
-      var vidBtn = wApp.video_url
-        ? '<a class="sc-mat-btn video" href="' +
-          esc(wApp.video_url) +
-          '" target="_blank" rel="noopener"><i class="lni-youtube"></i> Відеорозбір</a>'
-        : "";
       weakHtml =
-        '<div class="sc-weak-box warn">' +
-        '  <div class="sc-weak-title">Точка росту · ' +
+        '<div class="sc-weak-rec">' +
+        '  <span class="sc-weak-rec-label">Втрати у ' +
         esc(wApp.name) +
-        "</div>" +
-        '  <p class="sc-weak-text">Найнижчий результат зараз у <strong>' +
-        esc(wApp.name) +
-        "</strong> (" +
-        fmtNum(wSt.earned) +
-        " / " +
-        fmtNum(wSt.max) +
-        " · " +
-        fmtNum(wSt.pct) +
-        "%, резерв +" +
-        fmtNum(lostPts) +
-        " б.). Підтягніть цю тему на безкоштовному курсі:</p>" +
-        '  <div class="sc-weak-links">' +
-        '    <a class="sc-course-cta" href="' +
+        " (−" +
+        fmtNum(wSt.lostOnRated) +
+        " б.):</span> " +
+        '  <a class="sc-weak-rec-link" href="' +
         esc(courseHref(wApp.course_url)) +
-        '"><i class="lni-graduation"></i> ' +
+        '">' +
         esc(wApp.course_label) +
-        "</a>" +
-        vidBtn +
-        "  </div>" +
+        " →</a>" +
         "</div>";
     }
 
@@ -1270,7 +1195,7 @@
       '<div class="sc-summary-sticky">' +
       '  <div class="sc-summary-card">' +
       '    <div class="sc-summary-top">' +
-      '      <div class="sc-label">Загальний результат туру</div>' +
+      '      <div class="sc-label">Результат туру</div>' +
       '      <div class="sc-total-score">' +
       fmtNum(stats.earned) +
       ' <span class="sc-total-max">/ ' +
@@ -1290,7 +1215,7 @@
       stats.ratedItems +
       " із " +
       stats.totalItems +
-      " критеріїв</div>" +
+      "</div>" +
       timeLineHtml +
       '      <div class="sc-total-progress"><div class="sc-total-progress-fill" style="width:' +
       Math.min(100, stats.pct) +
@@ -1302,9 +1227,8 @@
       weakHtml +
       '    <div class="sc-summary-actions">' +
       '      <button type="button" id="sc-copy-report" class="sc-btn sc-btn-primary"><i class="lni-clipboard"></i> Скопіювати звіт</button>' +
-      '      <button type="button" id="sc-reset-round" class="sc-btn sc-btn-danger-outline"><i class="lni-trash"></i> Скинути бали</button>' +
+      '      <button type="button" id="sc-reset-round" class="sc-reset-link">Скинути бали</button>' +
       "    </div>" +
-      '    <div class="sc-autosave-note"><i class="lni-save"></i> Прогрес автоматично зберігається у браузері</div>' +
       "  </div>" +
       "</div>"
     );
@@ -1464,7 +1388,7 @@
   }
 
   function bindEvents(round, activeApp, stats) {
-    // Top step switcher
+    // Top segmented mode switcher
     appRoot.querySelectorAll("[data-set-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var targetMode = btn.getAttribute("data-set-mode");
@@ -1498,12 +1422,6 @@
         showToast("Обрано тур: " + chosen.short_title);
       });
     }
-
-    appRoot.querySelectorAll("[data-pick-round]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        switchRound(btn.getAttribute("data-pick-round"));
-      });
-    });
 
     appRoot.querySelectorAll("[data-timer-preset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1555,6 +1473,13 @@
       });
     }
 
+    var chkDetails = document.getElementById("sc-checklist-details");
+    if (chkDetails) {
+      chkDetails.addEventListener("toggle", function () {
+        ui.checklistOpen = chkDetails.open;
+      });
+    }
+
     appRoot.querySelectorAll("[data-chk-id]").forEach(function (cb) {
       cb.addEventListener("change", function () {
         var map = getRoundChecklist(round.id);
@@ -1571,14 +1496,7 @@
       });
     }
 
-    // Mode 2: Back to solve, app tabs, filters, tips, criteria scoring, summary actions
-    var backSolveBtn = document.getElementById("sc-back-to-solve-btn");
-    if (backSolveBtn) {
-      backSolveBtn.addEventListener("click", function () {
-        enterSolveMode(round, true);
-      });
-    }
-
+    // Mode 2: App tabs, filters, tips, criteria scoring, summary actions
     appRoot.querySelectorAll("[data-select-app]").forEach(function (el) {
       el.addEventListener("click", function () {
         state.activeAppByRound[round.id] = el.getAttribute("data-select-app");
