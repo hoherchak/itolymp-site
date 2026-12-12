@@ -162,6 +162,22 @@
       "videos": []
     },
     {
+      "year": "2026/2027",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "1 листопада 2026",
+      "stage": "І",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1fe3F4dgJW3AojReARpfzUUQyoi2DZM7-/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2025/2026",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
