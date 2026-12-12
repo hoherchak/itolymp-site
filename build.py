@@ -25,6 +25,18 @@ QBE_JS_VERSION = (
     if QBE_JS_PATH.exists()
     else "dev"
 )
+AI_HANDOFF_CSS_PATH = ROOT_DIR / "assets" / "css" / "ai-handoff.css"
+AI_HANDOFF_CSS_VERSION = (
+    hashlib.sha256(AI_HANDOFF_CSS_PATH.read_bytes()).hexdigest()[:8]
+    if AI_HANDOFF_CSS_PATH.exists()
+    else "dev"
+)
+AI_HANDOFF_JS_PATH = ROOT_DIR / "assets" / "js" / "ai-handoff.js"
+AI_HANDOFF_JS_VERSION = (
+    hashlib.sha256(AI_HANDOFF_JS_PATH.read_bytes()).hexdigest()[:8]
+    if AI_HANDOFF_JS_PATH.exists()
+    else "dev"
+)
 
 
 def esc(val: str) -> str:
@@ -683,7 +695,10 @@ def build_404(site: dict) -> str:
 
 def build_qbe_trainer(site: dict, qbe_data: dict) -> str:
     root = "../"
-    extra_css = f'<link rel="stylesheet" href="{root}assets/css/qbe.css?v={QBE_CSS_VERSION}">'
+    extra_css = (
+        f'<link rel="stylesheet" href="{root}assets/css/ai-handoff.css?v={AI_HANDOFF_CSS_VERSION}">\n'
+        f'    <link rel="stylesheet" href="{root}assets/css/qbe.css?v={QBE_CSS_VERSION}">'
+    )
     head = render_head(site, qbe_data["title"], qbe_data["description"], "/qbe/", root, extra_css=extra_css)
     navbar = render_navbar(site, root, is_home=False, active="qbe")
     tool_header = f"""        <div id="home" class="qbe-tool-header">
@@ -852,6 +867,7 @@ def build_qbe_trainer(site: dict, qbe_data: dict) -> str:
 
     <script id="qbe-trainer-data" type="application/json">{embedded_json}</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="{root}assets/js/ai-handoff.js?v={AI_HANDOFF_JS_VERSION}"></script>
     <script src="{root}assets/js/qbe-trainer.js?v={QBE_JS_VERSION}"></script>"""
 
     footer = render_footer(site, root, is_home=False)
