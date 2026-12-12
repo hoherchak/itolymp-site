@@ -484,7 +484,7 @@
     var STORAGE_SOLVED_KEY = 'itolymp_sql_trainer_solved_v1';
     var STORAGE_DRAFTS_KEY = 'itolymp_sql_trainer_drafts_v1';
     var SQL_WASM_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
-    var DEFAULT_ER_HINT = 'Наведіть на таблицю або зв\'язок, щоб побачити з\'єднані ключі. Клік по таблиці покаже перші 5 рядків.';
+    var DEFAULT_ER_HINT = 'Клік по таблиці — прев\'ю даних';
 
     var dataEl = document.getElementById('sql-trainer-data');
     if (!dataEl) return;
@@ -510,7 +510,7 @@
     var draftsMap = loadJson(STORAGE_DRAFTS_KEY, {});
     var openSchemaPreviews = {};
     var activeSchemaView = 'diagram';
-    var isSchemaCollapsed = false;
+    var isSchemaCollapsed = typeof window !== 'undefined' && window.innerWidth < 768;
     var selectedErTable = null;
     var isErModalOpen = false;
     var currentErRelations = [];
@@ -521,13 +521,12 @@
     var elProgressBar = document.getElementById('sql-progress-bar');
     var elResetProgress = document.getElementById('sql-reset-progress');
     var elDbOrigin = document.getElementById('sql-db-origin');
-    var elDbTitle = document.getElementById('sql-db-title');
-    var elDbSummary = document.getElementById('sql-db-summary');
     var elDbLinks = document.getElementById('sql-db-links');
     var elEngineStatus = document.getElementById('sql-engine-status');
     var elTaskList = document.getElementById('sql-task-list');
     var elSchemaList = document.getElementById('sql-schema-list');
 
+    var elSchemaPanel = document.getElementById('sql-schema-panel');
     var elSchemaCount = document.getElementById('sql-schema-count');
     var elSchemaTabs = document.getElementById('sql-schema-tabs');
     var elSchemaPanelBody = document.getElementById('sql-schema-panel-body');
@@ -547,18 +546,14 @@
     var elErModalPreview = document.getElementById('sql-er-modal-preview');
     var elErModalClose = document.getElementById('sql-er-modal-close');
 
-    var elTaskNumber = document.getElementById('sql-task-number');
-    var elTaskRef = document.getElementById('sql-task-ref');
-    var elTaskDifficulty = document.getElementById('sql-task-difficulty');
+    var elTaskMetaText = document.getElementById('sql-task-meta-text');
     var elTaskSolvedBadge = document.getElementById('sql-task-solved-badge');
     var elTaskTitle = document.getElementById('sql-task-title');
     var elTaskPrompt = document.getElementById('sql-task-prompt');
     var elTaskNote = document.getElementById('sql-task-note');
-    var elTaskTopics = document.getElementById('sql-task-topics');
     var elTaskExpectedMeta = document.getElementById('sql-task-expected-meta');
 
     var elEditor = document.getElementById('sql-editor');
-    var elRunTime = document.getElementById('sql-run-time');
     var elBtnRun = document.getElementById('sql-btn-run');
     var elBtnCheck = document.getElementById('sql-btn-check');
     var elBtnResetDb = document.getElementById('sql-btn-reset-db');
@@ -635,6 +630,14 @@
     }
 
     function setEngineStatus(text, state) {
+        if (!elEngineStatus) return;
+        if (state === 'ready') {
+            elEngineStatus.hidden = true;
+            elEngineStatus.textContent = '';
+            elEngineStatus.className = 'sql-engine-pill is-ready';
+            return;
+        }
+        elEngineStatus.hidden = false;
         elEngineStatus.textContent = text;
         elEngineStatus.className = 'sql-engine-pill is-' + state;
     }
@@ -642,7 +645,7 @@
     function setControlsEnabled(enabled) {
         elBtnRun.disabled = !enabled;
         elBtnCheck.disabled = !enabled;
-        elBtnResetDb.disabled = !enabled;
+        if (elBtnResetDb) elBtnResetDb.disabled = !enabled;
     }
 
     function initDatabaseInstance() {
@@ -664,7 +667,8 @@
             refDbInstance = new SQL.Database();
             refDbInstance.run(dbMeta.seed_sql);
 
-            setEngineStatus('SQLite готовий · ' + dbMeta.schema.length + ' табл.', 'ready');
+            if (elBtnResetDb) elBtnResetDb.hidden = true;
+            setEngineStatus('', 'ready');
             setControlsEnabled(true);
             if (selectedErTable) {
                 renderErTablePreviews();
@@ -680,9 +684,12 @@
         var solved = getTotalSolvedCount();
         var total = getTotalTasksCount();
         var pct = total ? Math.round((solved / total) * 100) : 0;
-        elProgressText.textContent = 'Розв\'язано: ' + solved + ' / ' + total;
+        elProgressText.textContent = solved + ' / ' + total;
         elProgressBar.style.width = pct + '%';
         elProgressBar.setAttribute('aria-valuenow', String(pct));
+        if (elResetProgress) {
+            elResetProgress.hidden = solved === 0;
+        }
     }
 
     function renderDbTabs() {
@@ -705,18 +712,21 @@
 
     function renderDbMeta() {
         var db = getActiveDb();
-        elDbOrigin.textContent = db.origin;
-        elDbTitle.textContent = db.title;
-        elDbSummary.textContent = db.summary;
+        if (elDbOrigin) {
+            elDbOrigin.textContent = String(db.origin || '').replace(/\s*·\s*Єдині завдання$/i, '');
+        }
         var linksHtml = [];
         for (var i = 0; i < db.links.length; i++) {
             var lnk = db.links[i];
             var isVideo = lnk.kind === 'video';
             var cls = isVideo ? 'sql-origin-link video' : 'sql-origin-link';
-            var icon = isVideo ? 'lni-youtube' : 'lni-files';
+            var label = String(lnk.label || '')
+                .replace(/^Умови олімпіади$/i, 'Умови')
+                .replace(/^Файл Access \(розбір\)$/i, 'Файл Access')
+                .replace(/^Відеорозбір Access$/i, 'Відеорозбір');
             linksHtml.push(
                 '<a class="' + cls + '" href="' + escHtml(lnk.url) + '" target="_blank" rel="noopener">' +
-                '<i class="' + icon + '"></i> ' + escHtml(lnk.label) +
+                escHtml(label) +
                 '</a>'
             );
         }
@@ -741,10 +751,7 @@
                 '<span class="sql-task-check" aria-hidden="true">' + (isSolved ? '✓' : t.number) + '</span>' +
                 '<span class="sql-task-item-body">' +
                 '<span class="sql-task-item-title">' + escHtml(t.title) + '</span>' +
-                '<span class="sql-task-item-meta">' +
                 '<span class="sql-diff-dot ' + difficultyClass(t.difficulty) + '">' + escHtml(t.difficulty) + '</span>' +
-                '<span class="sql-ref-mini">' + escHtml(t.olympiad_ref) + '</span>' +
-                '</span>' +
                 '</span>' +
                 '</button>'
             );
@@ -801,10 +808,10 @@
         var task = getActiveTask();
         var isSolved = !!solvedMap[task.id];
 
-        elTaskNumber.textContent = 'Завдання ' + task.number + ' з ' + db.tasks.length;
-        elTaskRef.textContent = task.olympiad_ref;
-        elTaskDifficulty.textContent = task.difficulty;
-        elTaskDifficulty.className = 'sql-badge sql-badge-' + difficultyClass(task.difficulty);
+        var shortRef = String(task.olympiad_ref || '').replace(/^Олімпіадний\s+/i, '');
+        var metaParts = ['Завдання ' + task.number + ' з ' + db.tasks.length, task.difficulty];
+        if (shortRef) metaParts.push(shortRef);
+        elTaskMetaText.textContent = metaParts.join(' · ');
         elTaskSolvedBadge.hidden = !isSolved;
 
         elTaskTitle.textContent = task.title;
@@ -816,21 +823,11 @@
             elTaskNote.hidden = true;
         }
 
-        var topicsHtml = [];
-        for (var i = 0; i < task.topics.length; i++) {
-            topicsHtml.push('<span class="sql-topic-tag">' + escHtml(task.topics[i]) + '</span>');
-        }
-        elTaskTopics.innerHTML = topicsHtml.join('');
-
         var colsList = task.expected_columns.map(function (c) {
             return '<code>' + escHtml(c) + '</code>';
         }).join(', ');
-        var orderLabel = task.order_sensitive
-            ? '<span class="sql-order-tag sensitive">Порядок рядків важливий</span>'
-            : '<span class="sql-order-tag flexible">Порядок рядків довільний</span>';
-        elTaskExpectedMeta.innerHTML =
-            '<span>Очікувані стовпці (' + task.expected_columns.length + '): ' + colsList + '</span>' +
-            orderLabel;
+        var orderText = task.order_sensitive ? 'порядок важливий' : 'порядок довільний';
+        elTaskExpectedMeta.innerHTML = 'Стовпці: ' + colsList + ' · ' + orderText;
 
         // Restore saved draft or starter template
         var savedDraft = draftsMap[task.id];
@@ -845,7 +842,6 @@
         elHintBox.hidden = true;
         elSolutionCode.textContent = task.solution_sql;
         elSolutionBox.hidden = true;
-        elRunTime.textContent = '';
         clearFeedback();
     }
 
@@ -915,7 +911,6 @@
 
     function renderQueryResults(resultSets, elapsedMs) {
         elResultsCard.hidden = false;
-        elRunTime.textContent = elapsedMs.toFixed(1) + ' мс';
 
         if (!resultSets || !resultSets.length) {
             elResultsMeta.textContent = 'Виконано за ' + elapsedMs.toFixed(1) + ' мс';
@@ -1118,11 +1113,13 @@
         try {
             userResults = dbInstance.exec(sql);
         } catch (err) {
-            elRunTime.textContent = '';
             showFeedback('error', 'Помилка SQLite у вашому запиті', '<code>' + escHtml(err.message || String(err)) + '</code>');
             return;
         }
         var elapsed = performance.now() - t0;
+        if (elBtnResetDb && /\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|TRUNCATE)\b/i.test(sql)) {
+            elBtnResetDb.hidden = false;
+        }
         renderQueryResults(userResults, elapsed);
 
         if (!shouldCheck) {
@@ -1533,7 +1530,7 @@
         currentErRelations = built.layout.relations || [];
 
         if (elSchemaCount) {
-            elSchemaCount.textContent = db.schema.length + ' табл. · ' + currentErRelations.length + ' зв\'язк.';
+            elSchemaCount.textContent = '(' + db.schema.length + ' табл.)';
         }
         if (elErViewport) {
             elErViewport.innerHTML = built.svg;
@@ -1612,12 +1609,15 @@
 
     function setSchemaCollapsed(collapsed) {
         isSchemaCollapsed = !!collapsed;
+        if (elSchemaPanel) {
+            elSchemaPanel.classList.toggle('is-collapsed', isSchemaCollapsed);
+        }
         if (elSchemaPanelBody) {
             elSchemaPanelBody.hidden = isSchemaCollapsed;
         }
         if (elSchemaCollapseBtn) {
             elSchemaCollapseBtn.setAttribute('aria-expanded', isSchemaCollapsed ? 'false' : 'true');
-            elSchemaCollapseBtn.textContent = isSchemaCollapsed ? 'Розгорнути' : 'Згорнути';
+            elSchemaCollapseBtn.textContent = isSchemaCollapsed ? 'Розгорнути ▾' : 'Згорнути ▴';
         }
     }
 
@@ -1684,6 +1684,17 @@
         });
     }
 
+    if (elSchemaPanel) {
+        var elSchemaHeadLeft = elSchemaPanel.querySelector('.sql-schema-head-left');
+        if (elSchemaHeadLeft) {
+            elSchemaHeadLeft.addEventListener('click', function () {
+                if (isSchemaCollapsed) {
+                    setSchemaCollapsed(false);
+                }
+            });
+        }
+    }
+
     if (elErFullscreenBtn) {
         elErFullscreenBtn.addEventListener('click', function () {
             openErModal();
@@ -1718,13 +1729,15 @@
         executeUserSql(true);
     });
 
-    elBtnResetDb.addEventListener('click', function () {
-        openSchemaPreviews = {};
-        initDatabaseInstance();
-        renderSchemaExplorer();
-        renderErTablePreviews();
-        showFeedback('info', 'Базу даних скинуто до початкового стану', 'Усі таблиці та записи відновлено з оригінального олімпіадного набору даних.');
-    });
+    if (elBtnResetDb) {
+        elBtnResetDb.addEventListener('click', function () {
+            openSchemaPreviews = {};
+            initDatabaseInstance();
+            renderSchemaExplorer();
+            renderErTablePreviews();
+            showFeedback('info', 'Базу даних скинуто до початкового стану', 'Усі таблиці та записи відновлено з оригінального олімпіадного набору даних.');
+        });
+    }
 
     elBtnHint.addEventListener('click', function () {
         elHintBox.hidden = !elHintBox.hidden;
@@ -1773,6 +1786,7 @@
     }
 
     // Initial UI render while sql.js WASM loads
+    var initialCollapsed = isSchemaCollapsed;
     setControlsEnabled(false);
     renderProgress();
     renderDbTabs();
@@ -1781,6 +1795,7 @@
     renderSchemaExplorer();
     renderErDiagram();
     setSchemaView('diagram');
+    setSchemaCollapsed(initialCollapsed);
     renderActiveTask();
 
     if (typeof window.initSqlJs !== 'function') {
@@ -1789,7 +1804,7 @@
         return;
     }
 
-    setEngineStatus('Завантаження SQLite (WASM)…', 'loading');
+    setEngineStatus('Завантаження SQLite…', 'loading');
     window.initSqlJs({
         locateFile: function (file) {
             return SQL_WASM_CDN + file;

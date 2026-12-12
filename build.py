@@ -676,135 +676,109 @@ def build_404(site: dict) -> str:
 
 def build_sql_trainer(site: dict, sql_data: dict) -> str:
     root = "../"
-    soc = site["socials"]
     head = render_head(site, sql_data["title"], sql_data["description"], "/sql/", root)
     navbar = render_navbar(site, root, is_home=False, active="sql")
-    hero_btns = f"""                                <div class="header-actions">
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one page-scroll" href="#trainer">До тренажера</a>
-                                    </div>
-                                    <div class="header-btn rounded-buttons">
-                                        <a class="main-btn rounded-one btn-outline-white" href="{root}olympiads/">Архів олімпіад</a>
-                                    </div>
-                                </div>"""
-    hero = render_hero(esc(sql_data["hero_title"]), sql_data["hero_subtitle"], hero_btns, root)
+    tool_header = """        <div id="home" class="sql-tool-header">
+            <div class="container">
+                <h1 class="sql-tool-title">SQL-тренажер</h1>
+                <p class="sql-tool-subtitle">Реальні бази олімпіад з ІТ та автоперевірка запитів у браузері</p>
+            </div>
+        </div>"""
 
     embedded_json = json.dumps(sql_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
-    content = f"""    <section id="trainer" class="sql-trainer-section pt-70 pb-100">
+    content = f"""    <section id="trainer" class="sql-trainer-section">
         <div class="container">
             <div class="sql-topbar">
                 <div class="sql-db-tabs" id="sql-db-tabs" role="tablist" aria-label="Вибір олімпіадної бази даних"></div>
-                <div class="sql-progress-box">
-                    <div class="sql-progress-head">
-                        <span id="sql-progress-text">Розв'язано: 0 / 18</span>
-                        <button type="button" class="sql-reset-progress-btn" id="sql-reset-progress">Скинути прогрес</button>
-                    </div>
+                <div class="sql-progress-inline">
+                    <span class="sql-progress-text" id="sql-progress-text">0 / 18</span>
                     <div class="sql-progress-track">
                         <div class="sql-progress-fill" id="sql-progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
                     </div>
+                    <button type="button" class="sql-reset-progress-btn" id="sql-reset-progress" hidden>Скинути</button>
                 </div>
             </div>
 
-            <div class="sql-origin-card">
-                <div class="sql-origin-top">
-                    <span class="sql-origin-badge" id="sql-db-origin"></span>
-                    <span class="sql-engine-pill is-loading" id="sql-engine-status">Завантаження SQLite (WASM)…</span>
+            <div class="sql-meta-bar">
+                <div class="sql-meta-left">
+                    <span class="sql-origin-text" id="sql-db-origin"></span>
+                    <span class="sql-meta-sep" aria-hidden="true">·</span>
+                    <div class="sql-origin-links" id="sql-db-links"></div>
                 </div>
-                <h4 class="sql-origin-title" id="sql-db-title"></h4>
-                <p class="sql-origin-summary" id="sql-db-summary"></p>
-                <div class="sql-origin-links" id="sql-db-links"></div>
+                <span class="sql-engine-pill is-loading" id="sql-engine-status">Завантаження SQLite…</span>
             </div>
 
             <div class="sql-panel sql-schema-panel" id="sql-schema-panel">
                 <div class="sql-panel-head sql-schema-panel-head">
                     <div class="sql-schema-head-left">
-                        <h5>Схема бази даних</h5>
-                        <span class="sql-schema-count" id="sql-schema-count"></span>
+                        <h5 class="sql-schema-title">Схема БД <span class="sql-schema-count" id="sql-schema-count"></span></h5>
+                        <span class="sql-schema-legend" aria-label="Умовні позначення">PK · FK · 1–∞</span>
                     </div>
                     <div class="sql-schema-controls">
                         <div class="sql-schema-tabs" id="sql-schema-tabs" role="tablist" aria-label="Режим перегляду схеми даних">
                             <button type="button" class="sql-schema-tab active" data-schema-view="diagram" role="tab" aria-selected="true" aria-controls="sql-schema-view-diagram">Візуальна схема</button>
                             <button type="button" class="sql-schema-tab" data-schema-view="tables" role="tab" aria-selected="false" aria-controls="sql-schema-view-tables">Таблиці та дані</button>
                         </div>
-                        <button type="button" class="sql-schema-action-btn" id="sql-er-fullscreen-btn" title="Відкрити схему на весь екран">
-                            <span aria-hidden="true">⛶</span> На весь екран
-                        </button>
-                        <button type="button" class="sql-schema-action-btn sql-schema-collapse-btn" id="sql-schema-collapse-btn" aria-expanded="true" aria-controls="sql-schema-panel-body">
-                            Згорнути
-                        </button>
+                        <button type="button" class="sql-schema-ghost-btn" id="sql-btn-reset-db" title="Відновити початковий стан таблиць" hidden>Скинути БД</button>
+                        <button type="button" class="sql-schema-ghost-btn" id="sql-er-fullscreen-btn" title="Відкрити схему на весь екран">На весь екран</button>
+                        <button type="button" class="sql-schema-ghost-btn sql-schema-collapse-btn" id="sql-schema-collapse-btn" aria-expanded="true" aria-controls="sql-schema-panel-body">Згорнути ▴</button>
                     </div>
                 </div>
 
                 <div class="sql-schema-panel-body" id="sql-schema-panel-body">
                     <div class="sql-schema-view" id="sql-schema-view-diagram" role="tabpanel">
-                        <div class="sql-er-statusbar">
-                            <div class="sql-er-hint" id="sql-er-hint">Наведіть на таблицю або зв'язок, щоб побачити з'єднані ключі. Клік по таблиці покаже перші 5 рядків.</div>
-                            <div class="sql-er-legend" aria-label="Умовні позначення">
-                                <span class="sql-er-legend-item"><span class="sql-key-badge pk">PK</span> первинний ключ</span>
-                                <span class="sql-er-legend-item"><span class="sql-key-badge fk">FK</span> зовнішній ключ</span>
-                                <span class="sql-er-legend-item"><span class="sql-er-card-badge">1 — ∞</span> зв'язок</span>
-                            </div>
-                        </div>
                         <div class="sql-er-viewport" id="sql-er-viewport" aria-label="Візуальна схема зв'язків таблиць бази даних"></div>
+                        <div class="sql-er-caption">
+                            <div class="sql-er-hint" id="sql-er-hint">Клік по таблиці — прев'ю даних</div>
+                        </div>
                         <div class="sql-er-preview" id="sql-er-preview" hidden></div>
                     </div>
 
                     <div class="sql-schema-view" id="sql-schema-view-tables" role="tabpanel" hidden>
-                        <div class="sql-tables-tip">Клік по назві таблиці або стовпця вставляє її в SQL-редактор на позицію курсора.</div>
+                        <div class="sql-tables-tip">Клік по назві таблиці або стовпця вставляє її в редактор.</div>
                         <div class="sql-schema-list" id="sql-schema-list"></div>
                     </div>
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row sql-workspace-row">
                 <div class="col-lg-4">
-                    <div class="sql-panel">
+                    <div class="sql-panel sql-tasks-panel">
                         <div class="sql-panel-head">
                             <h5>Завдання</h5>
-                            <span class="sql-panel-sub">прогрес зберігається локально</span>
                         </div>
                         <div class="sql-task-list" id="sql-task-list"></div>
                     </div>
                 </div>
 
                 <div class="col-lg-8">
-                    <div class="sql-panel">
+                    <div class="sql-panel sql-workspace-panel">
                         <div class="sql-task-card-body">
-                            <div class="sql-task-badges">
-                                <span class="sql-badge sql-badge-num" id="sql-task-number"></span>
-                                <span class="sql-badge sql-badge-ref" id="sql-task-ref"></span>
-                                <span class="sql-badge" id="sql-task-difficulty"></span>
+                            <div class="sql-task-meta-line">
+                                <span class="sql-task-meta-text" id="sql-task-meta-text"></span>
                                 <span class="sql-badge sql-badge-solved" id="sql-task-solved-badge" hidden>✓ Розв'язано</span>
                             </div>
                             <h4 class="sql-task-title" id="sql-task-title"></h4>
                             <p class="sql-task-prompt" id="sql-task-prompt"></p>
                             <p class="sql-task-note" id="sql-task-note" hidden></p>
-                            <div class="sql-task-footer-meta">
-                                <div class="sql-task-topics" id="sql-task-topics"></div>
-                                <div class="sql-task-expected-meta" id="sql-task-expected-meta"></div>
-                            </div>
+                            <div class="sql-task-expected-meta" id="sql-task-expected-meta"></div>
                         </div>
-                    </div>
 
-                    <div class="sql-panel">
-                        <div class="sql-panel-head">
-                            <h5>SQL-редактор (SQLite)</h5>
-                            <div>
-                                <span class="sql-panel-sub mr-2" id="sql-run-time"></span>
-                                <span class="sql-shortcut-pill">Ctrl+Enter / ⌘+Enter</span>
-                            </div>
-                        </div>
                         <div class="sql-editor-body">
                             <label for="sql-editor" class="sr-only">Поле для введення SQL-запиту</label>
                             <textarea id="sql-editor" class="sql-editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
 
                             <div class="sql-toolbar">
-                                <button type="button" class="sql-btn sql-btn-run" id="sql-btn-run">▶ Запустити</button>
-                                <button type="button" class="sql-btn sql-btn-check" id="sql-btn-check">✓ Перевірити</button>
-                                <button type="button" class="sql-btn sql-btn-secondary" id="sql-btn-reset-db">↺ Скинути БД</button>
-                                <button type="button" class="sql-btn sql-btn-secondary" id="sql-btn-hint">💡 Підказка</button>
-                                <button type="button" class="sql-btn sql-btn-secondary" id="sql-btn-solution">📄 Еталонний запит</button>
+                                <div class="sql-toolbar-primary">
+                                    <button type="button" class="sql-btn sql-btn-check" id="sql-btn-check">✓ Перевірити</button>
+                                    <button type="button" class="sql-btn sql-btn-run" id="sql-btn-run">Запустити</button>
+                                    <span class="sql-shortcut-hint" title="Запустити запит">Ctrl+Enter</span>
+                                </div>
+                                <div class="sql-toolbar-links">
+                                    <button type="button" class="sql-ghost-link" id="sql-btn-hint">Підказка</button>
+                                    <button type="button" class="sql-ghost-link" id="sql-btn-solution">Еталонний запит</button>
+                                </div>
                             </div>
 
                             <div class="sql-collapsible sql-hint-box" id="sql-hint-box" hidden>
@@ -831,24 +805,14 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                         <div id="sql-results-wrap"></div>
                     </div>
 
-                    <div class="sql-syntax-tip">
-                        <div class="sql-syntax-tip-title">Шпаргалка: SQLite vs MS Access</div>
+                    <details class="sql-syntax-tip">
+                        <summary class="sql-syntax-tip-summary">Шпаргалка: SQLite vs MS Access</summary>
                         <ul>
                             <li><strong>Шаблони <code>LIKE</code>:</strong> у SQLite використовуйте <code>%</code> і <code>_</code> замість <code>*</code> та <code>?</code> в MS Access (наприклад, <code>LIKE '%iPhone%'</code>).</li>
                             <li><strong>Обмеження й дати:</strong> замість <code>SELECT TOP 5</code> пишіть <code>LIMIT 5</code> наприкінці; рік і місяць витягуйте через <code>strftime('%Y', date)</code> / <code>strftime('%m', date)</code> замість <code>Year()</code> / <code>Month()</code>.</li>
                             <li><strong>Параметри та <code>JOIN</code>:</strong> замість вікон-параметрів <code>[Введіть ...]</code> підставляйте значення з умови; вкладені дужки навколо кількох <code>JOIN</code> у SQLite не потрібні.</li>
                         </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tg-callout">
-                <div>
-                    <h4>Готуєтеся до олімпіади з інформаційних технологій?</h4>
-                    <p>У нашому Telegram-каналі публікуємо розбори завдань з Access, Excel, Word і PowerPoint та свіжі архіви олімпіад.</p>
-                </div>
-                <div class="rounded-buttons">
-                    <a class="main-btn rounded-one" href="{esc(soc['telegram'])}" target="_blank" rel="noopener"><i class="lni-telegram"></i> Підписатися в Telegram</a>
+                    </details>
                 </div>
             </div>
         </div>
@@ -865,7 +829,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                 <button type="button" class="sql-er-modal-close" id="sql-er-modal-close" data-er-modal-close aria-label="Закрити вікно схеми">× Закрити</button>
             </div>
             <div class="sql-er-statusbar sql-er-modal-statusbar">
-                <div class="sql-er-hint" id="sql-er-modal-hint">Наведіть на таблицю або зв'язок, щоб побачити з'єднані ключі. Клік по таблиці покаже перші 5 рядків.</div>
+                <div class="sql-er-hint" id="sql-er-modal-hint">Клік по таблиці — прев'ю даних</div>
                 <div class="sql-er-legend" aria-label="Умовні позначення">
                     <span class="sql-er-legend-item"><span class="sql-key-badge pk">PK</span> первинний ключ</span>
                     <span class="sql-er-legend-item"><span class="sql-key-badge fk">FK</span> зовнішній ключ</span>
@@ -884,7 +848,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
     <script src="{root}assets/js/sql-trainer.js?v={SQL_TRAINER_JS_VERSION}"></script>"""
 
     footer = render_footer(site, root, is_home=False)
-    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
 
 
 def main():
