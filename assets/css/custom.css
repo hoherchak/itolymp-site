@@ -535,7 +535,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 20px;
+  gap: 12px 18px;
   margin-bottom: 16px;
   padding: 12px 16px;
   background: #fff;
@@ -543,11 +543,24 @@
   border-radius: 10px;
 }
 
-.filter-group {
+.archive-filters-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 10px 18px;
+}
+
+.archive-filters-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .filter-label {
@@ -555,6 +568,7 @@
   font-weight: 600;
   color: #475569;
   margin: 0;
+  white-space: nowrap;
 }
 
 .filter-pills {
@@ -595,6 +609,17 @@
   border-radius: 7px;
   padding: 6px 12px;
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.archive-select:hover {
+  border-color: #94a3b8;
+}
+
+.archive-select.is-active {
+  border-color: var(--main-color);
+  background: #eff6ff;
+  color: #0047ab;
 }
 
 .archive-select:focus {
@@ -603,11 +628,79 @@
   box-shadow: 0 0 0 2px rgba(0, 90, 213, 0.14);
 }
 
+.archive-reset-btn,
+.archive-empty-reset {
+  border: 0;
+  background: transparent;
+  color: var(--main-color);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.archive-reset-btn:hover,
+.archive-empty-reset:hover {
+  background: #eff6ff;
+  color: #0047ab;
+}
+
+.archive-empty-reset {
+  margin-left: 6px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .archive-count {
   font-size: 12.5px;
   color: #64748b;
   font-weight: 500;
-  margin-left: 4px;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .archive-filters {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .archive-filters-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .filter-group {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .archive-select {
+    width: 100%;
+    min-height: 38px;
+    font-size: 13.5px;
+  }
+
+  .archive-filters-meta {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+
+  .archive-filters-meta .archive-reset-btn {
+    padding-left: 0;
+  }
+
+  .archive-filters-meta .archive-count {
+    margin-left: auto;
+  }
 }
 
 .olympiad-table-wrap {

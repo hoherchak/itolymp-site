@@ -451,11 +451,54 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             }
         return mapping.get(base, "")
 
+    UK_ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
+    UK_ORDER = {ch: idx for idx, ch in enumerate(UK_ALPHABET)}
+
+    def uk_sort_key(text: str) -> tuple:
+        return tuple((0, UK_ORDER[ch]) if ch in UK_ORDER else (1, ord(ch)) for ch in text.lower())
+
+    STAGE_FILTER_ORDER = [
+        ("school", "Шкільний"),
+        ("city-district", "Міський / районний"),
+        ("regional", "Обласний / міський"),
+        ("national", "Всеукраїнський"),
+        ("selection", "Відбори"),
+        ("stage-1", "І етап"),
+        ("stage-2", "ІІ етап"),
+        ("stage-3", "ІІІ етап"),
+        ("stage-4", "IV етап"),
+    ]
+    LEVEL_TO_STAGE_KEY = {
+        "шкільний": "school",
+        "міський/районний": "city-district",
+        "обласний/міський": "regional",
+        "всеукраїнський": "national",
+    }
+    ROMAN_TO_STAGE_KEY = {
+        "І": "stage-1",
+        "ІІ": "stage-2",
+        "ІІІ": "stage-3",
+        "IV": "stage-4",
+    }
+
+    def stage_filter_key(year_str: str, stage_str: str, comp_str: str) -> str:
+        lv = stage_level(year_str, stage_str, comp_str)
+        if lv in LEVEL_TO_STAGE_KEY:
+            return LEVEL_TO_STAGE_KEY[lv]
+        if stage_str.startswith("Відбор"):
+            return "selection"
+        if not comp_str.startswith("Олімпіада"):
+            base = stage_str.split("·")[0].split("(")[0].strip()
+            return ROMAN_TO_STAGE_KEY.get(base, "")
+        return ""
+
     def render_archive_section(sec_id: str, title: str, subtitle: str, sec_rows: list, nested: bool = False) -> str:
         if not sec_rows:
             return ""
         rows_html = []
         years_ordered = []
+        stages_present = set()
+        regions_present = set()
         prev_year = None
         for row in sec_rows:
             year = row["year"]
@@ -472,14 +515,19 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             note = row.get("note", "")
             stage = row.get("stage", "—")
             level = stage_level(year, stage, comp)
+            stage_key = stage_filter_key(year, stage, comp)
+            if stage_key:
+                stages_present.add(stage_key)
             city = row.get("city", "—")
+            if city and city != "—":
+                regions_present.add(city)
             note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
             if stage and stage != "—":
                 level_html = f'<span class="stage-level">{esc(level)}</span>' if level else ""
                 stage_html = f'<div class="stage-cell"><span class="stage-name">{esc(stage)}</span>{level_html}</div>'
             else:
                 stage_html = '<span class="archive-empty">—</span>'
-            rows_html.append(f"""                        <tr class="archive-data-row" data-year="{esc(year)}">
+            rows_html.append(f"""                        <tr class="archive-data-row" data-year="{esc(year)}" data-stage="{esc(stage_key)}" data-region="{esc(city)}">
                             <td class="col-comp"><div class="comp-info"><span class="comp-name">{esc(comp)}</span>{note_html}</div></td>
                             <td class="col-stage">{stage_html}</td>
                             <td class="col-city">{esc(city)}</td>
@@ -489,10 +537,55 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                         </tr>""")
 
         year_options = "\n".join(
-            f'                            <option value="{esc(y)}">{esc(y)}</option>'
+            f'                                <option value="{esc(y)}">{esc(y)}</option>'
             for y in years_ordered
         )
-        select_id = f"{sec_id}-year-filter"
+        year_select_id = f"{sec_id}-year-filter"
+        filter_groups = [f"""                            <div class="filter-group">
+                                <label class="filter-label" for="{esc(year_select_id)}">Рік:</label>
+                                <select id="{esc(year_select_id)}" class="archive-select" data-archive-year-filter>
+                                    <option value="all">Усі роки</option>
+{year_options}
+                                </select>
+                            </div>"""]
+
+        stages_ordered = [
+            (key, label) for key, label in STAGE_FILTER_ORDER if key in stages_present
+        ]
+        if len(stages_ordered) >= 2:
+            stage_select_id = f"{sec_id}-stage-filter"
+            stage_options = "\n".join(
+                f'                                <option value="{esc(key)}">{esc(label)}</option>'
+                for key, label in stages_ordered
+            )
+            filter_groups.append(f"""                            <div class="filter-group">
+                                <label class="filter-label" for="{esc(stage_select_id)}">Етап:</label>
+                                <select id="{esc(stage_select_id)}" class="archive-select" data-archive-stage-filter>
+                                    <option value="all">Усі етапи</option>
+{stage_options}
+                                </select>
+                            </div>""")
+
+        if len(regions_present) >= 2:
+            priority_regions = [r for r in ("Єдині завдання", "м. Київ") if r in regions_present]
+            other_regions = sorted(
+                (r for r in regions_present if r not in ("Єдині завдання", "м. Київ")),
+                key=uk_sort_key,
+            )
+            regions_ordered = priority_regions + other_regions
+            region_select_id = f"{sec_id}-region-filter"
+            region_options = "\n".join(
+                f'                                <option value="{esc(r)}">{esc(r)}</option>'
+                for r in regions_ordered
+            )
+            filter_groups.append(f"""                            <div class="filter-group">
+                                <label class="filter-label" for="{esc(region_select_id)}">Регіон:</label>
+                                <select id="{esc(region_select_id)}" class="archive-select" data-archive-region-filter>
+                                    <option value="all">Усі регіони</option>
+{region_options}
+                                </select>
+                            </div>""")
+
         wrap_cls = "archive-nested-subsection" if nested else "archive-subsection"
         hdr_cls = "archive-nested-header" if nested else "archive-subsection-header"
         title_tag = "h6" if nested else "h5"
@@ -504,14 +597,13 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                         <p class="{sub_cls}">{esc(subtitle)}</p>
                     </div>
                     <div class="archive-filters">
-                        <div class="filter-group">
-                            <label class="filter-label" for="{esc(select_id)}">Навчальний рік:</label>
-                            <select id="{esc(select_id)}" class="archive-select" data-archive-year-filter>
-                                <option value="all">Усі роки</option>
-{year_options}
-                            </select>
+                        <div class="archive-filters-controls">
+{chr(10).join(filter_groups)}
                         </div>
-                        <span class="archive-count" data-archive-count>Показано: {len(sec_rows)}</span>
+                        <div class="archive-filters-meta">
+                            <button type="button" class="archive-reset-btn" data-archive-reset hidden>Скинути</button>
+                            <span class="archive-count" data-archive-count>Показано: {len(sec_rows)}</span>
+                        </div>
                     </div>
                     <div class="table-responsive olympiad-table-wrap">
                         <table class="table olympiad-archive-table">
@@ -528,7 +620,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                             <tbody>
 {chr(10).join(rows_html)}
                                 <tr class="archive-empty-row" data-archive-empty style="display:none;">
-                                    <td colspan="6" class="text-center archive-no-results">За вибраним роком нічого не знайдено.</td>
+                                    <td colspan="6" class="text-center archive-no-results">За вибраними фільтрами нічого не знайдено. <button type="button" class="archive-empty-reset" data-archive-reset>Скинути фільтри</button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -624,6 +716,10 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
     (function () {
         document.querySelectorAll('[data-archive-section]').forEach(function (section) {
             var yearSelect = section.querySelector('[data-archive-year-filter]');
+            var stageSelect = section.querySelector('[data-archive-stage-filter]');
+            var regionSelect = section.querySelector('[data-archive-region-filter]');
+            var resetBtns = section.querySelectorAll('[data-archive-reset]');
+            var toolbarResetBtn = section.querySelector('.archive-filters [data-archive-reset]');
             var rows = section.querySelectorAll('tbody tr.archive-data-row');
             var groups = section.querySelectorAll('tbody tr.year-group-row');
             var emptyRow = section.querySelector('[data-archive-empty]');
@@ -631,10 +727,23 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
 
             function applyFilters() {
                 var year = yearSelect ? yearSelect.value : 'all';
+                var stage = stageSelect ? stageSelect.value : 'all';
+                var region = regionSelect ? regionSelect.value : 'all';
+                var hasActive = (year !== 'all' || stage !== 'all' || region !== 'all');
                 var visibleByYear = {};
                 var total = 0;
+
+                if (yearSelect) yearSelect.classList.toggle('is-active', year !== 'all');
+                if (stageSelect) stageSelect.classList.toggle('is-active', stage !== 'all');
+                if (regionSelect) regionSelect.classList.toggle('is-active', region !== 'all');
+                if (toolbarResetBtn) toolbarResetBtn.hidden = !hasActive;
+
                 rows.forEach(function (tr) {
-                    var show = (year === 'all' || tr.dataset.year === year);
+                    var show = (
+                        (year === 'all' || tr.dataset.year === year) &&
+                        (stage === 'all' || tr.dataset.stage === stage) &&
+                        (region === 'all' || tr.dataset.region === region)
+                    );
                     tr.style.display = show ? '' : 'none';
                     if (show) {
                         total++;
@@ -645,12 +754,25 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                     gr.style.display = visibleByYear[gr.dataset.groupYear] ? '' : 'none';
                 });
                 if (emptyRow) emptyRow.style.display = total === 0 ? '' : 'none';
-                if (countEl) countEl.textContent = 'Показано: ' + total;
+                if (countEl) {
+                    countEl.textContent = hasActive
+                        ? ('Показано: ' + total + ' з ' + rows.length)
+                        : ('Показано: ' + total);
+                }
             }
 
-            if (yearSelect) {
-                yearSelect.addEventListener('change', applyFilters);
-            }
+            [yearSelect, stageSelect, regionSelect].forEach(function (sel) {
+                if (sel) sel.addEventListener('change', applyFilters);
+            });
+
+            resetBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (yearSelect) yearSelect.value = 'all';
+                    if (stageSelect) stageSelect.value = 'all';
+                    if (regionSelect) regionSelect.value = 'all';
+                    applyFilters();
+                });
+            });
         });
     })();
     </script>"""
