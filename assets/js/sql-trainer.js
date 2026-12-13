@@ -1717,6 +1717,7 @@
     var STORAGE_QBE_DRAFTS_KEY = 'itolymp_qbe_trainer_drafts_v1';
     var STORAGE_MODE_KEY = 'itolymp_query_trainer_mode_v2';
     var STORAGE_SOURCE_KEY = 'itolymp_sql_trainer_source_v1';
+    var STORAGE_TOUR_DONE_KEY = 'itolymp_sql_tour_done_v1';
     var SQL_WASM_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
     var DEFAULT_SQL_STARTER = '-- Напишіть ваш SQL-запит тут\nSELECT ';
 
@@ -1991,7 +1992,9 @@
     var elLimitInput = document.getElementById('qbe-limit-input');
     var elBtnClear = document.getElementById('qbe-btn-clear');
 
+    var elCanvasShell = document.getElementById('qbe-canvas-shell');
     var elCanvasPane = document.getElementById('qbe-canvas-pane');
+    var elCanvasScrollHint = document.getElementById('qbe-canvas-scroll-hint');
     var elGridScroll = document.getElementById('qbe-grid-scroll');
     var elBtnAddCol = document.getElementById('qbe-btn-add-col');
     var elBtnToggleOr = document.getElementById('qbe-btn-toggle-or');
@@ -2000,7 +2003,6 @@
     var elQbeBtnCheck = document.getElementById('qbe-btn-check');
     var elQbeBtnRun = document.getElementById('qbe-btn-run');
     var elQbeBtnHint = document.getElementById('qbe-btn-hint');
-    var elQbeBtnReference = document.getElementById('qbe-btn-reference');
     var elQbeBtnSql = document.getElementById('qbe-btn-sql');
     var elQbeHintBox = document.getElementById('qbe-hint-box');
     var elQbeHintText = document.getElementById('qbe-hint-text');
@@ -2013,18 +2015,28 @@
     var elSqlBtnCheck = document.getElementById('sql-btn-check');
     var elSqlBtnRun = document.getElementById('sql-btn-run');
     var elSqlBtnHint = document.getElementById('sql-btn-hint');
-    var elSqlBtnSolution = document.getElementById('sql-btn-solution');
     var elSqlHintBox = document.getElementById('sql-hint-box');
     var elSqlHintText = document.getElementById('sql-hint-text');
-    var elSolutionBox = document.getElementById('sql-solution-box');
-    var elSolutionCode = document.getElementById('sql-solution-code');
-    var elBtnUseSolution = document.getElementById('sql-btn-use-solution');
 
     // DOM Elements — Shared Feedback & Results
     var elFeedback = document.getElementById('sql-feedback');
     var elResultsCard = document.getElementById('sql-results-card');
     var elResultsMeta = document.getElementById('sql-results-meta');
     var elResultsWrap = document.getElementById('sql-results-wrap');
+
+    // DOM Elements — Guided Tour
+    var elTourBtn = document.getElementById('sql-tour-btn');
+    var elTourRoot = document.getElementById('sql-tour-root');
+    var elTourClickShield = document.getElementById('sql-tour-click-shield');
+    var elTourSpotlight = document.getElementById('sql-tour-spotlight');
+    var elTourCard = document.getElementById('sql-tour-card');
+    var elTourStepPill = document.getElementById('sql-tour-step-pill');
+    var elTourClose = document.getElementById('sql-tour-close');
+    var elTourTitle = document.getElementById('sql-tour-title');
+    var elTourDesc = document.getElementById('sql-tour-desc');
+    var elTourSkip = document.getElementById('sql-tour-skip');
+    var elTourPrev = document.getElementById('sql-tour-prev');
+    var elTourNext = document.getElementById('sql-tour-next');
 
     function getActiveDb() {
         return databases[activeDbIndex];
@@ -2398,7 +2410,6 @@
             clearFeedback();
             if (elQbeHintBox) elQbeHintBox.hidden = true;
             if (elSqlHintBox) elSqlHintBox.hidden = true;
-            if (elSolutionBox) elSolutionBox.hidden = true;
         }
 
         renderTaskNoteForMode();
@@ -2450,13 +2461,11 @@
             elEditor.value = DEFAULT_SQL_STARTER;
         }
 
-        // Hints & solutions
+        // Hints
         if (elQbeHintText) elQbeHintText.textContent = task.qbe_hint || task.hint || '';
         if (elQbeHintBox) elQbeHintBox.hidden = true;
         if (elSqlHintText) elSqlHintText.textContent = task.hint || '';
         if (elSqlHintBox) elSqlHintBox.hidden = true;
-        if (elSolutionCode) elSolutionCode.textContent = task.solution_sql || '';
-        if (elSolutionBox) elSolutionBox.hidden = true;
 
         setQbeSqlPreviewOpen(false);
         clearFeedback();
@@ -2741,6 +2750,7 @@
                 '<div class="qbe-quick-pills">' + pills + '</div>' +
                 '</div>';
             if (elGridTip) elGridTip.hidden = true;
+            updateCanvasScrollHint();
             return;
         }
 
@@ -2789,39 +2799,12 @@
             );
         }
 
-        var mobileJoinsHtml = '';
-        if (qbeState.joins.length) {
-            var mjRows = qbeState.joins.map(function (jn, jIdx) {
-                var jt = String(jn.type || 'INNER').toUpperCase();
-                var jtLabel = jt === 'INNER' ? 'INNER ⇄' : (jt === 'LEFT' ? 'LEFT →' : '← RIGHT');
-                var jtCls = 'qbe-mobile-join-type is-' + jt.toLowerCase();
-                return (
-                    '<div class="qbe-mobile-join-item">' +
-                    '<div class="qbe-mobile-join-top">' +
-                    '<button type="button" class="' + jtCls + '" data-join-idx="' + jIdx + '" aria-label="Змінити тип з\'єднання (' + escHtml(jt) + ')">' + escHtml(jtLabel) + '</button>' +
-                    '<button type="button" class="qbe-mobile-join-del" data-mobile-del-join="' + jIdx + '" aria-label="Видалити зв\'язок" title="Видалити зв\'язок">×</button>' +
-                    '</div>' +
-                    '<div class="qbe-mobile-join-cond">' +
-                    '<div class="qbe-mobile-join-line"><code>' + escHtml(jn.leftTable + '.' + jn.leftCol) + '</code></div>' +
-                    '<div class="qbe-mobile-join-line"><span class="qbe-mobile-join-eq">=</span><code>' + escHtml(jn.rightTable + '.' + jn.rightCol) + '</code></div>' +
-                    '</div>' +
-                    '</div>'
-                );
-            }).join('');
-            mobileJoinsHtml =
-                '<div class="qbe-mobile-joins" aria-label="Зв\'язки між таблицями">' +
-                '<div class="qbe-mobile-joins-title">Зв\'язки (натисніть тип для зміни)</div>' +
-                '<div class="qbe-mobile-joins-list">' + mjRows + '</div>' +
-                '</div>';
-        }
-
         var cardsCls = 'qbe-canvas-cards' + (qbeState.tables.length >= 4 ? ' is-multi-row' : '');
         elCanvasPane.innerHTML =
             '<div class="qbe-canvas-stage" id="qbe-canvas-stage">' +
-            '<svg class="qbe-canvas-svg" id="qbe-canvas-svg" xmlns="http://www.w3.org/2000/svg"></svg>' +
+            '<svg class="qbe-canvas-svg qbe-join-svg" id="qbe-canvas-svg" xmlns="http://www.w3.org/2000/svg"></svg>' +
             '<div class="' + cardsCls + '" id="qbe-canvas-cards">' + cardsHtml.join('') + '</div>' +
-            '</div>' +
-            mobileJoinsHtml;
+            '</div>';
 
         var lists = elCanvasPane.querySelectorAll('.qbe-table-card-fields');
         for (var l = 0; l < lists.length; l++) {
@@ -2833,6 +2816,27 @@
         }
 
         scheduleRedrawJoins();
+    }
+
+    function updateCanvasScrollHint() {
+        if (!elCanvasScrollHint || !elCanvasPane) return;
+        if (activeMode !== 'qbe' || !isMobileViewport() || !qbeState.tables.length) {
+            elCanvasScrollHint.hidden = true;
+            elCanvasPane.classList.remove('has-scroll-hint');
+            if (elCanvasShell) elCanvasShell.classList.remove('has-scroll-right');
+            return;
+        }
+        var hasOverflow = elCanvasPane.scrollWidth > elCanvasPane.clientWidth + 2;
+        elCanvasScrollHint.hidden = !hasOverflow;
+        elCanvasPane.classList.toggle('has-scroll-hint', hasOverflow);
+        if (elCanvasShell) {
+            var canScrollRight = hasOverflow && (elCanvasPane.scrollLeft + elCanvasPane.clientWidth < elCanvasPane.scrollWidth - 2);
+            elCanvasShell.classList.toggle('has-scroll-right', canScrollRight);
+        }
+    }
+
+    if (elCanvasPane) {
+        elCanvasPane.addEventListener('scroll', updateCanvasScrollHint, { passive: true });
     }
 
     function scheduleRedrawJoins() {
@@ -2848,10 +2852,8 @@
         var stage = document.getElementById('qbe-canvas-stage');
         var svg = document.getElementById('qbe-canvas-svg');
         var cardsEl = document.getElementById('qbe-canvas-cards');
-        if (!stage || !svg) return;
-        if (isMobileViewport()) {
-            stage.style.paddingTop = '';
-            svg.innerHTML = '';
+        if (!stage || !svg) {
+            updateCanvasScrollHint();
             return;
         }
 
@@ -2864,6 +2866,7 @@
             svg.setAttribute('height', String(emptyH));
             svg.setAttribute('viewBox', '0 0 ' + emptyW + ' ' + emptyH);
             svg.innerHTML = '';
+            updateCanvasScrollHint();
             return;
         }
 
@@ -3149,8 +3152,12 @@
                 }
             }
 
-            var pillW = Math.max(38, pillLabel.length * 5.8 + 10);
-            var pillH = 16;
+            var isMob = isMobileViewport();
+            var pillH = isMob ? 20 : 16;
+            var pillW = isMob
+                ? Math.max(46, pillLabel.length * 6.5 + 14)
+                : Math.max(38, pillLabel.length * 5.8 + 10);
+            var pillRx = isMob ? 10 : 8;
 
             if (pillHitsObstacle(midX, midY, pillW, pillH)) {
                 var offsets = [20, -20, 38, -38, 56, -56];
@@ -3172,6 +3179,8 @@
                 y2: midY + pillH / 2 + 2,
             });
 
+            var hitPadW = isMob ? Math.min(pillW + 8, 52) : pillW;
+            var hitPadH = isMob ? 34 : pillH;
             var cls = 'qbe-join-group is-' + jType.toLowerCase();
             var groupMarkup =
                 '<g class="' + cls + '" data-join-idx="' + j + '" tabindex="0" role="button" aria-label="' + escHtml(tooltip) + '">' +
@@ -3180,7 +3189,8 @@
                 '<path class="qbe-join-path" d="' + pathD + '"/>' +
                 '<circle class="qbe-join-dot" cx="' + x1.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="3"/>' +
                 '<circle class="qbe-join-dot" cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="3"/>' +
-                '<rect class="qbe-join-pill-rect" x="' + (midX - pillW / 2).toFixed(1) + '" y="' + (midY - pillH / 2).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="' + pillH + '" rx="8"/>' +
+                '<rect class="qbe-join-pill-hit" x="' + (midX - hitPadW / 2).toFixed(1) + '" y="' + (midY - hitPadH / 2).toFixed(1) + '" width="' + hitPadW.toFixed(1) + '" height="' + hitPadH + '" rx="10" fill="transparent"/>' +
+                '<rect class="qbe-join-pill-rect" x="' + (midX - pillW / 2).toFixed(1) + '" y="' + (midY - pillH / 2).toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="' + pillH + '" rx="' + pillRx + '"/>' +
                 '<text class="qbe-join-pill-text" x="' + midX.toFixed(1) + '" y="' + (midY + 0.5).toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + escHtml(pillLabel) + '</text>' +
                 '</g>';
 
@@ -3192,6 +3202,7 @@
         }
 
         svg.innerHTML = diagParts.concat(directParts).join('');
+        updateCanvasScrollHint();
     }
 
     function buildFieldSelectHtml(col, colIdx) {
@@ -4664,17 +4675,6 @@
             addFieldFromCard(fieldBtn.getAttribute('data-card-alias'), fieldBtn.getAttribute('data-card-field'));
             return;
         }
-        var mobileDelJoin = e.target.closest('[data-mobile-del-join]');
-        if (mobileDelJoin) {
-            var mIdx = parseInt(mobileDelJoin.getAttribute('data-mobile-del-join'), 10);
-            if (!isNaN(mIdx)) {
-                qbeState.joins.splice(mIdx, 1);
-                saveQbeDraft(true);
-                renderCanvasAndSql();
-                if (isJoinPopoverOpen) renderJoinPopover();
-            }
-            return;
-        }
         var joinGrp = e.target.closest('[data-join-idx]');
         if (joinGrp) {
             cycleJoinType(parseInt(joinGrp.getAttribute('data-join-idx'), 10));
@@ -4845,22 +4845,6 @@
         elQbeHintBox.hidden = !elQbeHintBox.hidden;
     });
 
-    elQbeBtnReference.addEventListener('click', function () {
-        var task = getActiveTask();
-        if (!task || !task.reference_qbe) return;
-        qbeState = normalizeState(cloneState(task.reference_qbe));
-        saveQbeDraft(true);
-        // Sync compiled SQL into SQL editor as well
-        var compiled = compileQbeToSql(qbeState);
-        if (!compiled.error && compiled.sql) {
-            elEditor.value = compiled.sql;
-            sqlDraftsMap[task.id] = compiled.sql;
-            saveJson(STORAGE_SQL_DRAFTS_KEY, sqlDraftsMap);
-        }
-        renderDesignerAll();
-        showFeedback('info', 'Еталонний запит завантажено у конструктор', 'Розгляньте таблиці, зв\'язки та бланк QBE — тепер натисніть «✓ Перевірити», щоб виконати перевірку.');
-    });
-
     if (elQbeBtnSql && elQbeSqlPreview) {
         elQbeBtnSql.addEventListener('click', function () {
             setQbeSqlPreviewOpen(elQbeSqlPreview.hidden);
@@ -4878,17 +4862,6 @@
 
     elSqlBtnHint.addEventListener('click', function () {
         elSqlHintBox.hidden = !elSqlHintBox.hidden;
-    });
-
-    elSqlBtnSolution.addEventListener('click', function () {
-        elSolutionBox.hidden = !elSolutionBox.hidden;
-    });
-
-    elBtnUseSolution.addEventListener('click', function () {
-        var task = getActiveTask();
-        elEditor.value = task.solution_sql;
-        saveSqlDraft(true);
-        elEditor.focus();
     });
 
     if (elMobileKbdBar) {
@@ -4943,6 +4916,282 @@
         });
     }
 
+    /* =============================================
+       9b. Interactive 5-Step Guided Tour
+       ============================================= */
+
+    var isTourOpen = false;
+    var tourStepIndex = 0;
+    var tourPosRaf = null;
+    var tourPrevFocus = null;
+
+    var TOUR_STEPS = [
+        {
+            title: 'Олімпіадна база даних',
+            desc: 'Обирайте серед 7 реальних баз міського, обласного та всеукраїнського етапів. Ваш прогрес зберігається автоматично в браузері.',
+            getTarget: function () {
+                var picker = document.querySelector('.sql-db-picker');
+                if (picker) {
+                    var pr = picker.getBoundingClientRect();
+                    if (pr.width > 0 && pr.height > 0) return picker;
+                }
+                return document.getElementById('sql-db-select');
+            },
+            preferPlacement: function () { return 'bottom'; },
+        },
+        {
+            title: 'Схема бази даних',
+            desc: 'Тут видно таблиці, ключі та зв\'язки. Натисніть на будь-яку таблицю, щоб переглянути перші рядки даних, або відкрийте схему на весь екран.',
+            getTarget: function () {
+                return document.getElementById('sql-schema-panel');
+            },
+            preferPlacement: function () { return 'bottom'; },
+        },
+        {
+            title: 'Список завдань',
+            desc: 'Починайте з базових запитів і рухайтеся до складніших групувань та об\'єднань кількох таблиць.',
+            getTarget: function () {
+                if (window.innerWidth >= 992) {
+                    return document.getElementById('sql-task-list') || document.getElementById('sql-tasks-panel');
+                }
+                return document.getElementById('sql-mobile-taskbar') || document.getElementById('sql-tasks-panel');
+            },
+            preferPlacement: function () {
+                return window.innerWidth >= 992 ? 'right' : 'bottom';
+            },
+        },
+        {
+            title: 'Два режими: SQL і Конструктор',
+            desc: 'Пишіть SQL напряму або перейдіть у візуальний Конструктор запитів — таблиці, зв\'язки та бланк автоматично перетворюються на SQL.',
+            getTarget: function () {
+                return document.querySelector('.sql-mode-switcher');
+            },
+            preferPlacement: function () { return 'bottom'; },
+        },
+        {
+            title: 'Запуск, перевірка та підказки',
+            desc: '«Запустити» покаже таблицю результатів, а «✓ Перевірити» звірить відповідь з очікуваним результатом. Якщо застрягнете — скористайтеся «Підказкою» або розбором помилки з ШІ.',
+            getTarget: function () {
+                if (activeMode === 'qbe') {
+                    return document.querySelector('#sql-pane-qbe .sql-actions-bar') || document.querySelector('.sql-actions-bar');
+                }
+                return document.querySelector('#sql-pane-sql .sql-actions-bar') || document.querySelector('.sql-actions-bar');
+            },
+            preferPlacement: function () { return 'top'; },
+        },
+    ];
+
+    function clampNum(val, minVal, maxVal) {
+        if (maxVal < minVal) return minVal;
+        return Math.max(minVal, Math.min(maxVal, val));
+    }
+
+    function positionTourStep() {
+        if (!isTourOpen || !elTourRoot || !elTourSpotlight || !elTourCard) return;
+        var step = TOUR_STEPS[tourStepIndex];
+        if (!step) return;
+        var target = step.getTarget();
+        if (!target) return;
+
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var margin = 12;
+        var gap = 14;
+        var pad = vw < 640 ? 3 : 5;
+
+        var r = target.getBoundingClientRect();
+        var sLeft = clampNum(r.left - pad, 4, vw - 28);
+        var sTop = clampNum(r.top - pad, 4, vh - 28);
+        var sRight = clampNum(r.right + pad, sLeft + 24, vw - 4);
+        var sBottom = clampNum(r.bottom + pad, sTop + 24, vh - 4);
+        var sWidth = Math.max(24, sRight - sLeft);
+        var sHeight = Math.max(24, sBottom - sTop);
+
+        elTourSpotlight.style.left = Math.round(sLeft) + 'px';
+        elTourSpotlight.style.top = Math.round(sTop) + 'px';
+        elTourSpotlight.style.width = Math.round(sWidth) + 'px';
+        elTourSpotlight.style.height = Math.round(sHeight) + 'px';
+
+        // Measure card after content update
+        var cardW = elTourCard.offsetWidth || Math.min(340, vw - 24);
+        var cardH = elTourCard.offsetHeight || 190;
+
+        var cardLeft = margin;
+        var cardTop = margin;
+
+        if (vw < 640) {
+            cardLeft = margin;
+            var spaceBelow = vh - sBottom;
+            var spaceAbove = sTop;
+            var targetCenterY = (sTop + sBottom) / 2;
+            if (targetCenterY > vh * 0.62 && spaceAbove >= cardH + 20) {
+                cardTop = 14;
+            } else if (spaceBelow >= cardH + 20) {
+                cardTop = vh - cardH - 14;
+            } else if (spaceAbove >= cardH + 20) {
+                cardTop = 14;
+            } else if (spaceBelow >= spaceAbove) {
+                cardTop = clampNum(sBottom + 10, margin, vh - cardH - margin);
+            } else {
+                cardTop = clampNum(sTop - cardH - 10, margin, vh - cardH - margin);
+            }
+        } else {
+            var pref = step.preferPlacement ? step.preferPlacement() : 'bottom';
+            var order = pref === 'right'
+                ? ['right', 'bottom', 'top', 'left']
+                : (pref === 'top' ? ['top', 'bottom', 'right', 'left'] : ['bottom', 'top', 'right', 'left']);
+
+            var placed = false;
+            for (var i = 0; i < order.length; i++) {
+                var dir = order[i];
+                if (dir === 'bottom' && sBottom + gap + cardH <= vh - margin) {
+                    cardTop = sBottom + gap;
+                    cardLeft = clampNum(sLeft + (sWidth - cardW) / 2, margin, vw - cardW - margin);
+                    placed = true;
+                    break;
+                }
+                if (dir === 'top' && sTop - gap - cardH >= margin) {
+                    cardTop = sTop - gap - cardH;
+                    cardLeft = clampNum(sLeft + (sWidth - cardW) / 2, margin, vw - cardW - margin);
+                    placed = true;
+                    break;
+                }
+                if (dir === 'right' && sRight + gap + cardW <= vw - margin) {
+                    cardLeft = sRight + gap;
+                    cardTop = clampNum(sTop + Math.min(24, Math.max(0, (sHeight - cardH) / 2)), margin, vh - cardH - margin);
+                    placed = true;
+                    break;
+                }
+                if (dir === 'left' && sLeft - gap - cardW >= margin) {
+                    cardLeft = sLeft - gap - cardW;
+                    cardTop = clampNum(sTop + Math.min(24, Math.max(0, (sHeight - cardH) / 2)), margin, vh - cardH - margin);
+                    placed = true;
+                    break;
+                }
+            }
+
+            if (!placed) {
+                cardLeft = clampNum(vw - cardW - margin, margin, vw - cardW - margin);
+                cardTop = clampNum(vh - cardH - margin, margin, vh - cardH - margin);
+            }
+        }
+
+        elTourCard.style.left = Math.round(cardLeft) + 'px';
+        elTourCard.style.top = Math.round(cardTop) + 'px';
+    }
+
+    function scheduleTourReposition() {
+        if (!isTourOpen) return;
+        if (tourPosRaf) cancelAnimationFrame(tourPosRaf);
+        tourPosRaf = requestAnimationFrame(function () {
+            tourPosRaf = null;
+            positionTourStep();
+        });
+    }
+
+    function goToTourStep(idx) {
+        if (!elTourRoot || idx < 0 || idx >= TOUR_STEPS.length) return;
+        tourStepIndex = idx;
+        var step = TOUR_STEPS[idx];
+
+        if (elTourStepPill) elTourStepPill.textContent = 'Крок ' + (idx + 1) + ' з ' + TOUR_STEPS.length;
+        if (elTourTitle) elTourTitle.textContent = step.title;
+        if (elTourDesc) elTourDesc.textContent = step.desc;
+        if (elTourPrev) elTourPrev.hidden = idx === 0;
+        if (elTourNext) elTourNext.textContent = idx === TOUR_STEPS.length - 1 ? 'Почати!' : 'Далі →';
+
+        var target = step.getTarget();
+        if (target && typeof target.scrollIntoView === 'function') {
+            target.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'nearest' });
+            // Ensure target sits below fixed navbar (~64px) when possible
+            var afterRect = target.getBoundingClientRect();
+            if (afterRect.top < 72 && window.scrollY > 0) {
+                window.scrollBy(0, afterRect.top - 78);
+            }
+        }
+
+        requestAnimationFrame(function () {
+            positionTourStep();
+        });
+    }
+
+    function openTour(startIndex) {
+        if (!elTourRoot) return;
+        closeAllPopovers();
+        if (isErModalOpen) closeErModal();
+        tourPrevFocus = document.activeElement;
+        isTourOpen = true;
+        elTourRoot.hidden = false;
+        goToTourStep(typeof startIndex === 'number' ? startIndex : 0);
+        if (elTourNext) {
+            try { elTourNext.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+        }
+    }
+
+    function closeTour(markDone) {
+        if (!isTourOpen) return;
+        isTourOpen = false;
+        if (tourPosRaf) {
+            cancelAnimationFrame(tourPosRaf);
+            tourPosRaf = null;
+        }
+        if (elTourRoot) elTourRoot.hidden = true;
+        if (markDone) {
+            saveString(STORAGE_TOUR_DONE_KEY, '1');
+        }
+        if (tourPrevFocus && typeof tourPrevFocus.focus === 'function') {
+            try { tourPrevFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+        }
+        tourPrevFocus = null;
+    }
+
+    if (elTourBtn) {
+        elTourBtn.addEventListener('click', function () {
+            openTour(0);
+        });
+    }
+    if (elTourClose) {
+        elTourClose.addEventListener('click', function () {
+            closeTour(true);
+        });
+    }
+    if (elTourSkip) {
+        elTourSkip.addEventListener('click', function () {
+            closeTour(true);
+        });
+    }
+    if (elTourClickShield) {
+        elTourClickShield.addEventListener('click', function () {
+            closeTour(true);
+        });
+    }
+    if (elTourPrev) {
+        elTourPrev.addEventListener('click', function () {
+            if (tourStepIndex > 0) goToTourStep(tourStepIndex - 1);
+        });
+    }
+    if (elTourNext) {
+        elTourNext.addEventListener('click', function () {
+            if (tourStepIndex < TOUR_STEPS.length - 1) {
+                goToTourStep(tourStepIndex + 1);
+            } else {
+                closeTour(true);
+            }
+        });
+    }
+
+    function shouldAutoLaunchTour() {
+        try {
+            var params = new URLSearchParams(window.location.search || '');
+            var tourParam = params.get('tour');
+            if (tourParam === '1') return true;
+            if (tourParam === '0') return false;
+        } catch (e) {
+            // ignore URLSearchParams errors
+        }
+        return !loadString(STORAGE_TOUR_DONE_KEY, '');
+    }
+
     // Global outside-click & Escape handling
     document.addEventListener('click', function (e) {
         if ((isTableMenuOpen || isJoinPopoverOpen) && !e.target.closest('.qbe-dropdown-wrap')) {
@@ -4956,6 +5205,27 @@
     });
 
     document.addEventListener('keydown', function (e) {
+        if (isTourOpen) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeTour(true);
+                return;
+            }
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (tourStepIndex < TOUR_STEPS.length - 1) {
+                    goToTourStep(tourStepIndex + 1);
+                }
+                return;
+            }
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (tourStepIndex > 0) {
+                    goToTourStep(tourStepIndex - 1);
+                }
+                return;
+            }
+        }
         if (e.key === 'Escape') {
             if (isErModalOpen) {
                 e.preventDefault();
@@ -4965,6 +5235,10 @@
             }
         }
     });
+
+    window.addEventListener('scroll', function () {
+        if (isTourOpen) scheduleTourReposition();
+    }, { passive: true });
 
     var lastViewportMobile = isMobileViewport();
     window.addEventListener('resize', function () {
@@ -4979,6 +5253,9 @@
         }
         if (isErModalOpen && !modalErManualZoom) {
             applyErZoom('modal', 'fit');
+        }
+        if (isTourOpen) {
+            scheduleTourReposition();
         }
     });
 
@@ -4997,6 +5274,14 @@
     setSchemaCollapsed(isSchemaCollapsed);
     renderActiveTask();
     setMode(activeMode, { isInit: true });
+
+    if (shouldAutoLaunchTour()) {
+        setTimeout(function () {
+            if (!isTourOpen && !isErModalOpen) {
+                openTour(0);
+            }
+        }, 400);
+    }
 
     if (typeof window.initSqlJs !== 'function') {
         setEngineStatus('Не вдалося завантажити sql.js', 'error');

@@ -742,6 +742,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                         <div class="sql-progress-fill" id="sql-progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
                     </div>
                     <button type="button" class="sql-reset-progress-btn" id="sql-reset-progress" hidden>Скинути</button>
+                    <button type="button" class="sql-tour-trigger-btn" id="sql-tour-btn" title="Короткий гід тренажером" aria-label="Відкрити короткий гід тренажером"><span class="sql-tour-trigger-icon" aria-hidden="true">?</span> Гід</button>
                 </div>
             </div>
 
@@ -871,7 +872,10 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                                     <button type="button" class="qbe-clear-link" id="qbe-btn-clear">Очистити бланк</button>
                                 </div>
 
-                                <div class="qbe-canvas-pane" id="qbe-canvas-pane" aria-label="Схема запиту (таблиці та зв'язки)"></div>
+                                <div class="qbe-canvas-shell" id="qbe-canvas-shell">
+                                    <div class="qbe-canvas-pane" id="qbe-canvas-pane" aria-label="Схема запиту (таблиці та зв'язки)"></div>
+                                </div>
+                                <div class="qbe-canvas-scroll-hint" id="qbe-canvas-scroll-hint" hidden><svg class="qbe-scroll-hint-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5M2.5 8h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Гортайте схему, щоб побачити всі таблиці</span></div>
 
                                 <div class="qbe-grid-pane">
                                     <div class="qbe-grid-scroll" id="qbe-grid-scroll" aria-label="Бланк запиту QBE"></div>
@@ -886,14 +890,13 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                             </div>
 
                             <div class="qbe-actions-area">
-                                <div class="qbe-action-toolbar">
+                                <div class="qbe-action-toolbar sql-actions-bar">
                                     <div class="sql-toolbar-primary">
                                         <button type="button" class="sql-btn sql-btn-check" id="qbe-btn-check">✓ Перевірити</button>
                                         <button type="button" class="sql-btn sql-btn-run" id="qbe-btn-run">Запустити</button>
                                     </div>
                                     <div class="sql-toolbar-links">
                                         <button type="button" class="sql-ghost-link" id="qbe-btn-hint">Підказка</button>
-                                        <button type="button" class="sql-ghost-link" id="qbe-btn-reference">Еталон</button>
                                         <button type="button" class="sql-ghost-link qbe-sql-toggle-btn" id="qbe-btn-sql" aria-expanded="false" aria-controls="qbe-sql-preview">SQL ▾</button>
                                     </div>
                                 </div>
@@ -933,7 +936,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                                 <label for="sql-editor" class="sr-only">Поле для введення SQL-запиту</label>
                                 <textarea id="sql-editor" class="sql-editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
 
-                                <div class="sql-toolbar">
+                                <div class="sql-toolbar sql-actions-bar">
                                     <div class="sql-toolbar-primary">
                                         <button type="button" class="sql-btn sql-btn-check" id="sql-btn-check">✓ Перевірити</button>
                                         <button type="button" class="sql-btn sql-btn-run" id="sql-btn-run">Запустити</button>
@@ -941,20 +944,11 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                                     </div>
                                     <div class="sql-toolbar-links">
                                         <button type="button" class="sql-ghost-link" id="sql-btn-hint">Підказка</button>
-                                        <button type="button" class="sql-ghost-link" id="sql-btn-solution">Еталон</button>
                                     </div>
                                 </div>
 
                                 <div class="sql-collapsible sql-hint-box" id="sql-hint-box" hidden>
                                     <strong>Підказка:</strong> <span id="sql-hint-text"></span>
-                                </div>
-
-                                <div class="sql-collapsible sql-solution-box" id="sql-solution-box" hidden>
-                                    <div class="sql-solution-head">
-                                        <span>Еталонний запит (SQLite)</span>
-                                        <button type="button" class="sql-preview-btn" id="sql-btn-use-solution">Вставити в редактор</button>
-                                    </div>
-                                    <pre class="sql-solution-pre"><code id="sql-solution-code"></code></pre>
                                 </div>
                             </div>
                         </div>
@@ -1015,6 +1009,26 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
             <div class="sql-er-modal-body">
                 <div class="sql-er-viewport sql-er-modal-viewport" id="sql-er-modal-viewport"></div>
                 <div class="sql-er-preview sql-er-modal-preview" id="sql-er-modal-preview" hidden></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sql-tour-root" id="sql-tour-root" role="dialog" aria-modal="true" aria-labelledby="sql-tour-title" hidden>
+        <div class="sql-tour-click-shield" id="sql-tour-click-shield"></div>
+        <div class="sql-tour-spotlight" id="sql-tour-spotlight" aria-hidden="true"></div>
+        <div class="sql-tour-card" id="sql-tour-card">
+            <div class="sql-tour-card-top">
+                <span class="sql-tour-step-pill" id="sql-tour-step-pill">Крок 1 з 5</span>
+                <button type="button" class="sql-tour-close-btn" id="sql-tour-close" aria-label="Закрити гід">×</button>
+            </div>
+            <h5 class="sql-tour-title" id="sql-tour-title"></h5>
+            <p class="sql-tour-desc" id="sql-tour-desc"></p>
+            <div class="sql-tour-card-footer">
+                <button type="button" class="sql-tour-skip-btn" id="sql-tour-skip">Пропустити</button>
+                <div class="sql-tour-nav-btns">
+                    <button type="button" class="sql-tour-prev-btn" id="sql-tour-prev" hidden>Назад</button>
+                    <button type="button" class="sql-tour-next-btn" id="sql-tour-next">Далі →</button>
+                </div>
             </div>
         </div>
     </div>
