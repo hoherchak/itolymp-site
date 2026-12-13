@@ -12,8 +12,49 @@
   white-space: nowrap;
   font-size: 14px;
   letter-spacing: 0.03em;
-  padding: 8px 13px;
+  padding: 8px 11px;
   margin: 10px 2px;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar .navbar-nav .nav-item > a {
+    font-size: 13px;
+    padding: 8px 8px;
+    margin: 10px 1px;
+  }
+}
+
+.home-highlight-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-highlight-card .features-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.single-features.home-highlight-card .features-content .features-btn {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.home-beta-tag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #eff6ff;
+  color: var(--main-color);
+  border: 1px solid #bfdbfe;
 }
 
 .navbar .navbar-nav .nav-item > a .nav-caret {

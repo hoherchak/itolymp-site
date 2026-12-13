@@ -124,7 +124,7 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
     course_slugs = {
         "excel/0", "word/0", "powerpoint/0",
         "access", "access/0", "access/1", "access/2",
-        "sql", "python/0", "robotics/0", "web/0",
+        "python/0", "robotics/0", "web/0",
     }
     courses_active = " active" if active in course_slugs else ""
 
@@ -151,11 +151,13 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
                                             <li{sub_cls({"word/0"})}><a href="{root}word/0/">Word (Текстовий процесор)</a></li>
                                             <li{sub_cls({"powerpoint/0"})}><a href="{root}powerpoint/0/">PowerPoint (Презентації)</a></li>
                                             <li{sub_cls({"access", "access/0", "access/1", "access/2"})}><a href="{root}access/">Бази даних (Access)</a></li>
-                                            <li{sub_cls({"sql"})}><a href="{root}sql/">Тренажер SQL та запитів</a></li>
                                             <li{sub_cls({"python/0"})}><a href="{root}python/0/">Python</a></li>
                                             <li{sub_cls({"robotics/0"})}><a href="{root}robotics/0/">Робототехніка (LEGO)</a></li>
                                             <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
                                         </ul>
+                                    </li>
+                                    <li{cls("sql")}>
+                                        <a href="{root}sql/">Тренажер</a>
                                     </li>
                                     <li class="nav-item">
                                         <a{about_a_cls} href="{about_href}">Про нас</a>
