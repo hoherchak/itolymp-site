@@ -780,9 +780,14 @@
       "solutions": [],
       "videos": [
         {
-          "label": "Excel",
+          "label": "Excel (канал Людмили Гаршиної)",
           "url": "https://www.youtube.com/watch?v=cFblycYL8DM",
           "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=baArEDlFtUU",
+          "external": "Розбір завдання «Дерево» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         },
         {
           "label": "Word",
@@ -798,11 +803,6 @@
           "label": "Access",
           "url": "https://www.youtube.com/watch?v=bNFESX4niFA",
           "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
-        },
-        {
-          "label": "Excel (В. Заколодний)",
-          "url": "https://www.youtube.com/watch?v=baArEDlFtUU",
-          "external": "Розбір завдання «Дерево» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -2220,7 +2220,7 @@
           "partial": "Частковий розбір: розглянуто лише створення діаграми із завдання"
         },
         {
-          "label": "Excel (В. Заколодний)",
+          "label": "Excel (канал ліцею № 1, м. Полтава)",
           "url": "https://www.youtube.com/watch?v=iGfzQhSER-8",
           "external": "Розбір завдання «Архітектура» (хронологія стилів) від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
@@ -3701,7 +3701,7 @@
           "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"
         },
         {
-          "label": "PowerPoint (Л. Гаршина)",
+          "label": "PowerPoint (канал Людмили Гаршиної)",
           "url": "https://www.youtube.com/watch?v=ykFcXfdbwdM",
           "external": "Розбір завдання «Жонглювання» від Людмили Гаршиної — відео не з каналу it:olymp"
         }
