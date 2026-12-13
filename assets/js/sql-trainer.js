@@ -113,16 +113,16 @@
             edgeTweaks: {},
         },
         motogp: {
-            width: 1670,
-            height: 484,
+            width: 1156,
+            height: 468,
             tables: {
-                Country: { x: 24, y: 126, w: 178 },
-                Track: { x: 264, y: 20, w: 192 },
-                Rider: { x: 264, y: 158, w: 204 },
-                GrandPrixRaceWinner: { x: 536, y: 132, w: 232 },
-                Class: { x: 836, y: 44, w: 180 },
-                ConstructorWorldChampionship: { x: 1084, y: 44, w: 302 },
-                Constructor: { x: 1454, y: 224, w: 192 },
+                Country: { x: 16, y: 148, w: 170 },
+                Track: { x: 238, y: 16, w: 194 },
+                Rider: { x: 238, y: 152, w: 204 },
+                GrandPrixRaceWinner: { x: 496, y: 126, w: 228 },
+                ConstructorWorldChampionship: { x: 778, y: 18, w: 298 },
+                Class: { x: 778, y: 184, w: 178 },
+                Constructor: { x: 778, y: 322, w: 194 },
             },
             edgeTweaks: {
                 'Track.IDCountry->Country.IDCountry': {
@@ -133,13 +133,17 @@
                     toYOffset: 5,
                     oneOffset: { dx: 12, dy: 12 },
                 },
-                'ConstructorWorldChampionship.IDConstructor->Constructor.IDConstructor': {
-                    toYOffset: -6,
-                    oneOffset: { dx: -12, dy: -11 },
+                'ConstructorWorldChampionship.IDClass->Class.IDClass': {
+                    sameSide: 'right',
+                    loopX: 1112,
+                    oneOffset: { dx: 12, dy: -9 },
+                    manyOffset: { dx: 12, dy: 10 },
                 },
-                'GrandPrixRaceWinner.IDConstructor->Constructor.IDConstructor': {
-                    toYOffset: 6,
-                    oneOffset: { dx: -12, dy: 12 },
+                'ConstructorWorldChampionship.IDConstructor->Constructor.IDConstructor': {
+                    sameSide: 'right',
+                    loopX: 1146,
+                    oneOffset: { dx: 12, dy: -9 },
+                    manyOffset: { dx: 12, dy: -10 },
                 },
             },
         },
@@ -324,24 +328,42 @@
             var y1 = toYBase + (tweak.toYOffset || 0);
             var y2 = fromYBase + (tweak.fromYOffset || 0);
 
-            var toCenter = toBox.x + toBox.w / 2;
-            var fromCenter = fromBox.x + fromBox.w / 2;
-            var dir = fromCenter >= toCenter ? 1 : -1;
-            var x1 = dir === 1 ? (toBox.x + toBox.w) : toBox.x;
-            var x2 = dir === 1 ? fromBox.x : (fromBox.x + fromBox.w);
+            var dir, x1, x2, cx1, cy1, cx2, cy2, oneDx, oneDy, manyDx, manyDy;
+            if (tweak.sameSide === 'right' || tweak.sameSide === 'left') {
+                dir = tweak.sameSide === 'right' ? 1 : -1;
+                x1 = dir === 1 ? (toBox.x + toBox.w) : toBox.x;
+                x2 = dir === 1 ? (fromBox.x + fromBox.w) : fromBox.x;
+                var loopX = typeof tweak.loopX === 'number'
+                    ? tweak.loopX
+                    : (dir === 1 ? (Math.max(x1, x2) + 46) : (Math.min(x1, x2) - 46));
+                cx1 = loopX;
+                cy1 = y1;
+                cx2 = loopX;
+                cy2 = y2;
+                oneDx = tweak.oneOffset ? tweak.oneOffset.dx : (dir * 12);
+                oneDy = tweak.oneOffset ? tweak.oneOffset.dy : (y2 > y1 + 14 ? 12 : -8);
+                manyDx = tweak.manyOffset ? tweak.manyOffset.dx : (dir * 12);
+                manyDy = tweak.manyOffset ? tweak.manyOffset.dy : (y1 > y2 + 14 ? 12 : -8);
+            } else {
+                var toCenter = toBox.x + toBox.w / 2;
+                var fromCenter = fromBox.x + fromBox.w / 2;
+                dir = fromCenter >= toCenter ? 1 : -1;
+                x1 = dir === 1 ? (toBox.x + toBox.w) : toBox.x;
+                x2 = dir === 1 ? fromBox.x : (fromBox.x + fromBox.w);
 
-            var span = Math.abs(x2 - x1);
-            var c1Ratio = typeof tweak.c1Ratio === 'number' ? tweak.c1Ratio : 0.48;
-            var c2Ratio = typeof tweak.c2Ratio === 'number' ? tweak.c2Ratio : 0.48;
-            var cx1 = x1 + dir * span * c1Ratio;
-            var cy1 = y1;
-            var cx2 = x2 - dir * span * c2Ratio;
-            var cy2 = y2;
+                var span = Math.abs(x2 - x1);
+                var c1Ratio = typeof tweak.c1Ratio === 'number' ? tweak.c1Ratio : 0.48;
+                var c2Ratio = typeof tweak.c2Ratio === 'number' ? tweak.c2Ratio : 0.48;
+                cx1 = x1 + dir * span * c1Ratio;
+                cy1 = y1;
+                cx2 = x2 - dir * span * c2Ratio;
+                cy2 = y2;
 
-            var oneDx = tweak.oneOffset ? tweak.oneOffset.dx : (dir * 12);
-            var oneDy = tweak.oneOffset ? tweak.oneOffset.dy : (y2 > y1 + 14 ? 13 : -7);
-            var manyDx = tweak.manyOffset ? tweak.manyOffset.dx : (-dir * 13);
-            var manyDy = tweak.manyOffset ? tweak.manyOffset.dy : (y1 > y2 + 14 ? 13 : -7);
+                oneDx = tweak.oneOffset ? tweak.oneOffset.dx : (dir * 12);
+                oneDy = tweak.oneOffset ? tweak.oneOffset.dy : (y2 > y1 + 14 ? 13 : -7);
+                manyDx = tweak.manyOffset ? tweak.manyOffset.dx : (-dir * 13);
+                manyDy = tweak.manyOffset ? tweak.manyOffset.dy : (y1 > y2 + 14 ? 13 : -7);
+            }
 
             var labelPos = null;
             if (rel.label) {
@@ -402,6 +424,7 @@
         parts.push(
             '<svg class="sql-er-svg" viewBox="0 ' + viewMinY + ' ' + layout.width + ' ' + viewH + '" ' +
             'width="' + layout.width + '" height="' + viewH + '" ' +
+            'data-natural-w="' + layout.width + '" data-natural-h="' + viewH + '" ' +
             'xmlns="http://www.w3.org/2000/svg" role="img" ' +
             'aria-label="ER-діаграма бази даних ' + escXml(db.title || '') + '">'
         );
@@ -1861,13 +1884,24 @@
     var qbeDraftsMap = loadJson(STORAGE_QBE_DRAFTS_KEY, {});
     var lastEditedSourceMap = loadJson(STORAGE_SOURCE_KEY, {});
 
+    function isMobileViewport() {
+        return typeof window !== 'undefined' && window.innerWidth < 768;
+    }
+
     // ER Schema State
     var openSchemaPreviews = {};
-    var activeSchemaView = 'diagram';
-    var isSchemaCollapsed = typeof window !== 'undefined' && window.innerWidth < 768;
+    var activeSchemaView = isMobileViewport() ? 'tables' : 'diagram';
+    var isSchemaCollapsed = isMobileViewport();
     var selectedErTable = null;
     var isErModalOpen = false;
     var currentErRelations = [];
+    var ER_ZOOM_MIN = 0.5;
+    var ER_ZOOM_MAX = 1.8;
+    var ER_ZOOM_STEP = 0.15;
+    var inlineErZoom = 1;
+    var inlineErManualZoom = false;
+    var modalErZoom = 1;
+    var modalErManualZoom = false;
 
     // QBE Designer State
     var qbeState = createEmptyState();
@@ -1909,8 +1943,13 @@
     var elErViewport = document.getElementById('sql-er-viewport');
     var elErHint = document.getElementById('sql-er-hint');
     var elErPreview = document.getElementById('sql-er-preview');
+    var elSchemaDiagramTools = document.getElementById('sql-schema-diagram-tools');
     var elErFullscreenBtn = document.getElementById('sql-er-fullscreen-btn');
     var elBtnResetDb = document.getElementById('sql-btn-reset-db');
+    var elErZoomControls = document.getElementById('sql-er-zoom-controls');
+    var elErZoomOut = document.getElementById('sql-er-zoom-out');
+    var elErZoomReset = document.getElementById('sql-er-zoom-reset');
+    var elErZoomIn = document.getElementById('sql-er-zoom-in');
 
     var elErModal = document.getElementById('sql-er-modal');
     var elErModalTitle = document.getElementById('sql-er-modal-title');
@@ -1919,6 +1958,9 @@
     var elErModalViewport = document.getElementById('sql-er-modal-viewport');
     var elErModalPreview = document.getElementById('sql-er-modal-preview');
     var elErModalClose = document.getElementById('sql-er-modal-close');
+    var elErModalZoomOut = document.getElementById('sql-er-modal-zoom-out');
+    var elErModalZoomReset = document.getElementById('sql-er-modal-zoom-reset');
+    var elErModalZoomIn = document.getElementById('sql-er-modal-zoom-in');
 
     // DOM Elements — Task Header & Mode Switcher
     var elTaskMetaText = document.getElementById('sql-task-meta-text');
@@ -1966,6 +2008,7 @@
     var elQbeSqlPreviewCode = document.getElementById('qbe-sql-preview-code');
 
     // DOM Elements — SQL Editor
+    var elMobileKbdBar = document.getElementById('sql-mobile-kbd-bar');
     var elEditor = document.getElementById('sql-editor');
     var elSqlBtnCheck = document.getElementById('sql-btn-check');
     var elSqlBtnRun = document.getElementById('sql-btn-run');
@@ -2270,8 +2313,8 @@
     function updateTablesTip() {
         if (!elTablesTip) return;
         elTablesTip.textContent = activeMode === 'qbe'
-            ? 'Клік по назві таблиці або стовпця додає її у конструктор запитів.'
-            : 'Клік по назві таблиці або стовпця вставляє її в редактор.';
+            ? 'Натисніть на таблицю або стовпець, щоб додати у конструктор запитів.'
+            : 'Натисніть на таблицю або стовпець, щоб вставити в редактор.';
     }
 
     function updateManualSqlNotice() {
@@ -2746,12 +2789,39 @@
             );
         }
 
+        var mobileJoinsHtml = '';
+        if (qbeState.joins.length) {
+            var mjRows = qbeState.joins.map(function (jn, jIdx) {
+                var jt = String(jn.type || 'INNER').toUpperCase();
+                var jtLabel = jt === 'INNER' ? 'INNER ⇄' : (jt === 'LEFT' ? 'LEFT →' : '← RIGHT');
+                var jtCls = 'qbe-mobile-join-type is-' + jt.toLowerCase();
+                return (
+                    '<div class="qbe-mobile-join-item">' +
+                    '<div class="qbe-mobile-join-top">' +
+                    '<button type="button" class="' + jtCls + '" data-join-idx="' + jIdx + '" aria-label="Змінити тип з\'єднання (' + escHtml(jt) + ')">' + escHtml(jtLabel) + '</button>' +
+                    '<button type="button" class="qbe-mobile-join-del" data-mobile-del-join="' + jIdx + '" aria-label="Видалити зв\'язок" title="Видалити зв\'язок">×</button>' +
+                    '</div>' +
+                    '<div class="qbe-mobile-join-cond">' +
+                    '<div class="qbe-mobile-join-line"><code>' + escHtml(jn.leftTable + '.' + jn.leftCol) + '</code></div>' +
+                    '<div class="qbe-mobile-join-line"><span class="qbe-mobile-join-eq">=</span><code>' + escHtml(jn.rightTable + '.' + jn.rightCol) + '</code></div>' +
+                    '</div>' +
+                    '</div>'
+                );
+            }).join('');
+            mobileJoinsHtml =
+                '<div class="qbe-mobile-joins" aria-label="Зв\'язки між таблицями">' +
+                '<div class="qbe-mobile-joins-title">Зв\'язки (натисніть тип для зміни)</div>' +
+                '<div class="qbe-mobile-joins-list">' + mjRows + '</div>' +
+                '</div>';
+        }
+
         var cardsCls = 'qbe-canvas-cards' + (qbeState.tables.length >= 4 ? ' is-multi-row' : '');
         elCanvasPane.innerHTML =
             '<div class="qbe-canvas-stage" id="qbe-canvas-stage">' +
             '<svg class="qbe-canvas-svg" id="qbe-canvas-svg" xmlns="http://www.w3.org/2000/svg"></svg>' +
             '<div class="' + cardsCls + '" id="qbe-canvas-cards">' + cardsHtml.join('') + '</div>' +
-            '</div>';
+            '</div>' +
+            mobileJoinsHtml;
 
         var lists = elCanvasPane.querySelectorAll('.qbe-table-card-fields');
         for (var l = 0; l < lists.length; l++) {
@@ -2779,6 +2849,11 @@
         var svg = document.getElementById('qbe-canvas-svg');
         var cardsEl = document.getElementById('qbe-canvas-cards');
         if (!stage || !svg) return;
+        if (isMobileViewport()) {
+            stage.style.paddingTop = '';
+            svg.innerHTML = '';
+            return;
+        }
 
         var cards = stage.querySelectorAll('.qbe-table-card');
         if (!qbeState.joins.length) {
@@ -3147,6 +3222,125 @@
         var showTotals = !!qbeState.totalsEnabled;
         var showOr = !!qbeState.showOrRow || cols.some(function (c) { return !!c.orCriteria; });
 
+        var totalOptions = [
+            { val: 'GROUP BY', label: 'Групування' },
+            { val: 'COUNT', label: 'Count' },
+            { val: 'SUM', label: 'Sum' },
+            { val: 'AVG', label: 'Avg' },
+            { val: 'MIN', label: 'Min' },
+            { val: 'MAX', label: 'Max' },
+            { val: 'EXPRESSION', label: 'Вираз' },
+            { val: 'WHERE', label: 'Умова' },
+        ];
+
+        if (isMobileViewport()) {
+            var cards = [];
+            for (var m = 0; m < cols.length; m++) {
+                var mc = cols[m];
+                var mReorder = cols.length > 1
+                    ? ('<button type="button" class="qbe-col-act-btn" data-col-move="' + m + '" data-dir="-1" title="Перемістити вище" aria-label="Перемістити поле #' + (m + 1) + ' вище"' + (m === 0 ? ' disabled' : '') + '>↑</button>' +
+                       '<button type="button" class="qbe-col-act-btn" data-col-move="' + m + '" data-dir="1" title="Перемістити нижче" aria-label="Перемістити поле #' + (m + 1) + ' нижче"' + (m === cols.length - 1 ? ' disabled' : '') + '>↓</button>')
+                    : '';
+
+                var mFieldCtrl;
+                if (mc.isCustom) {
+                    var mDispVal = mc.alias && mc.field.indexOf(':') === -1 ? (mc.alias + ': ' + mc.field) : mc.field;
+                    mFieldCtrl =
+                        '<div class="qbe-custom-field-wrap">' +
+                        '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + m + '" data-col-prop="customField" value="' + escHtml(mDispVal) + '" placeholder="назва: вираз" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Власний вираз стовпця ' + (m + 1) + '">' +
+                        '<button type="button" class="qbe-custom-back-btn" data-col-uncustom="' + m + '" title="Повернутися до списку полів">↩</button>' +
+                        '</div>';
+                } else {
+                    mFieldCtrl = buildFieldSelectHtml(mc, m);
+                }
+
+                var mTablePill = (!mc.isCustom && mc.table)
+                    ? '<span class="qbe-mobile-table-pill" title="' + escHtml(mc.table) + '">' + escHtml(mc.table) + '</span>'
+                    : '';
+                var mCurSort = String(mc.sort || '').toUpperCase();
+                var mSortFieldHtml =
+                    '<div class="qbe-mobile-field-row">' +
+                    '<span class="qbe-mobile-field-label">Сортування</span>' +
+                    '<select class="qbe-grid-select" data-col-idx="' + m + '" data-col-prop="sort" aria-label="Сортування стовпця ' + (m + 1) + '">' +
+                    '<option value=""' + (mCurSort === '' ? ' selected' : '') + '>—</option>' +
+                    '<option value="ASC"' + (mCurSort === 'ASC' ? ' selected' : '') + '>За зростанням</option>' +
+                    '<option value="DESC"' + (mCurSort === 'DESC' ? ' selected' : '') + '>За спаданням</option>' +
+                    '</select>' +
+                    '</div>';
+
+                var mRow2Html;
+                if (showTotals) {
+                    var mCurTot = String(mc.total || 'GROUP BY').toUpperCase();
+                    var mTotOpts = totalOptions.map(function (o) {
+                        return '<option value="' + o.val + '"' + (mCurTot === o.val ? ' selected' : '') + '>' + o.label + '</option>';
+                    }).join('');
+                    mRow2Html =
+                        '<div class="qbe-mobile-field-grid-2">' +
+                        '<div class="qbe-mobile-field-row">' +
+                        '<span class="qbe-mobile-field-label">Групова операція</span>' +
+                        '<select class="qbe-grid-select" data-col-idx="' + m + '" data-col-prop="total" aria-label="Групова операція стовпця ' + (m + 1) + '">' + mTotOpts + '</select>' +
+                        '</div>' +
+                        mSortFieldHtml +
+                        '</div>';
+                } else {
+                    mRow2Html = mSortFieldHtml;
+                }
+
+                var mWhereLocked = showTotals && String(mc.total || '').toUpperCase() === 'WHERE';
+                var mChecked = !mWhereLocked && mc.show !== false;
+                var mOrRow = '';
+                if (showOr) {
+                    mOrRow =
+                        '<div class="qbe-mobile-field-row">' +
+                        '<span class="qbe-mobile-field-label">Або</span>' +
+                        '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + m + '" data-col-prop="orCriteria" value="' + escHtml(mc.orCriteria || '') + '" placeholder="Альтернативна умова" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Умова Або стовпця ' + (m + 1) + '">' +
+                        '</div>';
+                }
+
+                cards.push(
+                    '<div class="qbe-mobile-field-card" data-mobile-col-idx="' + m + '">' +
+                    '<div class="qbe-mobile-field-head">' +
+                    '<span class="qbe-mobile-field-head-left">' +
+                    '<span class="qbe-mobile-field-title">Поле #' + (m + 1) + '</span>' +
+                    mTablePill +
+                    '</span>' +
+                    '<span class="qbe-mobile-field-head-right">' +
+                    '<label class="qbe-mobile-show-toggle' + (mWhereLocked ? ' is-disabled' : '') + '">' +
+                    '<input type="checkbox" class="qbe-show-checkbox" data-col-idx="' + m + '" data-col-prop="show"' + (mChecked ? ' checked' : '') + (mWhereLocked ? ' disabled' : '') + ' aria-label="Вивід стовпця ' + (m + 1) + '">' +
+                    '<span>Вивід</span>' +
+                    '</label>' +
+                    '<span class="qbe-col-actions">' +
+                    mReorder +
+                    '<button type="button" class="qbe-col-act-btn is-del" data-col-del="' + m + '" title="Видалити поле" aria-label="Видалити поле #' + (m + 1) + '">×</button>' +
+                    '</span>' +
+                    '</span>' +
+                    '</div>' +
+                    '<div class="qbe-mobile-field-body">' +
+                    '<div class="qbe-mobile-field-row">' +
+                    '<span class="qbe-mobile-field-label">Поле</span>' +
+                    mFieldCtrl +
+                    '</div>' +
+                    mRow2Html +
+                    '<div class="qbe-mobile-field-row">' +
+                    '<span class="qbe-mobile-field-label">Умова відбору</span>' +
+                    '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + m + '" data-col-prop="criteria" value="' + escHtml(mc.criteria || '') + '" placeholder="' + escHtml('> 10 або "текст"') + '" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Умова відбору стовпця ' + (m + 1) + '">' +
+                    '</div>' +
+                    mOrRow +
+                    '</div>' +
+                    '</div>'
+                );
+            }
+
+            elGridScroll.innerHTML = '<div class="qbe-mobile-cards">' + cards.join('') + '</div>';
+            if (elBtnToggleOr) {
+                elBtnToggleOr.textContent = showOr ? '− Сховати «Або»' : '+ Або';
+            }
+            if (elGridTip) {
+                elGridTip.hidden = true;
+            }
+            return;
+        }
+
         var headCells = ['<th class="qbe-grid-label-col qbe-col-head">Бланк QBE</th>'];
         for (var i = 0; i < cols.length; i++) {
             var reorderHtml = cols.length > 1
@@ -3174,7 +3368,7 @@
                 fieldCells.push(
                     '<td class="qbe-grid-col">' +
                     '<div class="qbe-custom-field-wrap">' +
-                    '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + f + '" data-col-prop="customField" value="' + escHtml(displayVal) + '" placeholder="назва: вираз" aria-label="Власний вираз стовпця ' + (f + 1) + '">' +
+                    '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + f + '" data-col-prop="customField" value="' + escHtml(displayVal) + '" placeholder="назва: вираз" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Власний вираз стовпця ' + (f + 1) + '">' +
                     '<button type="button" class="qbe-custom-back-btn" data-col-uncustom="' + f + '" title="Повернутися до списку полів">↩</button>' +
                     '</div>' +
                     '</td>'
@@ -3192,16 +3386,6 @@
 
         var totalRowHtml = '';
         if (showTotals) {
-            var totalOptions = [
-                { val: 'GROUP BY', label: 'Групування' },
-                { val: 'COUNT', label: 'Count' },
-                { val: 'SUM', label: 'Sum' },
-                { val: 'AVG', label: 'Avg' },
-                { val: 'MIN', label: 'Min' },
-                { val: 'MAX', label: 'Max' },
-                { val: 'EXPRESSION', label: 'Вираз' },
-                { val: 'WHERE', label: 'Умова' },
-            ];
             var totCells = ['<th class="qbe-grid-label-col">Групова операція</th>'];
             for (var g = 0; g < cols.length; g++) {
                 var curTot = String(cols[g].total || 'GROUP BY').toUpperCase();
@@ -3249,7 +3433,7 @@
             var critPh = k === 0 ? ' placeholder="' + escHtml('> 10 або "текст"') + '"' : '';
             critCells.push(
                 '<td class="qbe-grid-col">' +
-                '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + k + '" data-col-prop="criteria" value="' + escHtml(cols[k].criteria || '') + '"' + critPh + ' aria-label="Умова відбору стовпця ' + (k + 1) + '">' +
+                '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + k + '" data-col-prop="criteria" value="' + escHtml(cols[k].criteria || '') + '"' + critPh + ' autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Умова відбору стовпця ' + (k + 1) + '">' +
                 '</td>'
             );
         }
@@ -3261,7 +3445,7 @@
                 var orPh = o === 0 ? ' placeholder="Альтернативна умова"' : '';
                 orCells.push(
                     '<td class="qbe-grid-col">' +
-                    '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + o + '" data-col-prop="orCriteria" value="' + escHtml(cols[o].orCriteria || '') + '"' + orPh + ' aria-label="Умова Або стовпця ' + (o + 1) + '">' +
+                    '<input type="text" class="qbe-grid-input is-mono" data-col-idx="' + o + '" data-col-prop="orCriteria" value="' + escHtml(cols[o].orCriteria || '') + '"' + orPh + ' autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Умова Або стовпця ' + (o + 1) + '">' +
                     '</td>'
                 );
             }
@@ -3379,7 +3563,7 @@
         elResultsCard.hidden = false;
         if (!resultSets || !resultSets.length) {
             elResultsMeta.textContent = 'Виконано за ' + elapsedMs.toFixed(1) + ' мс';
-            elResultsWrap.innerHTML = '<div class="sql-empty-result">Запит виконано успішно (0 результуючих таблиць).</div>';
+            elResultsWrap.innerHTML = '<div class="sql-empty-result">Запит виконано — 0 рядків.</div>';
             return;
         }
         var last = resultSets[resultSets.length - 1];
@@ -3569,12 +3753,22 @@
         }
     }
 
-    function insertTextAtCursor(text) {
-        var start = elEditor.selectionStart;
-        var end = elEditor.selectionEnd;
+    function insertTextAtCursor(text, cursorBack, smartSpace) {
+        var start = typeof elEditor.selectionStart === 'number' ? elEditor.selectionStart : elEditor.value.length;
+        var end = typeof elEditor.selectionEnd === 'number' ? elEditor.selectionEnd : elEditor.value.length;
         var val = elEditor.value;
-        elEditor.value = val.slice(0, start) + text + val.slice(end);
-        elEditor.selectionStart = elEditor.selectionEnd = start + text.length;
+        var prefix = '';
+        if (smartSpace && start > 0) {
+            var prevChar = val.charAt(start - 1);
+            if (prevChar && !/[\s(\n]/.test(prevChar) && text.charAt(0) !== ' ') {
+                prefix = ' ';
+            }
+        }
+        var inserted = prefix + text;
+        elEditor.value = val.slice(0, start) + inserted + val.slice(end);
+        var back = Math.max(0, parseInt(cursorBack, 10) || 0);
+        var nextPos = Math.max(0, start + inserted.length - back);
+        elEditor.selectionStart = elEditor.selectionEnd = nextPos;
         saveSqlDraft(true);
         elEditor.focus();
     }
@@ -3855,7 +4049,52 @@
         if (!viewportEl || viewportEl.getAttribute('data-er-bound') === '1') return;
         viewportEl.setAttribute('data-er-bound', '1');
 
+        var dragState = {
+            active: false,
+            moved: false,
+            startX: 0,
+            startY: 0,
+            scrollLeft: 0,
+            scrollTop: 0,
+            suppressClickUntil: 0,
+        };
+
+        viewportEl.addEventListener('mousedown', function (e) {
+            if (e.button !== 0) return;
+            dragState.active = true;
+            dragState.moved = false;
+            dragState.startX = e.clientX;
+            dragState.startY = e.clientY;
+            dragState.scrollLeft = viewportEl.scrollLeft;
+            dragState.scrollTop = viewportEl.scrollTop;
+        });
+
+        window.addEventListener('mousemove', function (e) {
+            if (!dragState.active) return;
+            var dx = e.clientX - dragState.startX;
+            var dy = e.clientY - dragState.startY;
+            if (!dragState.moved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+                dragState.moved = true;
+                viewportEl.classList.add('is-dragging');
+            }
+            if (dragState.moved) {
+                viewportEl.scrollLeft = dragState.scrollLeft - dx;
+                viewportEl.scrollTop = dragState.scrollTop - dy;
+            }
+        });
+
+        window.addEventListener('mouseup', function () {
+            if (!dragState.active) return;
+            dragState.active = false;
+            viewportEl.classList.remove('is-dragging');
+            if (dragState.moved) {
+                dragState.suppressClickUntil = Date.now() + 180;
+            }
+            dragState.moved = false;
+        });
+
         viewportEl.addEventListener('mouseover', function (e) {
+            if (dragState.moved) return;
             var svgEl = viewportEl.querySelector('.sql-er-svg');
             if (!svgEl) return;
             var tblEl = e.target.closest('.er-table');
@@ -3894,6 +4133,7 @@
         });
 
         viewportEl.addEventListener('click', function (e) {
+            if (Date.now() < dragState.suppressClickUntil) return;
             var tblEl = e.target.closest('.er-table');
             if (!tblEl) return;
             selectErTable(tblEl.getAttribute('data-table'));
@@ -3931,6 +4171,88 @@
         });
     }
 
+    function clampErZoom(z) {
+        return Math.round(Math.max(ER_ZOOM_MIN, Math.min(ER_ZOOM_MAX, z)) * 100) / 100;
+    }
+
+    function computeErFitZoom(viewportEl, natW, natH, isModal) {
+        if (!natW || !natH) return 1;
+        var vpW = viewportEl ? Math.max(0, viewportEl.clientWidth - (isModal ? 36 : 22)) : 0;
+        if (vpW <= 0) {
+            var winW = typeof window !== 'undefined' ? window.innerWidth : 1140;
+            vpW = isModal ? Math.min(1320, Math.max(300, winW - 64)) : Math.min(1088, Math.max(300, winW - 48));
+        }
+        var fitW = vpW / natW;
+        if (isModal) {
+            var vpH = viewportEl ? Math.max(0, viewportEl.clientHeight - 36) : 0;
+            var fitH = vpH > 140 ? (vpH / natH) : 1;
+            var modalFit = Math.min(1, fitW, fitH);
+            return clampErZoom(Math.max(modalFit, 0.80));
+        }
+        var vpMaxH = isMobileViewport() ? 290 : 300;
+        if (viewportEl && typeof window !== 'undefined' && window.getComputedStyle) {
+            var parsedMaxH = parseFloat(window.getComputedStyle(viewportEl).maxHeight);
+            if (!isNaN(parsedMaxH) && parsedMaxH > 100) {
+                vpMaxH = parsedMaxH;
+            }
+        }
+        var maxInlineH = Math.max(120, vpMaxH - 16);
+        var fitHInline = maxInlineH / natH;
+        var rawFit = Math.min(fitW, fitHInline, 1);
+        var floored = Math.floor(rawFit * 100) / 100;
+        return clampErZoom(floored);
+    }
+
+    function updateErZoomButtons(target) {
+        var isModal = target === 'modal';
+        var z = isModal ? modalErZoom : inlineErZoom;
+        var btnOut = isModal ? elErModalZoomOut : elErZoomOut;
+        var btnReset = isModal ? elErModalZoomReset : elErZoomReset;
+        var btnIn = isModal ? elErModalZoomIn : elErZoomIn;
+        if (btnReset) {
+            btnReset.textContent = Math.round(z * 100) + '%';
+        }
+        if (btnOut) {
+            btnOut.disabled = z <= ER_ZOOM_MIN + 0.005;
+        }
+        if (btnIn) {
+            btnIn.disabled = z >= ER_ZOOM_MAX - 0.005;
+        }
+    }
+
+    function applyErZoom(target, zoomOrMode) {
+        var isModal = target === 'modal';
+        var viewportEl = isModal ? elErModalViewport : elErViewport;
+        if (!viewportEl) return;
+        var svgEl = viewportEl.querySelector('.sql-er-svg');
+        if (!svgEl) return;
+        var natW = parseFloat(svgEl.getAttribute('data-natural-w')) || parseFloat(svgEl.getAttribute('width')) || 1000;
+        var natH = parseFloat(svgEl.getAttribute('data-natural-h')) || parseFloat(svgEl.getAttribute('height')) || 360;
+
+        var z;
+        if (zoomOrMode === 'fit') {
+            z = computeErFitZoom(viewportEl, natW, natH, isModal);
+            if (isModal) modalErManualZoom = false;
+            else inlineErManualZoom = false;
+        } else {
+            z = clampErZoom(zoomOrMode);
+            if (isModal) modalErManualZoom = true;
+            else inlineErManualZoom = true;
+        }
+
+        if (isModal) modalErZoom = z;
+        else inlineErZoom = z;
+
+        svgEl.style.width = Math.floor(natW * z) + 'px';
+        svgEl.style.height = Math.floor(natH * z) + 'px';
+        updateErZoomButtons(target);
+    }
+
+    function stepErZoom(target, delta) {
+        var cur = target === 'modal' ? modalErZoom : inlineErZoom;
+        applyErZoom(target, cur + delta);
+    }
+
     function renderErDiagram() {
         var db = getActiveDb();
         var built = buildErDiagramSvg(db, 'inline');
@@ -3941,6 +4263,9 @@
         }
         if (elErViewport) {
             elErViewport.innerHTML = built.svg;
+            elErViewport.scrollLeft = 0;
+            elErViewport.scrollTop = 0;
+            applyErZoom('inline', 'fit');
         }
 
         if (isErModalOpen) {
@@ -3954,6 +4279,8 @@
         var db = getActiveDb();
         var built = buildErDiagramSvg(db, 'modal');
         elErModalViewport.innerHTML = built.svg;
+        elErModalViewport.scrollLeft = 0;
+        elErModalViewport.scrollTop = 0;
         if (elErModalTitle) {
             elErModalTitle.textContent = 'Схема бази даних: ' + db.title;
         }
@@ -3968,11 +4295,18 @@
             elErModalPreview.hidden = true;
             elErModalPreview.innerHTML = '';
         }
+        applyErZoom('modal', 'fit');
+        requestAnimationFrame(function () {
+            if (isErModalOpen && !modalErManualZoom) {
+                applyErZoom('modal', 'fit');
+            }
+        });
     }
 
     function openErModal() {
         if (!elErModal) return;
         isErModalOpen = true;
+        modalErManualZoom = false;
         elErModal.hidden = false;
         document.body.classList.add('sql-er-modal-open');
         renderErModalContent();
@@ -4001,9 +4335,18 @@
                 btns[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
             }
         }
-        if (elSchemaViewDiagram) elSchemaViewDiagram.hidden = activeSchemaView !== 'diagram';
-        if (elSchemaViewTables) elSchemaViewTables.hidden = activeSchemaView !== 'tables';
-        if (elErHint) elErHint.hidden = activeSchemaView !== 'diagram';
+        var isDiagram = activeSchemaView === 'diagram';
+        if (elSchemaViewDiagram) elSchemaViewDiagram.hidden = !isDiagram;
+        if (elSchemaViewTables) elSchemaViewTables.hidden = isDiagram;
+        if (elErHint) elErHint.hidden = !isDiagram;
+        if (elSchemaDiagramTools) elSchemaDiagramTools.hidden = !isDiagram;
+        if (elErZoomControls) elErZoomControls.hidden = !isDiagram;
+        if (elErFullscreenBtn) elErFullscreenBtn.hidden = !isDiagram;
+        if (isDiagram && !isSchemaCollapsed && !inlineErManualZoom) {
+            requestAnimationFrame(function () {
+                applyErZoom('inline', 'fit');
+            });
+        }
     }
 
     function setSchemaCollapsed(collapsed) {
@@ -4018,6 +4361,11 @@
             elSchemaCollapseBtn.setAttribute('aria-expanded', isSchemaCollapsed ? 'false' : 'true');
             elSchemaCollapseBtn.textContent = isSchemaCollapsed ? 'Розгорнути ▾' : 'Згорнути ▴';
         }
+        if (!isSchemaCollapsed && activeSchemaView === 'diagram' && !inlineErManualZoom) {
+            requestAnimationFrame(function () {
+                applyErZoom('inline', 'fit');
+            });
+        }
     }
 
     /* =============================================
@@ -4030,6 +4378,8 @@
         activeTaskIndex = 0;
         openSchemaPreviews = {};
         selectedErTable = null;
+        inlineErManualZoom = false;
+        modalErManualZoom = false;
         setMobileTaskListOpen(false);
         elResultsCard.hidden = true;
         renderDbTabs();
@@ -4169,6 +4519,37 @@
         });
     }
 
+    if (elErZoomOut) {
+        elErZoomOut.addEventListener('click', function () {
+            stepErZoom('inline', -ER_ZOOM_STEP);
+        });
+    }
+    if (elErZoomReset) {
+        elErZoomReset.addEventListener('click', function () {
+            applyErZoom('inline', 'fit');
+        });
+    }
+    if (elErZoomIn) {
+        elErZoomIn.addEventListener('click', function () {
+            stepErZoom('inline', ER_ZOOM_STEP);
+        });
+    }
+    if (elErModalZoomOut) {
+        elErModalZoomOut.addEventListener('click', function () {
+            stepErZoom('modal', -ER_ZOOM_STEP);
+        });
+    }
+    if (elErModalZoomReset) {
+        elErModalZoomReset.addEventListener('click', function () {
+            applyErZoom('modal', 'fit');
+        });
+    }
+    if (elErModalZoomIn) {
+        elErModalZoomIn.addEventListener('click', function () {
+            stepErZoom('modal', ER_ZOOM_STEP);
+        });
+    }
+
     bindErViewportInteractions(elErViewport);
     bindErViewportInteractions(elErModalViewport);
     bindErPreviewInteractions(elErPreview, false);
@@ -4281,6 +4662,17 @@
         var fieldBtn = e.target.closest('[data-card-field]');
         if (fieldBtn) {
             addFieldFromCard(fieldBtn.getAttribute('data-card-alias'), fieldBtn.getAttribute('data-card-field'));
+            return;
+        }
+        var mobileDelJoin = e.target.closest('[data-mobile-del-join]');
+        if (mobileDelJoin) {
+            var mIdx = parseInt(mobileDelJoin.getAttribute('data-mobile-del-join'), 10);
+            if (!isNaN(mIdx)) {
+                qbeState.joins.splice(mIdx, 1);
+                saveQbeDraft(true);
+                renderCanvasAndSql();
+                if (isJoinPopoverOpen) renderJoinPopover();
+            }
             return;
         }
         var joinGrp = e.target.closest('[data-join-idx]');
@@ -4499,6 +4891,21 @@
         elEditor.focus();
     });
 
+    if (elMobileKbdBar) {
+        elMobileKbdBar.addEventListener('mousedown', function (e) {
+            if (e.target.closest('[data-sql-token]')) {
+                e.preventDefault();
+            }
+        });
+        elMobileKbdBar.addEventListener('click', function (e) {
+            var chip = e.target.closest('[data-sql-token]');
+            if (!chip) return;
+            var token = chip.getAttribute('data-sql-token');
+            var back = parseInt(chip.getAttribute('data-cursor-back') || '0', 10) || 0;
+            insertTextAtCursor(token, back, true);
+        });
+    }
+
     elEditor.addEventListener('keydown', function (e) {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
@@ -4559,7 +4966,21 @@
         }
     });
 
-    window.addEventListener('resize', scheduleRedrawJoins);
+    var lastViewportMobile = isMobileViewport();
+    window.addEventListener('resize', function () {
+        var nowMobile = isMobileViewport();
+        if (nowMobile !== lastViewportMobile) {
+            lastViewportMobile = nowMobile;
+            renderGrid();
+        }
+        scheduleRedrawJoins();
+        if (!isSchemaCollapsed && activeSchemaView === 'diagram' && !inlineErManualZoom) {
+            applyErZoom('inline', 'fit');
+        }
+        if (isErModalOpen && !modalErManualZoom) {
+            applyErZoom('modal', 'fit');
+        }
+    });
 
     /* =============================================
        10. Bootstrap & Load sql.js WASM
@@ -4572,7 +4993,7 @@
     renderTaskList();
     renderSchemaExplorer();
     renderErDiagram();
-    setSchemaView('diagram', { keepCollapsed: true });
+    setSchemaView(activeSchemaView, { keepCollapsed: true });
     setSchemaCollapsed(isSchemaCollapsed);
     renderActiveTask();
     setMode(activeMode, { isInit: true });

@@ -721,7 +721,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
     navbar = render_navbar(site, root, is_home=False, active="sql")
     tool_header = f"""        <div id="home" class="sql-tool-header">
             <div class="container">
-                <h1 class="sql-tool-title">{esc(sql_data.get("hero_title", "Тренажер запитів: SQL та конструктор"))}</h1>
+                <h1 class="sql-tool-title">{esc(sql_data.get("hero_title", "Тренажер запитів: SQL та конструктор"))} <span class="sql-beta-badge">бета</span></h1>
                 <p class="sql-tool-subtitle">{esc(sql_data.get("hero_subtitle", "Будуйте запити візуально в конструкторі запитів (подібно до MS Access) або пишіть SQL напряму — на реальних базах олімпіад з ІТ"))}</p>
             </div>
         </div>"""
@@ -751,7 +751,10 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                     <span class="sql-meta-sep" aria-hidden="true">·</span>
                     <div class="sql-origin-links" id="sql-db-links"></div>
                 </div>
-                <span class="sql-engine-pill is-loading" id="sql-engine-status">Завантаження SQLite…</span>
+                <div class="sql-meta-right">
+                    <span class="sql-engine-pill is-loading" id="sql-engine-status">Завантаження SQLite…</span>
+                    <span class="sql-beta-feedback-inline">Відгуки: <a href="mailto:it@itolymp.com">it@itolymp.com</a></span>
+                </div>
             </div>
 
             <div class="sql-panel sql-schema-panel" id="sql-schema-panel">
@@ -766,10 +769,17 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                             <button type="button" class="sql-schema-tab active" data-schema-view="diagram" role="tab" aria-selected="true" aria-controls="sql-schema-view-diagram">Візуальна схема</button>
                             <button type="button" class="sql-schema-tab" data-schema-view="tables" role="tab" aria-selected="false" aria-controls="sql-schema-view-tables">Таблиці та дані</button>
                         </div>
+                        <div class="sql-schema-diagram-tools" id="sql-schema-diagram-tools">
+                            <div class="sql-er-zoom-controls" id="sql-er-zoom-controls" role="group" aria-label="Масштаб схеми">
+                                <button type="button" class="sql-er-zoom-btn" id="sql-er-zoom-out" title="Зменшити масштаб" aria-label="Зменшити масштаб">−</button>
+                                <button type="button" class="sql-er-zoom-pct" id="sql-er-zoom-reset" title="Скинути масштаб до оптимального">100%</button>
+                                <button type="button" class="sql-er-zoom-btn" id="sql-er-zoom-in" title="Збільшити масштаб" aria-label="Збільшити масштаб">+</button>
+                            </div>
+                            <button type="button" class="sql-schema-ghost-btn" id="sql-er-fullscreen-btn" title="Відкрити схему на весь екран">На весь екран</button>
+                        </div>
                         <button type="button" class="sql-schema-ghost-btn" id="sql-btn-reset-db" title="Відновити початковий стан таблиць" hidden>Скинути БД</button>
-                        <button type="button" class="sql-schema-ghost-btn" id="sql-er-fullscreen-btn" title="Відкрити схему на весь екран">На весь екран</button>
-                        <button type="button" class="sql-schema-ghost-btn sql-schema-collapse-btn" id="sql-schema-collapse-btn" aria-expanded="true" aria-controls="sql-schema-panel-body">Згорнути ▴</button>
                     </div>
+                    <button type="button" class="sql-schema-ghost-btn sql-schema-collapse-btn" id="sql-schema-collapse-btn" aria-expanded="true" aria-controls="sql-schema-panel-body">Згорнути ▴</button>
                 </div>
 
                 <div class="sql-schema-panel-body" id="sql-schema-panel-body">
@@ -779,7 +789,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                     </div>
 
                     <div class="sql-schema-view" id="sql-schema-view-tables" role="tabpanel" hidden>
-                        <div class="sql-tables-tip" id="sql-tables-tip">Клік по назві таблиці або стовпця вставляє її в редактор.</div>
+                        <div class="sql-tables-tip" id="sql-tables-tip">Натисніть на таблицю або стовпець, щоб вставити в редактор.</div>
                         <div class="sql-schema-list" id="sql-schema-list"></div>
                     </div>
                 </div>
@@ -900,6 +910,26 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
 
                         <div class="sql-mode-pane" id="sql-pane-sql" role="tabpanel">
                             <div class="sql-editor-body">
+                                <div class="sql-mobile-kbd-bar" id="sql-mobile-kbd-bar" role="toolbar" aria-label="Швидка вставка SQL-операторів">
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="SELECT ">SELECT</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="FROM ">FROM</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="JOIN ">JOIN</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="ON ">ON</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="WHERE ">WHERE</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="AND ">AND</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="GROUP BY ">GROUP BY</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="HAVING ">HAVING</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="ORDER BY ">ORDER BY</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="DESC">DESC</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="LIMIT ">LIMIT</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="COUNT(*)">COUNT(*)</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="SUM()" data-cursor-back="1">SUM()</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="AVG()" data-cursor-back="1">AVG()</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="LIKE '%%'" data-cursor-back="2">LIKE '%%'</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="IS NULL">IS NULL</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="= ">=</button>
+                                    <button type="button" class="sql-mobile-kbd-chip" data-sql-token="*">*</button>
+                                </div>
                                 <label for="sql-editor" class="sr-only">Поле для введення SQL-запиту</label>
                                 <textarea id="sql-editor" class="sql-editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
 
@@ -950,6 +980,10 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                     </details>
                 </div>
             </div>
+
+            <div class="sql-beta-footer-note">
+                Тренажер працює в бета-режимі — знайшли помилку або маєте ідеї? Напишіть на <a href="mailto:it@itolymp.com">it@itolymp.com</a>
+            </div>
         </div>
     </section>
 
@@ -961,7 +995,14 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                     <h5 class="sql-er-modal-title" id="sql-er-modal-title">Візуальна схема бази даних</h5>
                     <span class="sql-schema-count" id="sql-er-modal-count"></span>
                 </div>
-                <button type="button" class="sql-er-modal-close" id="sql-er-modal-close" data-er-modal-close aria-label="Закрити вікно схеми">× Закрити</button>
+                <div class="sql-er-modal-head-actions">
+                    <div class="sql-er-zoom-controls" id="sql-er-modal-zoom-controls" role="group" aria-label="Масштаб схеми">
+                        <button type="button" class="sql-er-zoom-btn" id="sql-er-modal-zoom-out" title="Зменшити масштаб" aria-label="Зменшити масштаб">−</button>
+                        <button type="button" class="sql-er-zoom-pct" id="sql-er-modal-zoom-reset" title="Скинути масштаб до оптимального">100%</button>
+                        <button type="button" class="sql-er-zoom-btn" id="sql-er-modal-zoom-in" title="Збільшити масштаб" aria-label="Збільшити масштаб">+</button>
+                    </div>
+                    <button type="button" class="sql-er-modal-close" id="sql-er-modal-close" data-er-modal-close aria-label="Закрити вікно схеми">× Закрити</button>
+                </div>
             </div>
             <div class="sql-er-statusbar sql-er-modal-statusbar">
                 <div class="sql-er-hint" id="sql-er-modal-hint">Клік по таблиці — прев'ю даних</div>
@@ -984,7 +1025,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
     <script src="{root}assets/js/sql-trainer.js?v={SQL_TRAINER_JS_VERSION}"></script>"""
 
     footer = render_footer(site, root, is_home=False)
-    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
+    return f"{head}\n<body class=\"page-sql\">\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
 
 
 def main():

@@ -898,27 +898,46 @@
   word-break: break-word;
 }
 
+/* Mobile-only QBE JOIN list (hidden on desktop >= 768px) */
+.qbe-mobile-joins {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .qbe-designer-toolbar {
-    padding: 6px 10px;
+    padding: 8px 10px;
     gap: 6px;
   }
 
   .qbe-tool-btn {
-    padding: 4px 8px;
-    font-size: 12px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    min-height: 36px;
   }
 
   .qbe-limit-group {
     margin-left: 0;
   }
 
+  .qbe-limit-input {
+    width: 64px;
+    font-size: 16px;
+    min-height: 36px;
+    padding: 4px 8px;
+  }
+
+  .qbe-join-select {
+    font-size: 16px;
+    min-height: 40px;
+  }
+
   .qbe-canvas-pane {
-    min-height: 104px;
+    min-height: 100px;
+    overflow-x: hidden;
   }
 
   .qbe-canvas-empty {
-    min-height: 104px;
+    min-height: 100px;
     padding: 10px 12px;
     gap: 6px;
   }
@@ -928,26 +947,373 @@
     line-height: 1.35;
   }
 
+  .qbe-quick-pill {
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+  }
+
+  .qbe-canvas-stage {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px 10px;
+  }
+
+  .qbe-canvas-svg {
+    display: none;
+  }
+
+  .qbe-canvas-cards,
+  .qbe-canvas-cards.is-multi-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .qbe-table-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .qbe-table-card-head {
+    padding: 6px 10px;
+  }
+
+  .qbe-table-card-title {
+    font-size: 13px;
+  }
+
+  .qbe-table-card-remove {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+  }
+
+  .qbe-table-card-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 7px 8px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .qbe-table-card-fields li {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+
+  .qbe-field-row-btn {
+    width: auto;
+    max-width: 100%;
+    min-height: 30px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .qbe-field-row-btn:active,
+  .qbe-field-row-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: var(--main-color);
+  }
+
+  /* Tappable Mobile JOIN List */
+  .qbe-mobile-joins {
+    display: block;
+    padding: 8px 10px 10px;
+    border-top: 1px dashed #cbd5e1;
+    background: #f1f5f9;
+  }
+
+  .qbe-mobile-joins-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+
+  .qbe-mobile-joins-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .qbe-mobile-join-item {
+    padding: 7px 9px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+
+  .qbe-mobile-join-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .qbe-mobile-join-type {
+    min-height: 34px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1.5px solid #94a3b8;
+    background: #ffffff;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .qbe-mobile-join-type.is-left,
+  .qbe-mobile-join-type.is-right {
+    background: #eff6ff;
+    border-color: var(--main-color);
+    color: var(--main-color);
+  }
+
+  .qbe-mobile-join-del {
+    min-width: 32px;
+    min-height: 34px;
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0 6px;
+  }
+
+  .qbe-mobile-join-del:active,
+  .qbe-mobile-join-del:hover {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  .qbe-mobile-join-cond {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .qbe-mobile-join-line {
+    min-width: 0;
+    color: #0f172a;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .qbe-mobile-join-line code {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    color: #0f172a;
+    background: transparent;
+    padding: 0;
+  }
+
+  .qbe-mobile-join-eq {
+    color: #64748b;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  /* Compact Mobile QBE Field Cards */
+  .qbe-grid-scroll {
+    overflow-x: visible;
+    padding: 8px 10px;
+    background: #f8fafc;
+  }
+
+  .qbe-mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .qbe-mobile-field-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .qbe-mobile-field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .qbe-mobile-field-head-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .qbe-mobile-field-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .qbe-mobile-table-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .qbe-mobile-field-head-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .qbe-mobile-show-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin: 0;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .qbe-mobile-show-toggle.is-disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .qbe-show-checkbox {
+    width: 15px;
+    height: 15px;
+  }
+
+  .qbe-col-act-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .qbe-mobile-field-body {
+    padding: 7px 9px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .qbe-mobile-field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .qbe-mobile-field-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .qbe-mobile-field-label {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #475569;
+  }
+
+  .qbe-grid-select,
+  .qbe-grid-input {
+    height: 36px;
+    font-size: 16px;
+    padding: 4px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    min-width: 0;
+  }
+
+  .qbe-grid-input.is-mono {
+    font-size: 16px;
+  }
+
+  .qbe-custom-field-wrap .qbe-grid-input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .qbe-custom-back-btn {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-left: 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .qbe-grid-footer {
+    padding: 8px 10px;
+  }
+
+  .qbe-add-col-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .qbe-or-toggle-btn {
+    min-height: 36px;
+    padding: 6px 6px;
+    font-size: 13px;
+  }
+
   .qbe-actions-area {
-    padding: 10px 14px 12px;
+    padding: 10px 12px 12px;
   }
 
   .qbe-action-toolbar {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
-  }
-
-  .qbe-grid-label-col {
-    width: 104px;
-    min-width: 104px;
-    max-width: 104px;
-    padding: 4px 7px !important;
-    font-size: 11px;
-  }
-
-  .qbe-grid-col {
-    min-width: 160px;
   }
 
   .qbe-grid-tip {
