@@ -431,8 +431,8 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             )
         return f'<div class="archive-links">{" ".join(parts)}</div>'
 
-    def stage_level(year_str: str, stage_str: str, comp_str: str) -> str:
-        if not comp_str.startswith("Олімпіада"):
+    def stage_level(year_str: str, stage_str: str, comp_str: str, note_str: str = "") -> str:
+        if not comp_str.startswith("Олімпіада") or note_str == "UOI":
             return ""
         base = stage_str.split("·")[0].strip()
         start_year = int(year_str[:4]) if year_str[:4].isdigit() else 0
@@ -444,7 +444,6 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             }
         else:
             mapping = {
-                "І": "шкільний",
                 "ІІ": "міський/районний",
                 "ІІІ": "обласний/міський",
                 "IV": "всеукраїнський",
@@ -458,7 +457,6 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         return tuple((0, UK_ORDER[ch]) if ch in UK_ORDER else (1, ord(ch)) for ch in text.lower())
 
     STAGE_FILTER_ORDER = [
-        ("school", "Шкільний"),
         ("city-district", "Міський / районний"),
         ("regional", "Обласний / міський"),
         ("national", "Всеукраїнський"),
@@ -469,7 +467,6 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         ("stage-4", "IV етап"),
     ]
     LEVEL_TO_STAGE_KEY = {
-        "шкільний": "school",
         "міський/районний": "city-district",
         "обласний/міський": "regional",
         "всеукраїнський": "national",
@@ -481,13 +478,13 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         "IV": "stage-4",
     }
 
-    def stage_filter_key(year_str: str, stage_str: str, comp_str: str) -> str:
-        lv = stage_level(year_str, stage_str, comp_str)
+    def stage_filter_key(year_str: str, stage_str: str, comp_str: str, note_str: str = "") -> str:
+        lv = stage_level(year_str, stage_str, comp_str, note_str)
         if lv in LEVEL_TO_STAGE_KEY:
             return LEVEL_TO_STAGE_KEY[lv]
         if stage_str.startswith("Відбор"):
             return "selection"
-        if not comp_str.startswith("Олімпіада"):
+        if not comp_str.startswith("Олімпіада") or note_str == "UOI":
             base = stage_str.split("·")[0].split("(")[0].strip()
             return ROMAN_TO_STAGE_KEY.get(base, "")
         return ""
@@ -514,8 +511,8 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             comp = row["competition"]
             note = row.get("note", "")
             stage = row.get("stage", "—")
-            level = stage_level(year, stage, comp)
-            stage_key = stage_filter_key(year, stage, comp)
+            level = stage_level(year, stage, comp, note)
+            stage_key = stage_filter_key(year, stage, comp, note)
             if stage_key:
                 stages_present.add(stage_key)
             city = row.get("city", "—")
