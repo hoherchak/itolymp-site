@@ -1718,6 +1718,7 @@
     var STORAGE_MODE_KEY = 'itolymp_query_trainer_mode_v2';
     var STORAGE_SOURCE_KEY = 'itolymp_sql_trainer_source_v1';
     var STORAGE_TOUR_DONE_KEY = 'itolymp_sql_tour_done_v1';
+    var STORAGE_QBE_TOUR_DONE_KEY = 'itolymp_qbe_tour_done_v1';
     var SQL_WASM_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
     var DEFAULT_SQL_STARTER = '-- Напишіть ваш SQL-запит тут\nSELECT ';
 
@@ -2419,8 +2420,23 @@
             renderErTablePreviews();
         }
 
+        if (elTourBtn) {
+            var tourLabel = activeMode === 'qbe'
+                ? 'Показати гід по конструктору запитів'
+                : 'Показати гід по тренажеру';
+            elTourBtn.setAttribute('title', tourLabel);
+            elTourBtn.setAttribute('aria-label', tourLabel);
+        }
+
         if (activeMode === 'qbe') {
             scheduleRedrawJoins();
+            if (!opts.isInit && !opts.skipQbeTourAuto && prevMode !== activeMode && shouldAutoLaunchQbeTour(true)) {
+                setTimeout(function () {
+                    if (activeMode === 'qbe' && !isTourOpen && !isErModalOpen) {
+                        openTour(0, 'qbe');
+                    }
+                }, 220);
+            }
         }
     }
 
@@ -4917,10 +4933,11 @@
     }
 
     /* =============================================
-       9b. Interactive 5-Step Guided Tour
+       9b. Interactive Guided Tours (Main + Query Builder)
        ============================================= */
 
     var isTourOpen = false;
+    var activeTourKind = 'main';
     var tourStepIndex = 0;
     var tourPosRaf = null;
     var tourPrevFocus = null;
@@ -4962,7 +4979,7 @@
         },
         {
             title: 'Два режими: SQL і Конструктор',
-            desc: 'Пишіть SQL напряму або перейдіть у візуальний Конструктор запитів — таблиці, зв\'язки та бланк автоматично перетворюються на SQL.',
+            desc: 'Пишіть SQL напряму або перейдіть у візуальний Конструктор запитів (подібно до MS Access) — таблиці, зв\'язки та бланк автоматично перетворюються на SQL.',
             getTarget: function () {
                 return document.querySelector('.sql-mode-switcher');
             },
@@ -4981,6 +4998,53 @@
         },
     ];
 
+    var QBE_TOUR_STEPS = [
+        {
+            title: 'Панель конструктора (як у MS Access)',
+            desc: 'Зверху — головні кнопки: «+ Таблиця» додає таблиці на схему, «Σ Підсумки» вмикає групування (GROUP BY), «Унікальні» прибирає дублікати (DISTINCT), а «Перші» обмежує кількість рядків.',
+            getTarget: function () {
+                return document.querySelector('#sql-pane-qbe .qbe-designer-toolbar');
+            },
+            preferPlacement: function () { return 'bottom'; },
+        },
+        {
+            title: 'Схема таблиць і зв\'язків',
+            desc: 'Тут з\'являються додані таблиці та зв\'язки між ключами — подібно до верхньої області конструктора в MS Access. Клік по полю додає його в бланк, а клік по лінії зв\'язку змінює тип JOIN.',
+            getTarget: function () {
+                return document.getElementById('qbe-canvas-shell') || document.getElementById('qbe-canvas-pane');
+            },
+            preferPlacement: function () { return 'bottom'; },
+        },
+        {
+            title: 'Бланк запиту (поля, умови, сортування)',
+            desc: 'Нижній бланк працює як у MS Access: обирайте «Поле», «Сортування», галочку «Вивід» і пишіть «Умову відбору» (наприклад, > 10 або "текст"). Кнопка «+ Або» додає альтернативну умову (OR).',
+            getTarget: function () {
+                return document.querySelector('#sql-pane-qbe .qbe-grid-pane');
+            },
+            preferPlacement: function () { return 'top'; },
+        },
+        {
+            title: 'Миттєвий перегляд SQL',
+            desc: 'Натисніть «SQL ▾», щоб у будь-який момент побачити точний SQL-код, який конструктор автоматично збирає з вашого бланка.',
+            getTarget: function () {
+                return document.getElementById('qbe-btn-sql') || document.querySelector('#sql-pane-qbe .sql-actions-bar');
+            },
+            preferPlacement: function () { return 'top'; },
+        },
+        {
+            title: 'Запуск, перевірка та підказка',
+            desc: '«Запустити» покаже таблицю результатів, «✓ Перевірити» звірить відповідь із завданням, а «Підказка» допоможе, якщо виникнуть труднощі.',
+            getTarget: function () {
+                return document.querySelector('#sql-pane-qbe .sql-actions-bar');
+            },
+            preferPlacement: function () { return 'top'; },
+        },
+    ];
+
+    function getActiveTourSteps() {
+        return activeTourKind === 'qbe' ? QBE_TOUR_STEPS : TOUR_STEPS;
+    }
+
     function clampNum(val, minVal, maxVal) {
         if (maxVal < minVal) return minVal;
         return Math.max(minVal, Math.min(maxVal, val));
@@ -4988,7 +5052,8 @@
 
     function positionTourStep() {
         if (!isTourOpen || !elTourRoot || !elTourSpotlight || !elTourCard) return;
-        var step = TOUR_STEPS[tourStepIndex];
+        var steps = getActiveTourSteps();
+        var step = steps[tourStepIndex];
         if (!step) return;
         var target = step.getTarget();
         if (!target) return;
@@ -5090,15 +5155,20 @@
     }
 
     function goToTourStep(idx) {
-        if (!elTourRoot || idx < 0 || idx >= TOUR_STEPS.length) return;
+        var steps = getActiveTourSteps();
+        if (!elTourRoot || idx < 0 || idx >= steps.length) return;
         tourStepIndex = idx;
-        var step = TOUR_STEPS[idx];
+        var step = steps[idx];
 
-        if (elTourStepPill) elTourStepPill.textContent = 'Крок ' + (idx + 1) + ' з ' + TOUR_STEPS.length;
+        if (elTourStepPill) {
+            elTourStepPill.textContent = activeTourKind === 'qbe'
+                ? ('Конструктор · ' + (idx + 1) + ' з ' + steps.length)
+                : ('Крок ' + (idx + 1) + ' з ' + steps.length);
+        }
         if (elTourTitle) elTourTitle.textContent = step.title;
         if (elTourDesc) elTourDesc.textContent = step.desc;
         if (elTourPrev) elTourPrev.hidden = idx === 0;
-        if (elTourNext) elTourNext.textContent = idx === TOUR_STEPS.length - 1 ? 'Почати!' : 'Далі →';
+        if (elTourNext) elTourNext.textContent = idx === steps.length - 1 ? 'Почати!' : 'Далі →';
 
         var target = step.getTarget();
         if (target && typeof target.scrollIntoView === 'function') {
@@ -5115,8 +5185,13 @@
         });
     }
 
-    function openTour(startIndex) {
+    function openTour(startIndex, kind) {
         if (!elTourRoot) return;
+        var resolvedKind = kind === 'qbe' ? 'qbe' : 'main';
+        if (resolvedKind === 'qbe' && activeMode !== 'qbe') {
+            setMode('qbe', { skipQbeTourAuto: true });
+        }
+        activeTourKind = resolvedKind;
         closeAllPopovers();
         if (isErModalOpen) closeErModal();
         tourPrevFocus = document.activeElement;
@@ -5137,7 +5212,7 @@
         }
         if (elTourRoot) elTourRoot.hidden = true;
         if (markDone) {
-            saveString(STORAGE_TOUR_DONE_KEY, '1');
+            saveString(activeTourKind === 'qbe' ? STORAGE_QBE_TOUR_DONE_KEY : STORAGE_TOUR_DONE_KEY, '1');
         }
         if (tourPrevFocus && typeof tourPrevFocus.focus === 'function') {
             try { tourPrevFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
@@ -5147,7 +5222,7 @@
 
     if (elTourBtn) {
         elTourBtn.addEventListener('click', function () {
-            openTour(0);
+            openTour(0, activeMode === 'qbe' ? 'qbe' : 'main');
         });
     }
     if (elTourClose) {
@@ -5172,7 +5247,8 @@
     }
     if (elTourNext) {
         elTourNext.addEventListener('click', function () {
-            if (tourStepIndex < TOUR_STEPS.length - 1) {
+            var steps = getActiveTourSteps();
+            if (tourStepIndex < steps.length - 1) {
                 goToTourStep(tourStepIndex + 1);
             } else {
                 closeTour(true);
@@ -5180,16 +5256,31 @@
         });
     }
 
-    function shouldAutoLaunchTour() {
+    function getTourQueryParam() {
         try {
             var params = new URLSearchParams(window.location.search || '');
-            var tourParam = params.get('tour');
-            if (tourParam === '1') return true;
-            if (tourParam === '0') return false;
+            return params.get('tour') || '';
         } catch (e) {
-            // ignore URLSearchParams errors
+            return '';
         }
+    }
+
+    function shouldAutoLaunchTour() {
+        var tourParam = getTourQueryParam();
+        if (tourParam === '0') return false;
+        if (tourParam === 'qbe') return false;
+        if (tourParam === '1') return activeMode !== 'qbe';
+        if (activeMode === 'qbe') return false;
         return !loadString(STORAGE_TOUR_DONE_KEY, '');
+    }
+
+    function shouldAutoLaunchQbeTour(isFromModeSwitch) {
+        var tourParam = getTourQueryParam();
+        if (tourParam === '0') return false;
+        if (!isFromModeSwitch && (tourParam === 'qbe' || (tourParam === '1' && activeMode === 'qbe'))) {
+            return true;
+        }
+        return !loadString(STORAGE_QBE_TOUR_DONE_KEY, '');
     }
 
     // Global outside-click & Escape handling
@@ -5206,6 +5297,7 @@
 
     document.addEventListener('keydown', function (e) {
         if (isTourOpen) {
+            var steps = getActiveTourSteps();
             if (e.key === 'Escape') {
                 e.preventDefault();
                 closeTour(true);
@@ -5213,7 +5305,7 @@
             }
             if (e.key === 'ArrowRight') {
                 e.preventDefault();
-                if (tourStepIndex < TOUR_STEPS.length - 1) {
+                if (tourStepIndex < steps.length - 1) {
                     goToTourStep(tourStepIndex + 1);
                 }
                 return;
@@ -5263,6 +5355,10 @@
        10. Bootstrap & Load sql.js WASM
        ============================================= */
 
+    if (getTourQueryParam() === 'qbe') {
+        activeMode = 'qbe';
+    }
+
     setControlsEnabled(false);
     renderProgress();
     renderDbTabs();
@@ -5275,10 +5371,16 @@
     renderActiveTask();
     setMode(activeMode, { isInit: true });
 
-    if (shouldAutoLaunchTour()) {
+    if (activeMode === 'qbe' && shouldAutoLaunchQbeTour(false)) {
+        setTimeout(function () {
+            if (activeMode === 'qbe' && !isTourOpen && !isErModalOpen) {
+                openTour(0, 'qbe');
+            }
+        }, 400);
+    } else if (shouldAutoLaunchTour()) {
         setTimeout(function () {
             if (!isTourOpen && !isErModalOpen) {
-                openTour(0);
+                openTour(0, 'main');
             }
         }, 400);
     }
