@@ -692,6 +692,11 @@
           "label": "Excel (ч. 2)",
           "url": "https://www.youtube.com/watch?v=kMLlj60OFPg",
           "external": "Розбір завдання «Символ року дракон» від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=aHaVKqQcECk",
+          "external": "Розбір завдання «Королівство драконів» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -793,6 +798,11 @@
           "label": "Access",
           "url": "https://www.youtube.com/watch?v=bNFESX4niFA",
           "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel (В. Заколодний)",
+          "url": "https://www.youtube.com/watch?v=baArEDlFtUU",
+          "external": "Розбір завдання «Дерево» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -1780,6 +1790,28 @@
       "videos": []
     },
     {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Будівництво»",
+      "stage": "ІІ",
+      "city": "Запорізька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1m7NCW6wGmERWmorzu8ySwzIa-PWdAR-y/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=ZAck2kJQmHw",
+          "external": "Розбір завдання «Будівництво» від Людмили Гаршиної — відео не з каналу it:olymp"
+        }
+      ]
+    },
+    {
       "year": "2018/2019",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -1802,6 +1834,16 @@
         {
           "label": "Excel",
           "url": "https://www.youtube.com/watch?v=AKCQQfDCgmk"
+        },
+        {
+          "label": "Access (ч. 1)",
+          "url": "https://www.youtube.com/watch?v=CfR5j_DlFZQ",
+          "external": "Розбір завдання «Olympic Games» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access (ч. 2)",
+          "url": "https://www.youtube.com/watch?v=7xDpXf8mufE",
+          "external": "Розбір завдання «Olympic Games» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -2092,6 +2134,43 @@
       "year": "2018/2019",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Шрек»",
+      "stage": "ІІ",
+      "city": "Запорізька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1QuBLzTDUqF2IackKzZMCp-PTP9c47bBg/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=LJEqyJVSEp0",
+          "external": "Розбір завдання «Шрек» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=l9GUDxX5vy4",
+          "external": "Розбір завдання «Шрек» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=2Vb2fHL8GBU",
+          "external": "Розбір завдання «Шрек» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=8qzTy_Lx_mU",
+          "external": "Розбір завдання «Шрек» від Людмили Гаршиної — відео не з каналу it:olymp"
+        }
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "м. Біла Церква",
       "stage": "І",
       "city": "Київська обл.",
@@ -2139,6 +2218,11 @@
           "label": "Excel",
           "url": "https://www.youtube.com/watch?v=QkknqLa-zv8",
           "partial": "Частковий розбір: розглянуто лише створення діаграми із завдання"
+        },
+        {
+          "label": "Excel (В. Заколодний)",
+          "url": "https://www.youtube.com/watch?v=iGfzQhSER-8",
+          "external": "Повний розбір завдання «Архітектура» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -2606,6 +2690,33 @@
     {
       "year": "2016/2017",
       "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Цифра Три»",
+      "stage": "ІІ",
+      "city": "Запорізька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1fRWrefHDBG2g8x7OxZ9uikMmX-PLFhEI/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=Gh2_VadLdb0",
+          "external": "Розбір завдання «Цифра Три» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=my99rJDhpzA",
+          "external": "Розбір завдання «Цифра Три» від Людмили Гаршиної — відео не з каналу it:olymp"
+        }
+      ]
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
       "competition": "Інтернет-олімпіада",
       "note": "ІОІТ-2016 · ІСБД",
       "stage": "IV",
@@ -2949,6 +3060,43 @@
     {
       "year": "2015/2016",
       "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Новий рік»",
+      "stage": "ІІ",
+      "city": "Запорізька обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1rIxzeGkSu6cKf3K4jHOx--3VrnOPQQPO/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=p4a3KYN-YC8",
+          "external": "Розбір завдання «Новий рік» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=3Z_YUoleh9Q",
+          "external": "Розбір завдання «Новий рік» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=KFH6i64HuX4",
+          "external": "Розбір завдання «Новий рік» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=GTgpsnqcqgI",
+          "external": "Розбір завдання «Новий рік» від Людмили Гаршиної — відео не з каналу it:olymp"
+        }
+      ]
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
       "competition": "Інтернет-олімпіада",
       "note": "ІОІТ-2015 · ІСБД",
       "stage": "ІІ (фінальний)",
@@ -3081,7 +3229,13 @@
         }
       ],
       "solutions": [],
-      "videos": []
+      "videos": [
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=wZc7wT8MGcY",
+          "external": "Розбір завдання «Мапа для гри» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2014/2015",
