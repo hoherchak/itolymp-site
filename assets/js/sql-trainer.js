@@ -2176,7 +2176,9 @@
         if (db.stage_group === 'national') {
             regionText = detail ? ('всеукраїнський, ' + detail) : 'всеукраїнський';
         } else if (detail) {
-            regionText = detail.replace(/^єдині завдання\s*/i, 'єдині ');
+            regionText = detail
+                .replace(/\s*\(дніпровський колектив\)/gi, '')
+                .trim();
         }
         var metaParts = [];
         if (shortYear) metaParts.push(shortYear);
@@ -2796,7 +2798,7 @@
                 fieldsHtml.push(
                     '<li><button type="button" class="qbe-field-row-btn' + (isPk ? ' is-pk' : '') + '" ' +
                     'data-card-alias="' + escHtml(tObj.alias) + '" data-card-field="' + escHtml(col.name) + '" ' +
-                    'title="Додати ' + escHtml(tObj.alias + '.' + col.name) + ' у бланк QBE">' +
+                    'title="Клік — додати ' + escHtml(tObj.alias + '.' + col.name) + ' у бланк; перетягування на поле іншої таблиці — створити зв\'язок">' +
                     '<span class="qbe-field-row-name">' + escHtml(col.name) + '</span>' +
                     badges +
                     '</button></li>'
@@ -4674,8 +4676,234 @@
         renderDesignerAll();
     });
 
-    // QBE Canvas events
+    // QBE Canvas events (click + desktop field-to-field drag-to-join)
+    var suppressNextCanvasClick = false;
+    var activeJoinDrag = null;
+
+    function getFieldAnchorY(fieldBtn, cardRect, stageRect) {
+        var fRect = fieldBtn.getBoundingClientRect();
+        var rawY = fRect.top + fRect.height / 2 - stageRect.top;
+        var minY = cardRect.top - stageRect.top + 28;
+        var maxY = cardRect.bottom - stageRect.top - 8;
+        return Math.max(minY, Math.min(maxY, rawY));
+    }
+
+    function updateJoinDragPreview(clientX, clientY) {
+        if (!activeJoinDrag || !activeJoinDrag.isDragging) return;
+        var stage = document.getElementById('qbe-canvas-stage');
+        var svg = document.getElementById('qbe-canvas-svg');
+        if (!stage || !svg) return;
+
+        var stageW = Math.max(stage.scrollWidth, stage.clientWidth);
+        var stageH = Math.max(stage.scrollHeight, stage.clientHeight);
+        svg.setAttribute('width', String(stageW));
+        svg.setAttribute('height', String(stageH));
+        svg.setAttribute('viewBox', '0 0 ' + stageW + ' ' + stageH);
+
+        var stageRect = stage.getBoundingClientRect();
+        var srcCard = activeJoinDrag.sourceBtn.closest('.qbe-table-card');
+        if (!srcCard) return;
+        var srcCardRect = srcCard.getBoundingClientRect();
+        var srcCenterX = (srcCardRect.left + srcCardRect.right) / 2 - stageRect.left;
+
+        var targetBtn = activeJoinDrag.hoveredBtn;
+        var x2, y2, snapped = false;
+        if (targetBtn) {
+            var tgtCard = targetBtn.closest('.qbe-table-card');
+            if (tgtCard) {
+                var tgtCardRect = tgtCard.getBoundingClientRect();
+                var tgtCenterX = (tgtCardRect.left + tgtCardRect.right) / 2 - stageRect.left;
+                var targetOnRight = tgtCenterX >= srcCenterX;
+                x2 = (targetOnRight ? tgtCardRect.left : tgtCardRect.right) - stageRect.left;
+                y2 = getFieldAnchorY(targetBtn, tgtCardRect, stageRect);
+                snapped = true;
+            }
+        }
+        if (!snapped) {
+            x2 = clientX - stageRect.left;
+            y2 = clientY - stageRect.top;
+        }
+
+        var goRight = x2 >= srcCenterX;
+        var x1 = (goRight ? srcCardRect.right : srcCardRect.left) - stageRect.left;
+        var y1 = getFieldAnchorY(activeJoinDrag.sourceBtn, srcCardRect, stageRect);
+
+        var dx = Math.abs(x2 - x1);
+        var ctrl = Math.max(24, Math.min(84, dx * 0.45));
+        var c1x = goRight ? (x1 + ctrl) : (x1 - ctrl);
+        var c2x = snapped ? (goRight ? (x2 - ctrl) : (x2 + ctrl)) : (goRight ? (x2 - ctrl * 0.5) : (x2 + ctrl * 0.5));
+        var d = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+            ' C ' + c1x.toFixed(1) + ' ' + y1.toFixed(1) + ', ' +
+            c2x.toFixed(1) + ' ' + y2.toFixed(1) + ', ' +
+            x2.toFixed(1) + ' ' + y2.toFixed(1);
+
+        var prevG = svg.querySelector('#qbe-join-drag-preview');
+        if (!prevG) {
+            prevG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            prevG.setAttribute('id', 'qbe-join-drag-preview');
+            prevG.setAttribute('class', 'qbe-join-drag-preview');
+            svg.appendChild(prevG);
+        }
+        prevG.innerHTML =
+            '<path class="qbe-join-drag-line' + (snapped ? ' is-snapped' : '') + '" d="' + d + '"/>' +
+            '<circle class="qbe-join-drag-dot" cx="' + x1.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="4"/>' +
+            '<circle class="qbe-join-drag-dot" cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + (snapped ? '4.5' : '3.5') + '"/>';
+    }
+
+    function pulseJoinIndex(joinIdx) {
+        if (joinIdx < 0) return;
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                var grp = elCanvasPane.querySelector('[data-join-idx="' + joinIdx + '"]');
+                if (!grp) return;
+                grp.classList.remove('is-just-created');
+                // trigger reflow for repeated pulse
+                void grp.getBoundingClientRect();
+                grp.classList.add('is-just-created');
+            });
+        });
+    }
+
+    function findJoinIndexMatching(aTable, aCol, bTable, bCol) {
+        for (var i = 0; i < qbeState.joins.length; i++) {
+            var j = qbeState.joins[i];
+            if (
+                (j.leftTable === aTable && j.leftCol === aCol && j.rightTable === bTable && j.rightCol === bCol) ||
+                (j.leftTable === bTable && j.leftCol === bCol && j.rightTable === aTable && j.rightCol === aCol)
+            ) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    function cleanupJoinDrag(wasDragging) {
+        if (!activeJoinDrag) return;
+        var st = activeJoinDrag;
+        activeJoinDrag = null;
+
+        window.removeEventListener('pointermove', onJoinDragMove);
+        window.removeEventListener('pointerup', onJoinDragEnd);
+        window.removeEventListener('pointercancel', onJoinDragCancel);
+        window.removeEventListener('keydown', onJoinDragKeyDown);
+
+        document.body.classList.remove('qbe-is-dragging-join');
+        var stage = document.getElementById('qbe-canvas-stage');
+        if (stage) stage.classList.remove('is-dragging-join');
+        if (st.sourceBtn) st.sourceBtn.classList.remove('is-join-source');
+        if (st.hoveredBtn) st.hoveredBtn.classList.remove('is-join-drop-target');
+
+        var prevG = document.getElementById('qbe-join-drag-preview');
+        if (prevG && prevG.parentNode) prevG.parentNode.removeChild(prevG);
+
+        if (wasDragging) {
+            suppressNextCanvasClick = true;
+            setTimeout(function () {
+                suppressNextCanvasClick = false;
+            }, 0);
+        }
+    }
+
+    function onJoinDragMove(e) {
+        if (!activeJoinDrag) return;
+        if (!activeJoinDrag.isDragging) {
+            var dist = Math.hypot(e.clientX - activeJoinDrag.startX, e.clientY - activeJoinDrag.startY);
+            if (dist < 6) return;
+            activeJoinDrag.isDragging = true;
+            document.body.classList.add('qbe-is-dragging-join');
+            var stage = document.getElementById('qbe-canvas-stage');
+            if (stage) stage.classList.add('is-dragging-join');
+            activeJoinDrag.sourceBtn.classList.add('is-join-source');
+        }
+        e.preventDefault();
+
+        var elUnder = document.elementFromPoint(e.clientX, e.clientY);
+        var candBtn = elUnder ? elUnder.closest('.qbe-field-row-btn[data-card-field]') : null;
+        var validTarget = null;
+        if (candBtn) {
+            var candAlias = candBtn.getAttribute('data-card-alias');
+            var candField = candBtn.getAttribute('data-card-field');
+            if (candAlias && candField && candField !== '*' && candAlias !== activeJoinDrag.sourceAlias) {
+                validTarget = candBtn;
+            }
+        }
+        if (activeJoinDrag.hoveredBtn !== validTarget) {
+            if (activeJoinDrag.hoveredBtn) activeJoinDrag.hoveredBtn.classList.remove('is-join-drop-target');
+            activeJoinDrag.hoveredBtn = validTarget;
+            if (validTarget) validTarget.classList.add('is-join-drop-target');
+        }
+        updateJoinDragPreview(e.clientX, e.clientY);
+    }
+
+    function onJoinDragEnd() {
+        if (!activeJoinDrag) return;
+        var st = activeJoinDrag;
+        var wasDragging = st.isDragging;
+        var targetBtn = st.hoveredBtn;
+        cleanupJoinDrag(wasDragging);
+
+        if (!wasDragging || !targetBtn) return;
+        var targetAlias = targetBtn.getAttribute('data-card-alias');
+        var targetField = targetBtn.getAttribute('data-card-field');
+        if (!targetAlias || !targetField || targetField === '*' || targetAlias === st.sourceAlias) return;
+
+        var existingIdx = findJoinIndexMatching(st.sourceAlias, st.sourceField, targetAlias, targetField);
+        if (existingIdx !== -1) {
+            pulseJoinIndex(existingIdx);
+            return;
+        }
+        qbeState.joins.push({
+            leftTable: st.sourceAlias,
+            leftCol: st.sourceField,
+            rightTable: targetAlias,
+            rightCol: targetField,
+            type: 'INNER',
+        });
+        var newIdx = qbeState.joins.length - 1;
+        saveQbeDraft(true);
+        renderCanvasAndSql();
+        if (isJoinPopoverOpen) renderJoinPopover();
+        pulseJoinIndex(newIdx);
+    }
+
+    function onJoinDragCancel() {
+        if (!activeJoinDrag) return;
+        cleanupJoinDrag(activeJoinDrag.isDragging);
+    }
+
+    function onJoinDragKeyDown(e) {
+        if (e.key === 'Escape' && activeJoinDrag) {
+            e.preventDefault();
+            cleanupJoinDrag(activeJoinDrag.isDragging);
+        }
+    }
+
+    elCanvasPane.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        if (qbeState.tables.length < 2) return;
+        var fieldBtn = e.target.closest('.qbe-field-row-btn[data-card-field]');
+        if (!fieldBtn) return;
+        var alias = fieldBtn.getAttribute('data-card-alias');
+        var field = fieldBtn.getAttribute('data-card-field');
+        if (!alias || !field || field === '*') return;
+
+        activeJoinDrag = {
+            sourceBtn: fieldBtn,
+            sourceAlias: alias,
+            sourceField: field,
+            startX: e.clientX,
+            startY: e.clientY,
+            isDragging: false,
+            hoveredBtn: null,
+        };
+        window.addEventListener('pointermove', onJoinDragMove);
+        window.addEventListener('pointerup', onJoinDragEnd);
+        window.addEventListener('pointercancel', onJoinDragCancel);
+        window.addEventListener('keydown', onJoinDragKeyDown);
+    });
+
     elCanvasPane.addEventListener('click', function (e) {
+        if (suppressNextCanvasClick) return;
         var quickBtn = e.target.closest('[data-quick-table]');
         if (quickBtn) {
             addTableToCanvas(quickBtn.getAttribute('data-quick-table'));
@@ -5009,7 +5237,7 @@
         },
         {
             title: 'Схема таблиць і зв\'язків',
-            desc: 'Тут з\'являються додані таблиці та зв\'язки між ключами — подібно до верхньої області конструктора в MS Access. Клік по полю додає його в бланк, а клік по лінії зв\'язку змінює тип JOIN.',
+            desc: 'Тут з\'являються додані таблиці та зв\'язки між ключами — подібно до MS Access. Клік по полю додає його в бланк, перетягування поля на поле створює зв\'язок, а клік по лінії змінює тип JOIN.',
             getTarget: function () {
                 return document.getElementById('qbe-canvas-shell') || document.getElementById('qbe-canvas-pane');
             },

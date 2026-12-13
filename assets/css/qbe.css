@@ -573,6 +573,73 @@
   stroke-width: 2.5;
 }
 
+/* Field-to-field drag-to-join interaction (desktop) */
+body.qbe-is-dragging-join {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+.qbe-canvas-stage.is-dragging-join .qbe-field-row-btn[data-card-field]:not([data-card-field="*"]) {
+  cursor: copy;
+}
+
+.qbe-field-row-btn.is-join-source {
+  background: #dbeafe;
+  color: var(--main-color);
+  box-shadow: inset 3px 0 0 var(--main-color);
+}
+
+.qbe-field-row-btn.is-join-drop-target {
+  background: #dbeafe;
+  color: var(--main-color);
+  outline: 1.5px solid var(--main-color);
+  outline-offset: -1.5px;
+  border-radius: 3px;
+}
+
+.qbe-field-row-btn.is-join-drop-target .qbe-field-row-name {
+  font-weight: 700;
+}
+
+.qbe-join-drag-preview {
+  pointer-events: none;
+}
+
+.qbe-join-drag-line {
+  fill: none;
+  stroke: var(--main-color);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 4;
+}
+
+.qbe-join-drag-line.is-snapped {
+  stroke-dasharray: none;
+  stroke-width: 2.6;
+}
+
+.qbe-join-drag-dot {
+  fill: var(--main-color);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+@keyframes qbeJoinPulse {
+  0% {
+    stroke: #0067f4;
+    stroke-width: 4;
+  }
+  100% {
+    stroke: #64748b;
+    stroke-width: 1.8;
+  }
+}
+
+.qbe-join-group.is-just-created .qbe-join-path {
+  animation: qbeJoinPulse 0.75s ease-out;
+}
+
 .qbe-join-dot {
   fill: #64748b;
 }
