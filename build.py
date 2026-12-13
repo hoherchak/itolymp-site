@@ -127,6 +127,8 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
         "python/0", "robotics/0", "web/0",
     }
     courses_active = " active" if active in course_slugs else ""
+    tools_slugs = {"sql"}
+    tools_active = " active" if active in tools_slugs else ""
 
     home_href = "#home" if is_home else f"{root}"
     home_cls = ' class="page-scroll"' if is_home else ""
@@ -156,8 +158,11 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
                                             <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
                                         </ul>
                                     </li>
-                                    <li{cls("sql")}>
-                                        <a href="{root}sql/">Тренажер</a>
+                                    <li class="nav-item has-dropdown{tools_active}">
+                                        <a href="{root}sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li{sub_cls({"sql"})}><a href="{root}sql/">Тренажер запитів <span class="nav-beta-pill">бета</span></a></li>
+                                        </ul>
                                     </li>
                                     <li class="nav-item">
                                         <a{about_a_cls} href="{about_href}">Про нас</a>
@@ -259,7 +264,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             <h6 class="footer-title">it:olymp</h6>
                             <ul>
                                 <li><a href="{root}olympiads/">Архів олімпіад</a></li>
-                                <li><a href="{root}sql/">Тренажер SQL та запитів</a></li>
+                                <li><a href="{root}sql/">Тренажер запитів</a></li>
                                 <li><a href="{about_href}">Про нас</a></li>
                                 <li><a href="{portfolio_href}">Проєкти</a></li>
                                 <li><a href="{news_href}">Спільнота</a></li>
