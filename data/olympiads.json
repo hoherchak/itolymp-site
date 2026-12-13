@@ -614,7 +614,7 @@
       "solutions": [],
       "videos": [
         {
-          "label": "PowerPoint",
+          "label": "Excel",
           "url": "https://www.youtube.com/watch?v=A05oTUstGhs",
           "external": "Розбір завдання «Найбільші пустелі світу» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
@@ -2222,7 +2222,7 @@
         {
           "label": "Excel (В. Заколодний)",
           "url": "https://www.youtube.com/watch?v=iGfzQhSER-8",
-          "external": "Повний розбір завдання «Архітектура» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+          "external": "Розбір завдання «Архітектура» (хронологія стилів) від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -3699,6 +3699,11 @@
           "label": "PowerPoint",
           "url": "https://www.youtube.com/watch?v=fwe8ZqNsuQc",
           "partial": "Частковий розбір завдання в рамках уроку «Тригери» курсу PowerPoint"
+        },
+        {
+          "label": "PowerPoint (Л. Гаршина)",
+          "url": "https://www.youtube.com/watch?v=ykFcXfdbwdM",
+          "external": "Розбір завдання «Жонглювання» від Людмили Гаршиної — відео не з каналу it:olymp"
         }
       ]
     },
