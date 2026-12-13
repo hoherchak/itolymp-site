@@ -482,7 +482,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         lv = stage_level(year_str, stage_str, comp_str, note_str)
         if lv in LEVEL_TO_STAGE_KEY:
             return LEVEL_TO_STAGE_KEY[lv]
-        if stage_str.startswith("Відбор"):
+        if stage_str.startswith(("Відбор", "Відбір")):
             return "selection"
         if not comp_str.startswith("Олімпіада") or note_str == "UOI":
             base = stage_str.split("·")[0].split("(")[0].strip()
