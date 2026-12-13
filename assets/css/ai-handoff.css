@@ -1,0 +1,213 @@
+/* Shared AI Chat Handoff dropdown & toast component (ChatGPT / Claude / Gemini) */
+
+.ai-handoff {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.ai-handoff-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ai-handoff-trigger:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.ai-handoff-trigger:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.ai-handoff.is-open .ai-handoff-trigger {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.ai-handoff-sparkle {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #2563eb;
+}
+
+.ai-handoff-caret {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #64748b;
+  transition: transform 0.15s ease;
+}
+
+.ai-handoff.is-open .ai-handoff-caret {
+  transform: rotate(180deg);
+  color: #1d4ed8;
+}
+
+.ai-handoff-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 248px;
+  max-width: calc(100vw - 32px);
+  padding: 5px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  z-index: 80;
+  text-align: left;
+}
+
+.ai-handoff.align-right .ai-handoff-menu {
+  left: auto;
+  right: 0;
+}
+
+.ai-handoff.is-up .ai-handoff-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.ai-handoff-menu[hidden] {
+  display: none !important;
+}
+
+.ai-handoff-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #0f172a;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.ai-handoff-item:hover,
+.ai-handoff-item:focus-visible {
+  background: #f1f5f9;
+  outline: none;
+}
+
+.ai-handoff-item-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-handoff-item-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.ai-handoff-item-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.ai-handoff-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+.ai-handoff-item-sub {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #64748b;
+}
+
+.ai-handoff-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: #f1f5f9;
+}
+
+.ai-handoff-item.is-utility {
+  padding: 7px 10px;
+}
+
+.ai-handoff-item.is-utility .ai-handoff-item-title {
+  font-weight: 500;
+  color: #334155;
+}
+
+/* Floating bottom-center confirmation toast */
+.ai-handoff-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translate(-50%, 10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ai-handoff-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ai-handoff-toast svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #34d399;
+}
+
+@media (max-width: 575px) {
+  .ai-handoff-trigger {
+    font-size: 12.5px;
+    padding: 0 10px;
+  }
+
+  .ai-handoff-toast {
+    border-radius: 12px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+}

@@ -68,8 +68,9 @@ $(function() {
         var subMenuToggler = $(".sub-menu-bar .navbar-nav .sub-nav-toggler");
         
         subMenuToggler.on('click', function() {
-            $(this).parent().parent().children(".sub-menu").slideToggle();
-            return false
+            $(this).toggleClass('is-open');
+            $(this).parent().parent().children(".sub-menu").slideToggle(200);
+            return false;
         });
         
     }
