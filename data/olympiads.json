@@ -300,7 +300,18 @@
           "url": "https://drive.google.com/file/d/1NQhhZ56d7oi5NRHuCmZACxBRQZxBODCC/view?usp=sharing"
         }
       ],
-      "videos": []
+      "videos": [
+        {
+          "label": "Excel (ч. 1)",
+          "url": "https://www.youtube.com/watch?v=I_iNbMOpoqY",
+          "external": "Розбір завдання «Яблунева ненажера» від каналу «Сучасна інформатика» — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel (ч. 2)",
+          "url": "https://www.youtube.com/watch?v=62YaruQlybY",
+          "external": "Розбір завдання «Яблунева ненажера» від каналу «Сучасна інформатика» — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2025/2026",
@@ -527,7 +538,13 @@
           "url": "https://drive.google.com/file/d/1zCPQhDN8bsfEoD9dsstpPuNcgckMSZsj/view?usp=sharing"
         }
       ],
-      "videos": []
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=j3qxZqFGkyc",
+          "external": "Розбір завдання від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2024/2025",
@@ -595,7 +612,13 @@
         }
       ],
       "solutions": [],
-      "videos": []
+      "videos": [
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=A05oTUstGhs",
+          "external": "Розбір завдання «Найбільші пустелі світу» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2023/2024",
@@ -650,6 +673,33 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1nFZP7IhTAFnTsnGtufJAvaG9PoRayHPQ/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Excel (ч. 1)",
+          "url": "https://www.youtube.com/watch?v=yC8kC0OIAJw",
+          "external": "Розбір завдання «Символ року дракон» від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel (ч. 2)",
+          "url": "https://www.youtube.com/watch?v=kMLlj60OFPg",
+          "external": "Розбір завдання «Символ року дракон» від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
+    },
+    {
+      "year": "2023/2024",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІІ",
       "city": "Єдині завдання",
       "tasks": [
@@ -664,7 +714,13 @@
           "url": "https://drive.google.com/drive/folders/1YNFGg4hdcuTctPxoBcldrbZSodeYUBjc?usp=sharing"
         }
       ],
-      "videos": []
+      "videos": [
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=cY2iUARrXCY",
+          "external": "Розбір завдання «Огляд ігрових новинок» від Максима Глянцева (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2023/2024",
@@ -717,7 +773,28 @@
         }
       ],
       "solutions": [],
-      "videos": []
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=cFblycYL8DM",
+          "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=UJiZQS64ZgQ",
+          "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "PowerPoint",
+          "url": "https://www.youtube.com/watch?v=EuRwpkJ61e8",
+          "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=bNFESX4niFA",
+          "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2023/2024",
