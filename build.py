@@ -884,10 +884,11 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                                             <button type="button" class="qbe-add-col-btn" id="qbe-btn-add-col">+ Додати поле</button>
                                             <button type="button" class="qbe-or-toggle-btn" id="qbe-btn-toggle-or">+ Або</button>
                                         </div>
-                                        <span class="qbe-grid-tip" id="qbe-grid-tip" hidden>Клік — у бланк · перетягніть поле на поле — зв'язок · клік по лінії — JOIN</span>
+                                        <span class="qbe-grid-tip" id="qbe-grid-tip" hidden>Клік — у бланк · перетягніть поле на поле — зв'язок · клік по лінії — тип / видалити</span>
                                     </div>
                                 </div>
                             </div>
+                            <div class="qbe-join-edit-popover" id="qbe-join-edit-popover" role="dialog" aria-label="Налаштування зв'язку" hidden></div>
 
                             <div class="qbe-actions-area">
                                 <div class="qbe-action-toolbar sql-actions-bar">

@@ -2000,6 +2000,8 @@
     var elBtnAddCol = document.getElementById('qbe-btn-add-col');
     var elBtnToggleOr = document.getElementById('qbe-btn-toggle-or');
     var elGridTip = document.getElementById('qbe-grid-tip');
+    var elJoinEditPopover = document.getElementById('qbe-join-edit-popover');
+    var activeJoinEditIdx = -1;
 
     var elQbeBtnCheck = document.getElementById('qbe-btn-check');
     var elQbeBtnRun = document.getElementById('qbe-btn-run');
@@ -2613,14 +2615,128 @@
         renderDesignerAll();
     }
 
-    function cycleJoinType(joinIdx) {
+    function getJoinTypeHint(jn) {
+        var t = String(jn.type || 'INNER').toUpperCase();
+        if (t === 'LEFT') {
+            return 'Усі рядки з «' + jn.leftTable + '» + збіги з «' + jn.rightTable + '»';
+        }
+        if (t === 'RIGHT') {
+            return 'Усі рядки з «' + jn.rightTable + '» + збіги з «' + jn.leftTable + '»';
+        }
+        return 'Лише рядки зі збігами в обох таблицях';
+    }
+
+    function setJoinType(joinIdx, nextType) {
         var jn = qbeState.joins[joinIdx];
         if (!jn) return;
-        var cur = String(jn.type || 'INNER').toUpperCase();
-        jn.type = cur === 'INNER' ? 'LEFT' : (cur === 'LEFT' ? 'RIGHT' : 'INNER');
+        jn.type = String(nextType || 'INNER').toUpperCase();
         saveQbeDraft(true);
         renderCanvasAndSql();
         if (isJoinPopoverOpen) renderJoinPopover();
+        if (activeJoinEditIdx === joinIdx) {
+            renderJoinEditPopover();
+        }
+    }
+
+    function deleteJoinAt(joinIdx) {
+        if (joinIdx < 0 || joinIdx >= qbeState.joins.length) return;
+        qbeState.joins.splice(joinIdx, 1);
+        closeJoinEditPopover();
+        saveQbeDraft(true);
+        renderCanvasAndSql();
+        if (isJoinPopoverOpen) renderJoinPopover();
+    }
+
+    function closeJoinEditPopover() {
+        var prevIdx = activeJoinEditIdx;
+        activeJoinEditIdx = -1;
+        if (elJoinEditPopover) elJoinEditPopover.hidden = true;
+        if (prevIdx !== -1 && elCanvasPane) {
+            var prevGrp = elCanvasPane.querySelector('[data-join-idx="' + prevIdx + '"]');
+            if (prevGrp) prevGrp.classList.remove('is-selected');
+        }
+    }
+
+    function renderJoinEditPopover() {
+        if (!elJoinEditPopover) return;
+        var jn = qbeState.joins[activeJoinEditIdx];
+        if (!jn) {
+            closeJoinEditPopover();
+            return;
+        }
+        var cur = String(jn.type || 'INNER').toUpperCase();
+        var leftExpr = jn.leftTable + '.' + jn.leftCol;
+        var rightExpr = jn.rightTable + '.' + jn.rightCol;
+        var expr = leftExpr + ' = ' + rightExpr;
+        elJoinEditPopover.innerHTML =
+            '<div class="qbe-join-edit-head">' +
+            '<span class="qbe-join-edit-expr" title="' + escHtml(expr) + '">' +
+            '<span>' + escHtml(leftExpr) + '</span> ' +
+            '<span class="qbe-join-edit-eq">=</span> ' +
+            '<span>' + escHtml(rightExpr) + '</span>' +
+            '</span>' +
+            '<button type="button" class="qbe-join-edit-close" data-close-join-edit aria-label="Закрити">×</button>' +
+            '</div>' +
+            '<div class="qbe-join-edit-types" role="group" aria-label="Тип з\'єднання">' +
+            '<button type="button" class="qbe-join-type-btn' + (cur === 'INNER' ? ' is-active' : '') + '" data-set-join-type="INNER">INNER</button>' +
+            '<button type="button" class="qbe-join-type-btn' + (cur === 'LEFT' ? ' is-active' : '') + '" data-set-join-type="LEFT">LEFT</button>' +
+            '<button type="button" class="qbe-join-type-btn' + (cur === 'RIGHT' ? ' is-active' : '') + '" data-set-join-type="RIGHT">RIGHT</button>' +
+            '</div>' +
+            '<div class="qbe-join-edit-hint">' + escHtml(getJoinTypeHint(jn)) + '</div>' +
+            '<div class="qbe-join-edit-foot">' +
+            '<button type="button" class="qbe-join-delete-action" data-delete-active-join>' +
+            '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4.5h10M6.2 4.5V3.2c0-.4.3-.7.7-.7h2.2c.4 0 .7.3.7.7v1.3M5 4.5l.6 8.2c0 .4.4.8.8.8h3.2c.4 0 .8-.4.8-.8L11 4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '<span>Видалити зв\'язок</span>' +
+            '</button>' +
+            '</div>';
+    }
+
+    function positionJoinEditPopover(anchorEl) {
+        if (!elJoinEditPopover || elJoinEditPopover.hidden) return;
+        var target = anchorEl;
+        if (!target && elCanvasPane && activeJoinEditIdx !== -1) {
+            var grp = elCanvasPane.querySelector('[data-join-idx="' + activeJoinEditIdx + '"]');
+            target = grp ? (grp.querySelector('.qbe-join-pill-rect') || grp) : null;
+        }
+        if (!target) return;
+
+        var r = target.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var margin = 12;
+        var gap = 8;
+        var popW = elJoinEditPopover.offsetWidth || 272;
+        var popH = elJoinEditPopover.offsetHeight || 152;
+
+        var left = Math.max(margin, Math.min(vw - popW - margin, r.left + r.width / 2 - popW / 2));
+        var top = r.bottom + gap;
+        if (top + popH > vh - margin && r.top - gap - popH >= margin) {
+            top = r.top - gap - popH;
+        } else {
+            top = Math.max(margin, Math.min(vh - popH - margin, top));
+        }
+
+        elJoinEditPopover.style.left = Math.round(left) + 'px';
+        elJoinEditPopover.style.top = Math.round(top) + 'px';
+    }
+
+    function openJoinEditPopover(joinIdx, joinGrp) {
+        if (!elJoinEditPopover) return;
+        if (joinIdx < 0 || joinIdx >= qbeState.joins.length) return;
+        if (activeJoinEditIdx === joinIdx && !elJoinEditPopover.hidden) {
+            closeJoinEditPopover();
+            return;
+        }
+        closeAllPopovers();
+        activeJoinEditIdx = joinIdx;
+        renderJoinEditPopover();
+        elJoinEditPopover.hidden = false;
+        if (elCanvasPane) {
+            var grp = joinGrp || elCanvasPane.querySelector('[data-join-idx="' + joinIdx + '"]');
+            if (grp) grp.classList.add('is-selected');
+            var pill = grp ? (grp.querySelector('.qbe-join-pill-rect') || grp) : null;
+            positionJoinEditPopover(pill);
+        }
     }
 
     function addFieldFromCard(alias, fieldName) {
@@ -2647,6 +2763,7 @@
     function closeAllPopovers() {
         isTableMenuOpen = false;
         isJoinPopoverOpen = false;
+        closeJoinEditPopover();
         if (elTablePopover) elTablePopover.hidden = true;
         if (elJoinPopover) elJoinPopover.hidden = true;
         if (elBtnAddTable) elBtnAddTable.setAttribute('aria-expanded', 'false');
@@ -2854,7 +2971,10 @@
     }
 
     if (elCanvasPane) {
-        elCanvasPane.addEventListener('scroll', updateCanvasScrollHint, { passive: true });
+        elCanvasPane.addEventListener('scroll', function () {
+            updateCanvasScrollHint();
+            if (activeJoinEditIdx !== -1) positionJoinEditPopover();
+        }, { passive: true });
     }
 
     function scheduleRedrawJoins() {
@@ -3014,11 +3134,11 @@
             var jType = String(jn.type || 'INNER').toUpperCase();
             var tooltip = '';
             if (jType === 'INNER') {
-                tooltip = 'INNER JOIN: ' + jn.leftTable + '.' + jn.leftCol + ' = ' + jn.rightTable + '.' + jn.rightCol + ' (клікніть, щоб змінити тип)';
+                tooltip = 'INNER JOIN: ' + jn.leftTable + '.' + jn.leftCol + ' = ' + jn.rightTable + '.' + jn.rightCol + ' (клікніть, щоб змінити тип або видалити)';
             } else if (jType === 'LEFT') {
-                tooltip = 'LEFT JOIN: усі рядки з ' + jn.leftTable + ' + збіги з ' + jn.rightTable + ' (клікніть, щоб змінити тип)';
+                tooltip = 'LEFT JOIN: усі рядки з ' + jn.leftTable + ' + збіги з ' + jn.rightTable + ' (клікніть, щоб змінити тип або видалити)';
             } else {
-                tooltip = 'RIGHT JOIN: усі рядки з ' + jn.rightTable + ' + збіги з ' + jn.leftTable + ' (клікніть, щоб змінити тип)';
+                tooltip = 'RIGHT JOIN: усі рядки з ' + jn.rightTable + ' + збіги з ' + jn.leftTable + ' (клікніть, щоб змінити тип або видалити)';
             }
 
             var sameRow = leftCard.row === rightCard.row;
@@ -3199,7 +3319,7 @@
 
             var hitPadW = isMob ? Math.min(pillW + 8, 52) : pillW;
             var hitPadH = isMob ? 34 : pillH;
-            var cls = 'qbe-join-group is-' + jType.toLowerCase();
+            var cls = 'qbe-join-group is-' + jType.toLowerCase() + (j === activeJoinEditIdx ? ' is-selected' : '');
             var groupMarkup =
                 '<g class="' + cls + '" data-join-idx="' + j + '" tabindex="0" role="button" aria-label="' + escHtml(tooltip) + '">' +
                 '<title>' + escHtml(tooltip) + '</title>' +
@@ -4921,18 +5041,43 @@
         }
         var joinGrp = e.target.closest('[data-join-idx]');
         if (joinGrp) {
-            cycleJoinType(parseInt(joinGrp.getAttribute('data-join-idx'), 10));
+            e.stopPropagation();
+            openJoinEditPopover(parseInt(joinGrp.getAttribute('data-join-idx'), 10), joinGrp);
         }
     });
 
     elCanvasPane.addEventListener('keydown', function (e) {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
         var joinGrp = e.target.closest('[data-join-idx]');
-        if (joinGrp) {
+        if (!joinGrp) return;
+        var joinIdx = parseInt(joinGrp.getAttribute('data-join-idx'), 10);
+        if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            cycleJoinType(parseInt(joinGrp.getAttribute('data-join-idx'), 10));
+            openJoinEditPopover(joinIdx, joinGrp);
+        } else if (e.key === 'Delete' || e.key === 'Backspace') {
+            e.preventDefault();
+            deleteJoinAt(joinIdx);
         }
     });
+
+    if (elJoinEditPopover) {
+        elJoinEditPopover.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var closeBtn = e.target.closest('[data-close-join-edit]');
+            if (closeBtn) {
+                closeJoinEditPopover();
+                return;
+            }
+            var typeBtn = e.target.closest('[data-set-join-type]');
+            if (typeBtn && activeJoinEditIdx !== -1) {
+                setJoinType(activeJoinEditIdx, typeBtn.getAttribute('data-set-join-type'));
+                return;
+            }
+            var delBtn = e.target.closest('[data-delete-active-join]');
+            if (delBtn && activeJoinEditIdx !== -1) {
+                deleteJoinAt(activeJoinEditIdx);
+            }
+        });
+    }
 
     // QBE Grid events
     elGridScroll.addEventListener('click', function (e) {
@@ -5237,7 +5382,7 @@
         },
         {
             title: 'Схема таблиць і зв\'язків',
-            desc: 'Тут з\'являються додані таблиці та зв\'язки між ключами — подібно до MS Access. Клік по полю додає його в бланк, перетягування поля на поле створює зв\'язок, а клік по лінії змінює тип JOIN.',
+            desc: 'Тут з\'являються додані таблиці та зв\'язки між ключами — подібно до MS Access. Клік по полю додає його в бланк, перетягування поля на поле створює зв\'язок, а клік по лінії змінює тип JOIN або видаляє зв\'язок.',
             getTarget: function () {
                 return document.getElementById('qbe-canvas-shell') || document.getElementById('qbe-canvas-pane');
             },
@@ -5521,6 +5666,9 @@
             if (elBtnAddTable) elBtnAddTable.setAttribute('aria-expanded', 'false');
             if (elBtnAddJoin) elBtnAddJoin.setAttribute('aria-expanded', 'false');
         }
+        if (activeJoinEditIdx !== -1 && !e.target.closest('#qbe-join-edit-popover') && !e.target.closest('[data-join-idx]')) {
+            closeJoinEditPopover();
+        }
     });
 
     document.addEventListener('keydown', function (e) {
@@ -5550,14 +5698,21 @@
             if (isErModalOpen) {
                 e.preventDefault();
                 closeErModal();
-            } else if (isTableMenuOpen || isJoinPopoverOpen) {
+            } else if (isTableMenuOpen || isJoinPopoverOpen || activeJoinEditIdx !== -1) {
                 closeAllPopovers();
+            }
+        } else if ((e.key === 'Delete' || e.key === 'Backspace') && activeJoinEditIdx !== -1) {
+            var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !(e.target && e.target.isContentEditable)) {
+                e.preventDefault();
+                deleteJoinAt(activeJoinEditIdx);
             }
         }
     });
 
     window.addEventListener('scroll', function () {
         if (isTourOpen) scheduleTourReposition();
+        if (activeJoinEditIdx !== -1) positionJoinEditPopover();
     }, { passive: true });
 
     var lastViewportMobile = isMobileViewport();
@@ -5576,6 +5731,9 @@
         }
         if (isTourOpen) {
             scheduleTourReposition();
+        }
+        if (activeJoinEditIdx !== -1) {
+            positionJoinEditPopover();
         }
     });
 

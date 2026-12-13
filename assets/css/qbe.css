@@ -546,6 +546,16 @@
 .qbe-join-group {
   pointer-events: auto;
   cursor: pointer;
+  outline: none;
+}
+
+.qbe-join-group:focus {
+  outline: none;
+}
+
+.qbe-join-group:focus-visible .qbe-join-pill-rect {
+  stroke: #1d4ed8;
+  stroke-width: 2;
 }
 
 .qbe-join-hit {
@@ -663,9 +673,19 @@ body.qbe-is-dragging-join {
   stroke: var(--main-color);
 }
 
-.qbe-join-group:hover .qbe-join-pill-rect {
+.qbe-join-group:hover .qbe-join-pill-rect,
+.qbe-join-group.is-selected .qbe-join-pill-rect {
   fill: var(--main-color);
   stroke: var(--main-color);
+}
+
+.qbe-join-group.is-selected .qbe-join-path {
+  stroke: #005ad5;
+  stroke-width: 2.5;
+}
+
+.qbe-join-group.is-selected .qbe-join-dot {
+  fill: #005ad5;
 }
 
 .qbe-join-pill-text {
@@ -681,8 +701,142 @@ body.qbe-is-dragging-join {
   fill: var(--main-color);
 }
 
-.qbe-join-group:hover .qbe-join-pill-text {
+.qbe-join-group:hover .qbe-join-pill-text,
+.qbe-join-group.is-selected .qbe-join-pill-text {
   fill: #fff;
+}
+
+/* Inline floating Join Edit & Delete Popover */
+.qbe-join-edit-popover {
+  position: fixed;
+  z-index: 10020;
+  width: 272px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+.qbe-join-edit-popover[hidden] {
+  display: none;
+}
+
+.qbe-join-edit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.qbe-join-edit-expr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #1e293b;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-top: 2px;
+}
+
+.qbe-join-edit-eq {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.qbe-join-edit-close {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.qbe-join-edit-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.qbe-join-edit-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  background: #f1f5f9;
+  border-radius: 7px;
+  margin-bottom: 6px;
+}
+
+.qbe-join-type-btn {
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 6px;
+  min-height: 28px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.qbe-join-type-btn:hover {
+  color: #0f172a;
+}
+
+.qbe-join-type-btn.is-active {
+  background: #ffffff;
+  color: var(--main-color);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+.qbe-join-edit-hint {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #64748b;
+  margin-bottom: 9px;
+}
+
+.qbe-join-edit-foot {
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.qbe-join-delete-action {
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  min-height: 30px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.qbe-join-delete-action:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #b91c1c;
 }
 
 /* Pane B: Classic MS Access QBE Design Grid */
