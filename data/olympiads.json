@@ -476,6 +476,27 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1bM7UzfFyP2Vk72U_yCRCM7uhkMpvO5-e/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1D8oZpUsLxyz8RCbEx7T99rGUiXWUenrB/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІІ",
       "city": "Єдині завдання",
       "tasks": [
@@ -742,6 +763,11 @@
           "label": "Word",
           "url": "https://www.youtube.com/watch?v=cY2iUARrXCY",
           "external": "Розбір завдання «Огляд ігрових новинок» від Максима Глянцева (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=RqLMGCBDknQ",
+          "external": "Розбір завдання з баз даних (фільми за мотивами відеоігор) від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
