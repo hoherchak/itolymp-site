@@ -1,0 +1,377 @@
+{
+  "title": "Конструктор схем БД — it:olymp",
+  "description": "Інтерактивний тренажер проєктування реляційних баз даних: розбивайте плоскі таблиці на нормалізовані таблиці (3НФ), ключі PK/FK та зв'язки 1–∞ з миттєвою автоперевіркою.",
+  "hero_title": "Конструктор схем БД",
+  "hero_subtitle": "Розбийте вихідну таблицю на нормалізовані таблиці, первинні й зовнішні ключі та зв'язки 1–∞ — як перед імпортом у MS Access",
+  "scenarios": [
+    {
+      "id": "bookstore",
+      "title": "Книгарня",
+      "difficulty": "Базовий",
+      "difficultyCode": "easy",
+      "origin": "Тренувальне завдання · 1–∞ та усунення дублювання",
+      "summary": "Одна таблиця з Excel містить дані і про книги, і про їхніх авторів. Розділіть її так, щоб дані про автора не дублювалися для кожної книги, а нового автора можна було додати ще до публікації книг.",
+      "hint": "Створіть 2 таблиці: «Автори» (Автор, Країна автора, Рік народження) та «Книги» (Назва книги, Рік видання, Ціна). З'єднайте їх зв'язком 1–∞ від «Автори» (1) до «Книги» (∞).",
+      "grain": ["book_title"],
+      "attributes": [
+        { "id": "book_title", "name": "Назва книги", "sqlType": "TEXT", "entity": "book", "sample": "Кобзар" },
+        { "id": "pub_year", "name": "Рік видання", "sqlType": "INTEGER", "entity": "book", "sample": "1840" },
+        { "id": "price", "name": "Ціна, грн", "sqlType": "INTEGER", "entity": "book", "sample": "320" },
+        { "id": "author_name", "name": "Автор", "sqlType": "TEXT", "entity": "author", "sample": "Тарас Шевченко" },
+        { "id": "author_country", "name": "Країна автора", "sqlType": "TEXT", "entity": "author", "sample": "Україна" },
+        { "id": "author_birth", "name": "Рік народження автора", "sqlType": "INTEGER", "entity": "author", "sample": "1814" }
+      ],
+      "entities": [
+        {
+          "id": "author",
+          "label": "Автори",
+          "keyAttrs": ["author_name"],
+          "attrs": ["author_name", "author_country", "author_birth"],
+          "insertTest": "Можна додати нового автора ще без жодної книги",
+          "independent": true
+        },
+        {
+          "id": "book",
+          "label": "Книги",
+          "keyAttrs": ["book_title"],
+          "attrs": ["book_title", "pub_year", "price"],
+          "parents": ["author"],
+          "insertTest": "Кожна книга посилається на свого автора через зовнішній ключ",
+          "independent": false
+        }
+      ],
+      "fds": [
+        { "det": ["author_name"], "dep": "author_country" },
+        { "det": ["author_name"], "dep": "author_birth" },
+        { "det": ["book_title"], "dep": "pub_year" },
+        { "det": ["book_title"], "dep": "price" },
+        { "det": ["book_title"], "dep": "author_name" }
+      ],
+      "m2mPairs": [],
+      "sampleRows": [
+        { "book_title": "Кобзар", "pub_year": 1840, "price": 320, "author_name": "Тарас Шевченко", "author_country": "Україна", "author_birth": 1814 },
+        { "book_title": "Гайдамаки", "pub_year": 1841, "price": 290, "author_name": "Тарас Шевченко", "author_country": "Україна", "author_birth": 1814 },
+        { "book_title": "Лісова пісня", "pub_year": 1911, "price": 310, "author_name": "Леся Українка", "author_country": "Україна", "author_birth": 1871 },
+        { "book_title": "Бояриня", "pub_year": 1910, "price": 270, "author_name": "Леся Українка", "author_country": "Україна", "author_birth": 1871 },
+        { "book_title": "1984", "pub_year": 1949, "price": 380, "author_name": "Джордж Орвелл", "author_country": "Велика Британія", "author_birth": 1903 },
+        { "book_title": "Колгосп тварин", "pub_year": 1945, "price": 260, "author_name": "Джордж Орвелл", "author_country": "Велика Британія", "author_birth": 1903 }
+      ]
+    },
+    {
+      "id": "school_journal",
+      "title": "Шкільний журнал",
+      "difficulty": "Базовий",
+      "difficultyCode": "easy",
+      "origin": "Типова схема ОІТ · ланцюжок 1–∞ + довідник",
+      "summary": "У вихідній таблиці зібрані оцінки учнів разом із даними про клас, класного керівника, предмет і викладача. Спроєктуйте нормалізовану схему (3НФ), щоб при зміні класного керівника чи викладача достатньо було оновити один рядок.",
+      "hint": "Потрібні 4 таблиці: «Класи» (Клас, Класний керівник) → «Учні» (ПІБ учня) → «Оцінки» (Дата оцінки, Оцінка) ← «Предмети» (Предмет, Викладач предмета).",
+      "grain": ["student_name", "subject_name", "grade_date"],
+      "attributes": [
+        { "id": "class_code", "name": "Клас", "sqlType": "TEXT", "entity": "class", "sample": "10-А" },
+        { "id": "homeroom_teacher", "name": "Класний керівник", "sqlType": "TEXT", "entity": "class", "sample": "Коваленко О. І." },
+        { "id": "student_name", "name": "ПІБ учня", "sqlType": "TEXT", "entity": "student", "sample": "Мельник Іван" },
+        { "id": "subject_name", "name": "Предмет", "sqlType": "TEXT", "entity": "subject", "sample": "Інформатика" },
+        { "id": "subject_teacher", "name": "Викладач предмета", "sqlType": "TEXT", "entity": "subject", "sample": "Петренко С. В." },
+        { "id": "grade_date", "name": "Дата оцінки", "sqlType": "TEXT", "entity": "grade", "sample": "2026-10-12" },
+        { "id": "grade_value", "name": "Оцінка", "sqlType": "INTEGER", "entity": "grade", "sample": "11" }
+      ],
+      "entities": [
+        {
+          "id": "class",
+          "label": "Класи",
+          "keyAttrs": ["class_code"],
+          "attrs": ["class_code", "homeroom_teacher"],
+          "insertTest": "Можна додати новий клас і класного керівника без оцінок",
+          "independent": true
+        },
+        {
+          "id": "student",
+          "label": "Учні",
+          "keyAttrs": ["student_name"],
+          "attrs": ["student_name"],
+          "parents": ["class"],
+          "insertTest": "Можна додати нового учня до класу ще до отримання оцінок",
+          "independent": true
+        },
+        {
+          "id": "subject",
+          "label": "Предмети",
+          "keyAttrs": ["subject_name"],
+          "attrs": ["subject_name", "subject_teacher"],
+          "insertTest": "Можна змінити викладача предмета в одному місці",
+          "independent": true
+        },
+        {
+          "id": "grade",
+          "label": "Оцінки",
+          "keyAttrs": ["student_name", "subject_name", "grade_date"],
+          "attrs": ["grade_date", "grade_value"],
+          "parents": ["student", "subject"],
+          "insertTest": "Таблиця оцінок посилається на учня та предмет",
+          "independent": false
+        }
+      ],
+      "fds": [
+        { "det": ["class_code"], "dep": "homeroom_teacher" },
+        { "det": ["student_name"], "dep": "class_code" },
+        { "det": ["subject_name"], "dep": "subject_teacher" },
+        { "det": ["student_name", "subject_name", "grade_date"], "dep": "grade_value" }
+      ],
+      "m2mPairs": [],
+      "sampleRows": [
+        { "class_code": "10-А", "homeroom_teacher": "Коваленко О. І.", "student_name": "Мельник Іван", "subject_name": "Інформатика", "subject_teacher": "Петренко С. В.", "grade_date": "2026-10-12", "grade_value": 11 },
+        { "class_code": "10-А", "homeroom_teacher": "Коваленко О. І.", "student_name": "Мельник Іван", "subject_name": "Алгебра", "subject_teacher": "Сидоренко М. П.", "grade_date": "2026-10-14", "grade_value": 10 },
+        { "class_code": "10-А", "homeroom_teacher": "Коваленко О. І.", "student_name": "Бондар Анна", "subject_name": "Інформатика", "subject_teacher": "Петренко С. В.", "grade_date": "2026-10-12", "grade_value": 12 },
+        { "class_code": "10-А", "homeroom_teacher": "Коваленко О. І.", "student_name": "Бондар Анна", "subject_name": "Алгебра", "subject_teacher": "Сидоренко М. П.", "grade_date": "2026-10-15", "grade_value": 11 },
+        { "class_code": "10-Б", "homeroom_teacher": "Ткачук Н. В.", "student_name": "Шевчук Максим", "subject_name": "Інформатика", "subject_teacher": "Петренко С. В.", "grade_date": "2026-10-13", "grade_value": 9 },
+        { "class_code": "10-Б", "homeroom_teacher": "Ткачук Н. В.", "student_name": "Шевчук Максим", "subject_name": "Фізика", "subject_teacher": "Гнатюк І. Р.", "grade_date": "2026-10-16", "grade_value": 12 },
+        { "class_code": "10-Б", "homeroom_teacher": "Ткачук Н. В.", "student_name": "Савченко Олена", "subject_name": "Фізика", "subject_teacher": "Гнатюк І. Р.", "grade_date": "2026-10-16", "grade_value": 10 }
+      ]
+    },
+    {
+      "id": "olymp_clubs",
+      "title": "Олімпіадні гуртки",
+      "difficulty": "Середній",
+      "difficultyCode": "medium",
+      "origin": "Типова схема ОІТ · зв'язок «багато-до-багатьох» (M:N)",
+      "summary": "Один учень може відвідувати кілька гуртків, а в одному гуртку займаються багато учнів із різних шкіл. Розбийте таблицю на нормалізовані таблиці з проміжною таблицею-зв'язкою для участі в гуртках.",
+      "hint": "Створіть 4 таблиці: «Школи» (Школа, Місто школи) → «Учні» (Учень) → проміжну таблицю «Участь» (Рік вступу, Роль у гуртку) ← «Гуртки» (Гурток, Керівник гуртка).",
+      "grain": ["student_name", "club_name"],
+      "attributes": [
+        { "id": "school_name", "name": "Школа", "sqlType": "TEXT", "entity": "school", "sample": "Ліцей №145" },
+        { "id": "school_city", "name": "Місто школи", "sqlType": "TEXT", "entity": "school", "sample": "Київ" },
+        { "id": "student_name", "name": "Учень", "sqlType": "TEXT", "entity": "student", "sample": "Олександр Кравченко" },
+        { "id": "club_name", "name": "Гурток", "sqlType": "TEXT", "entity": "club", "sample": "Бази даних" },
+        { "id": "club_coach", "name": "Керівник гуртка", "sqlType": "TEXT", "entity": "club", "sample": "Іваненко Д. О." },
+        { "id": "join_year", "name": "Рік вступу", "sqlType": "INTEGER", "entity": "membership", "sample": "2025" },
+        { "id": "member_role", "name": "Роль у гуртку", "sqlType": "TEXT", "entity": "membership", "sample": "Капітан" }
+      ],
+      "entities": [
+        {
+          "id": "school",
+          "label": "Школи",
+          "keyAttrs": ["school_name"],
+          "attrs": ["school_name", "school_city"],
+          "insertTest": "Можна додати нову школу без жодного записаного учня",
+          "independent": true
+        },
+        {
+          "id": "student",
+          "label": "Учні",
+          "keyAttrs": ["student_name"],
+          "attrs": ["student_name"],
+          "parents": ["school"],
+          "insertTest": "Можна зареєструвати учня ще до вибору гуртка",
+          "independent": true
+        },
+        {
+          "id": "club",
+          "label": "Гуртки",
+          "keyAttrs": ["club_name"],
+          "attrs": ["club_name", "club_coach"],
+          "insertTest": "Можна відкрити новий гурток, коли учасників ще немає",
+          "independent": true
+        },
+        {
+          "id": "membership",
+          "label": "Участь у гуртках",
+          "keyAttrs": ["student_name", "club_name"],
+          "attrs": ["join_year", "member_role"],
+          "parents": ["student", "club"],
+          "insertTest": "Проміжна таблиця зберігає рік вступу та роль для пари (учень, гурток)",
+          "independent": false,
+          "isJunction": true
+        }
+      ],
+      "fds": [
+        { "det": ["school_name"], "dep": "school_city" },
+        { "det": ["student_name"], "dep": "school_name" },
+        { "det": ["club_name"], "dep": "club_coach" },
+        { "det": ["student_name", "club_name"], "dep": "join_year" },
+        { "det": ["student_name", "club_name"], "dep": "member_role" }
+      ],
+      "m2mPairs": [
+        {
+          "a": "student_name",
+          "b": "club_name",
+          "edgeAttrs": ["join_year", "member_role"],
+          "label": "Учень ↔ Гурток"
+        }
+      ],
+      "sampleRows": [
+        { "school_name": "Ліцей №145", "school_city": "Київ", "student_name": "Олександр Кравченко", "club_name": "Бази даних", "club_coach": "Іваненко Д. О.", "join_year": 2025, "member_role": "Капітан" },
+        { "school_name": "Ліцей №145", "school_city": "Київ", "student_name": "Олександр Кравченко", "club_name": "Робототехніка", "club_coach": "Лисенко В. М.", "join_year": 2026, "member_role": "Учасник" },
+        { "school_name": "Ліцей №145", "school_city": "Київ", "student_name": "Софія Мороз", "club_name": "Бази даних", "club_coach": "Іваненко Д. О.", "join_year": 2026, "member_role": "Учасник" },
+        { "school_name": "ЛФМЛ", "school_city": "Львів", "student_name": "Денис Гаврилюк", "club_name": "Бази даних", "club_coach": "Іваненко Д. О.", "join_year": 2025, "member_role": "Учасник" },
+        { "school_name": "ЛФМЛ", "school_city": "Львів", "student_name": "Денис Гаврилюк", "club_name": "Веб-розробка", "club_coach": "Руденко А. С.", "join_year": 2025, "member_role": "Капітан" },
+        { "school_name": "ДНІТ", "school_city": "Дніпро", "student_name": "Марія Козак", "club_name": "Робототехніка", "club_coach": "Лисенко В. М.", "join_year": 2026, "member_role": "Капітан" }
+      ]
+    },
+    {
+      "id": "mechanisms_oit",
+      "title": "Еволюція механізмів (ОІТ 2026/27)",
+      "difficulty": "Середній",
+      "difficultyCode": "medium",
+      "origin": "ОІТ 2026/2027 · I етап (єдині завдання) · спрощена модель",
+      "summary": "Фрагмент реальної олімпіадної бази про механізми та винахідників: один механізм можуть створити кілька винахідників, а один винахідник — кілька механізмів. Виокреміть епохи, механізми, винахідників і проміжну таблицю зв'язку.",
+      "hint": "Створіть 4 таблиці: «Епохи» (Епоха, Період епохи) → «Механізми» (Механізм, Тип механізму, Рік винаходу) → проміжну «Механізм–Винахідник» (Внесок винахідника) ← «Винахідники» (Винахідник, Країна винахідника).",
+      "grain": ["mechanism_name", "inventor_name"],
+      "attributes": [
+        { "id": "age_name", "name": "Епоха", "sqlType": "TEXT", "entity": "age", "sample": "Стародавній світ" },
+        { "id": "age_period", "name": "Період епохи", "sqlType": "TEXT", "entity": "age", "sample": "до V ст." },
+        { "id": "mechanism_name", "name": "Механізм", "sqlType": "TEXT", "entity": "mechanism", "sample": "Гвинт Архімеда" },
+        { "id": "mechanism_type", "name": "Тип механізму", "sqlType": "TEXT", "entity": "mechanism", "sample": "Гідравлічні" },
+        { "id": "invention_year", "name": "Рік винаходу", "sqlType": "INTEGER", "entity": "mechanism", "sample": -250 },
+        { "id": "inventor_name", "name": "Винахідник", "sqlType": "TEXT", "entity": "inventor", "sample": "Архімед" },
+        { "id": "inventor_country", "name": "Країна винахідника", "sqlType": "TEXT", "entity": "inventor", "sample": "Стародавня Греція" },
+        { "id": "contribution", "name": "Внесок винахідника", "sqlType": "TEXT", "entity": "mech_inv", "sample": "Основний автор" }
+      ],
+      "entities": [
+        {
+          "id": "age",
+          "label": "Епохи",
+          "keyAttrs": ["age_name"],
+          "attrs": ["age_name", "age_period"],
+          "insertTest": "Можна додати нову історичну епоху з періодом без механізмів",
+          "independent": true
+        },
+        {
+          "id": "mechanism",
+          "label": "Механізми",
+          "keyAttrs": ["mechanism_name"],
+          "attrs": ["mechanism_name", "mechanism_type", "invention_year"],
+          "parents": ["age"],
+          "insertTest": "Кожен механізм зберігається в одному рядку й посилається на епоху",
+          "independent": true
+        },
+        {
+          "id": "inventor",
+          "label": "Винахідники",
+          "keyAttrs": ["inventor_name"],
+          "attrs": ["inventor_name", "inventor_country"],
+          "insertTest": "Можна додати винахідника без дублювання країни в кожному механізмі",
+          "independent": true
+        },
+        {
+          "id": "mech_inv",
+          "label": "Механізми–Винахідники",
+          "keyAttrs": ["mechanism_name", "inventor_name"],
+          "attrs": ["contribution"],
+          "parents": ["mechanism", "inventor"],
+          "insertTest": "Проміжна таблиця реалізує M:N між механізмами та винахідниками",
+          "independent": false,
+          "isJunction": true
+        }
+      ],
+      "fds": [
+        { "det": ["age_name"], "dep": "age_period" },
+        { "det": ["mechanism_name"], "dep": "age_name" },
+        { "det": ["mechanism_name"], "dep": "mechanism_type" },
+        { "det": ["mechanism_name"], "dep": "invention_year" },
+        { "det": ["inventor_name"], "dep": "inventor_country" },
+        { "det": ["mechanism_name", "inventor_name"], "dep": "contribution" }
+      ],
+      "m2mPairs": [
+        {
+          "a": "mechanism_name",
+          "b": "inventor_name",
+          "edgeAttrs": ["contribution"],
+          "label": "Механізм ↔ Винахідник"
+        }
+      ],
+      "sampleRows": [
+        { "age_name": "Стародавній світ", "age_period": "до V ст.", "mechanism_name": "Гвинт Архімеда", "mechanism_type": "Гідравлічні", "invention_year": -250, "inventor_name": "Архімед", "inventor_country": "Стародавня Греція", "contribution": "Основний автор" },
+        { "age_name": "Стародавній світ", "age_period": "до V ст.", "mechanism_name": "Важіль і поліспаст", "mechanism_type": "Підйомні", "invention_year": -240, "inventor_name": "Архімед", "inventor_country": "Стародавня Греція", "contribution": "Теорія і конструкція" },
+        { "age_name": "Промислова революція", "age_period": "XVIII–XIX ст.", "mechanism_name": "Парова машина Ватта", "mechanism_type": "Теплові", "invention_year": 1776, "inventor_name": "Джеймс Ватт", "inventor_country": "Шотландія", "contribution": "Конденсатор і двигун" },
+        { "age_name": "Промислова революція", "age_period": "XVIII–XIX ст.", "mechanism_name": "Парова машина Ватта", "mechanism_type": "Теплові", "invention_year": 1776, "inventor_name": "Метью Болтон", "inventor_country": "Англія", "contribution": "Промислова реалізація" },
+        { "age_name": "Промислова революція", "age_period": "XVIII–XIX ст.", "mechanism_name": "Відцентровий регулятор", "mechanism_type": "Регулятори", "invention_year": 1788, "inventor_name": "Джеймс Ватт", "inventor_country": "Шотландія", "contribution": "Автоматизація обертів" },
+        { "age_name": "Промислова революція", "age_period": "XVIII–XIX ст.", "mechanism_name": "Аналітична машина", "mechanism_type": "Обчислювальні", "invention_year": 1837, "inventor_name": "Чарльз Беббідж", "inventor_country": "Англія", "contribution": "Архітектура машини" },
+        { "age_name": "Промислова революція", "age_period": "XVIII–XIX ст.", "mechanism_name": "Аналітична машина", "mechanism_type": "Обчислювальні", "invention_year": 1837, "inventor_name": "Ада Лавлейс", "inventor_country": "Англія", "contribution": "Перший алгоритм" }
+      ]
+    },
+    {
+      "id": "online_store",
+      "title": "Інтернет-магазин (чеки й позиції)",
+      "difficulty": "Складний",
+      "difficultyCode": "hard",
+      "origin": "Класика обласного/всеукраїнського етапу · 2НФ + 3НФ",
+      "summary": "З вивантаження інтернет-магазину потрібно побудувати схему продажів: один клієнт робить багато замовлень, а кожне замовлення містить кілька товарів із певною кількістю. Усуньте часткові й транзитивні залежності.",
+      "hint": "Потрібні 4 таблиці: «Клієнти» (Клієнт, Email, Місто) → «Замовлення» (Номер замовлення, Дата замовлення) → «Позиції замовлення» (Кількість) ← «Товари» (Товар, Категорія товару, Ціна товару).",
+      "grain": ["order_no", "product_name"],
+      "attributes": [
+        { "id": "client_name", "name": "Клієнт", "sqlType": "TEXT", "entity": "client", "sample": "Ірина Ткаченко" },
+        { "id": "client_email", "name": "Email клієнта", "sqlType": "TEXT", "entity": "client", "sample": "iryna@example.ua" },
+        { "id": "client_city", "name": "Місто клієнта", "sqlType": "TEXT", "entity": "client", "sample": "Київ" },
+        { "id": "order_no", "name": "Номер замовлення", "sqlType": "TEXT", "entity": "order", "sample": "ORD-101" },
+        { "id": "order_date", "name": "Дата замовлення", "sqlType": "TEXT", "entity": "order", "sample": "2026-11-02" },
+        { "id": "product_name", "name": "Товар", "sqlType": "TEXT", "entity": "product", "sample": "Клавіатура K2" },
+        { "id": "product_cat", "name": "Категорія товару", "sqlType": "TEXT", "entity": "product", "sample": "Периферія" },
+        { "id": "product_price", "name": "Ціна товару, грн", "sqlType": "INTEGER", "entity": "product", "sample": "2400" },
+        { "id": "qty", "name": "Кількість у замовленні", "sqlType": "INTEGER", "entity": "order_item", "sample": "2" }
+      ],
+      "entities": [
+        {
+          "id": "client",
+          "label": "Клієнти",
+          "keyAttrs": ["client_name"],
+          "attrs": ["client_name", "client_email", "client_city"],
+          "insertTest": "Можна додати нового клієнта ще до першого замовлення",
+          "independent": true
+        },
+        {
+          "id": "order",
+          "label": "Замовлення",
+          "keyAttrs": ["order_no"],
+          "attrs": ["order_no", "order_date"],
+          "parents": ["client"],
+          "insertTest": "Дата й клієнт замовлення не дублюються для кожної позиції в чеку",
+          "independent": true
+        },
+        {
+          "id": "product",
+          "label": "Товари",
+          "keyAttrs": ["product_name"],
+          "attrs": ["product_name", "product_cat", "product_price"],
+          "insertTest": "Можна додати новий товар у каталог або змінити ціну в одному рядку",
+          "independent": true
+        },
+        {
+          "id": "order_item",
+          "label": "Позиції замовлення",
+          "keyAttrs": ["order_no", "product_name"],
+          "attrs": ["qty"],
+          "parents": ["order", "product"],
+          "insertTest": "Кількість належить парі (Замовлення, Товар) у проміжній таблиці",
+          "independent": false,
+          "isJunction": true
+        }
+      ],
+      "fds": [
+        { "det": ["client_name"], "dep": "client_email" },
+        { "det": ["client_name"], "dep": "client_city" },
+        { "det": ["order_no"], "dep": "order_date" },
+        { "det": ["order_no"], "dep": "client_name" },
+        { "det": ["product_name"], "dep": "product_cat" },
+        { "det": ["product_name"], "dep": "product_price" },
+        { "det": ["order_no", "product_name"], "dep": "qty" }
+      ],
+      "m2mPairs": [
+        {
+          "a": "order_no",
+          "b": "product_name",
+          "edgeAttrs": ["qty"],
+          "label": "Замовлення ↔ Товар"
+        }
+      ],
+      "sampleRows": [
+        { "client_name": "Ірина Ткаченко", "client_email": "iryna@example.ua", "client_city": "Київ", "order_no": "ORD-101", "order_date": "2026-11-02", "product_name": "Клавіатура K2", "product_cat": "Периферія", "product_price": 2400, "qty": 1 },
+        { "client_name": "Ірина Ткаченко", "client_email": "iryna@example.ua", "client_city": "Київ", "order_no": "ORD-101", "order_date": "2026-11-02", "product_name": "Миша Pro", "product_cat": "Периферія", "product_price": 1200, "qty": 2 },
+        { "client_name": "Ірина Ткаченко", "client_email": "iryna@example.ua", "client_city": "Київ", "order_no": "ORD-103", "order_date": "2026-11-05", "product_name": "Монітор 27\"", "product_cat": "Дисплеї", "product_price": 9800, "qty": 1 },
+        { "client_name": "Олег Бондар", "client_email": "oleg@example.ua", "client_city": "Львів", "order_no": "ORD-102", "order_date": "2026-11-03", "product_name": "Клавіатура K2", "product_cat": "Периферія", "product_price": 2400, "qty": 3 },
+        { "client_name": "Олег Бондар", "client_email": "oleg@example.ua", "client_city": "Львів", "order_no": "ORD-102", "order_date": "2026-11-03", "product_name": "USB-хаб", "product_cat": "Аксесуари", "product_price": 650, "qty": 1 },
+        { "client_name": "Наталія Сидор", "client_email": "natalia@example.ua", "client_city": "Дніпро", "order_no": "ORD-104", "order_date": "2026-11-06", "product_name": "Миша Pro", "product_cat": "Периферія", "product_price": 1200, "qty": 1 },
+        { "client_name": "Наталія Сидор", "client_email": "natalia@example.ua", "client_city": "Дніпро", "order_no": "ORD-104", "order_date": "2026-11-06", "product_name": "Монітор 27\"", "product_cat": "Дисплеї", "product_price": 9800, "qty": 2 }
+      ]
+    }
+  ]
+}

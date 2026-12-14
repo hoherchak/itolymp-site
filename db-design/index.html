@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Інтерактивний тренажер проєктування реляційних баз даних: розбивайте плоскі таблиці на нормалізовані таблиці (3НФ), ключі PK/FK та зв&#x27;язки 1–∞ з миттєвою автоперевіркою.">
+    <title>Конструктор схем БД — it:olymp</title>
+    <link rel="canonical" href="https://itolymp.com/db-design/">
+
+    <meta property="og:url" content="https://itolymp.com/db-design/">
+    <meta property="og:title" content="Конструктор схем БД — it:olymp">
+    <meta property="og:description" content="Інтерактивний тренажер проєктування реляційних баз даних: розбивайте плоскі таблиці на нормалізовані таблиці (3НФ), ключі PK/FK та зв&#x27;язки 1–∞ з миттєвою автоперевіркою.">
+    <meta property="og:site_name" content="it:olymp - Олімп інформаційних технологій">
+    <meta property="og:image" content="https://itolymp.com/assets/images/logo.png">
+
+    <style>
+        :root {
+          --main-color: #005ad5;
+          --darker-color: #0067f4;
+        }
+    </style>
+
+    <link rel="icon" href="../assets/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/slick.css">
+    <link rel="stylesheet" href="../assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="../assets/css/LineIcons.css">
+    <link rel="stylesheet" href="../assets/css/default.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/disabled.css">
+    <link rel="stylesheet" href="../assets/css/custom.css?v=d74b4b75">
+    <link rel="stylesheet" href="../assets/css/ai-handoff.css?v=7c12841f">
+    <link rel="stylesheet" href="../assets/css/db-modeling.css?v=12eb54d2">
+    <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ZYL44995F3');
+    </script>
+</head>
+<body class="page-dbm">
+    <header class="header-area">
+        <div class="navbar-area navbar-one navbar-transparent">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="navbar navbar-expand-lg">
+                            <a class="navbar-brand white" href="../">
+                                it:olymp
+                            </a>
+
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarOne" aria-controls="navbarOne" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                            </button>
+
+                            <div class="collapse navbar-collapse sub-menu-bar" id="navbarOne">
+                                <ul class="navbar-nav m-auto">
+                                    <li class="nav-item">
+                                        <a href="../">Головна</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../olympiads/">Олімпіади</a>
+                                    </li>
+                                    <li class="nav-item has-dropdown">
+                                        <a href="../#features">Курси <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../excel/0/">Excel (Таблиці)</a></li>
+                                            <li><a href="../word/0/">Word (Текстовий процесор)</a></li>
+                                            <li><a href="../powerpoint/0/">PowerPoint (Презентації)</a></li>
+                                            <li><a href="../access/">Бази даних (Access)</a></li>
+                                            <li><a href="../python/0/">Python</a></li>
+                                            <li><a href="../robotics/0/">Робототехніка (LEGO)</a></li>
+                                            <li><a href="../web/0/">Веб-технології</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item has-dropdown">
+                                        <a href="../sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../sql/">Тренажер запитів <span class="nav-beta-pill">бета</span></a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../#about">Про нас</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../#portfolio">Проєкти</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="navbar-btn d-none d-sm-inline-block">
+                                <ul>
+                                    <li><a class="light nav-tg-btn" href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
+                                    <li><a class="light nav-icon-btn" href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                                    <li><a class="light nav-icon-btn" href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="home" class="dbm-tool-header">
+            <div class="container">
+                <h1 class="dbm-tool-title">Конструктор схем БД <span class="dbm-beta-badge">прототип</span></h1>
+                <p class="dbm-tool-subtitle">Розбийте таблицю з Excel на нормалізовані таблиці (3НФ), ключі та зв'язки 1–∞</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="dbm-app" class="dbm-section">
+        <div class="container">
+            <div class="dbm-topbar">
+                <div class="dbm-picker">
+                    <label for="dbm-scenario-select" class="dbm-picker-label">Задача:</label>
+                    <select id="dbm-scenario-select" class="dbm-select" aria-label="Вибір задачі моделювання БД"></select>
+                </div>
+                <div class="dbm-topbar-right">
+                    <button type="button" class="dbm-ghost-btn" id="dbm-btn-excel" aria-expanded="false" aria-controls="dbm-excel-panel">Вихідна таблиця (Excel)</button>
+                    <div class="dbm-progress-wrap" aria-label="Прогрес">
+                        <span class="dbm-progress-text" id="dbm-progress-text">0 / 5</span>
+                        <div class="dbm-progress-track">
+                            <div class="dbm-progress-fill" id="dbm-progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dbm-excel-panel" id="dbm-excel-panel" hidden>
+                <div class="dbm-excel-head">
+                    <div class="dbm-excel-head-left">
+                        <h5 class="dbm-excel-title">Вихідні дані (плоска таблиця з Excel)</h5>
+                        <span class="dbm-excel-note">Повторювані значення має усунути нормалізація (3НФ)</span>
+                    </div>
+                    <button type="button" class="dbm-close-icon-btn" id="dbm-excel-close" aria-label="Закрити таблицю">×</button>
+                </div>
+                <div class="dbm-excel-scroll">
+                    <table class="dbm-excel-table">
+                        <thead id="dbm-excel-thead"></thead>
+                        <tbody id="dbm-excel-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dbm-workspace">
+                <aside class="dbm-panel dbm-sidebar">
+                    <p class="dbm-task-summary" id="dbm-summary"></p>
+
+                    <div class="dbm-bank-head">
+                        <h5 class="dbm-bank-title">Банк полів</h5>
+                        <span class="dbm-bank-count" id="dbm-bank-count">0 / 0</span>
+                    </div>
+                    <div class="dbm-mobile-target" id="dbm-mobile-target">
+                        <span class="dbm-mobile-target-label">Додати в:</span>
+                        <div class="dbm-mobile-target-pills" id="dbm-mobile-target-pills"></div>
+                    </div>
+                    <div class="dbm-bank-list" id="dbm-bank-list" aria-label="Банк атрибутів вихідної таблиці"></div>
+                </aside>
+
+                <div class="dbm-panel dbm-designer">
+                    <div class="dbm-toolbar">
+                        <div class="dbm-toolbar-left">
+                            <button type="button" class="dbm-tool-btn dbm-tool-btn-soft" id="dbm-btn-add-table">+ Таблиця</button>
+                            <div class="dbm-dropdown-wrap">
+                                <button type="button" class="dbm-tool-btn" id="dbm-btn-add-rel" aria-expanded="false" aria-controls="dbm-add-rel-popover">+ Зв'язок 1–∞</button>
+                                <div class="dbm-popover" id="dbm-add-rel-popover" hidden>
+                                    <h6 class="dbm-popover-title">Створити зв'язок «один до багатьох» (1–∞)</h6>
+                                    <div class="dbm-popover-field">
+                                        <label for="dbm-rel-parent">Батьківська таблиця (сторона 1 · PK):</label>
+                                        <select id="dbm-rel-parent" class="dbm-popover-select"></select>
+                                    </div>
+                                    <div class="dbm-popover-field">
+                                        <label for="dbm-rel-child">Дочірня таблиця (сторона ∞ · отримає FK):</label>
+                                        <select id="dbm-rel-child" class="dbm-popover-select"></select>
+                                    </div>
+                                    <p class="dbm-popover-err" id="dbm-rel-err" hidden></p>
+                                    <div class="dbm-popover-actions">
+                                        <button type="button" class="dbm-link-btn" id="dbm-rel-cancel">Скасувати</button>
+                                        <button type="button" class="dbm-tool-btn dbm-tool-btn-soft" id="dbm-rel-confirm">Додати зв'язок</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dbm-toolbar-right">
+                            <button type="button" class="dbm-link-btn" id="dbm-btn-reset">Очистити</button>
+                        </div>
+                    </div>
+
+                    <div class="dbm-canvas-shell" id="dbm-canvas-shell" aria-label="Візуальний конструктор схеми БД">
+                        <div class="dbm-canvas-inner" id="dbm-canvas-inner"></div>
+                    </div>
+                    <div class="dbm-canvas-scroll-hint">Гортайте схему горизонтально · клік по «1–∞» змінює напрямок або видаляє зв'язок</div>
+
+                    <div class="dbm-actions-bar">
+                        <div class="dbm-actions-left">
+                            <button type="button" class="dbm-btn-primary" id="dbm-btn-check">✓ Перевірити схему</button>
+                            <button type="button" class="dbm-btn-primary" id="dbm-btn-next" hidden>Наступна задача →</button>
+                            <div id="dbm-ai-slot" hidden></div>
+                        </div>
+                        <div class="dbm-actions-right">
+                            <button type="button" class="dbm-link-btn" id="dbm-btn-hint">Підказка</button>
+                            <button type="button" class="dbm-link-btn" id="dbm-btn-ddl" aria-expanded="false" aria-controls="dbm-ddl-box">SQL DDL ▾</button>
+                        </div>
+                    </div>
+
+                    <div class="dbm-hint-box" id="dbm-hint-box" hidden>
+                        <strong>Підказка:</strong> <span id="dbm-hint-text"></span>
+                    </div>
+
+                    <div class="dbm-ddl-box" id="dbm-ddl-box" hidden>
+                        <div class="dbm-ddl-head">
+                            <span class="dbm-ddl-label">SQL DDL</span>
+                            <button type="button" class="dbm-ddl-copy-btn" id="dbm-ddl-copy">Копіювати</button>
+                        </div>
+                        <pre><code id="dbm-ddl-code"></code></pre>
+                    </div>
+
+                    <div class="dbm-results" id="dbm-results" hidden aria-live="polite"></div>
+                </div>
+            </div>
+
+            <p class="dbm-footer-note">Прототип конструктора схем БД · перевірка працює локально у браузері</p>
+        </div>
+    </section>
+
+    <div class="dbm-rel-popover" id="dbm-rel-edit-popover" role="dialog" aria-label="Редагування зв'язку" hidden></div>
+
+    <script id="dbm-data" type="application/json">{"title":"Конструктор схем БД — it:olymp","description":"Інтерактивний тренажер проєктування реляційних баз даних: розбивайте плоскі таблиці на нормалізовані таблиці (3НФ), ключі PK/FK та зв'язки 1–∞ з миттєвою автоперевіркою.","hero_title":"Конструктор схем БД","hero_subtitle":"Розбийте вихідну таблицю на нормалізовані таблиці, первинні й зовнішні ключі та зв'язки 1–∞ — як перед імпортом у MS Access","scenarios":[{"id":"bookstore","title":"Книгарня","difficulty":"Базовий","difficultyCode":"easy","origin":"Тренувальне завдання · 1–∞ та усунення дублювання","summary":"Одна таблиця з Excel містить дані і про книги, і про їхніх авторів. Розділіть її так, щоб дані про автора не дублювалися для кожної книги, а нового автора можна було додати ще до публікації книг.","hint":"Створіть 2 таблиці: «Автори» (Автор, Країна автора, Рік народження) та «Книги» (Назва книги, Рік видання, Ціна). З'єднайте їх зв'язком 1–∞ від «Автори» (1) до «Книги» (∞).","grain":["book_title"],"attributes":[{"id":"book_title","name":"Назва книги","sqlType":"TEXT","entity":"book","sample":"Кобзар"},{"id":"pub_year","name":"Рік видання","sqlType":"INTEGER","entity":"book","sample":"1840"},{"id":"price","name":"Ціна, грн","sqlType":"INTEGER","entity":"book","sample":"320"},{"id":"author_name","name":"Автор","sqlType":"TEXT","entity":"author","sample":"Тарас Шевченко"},{"id":"author_country","name":"Країна автора","sqlType":"TEXT","entity":"author","sample":"Україна"},{"id":"author_birth","name":"Рік народження автора","sqlType":"INTEGER","entity":"author","sample":"1814"}],"entities":[{"id":"author","label":"Автори","keyAttrs":["author_name"],"attrs":["author_name","author_country","author_birth"],"insertTest":"Можна додати нового автора ще без жодної книги","independent":true},{"id":"book","label":"Книги","keyAttrs":["book_title"],"attrs":["book_title","pub_year","price"],"parents":["author"],"insertTest":"Кожна книга посилається на свого автора через зовнішній ключ","independent":false}],"fds":[{"det":["author_name"],"dep":"author_country"},{"det":["author_name"],"dep":"author_birth"},{"det":["book_title"],"dep":"pub_year"},{"det":["book_title"],"dep":"price"},{"det":["book_title"],"dep":"author_name"}],"m2mPairs":[],"sampleRows":[{"book_title":"Кобзар","pub_year":1840,"price":320,"author_name":"Тарас Шевченко","author_country":"Україна","author_birth":1814},{"book_title":"Гайдамаки","pub_year":1841,"price":290,"author_name":"Тарас Шевченко","author_country":"Україна","author_birth":1814},{"book_title":"Лісова пісня","pub_year":1911,"price":310,"author_name":"Леся Українка","author_country":"Україна","author_birth":1871},{"book_title":"Бояриня","pub_year":1910,"price":270,"author_name":"Леся Українка","author_country":"Україна","author_birth":1871},{"book_title":"1984","pub_year":1949,"price":380,"author_name":"Джордж Орвелл","author_country":"Велика Британія","author_birth":1903},{"book_title":"Колгосп тварин","pub_year":1945,"price":260,"author_name":"Джордж Орвелл","author_country":"Велика Британія","author_birth":1903}]},{"id":"school_journal","title":"Шкільний журнал","difficulty":"Базовий","difficultyCode":"easy","origin":"Типова схема ОІТ · ланцюжок 1–∞ + довідник","summary":"У вихідній таблиці зібрані оцінки учнів разом із даними про клас, класного керівника, предмет і викладача. Спроєктуйте нормалізовану схему (3НФ), щоб при зміні класного керівника чи викладача достатньо було оновити один рядок.","hint":"Потрібні 4 таблиці: «Класи» (Клас, Класний керівник) → «Учні» (ПІБ учня) → «Оцінки» (Дата оцінки, Оцінка) ← «Предмети» (Предмет, Викладач предмета).","grain":["student_name","subject_name","grade_date"],"attributes":[{"id":"class_code","name":"Клас","sqlType":"TEXT","entity":"class","sample":"10-А"},{"id":"homeroom_teacher","name":"Класний керівник","sqlType":"TEXT","entity":"class","sample":"Коваленко О. І."},{"id":"student_name","name":"ПІБ учня","sqlType":"TEXT","entity":"student","sample":"Мельник Іван"},{"id":"subject_name","name":"Предмет","sqlType":"TEXT","entity":"subject","sample":"Інформатика"},{"id":"subject_teacher","name":"Викладач предмета","sqlType":"TEXT","entity":"subject","sample":"Петренко С. В."},{"id":"grade_date","name":"Дата оцінки","sqlType":"TEXT","entity":"grade","sample":"2026-10-12"},{"id":"grade_value","name":"Оцінка","sqlType":"INTEGER","entity":"grade","sample":"11"}],"entities":[{"id":"class","label":"Класи","keyAttrs":["class_code"],"attrs":["class_code","homeroom_teacher"],"insertTest":"Можна додати новий клас і класного керівника без оцінок","independent":true},{"id":"student","label":"Учні","keyAttrs":["student_name"],"attrs":["student_name"],"parents":["class"],"insertTest":"Можна додати нового учня до класу ще до отримання оцінок","independent":true},{"id":"subject","label":"Предмети","keyAttrs":["subject_name"],"attrs":["subject_name","subject_teacher"],"insertTest":"Можна змінити викладача предмета в одному місці","independent":true},{"id":"grade","label":"Оцінки","keyAttrs":["student_name","subject_name","grade_date"],"attrs":["grade_date","grade_value"],"parents":["student","subject"],"insertTest":"Таблиця оцінок посилається на учня та предмет","independent":false}],"fds":[{"det":["class_code"],"dep":"homeroom_teacher"},{"det":["student_name"],"dep":"class_code"},{"det":["subject_name"],"dep":"subject_teacher"},{"det":["student_name","subject_name","grade_date"],"dep":"grade_value"}],"m2mPairs":[],"sampleRows":[{"class_code":"10-А","homeroom_teacher":"Коваленко О. І.","student_name":"Мельник Іван","subject_name":"Інформатика","subject_teacher":"Петренко С. В.","grade_date":"2026-10-12","grade_value":11},{"class_code":"10-А","homeroom_teacher":"Коваленко О. І.","student_name":"Мельник Іван","subject_name":"Алгебра","subject_teacher":"Сидоренко М. П.","grade_date":"2026-10-14","grade_value":10},{"class_code":"10-А","homeroom_teacher":"Коваленко О. І.","student_name":"Бондар Анна","subject_name":"Інформатика","subject_teacher":"Петренко С. В.","grade_date":"2026-10-12","grade_value":12},{"class_code":"10-А","homeroom_teacher":"Коваленко О. І.","student_name":"Бондар Анна","subject_name":"Алгебра","subject_teacher":"Сидоренко М. П.","grade_date":"2026-10-15","grade_value":11},{"class_code":"10-Б","homeroom_teacher":"Ткачук Н. В.","student_name":"Шевчук Максим","subject_name":"Інформатика","subject_teacher":"Петренко С. В.","grade_date":"2026-10-13","grade_value":9},{"class_code":"10-Б","homeroom_teacher":"Ткачук Н. В.","student_name":"Шевчук Максим","subject_name":"Фізика","subject_teacher":"Гнатюк І. Р.","grade_date":"2026-10-16","grade_value":12},{"class_code":"10-Б","homeroom_teacher":"Ткачук Н. В.","student_name":"Савченко Олена","subject_name":"Фізика","subject_teacher":"Гнатюк І. Р.","grade_date":"2026-10-16","grade_value":10}]},{"id":"olymp_clubs","title":"Олімпіадні гуртки","difficulty":"Середній","difficultyCode":"medium","origin":"Типова схема ОІТ · зв'язок «багато-до-багатьох» (M:N)","summary":"Один учень може відвідувати кілька гуртків, а в одному гуртку займаються багато учнів із різних шкіл. Розбийте таблицю на нормалізовані таблиці з проміжною таблицею-зв'язкою для участі в гуртках.","hint":"Створіть 4 таблиці: «Школи» (Школа, Місто школи) → «Учні» (Учень) → проміжну таблицю «Участь» (Рік вступу, Роль у гуртку) ← «Гуртки» (Гурток, Керівник гуртка).","grain":["student_name","club_name"],"attributes":[{"id":"school_name","name":"Школа","sqlType":"TEXT","entity":"school","sample":"Ліцей №145"},{"id":"school_city","name":"Місто школи","sqlType":"TEXT","entity":"school","sample":"Київ"},{"id":"student_name","name":"Учень","sqlType":"TEXT","entity":"student","sample":"Олександр Кравченко"},{"id":"club_name","name":"Гурток","sqlType":"TEXT","entity":"club","sample":"Бази даних"},{"id":"club_coach","name":"Керівник гуртка","sqlType":"TEXT","entity":"club","sample":"Іваненко Д. О."},{"id":"join_year","name":"Рік вступу","sqlType":"INTEGER","entity":"membership","sample":"2025"},{"id":"member_role","name":"Роль у гуртку","sqlType":"TEXT","entity":"membership","sample":"Капітан"}],"entities":[{"id":"school","label":"Школи","keyAttrs":["school_name"],"attrs":["school_name","school_city"],"insertTest":"Можна додати нову школу без жодного записаного учня","independent":true},{"id":"student","label":"Учні","keyAttrs":["student_name"],"attrs":["student_name"],"parents":["school"],"insertTest":"Можна зареєструвати учня ще до вибору гуртка","independent":true},{"id":"club","label":"Гуртки","keyAttrs":["club_name"],"attrs":["club_name","club_coach"],"insertTest":"Можна відкрити новий гурток, коли учасників ще немає","independent":true},{"id":"membership","label":"Участь у гуртках","keyAttrs":["student_name","club_name"],"attrs":["join_year","member_role"],"parents":["student","club"],"insertTest":"Проміжна таблиця зберігає рік вступу та роль для пари (учень, гурток)","independent":false,"isJunction":true}],"fds":[{"det":["school_name"],"dep":"school_city"},{"det":["student_name"],"dep":"school_name"},{"det":["club_name"],"dep":"club_coach"},{"det":["student_name","club_name"],"dep":"join_year"},{"det":["student_name","club_name"],"dep":"member_role"}],"m2mPairs":[{"a":"student_name","b":"club_name","edgeAttrs":["join_year","member_role"],"label":"Учень ↔ Гурток"}],"sampleRows":[{"school_name":"Ліцей №145","school_city":"Київ","student_name":"Олександр Кравченко","club_name":"Бази даних","club_coach":"Іваненко Д. О.","join_year":2025,"member_role":"Капітан"},{"school_name":"Ліцей №145","school_city":"Київ","student_name":"Олександр Кравченко","club_name":"Робототехніка","club_coach":"Лисенко В. М.","join_year":2026,"member_role":"Учасник"},{"school_name":"Ліцей №145","school_city":"Київ","student_name":"Софія Мороз","club_name":"Бази даних","club_coach":"Іваненко Д. О.","join_year":2026,"member_role":"Учасник"},{"school_name":"ЛФМЛ","school_city":"Львів","student_name":"Денис Гаврилюк","club_name":"Бази даних","club_coach":"Іваненко Д. О.","join_year":2025,"member_role":"Учасник"},{"school_name":"ЛФМЛ","school_city":"Львів","student_name":"Денис Гаврилюк","club_name":"Веб-розробка","club_coach":"Руденко А. С.","join_year":2025,"member_role":"Капітан"},{"school_name":"ДНІТ","school_city":"Дніпро","student_name":"Марія Козак","club_name":"Робототехніка","club_coach":"Лисенко В. М.","join_year":2026,"member_role":"Капітан"}]},{"id":"mechanisms_oit","title":"Еволюція механізмів (ОІТ 2026/27)","difficulty":"Середній","difficultyCode":"medium","origin":"ОІТ 2026/2027 · I етап (єдині завдання) · спрощена модель","summary":"Фрагмент реальної олімпіадної бази про механізми та винахідників: один механізм можуть створити кілька винахідників, а один винахідник — кілька механізмів. Виокреміть епохи, механізми, винахідників і проміжну таблицю зв'язку.","hint":"Створіть 4 таблиці: «Епохи» (Епоха, Період епохи) → «Механізми» (Механізм, Тип механізму, Рік винаходу) → проміжну «Механізм–Винахідник» (Внесок винахідника) ← «Винахідники» (Винахідник, Країна винахідника).","grain":["mechanism_name","inventor_name"],"attributes":[{"id":"age_name","name":"Епоха","sqlType":"TEXT","entity":"age","sample":"Стародавній світ"},{"id":"age_period","name":"Період епохи","sqlType":"TEXT","entity":"age","sample":"до V ст."},{"id":"mechanism_name","name":"Механізм","sqlType":"TEXT","entity":"mechanism","sample":"Гвинт Архімеда"},{"id":"mechanism_type","name":"Тип механізму","sqlType":"TEXT","entity":"mechanism","sample":"Гідравлічні"},{"id":"invention_year","name":"Рік винаходу","sqlType":"INTEGER","entity":"mechanism","sample":-250},{"id":"inventor_name","name":"Винахідник","sqlType":"TEXT","entity":"inventor","sample":"Архімед"},{"id":"inventor_country","name":"Країна винахідника","sqlType":"TEXT","entity":"inventor","sample":"Стародавня Греція"},{"id":"contribution","name":"Внесок винахідника","sqlType":"TEXT","entity":"mech_inv","sample":"Основний автор"}],"entities":[{"id":"age","label":"Епохи","keyAttrs":["age_name"],"attrs":["age_name","age_period"],"insertTest":"Можна додати нову історичну епоху з періодом без механізмів","independent":true},{"id":"mechanism","label":"Механізми","keyAttrs":["mechanism_name"],"attrs":["mechanism_name","mechanism_type","invention_year"],"parents":["age"],"insertTest":"Кожен механізм зберігається в одному рядку й посилається на епоху","independent":true},{"id":"inventor","label":"Винахідники","keyAttrs":["inventor_name"],"attrs":["inventor_name","inventor_country"],"insertTest":"Можна додати винахідника без дублювання країни в кожному механізмі","independent":true},{"id":"mech_inv","label":"Механізми–Винахідники","keyAttrs":["mechanism_name","inventor_name"],"attrs":["contribution"],"parents":["mechanism","inventor"],"insertTest":"Проміжна таблиця реалізує M:N між механізмами та винахідниками","independent":false,"isJunction":true}],"fds":[{"det":["age_name"],"dep":"age_period"},{"det":["mechanism_name"],"dep":"age_name"},{"det":["mechanism_name"],"dep":"mechanism_type"},{"det":["mechanism_name"],"dep":"invention_year"},{"det":["inventor_name"],"dep":"inventor_country"},{"det":["mechanism_name","inventor_name"],"dep":"contribution"}],"m2mPairs":[{"a":"mechanism_name","b":"inventor_name","edgeAttrs":["contribution"],"label":"Механізм ↔ Винахідник"}],"sampleRows":[{"age_name":"Стародавній світ","age_period":"до V ст.","mechanism_name":"Гвинт Архімеда","mechanism_type":"Гідравлічні","invention_year":-250,"inventor_name":"Архімед","inventor_country":"Стародавня Греція","contribution":"Основний автор"},{"age_name":"Стародавній світ","age_period":"до V ст.","mechanism_name":"Важіль і поліспаст","mechanism_type":"Підйомні","invention_year":-240,"inventor_name":"Архімед","inventor_country":"Стародавня Греція","contribution":"Теорія і конструкція"},{"age_name":"Промислова революція","age_period":"XVIII–XIX ст.","mechanism_name":"Парова машина Ватта","mechanism_type":"Теплові","invention_year":1776,"inventor_name":"Джеймс Ватт","inventor_country":"Шотландія","contribution":"Конденсатор і двигун"},{"age_name":"Промислова революція","age_period":"XVIII–XIX ст.","mechanism_name":"Парова машина Ватта","mechanism_type":"Теплові","invention_year":1776,"inventor_name":"Метью Болтон","inventor_country":"Англія","contribution":"Промислова реалізація"},{"age_name":"Промислова революція","age_period":"XVIII–XIX ст.","mechanism_name":"Відцентровий регулятор","mechanism_type":"Регулятори","invention_year":1788,"inventor_name":"Джеймс Ватт","inventor_country":"Шотландія","contribution":"Автоматизація обертів"},{"age_name":"Промислова революція","age_period":"XVIII–XIX ст.","mechanism_name":"Аналітична машина","mechanism_type":"Обчислювальні","invention_year":1837,"inventor_name":"Чарльз Беббідж","inventor_country":"Англія","contribution":"Архітектура машини"},{"age_name":"Промислова революція","age_period":"XVIII–XIX ст.","mechanism_name":"Аналітична машина","mechanism_type":"Обчислювальні","invention_year":1837,"inventor_name":"Ада Лавлейс","inventor_country":"Англія","contribution":"Перший алгоритм"}]},{"id":"online_store","title":"Інтернет-магазин (чеки й позиції)","difficulty":"Складний","difficultyCode":"hard","origin":"Класика обласного/всеукраїнського етапу · 2НФ + 3НФ","summary":"З вивантаження інтернет-магазину потрібно побудувати схему продажів: один клієнт робить багато замовлень, а кожне замовлення містить кілька товарів із певною кількістю. Усуньте часткові й транзитивні залежності.","hint":"Потрібні 4 таблиці: «Клієнти» (Клієнт, Email, Місто) → «Замовлення» (Номер замовлення, Дата замовлення) → «Позиції замовлення» (Кількість) ← «Товари» (Товар, Категорія товару, Ціна товару).","grain":["order_no","product_name"],"attributes":[{"id":"client_name","name":"Клієнт","sqlType":"TEXT","entity":"client","sample":"Ірина Ткаченко"},{"id":"client_email","name":"Email клієнта","sqlType":"TEXT","entity":"client","sample":"iryna@example.ua"},{"id":"client_city","name":"Місто клієнта","sqlType":"TEXT","entity":"client","sample":"Київ"},{"id":"order_no","name":"Номер замовлення","sqlType":"TEXT","entity":"order","sample":"ORD-101"},{"id":"order_date","name":"Дата замовлення","sqlType":"TEXT","entity":"order","sample":"2026-11-02"},{"id":"product_name","name":"Товар","sqlType":"TEXT","entity":"product","sample":"Клавіатура K2"},{"id":"product_cat","name":"Категорія товару","sqlType":"TEXT","entity":"product","sample":"Периферія"},{"id":"product_price","name":"Ціна товару, грн","sqlType":"INTEGER","entity":"product","sample":"2400"},{"id":"qty","name":"Кількість у замовленні","sqlType":"INTEGER","entity":"order_item","sample":"2"}],"entities":[{"id":"client","label":"Клієнти","keyAttrs":["client_name"],"attrs":["client_name","client_email","client_city"],"insertTest":"Можна додати нового клієнта ще до першого замовлення","independent":true},{"id":"order","label":"Замовлення","keyAttrs":["order_no"],"attrs":["order_no","order_date"],"parents":["client"],"insertTest":"Дата й клієнт замовлення не дублюються для кожної позиції в чеку","independent":true},{"id":"product","label":"Товари","keyAttrs":["product_name"],"attrs":["product_name","product_cat","product_price"],"insertTest":"Можна додати новий товар у каталог або змінити ціну в одному рядку","independent":true},{"id":"order_item","label":"Позиції замовлення","keyAttrs":["order_no","product_name"],"attrs":["qty"],"parents":["order","product"],"insertTest":"Кількість належить парі (Замовлення, Товар) у проміжній таблиці","independent":false,"isJunction":true}],"fds":[{"det":["client_name"],"dep":"client_email"},{"det":["client_name"],"dep":"client_city"},{"det":["order_no"],"dep":"order_date"},{"det":["order_no"],"dep":"client_name"},{"det":["product_name"],"dep":"product_cat"},{"det":["product_name"],"dep":"product_price"},{"det":["order_no","product_name"],"dep":"qty"}],"m2mPairs":[{"a":"order_no","b":"product_name","edgeAttrs":["qty"],"label":"Замовлення ↔ Товар"}],"sampleRows":[{"client_name":"Ірина Ткаченко","client_email":"iryna@example.ua","client_city":"Київ","order_no":"ORD-101","order_date":"2026-11-02","product_name":"Клавіатура K2","product_cat":"Периферія","product_price":2400,"qty":1},{"client_name":"Ірина Ткаченко","client_email":"iryna@example.ua","client_city":"Київ","order_no":"ORD-101","order_date":"2026-11-02","product_name":"Миша Pro","product_cat":"Периферія","product_price":1200,"qty":2},{"client_name":"Ірина Ткаченко","client_email":"iryna@example.ua","client_city":"Київ","order_no":"ORD-103","order_date":"2026-11-05","product_name":"Монітор 27\"","product_cat":"Дисплеї","product_price":9800,"qty":1},{"client_name":"Олег Бондар","client_email":"oleg@example.ua","client_city":"Львів","order_no":"ORD-102","order_date":"2026-11-03","product_name":"Клавіатура K2","product_cat":"Периферія","product_price":2400,"qty":3},{"client_name":"Олег Бондар","client_email":"oleg@example.ua","client_city":"Львів","order_no":"ORD-102","order_date":"2026-11-03","product_name":"USB-хаб","product_cat":"Аксесуари","product_price":650,"qty":1},{"client_name":"Наталія Сидор","client_email":"natalia@example.ua","client_city":"Дніпро","order_no":"ORD-104","order_date":"2026-11-06","product_name":"Миша Pro","product_cat":"Периферія","product_price":1200,"qty":1},{"client_name":"Наталія Сидор","client_email":"natalia@example.ua","client_city":"Дніпро","order_no":"ORD-104","order_date":"2026-11-06","product_name":"Монітор 27\"","product_cat":"Дисплеї","product_price":9800,"qty":2}]}]}</script>
+    <script src="../assets/js/ai-handoff.js?v=2f3e247d"></script>
+    <script src="../assets/js/db-modeling.js?v=80325def"></script>
+
+    <footer id="footer" class="contact-area">
+        <div class="footer-widget pt-70 pb-100">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4 col-sm-12">
+                        <div class="footer-support">
+                            <span class="mail"><a href="mailto:it@itolymp.com">it@itolymp.com</a></span>
+                        </div>
+                        <ul class="social">
+                            <li><a href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram"><i class="lni-telegram"></i></a></li>
+                            <li><a href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                            <li><a href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="col-xl-3 col-lg-3 col-sm-5">
+                        <div class="footer-link">
+                            <h6 class="footer-title">it:olymp</h6>
+                            <ul>
+                                <li><a href="../olympiads/">Архів олімпіад</a></li>
+                                <li><a href="../sql/">Тренажер запитів</a></li>
+                                <li><a href="../#about">Про нас</a></li>
+                                <li><a href="../#portfolio">Проєкти</a></li>
+                                <li><a href="../#news">Спільнота</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-5 col-sm-7">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Наші портали</h6>
+                            <ul>
+                                <li><a href="https://isdb.itolymp.com/" target="_blank" rel="noopener">isdb:olymp — посібник «Інформаційні системи та бази даних»</a></li>
+                                <li><a href="https://ioit.itolymp.com/" target="_blank" rel="noopener">ioit:olymp — матеріали Інтернет-олімпіад з ІТ 2013–2018 років</a></li>
+                                <li><a href="https://contest.itolymp.com/" target="_blank" rel="noopener">contest:olymp — система проведення онлайн-змагань</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="copyright text-center">
+                            <p class="text">it:olymp © 2013–2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="lni-chevron-up"></i></a>
+
+    <script src="../assets/js/vendor/modernizr-3.6.0.min.js"></script>
+    <script src="../assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/popper.min.js"></script>
+    <script src="../assets/js/isotope.pkgd.min.js"></script>
+    <script src="../assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../assets/js/jquery.easing.min.js"></script>
+    <script src="../assets/js/scrolling-nav.js"></script>
+    <script src="../assets/js/ajax-contact.js"></script>
+    <script src="../assets/js/slick.min.js"></script>
+    <script src="../assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
