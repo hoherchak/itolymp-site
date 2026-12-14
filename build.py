@@ -37,6 +37,18 @@ SQL_TRAINER_JS_VERSION = (
     if SQL_TRAINER_JS_PATH.exists()
     else "dev"
 )
+DB_MODELING_CSS_PATH = ROOT_DIR / "assets" / "css" / "db-modeling.css"
+DB_MODELING_CSS_VERSION = (
+    hashlib.sha256(DB_MODELING_CSS_PATH.read_bytes()).hexdigest()[:8]
+    if DB_MODELING_CSS_PATH.exists()
+    else "dev"
+)
+DB_MODELING_JS_PATH = ROOT_DIR / "assets" / "js" / "db-modeling.js"
+DB_MODELING_JS_VERSION = (
+    hashlib.sha256(DB_MODELING_JS_PATH.read_bytes()).hexdigest()[:8]
+    if DB_MODELING_JS_PATH.exists()
+    else "dev"
+)
 
 
 def esc(val: str) -> str:
@@ -1169,19 +1181,171 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
     return f"{head}\n<body class=\"page-sql\">\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
 
 
+def build_db_modeling(site: dict, dbm_data: dict) -> str:
+    root = "../"
+    head = render_head(
+        site,
+        dbm_data["title"],
+        dbm_data["description"],
+        "/db-design/",
+        root,
+        extra_css=[
+            f"{root}assets/css/ai-handoff.css?v={AI_HANDOFF_CSS_VERSION}",
+            f"{root}assets/css/db-modeling.css?v={DB_MODELING_CSS_VERSION}",
+        ],
+    )
+    navbar = render_navbar(site, root, is_home=False, active="tools")
+    tool_header = f"""        <div id="home" class="dbm-tool-header">
+            <div class="container">
+                <h1 class="dbm-tool-title">{esc(dbm_data.get("hero_title", "Конструктор схем БД"))} <span class="dbm-beta-badge">прототип</span></h1>
+                <p class="dbm-tool-subtitle">Розбийте таблицю з Excel на нормалізовані таблиці (3НФ), ключі та зв'язки 1–∞</p>
+            </div>
+        </div>"""
+
+    total_scenarios = len(dbm_data.get("scenarios", []))
+    embedded_json = json.dumps(dbm_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    content = f"""    <section id="dbm-app" class="dbm-section">
+        <div class="container">
+            <div class="dbm-topbar">
+                <div class="dbm-picker">
+                    <label for="dbm-scenario-select" class="dbm-picker-label">Задача:</label>
+                    <select id="dbm-scenario-select" class="dbm-select" aria-label="Вибір задачі моделювання БД"></select>
+                </div>
+                <div class="dbm-topbar-right">
+                    <button type="button" class="dbm-ghost-btn" id="dbm-btn-excel" aria-expanded="false" aria-controls="dbm-excel-panel">Вихідна таблиця (Excel)</button>
+                    <div class="dbm-progress-wrap" aria-label="Прогрес">
+                        <span class="dbm-progress-text" id="dbm-progress-text">0 / {total_scenarios}</span>
+                        <div class="dbm-progress-track">
+                            <div class="dbm-progress-fill" id="dbm-progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dbm-excel-panel" id="dbm-excel-panel" hidden>
+                <div class="dbm-excel-head">
+                    <div class="dbm-excel-head-left">
+                        <h5 class="dbm-excel-title">Вихідні дані (плоска таблиця з Excel)</h5>
+                        <span class="dbm-excel-note">Повторювані значення має усунути нормалізація (3НФ)</span>
+                    </div>
+                    <button type="button" class="dbm-close-icon-btn" id="dbm-excel-close" aria-label="Закрити таблицю">×</button>
+                </div>
+                <div class="dbm-excel-scroll">
+                    <table class="dbm-excel-table">
+                        <thead id="dbm-excel-thead"></thead>
+                        <tbody id="dbm-excel-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dbm-workspace">
+                <aside class="dbm-panel dbm-sidebar">
+                    <p class="dbm-task-summary" id="dbm-summary"></p>
+
+                    <div class="dbm-bank-head">
+                        <h5 class="dbm-bank-title">Банк полів</h5>
+                        <span class="dbm-bank-count" id="dbm-bank-count">0 / 0</span>
+                    </div>
+                    <div class="dbm-mobile-target" id="dbm-mobile-target">
+                        <span class="dbm-mobile-target-label">Додати в:</span>
+                        <div class="dbm-mobile-target-pills" id="dbm-mobile-target-pills"></div>
+                    </div>
+                    <div class="dbm-bank-list" id="dbm-bank-list" aria-label="Банк атрибутів вихідної таблиці"></div>
+                </aside>
+
+                <div class="dbm-panel dbm-designer">
+                    <div class="dbm-toolbar">
+                        <div class="dbm-toolbar-left">
+                            <button type="button" class="dbm-tool-btn dbm-tool-btn-soft" id="dbm-btn-add-table">+ Таблиця</button>
+                            <div class="dbm-dropdown-wrap">
+                                <button type="button" class="dbm-tool-btn" id="dbm-btn-add-rel" aria-expanded="false" aria-controls="dbm-add-rel-popover">+ Зв'язок 1–∞</button>
+                                <div class="dbm-popover" id="dbm-add-rel-popover" hidden>
+                                    <h6 class="dbm-popover-title">Створити зв'язок «один до багатьох» (1–∞)</h6>
+                                    <div class="dbm-popover-field">
+                                        <label for="dbm-rel-parent">Батьківська таблиця (сторона 1 · PK):</label>
+                                        <select id="dbm-rel-parent" class="dbm-popover-select"></select>
+                                    </div>
+                                    <div class="dbm-popover-field">
+                                        <label for="dbm-rel-child">Дочірня таблиця (сторона ∞ · отримає FK):</label>
+                                        <select id="dbm-rel-child" class="dbm-popover-select"></select>
+                                    </div>
+                                    <p class="dbm-popover-err" id="dbm-rel-err" hidden></p>
+                                    <div class="dbm-popover-actions">
+                                        <button type="button" class="dbm-link-btn" id="dbm-rel-cancel">Скасувати</button>
+                                        <button type="button" class="dbm-tool-btn dbm-tool-btn-soft" id="dbm-rel-confirm">Додати зв'язок</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dbm-toolbar-right">
+                            <button type="button" class="dbm-link-btn" id="dbm-btn-reset">Очистити</button>
+                        </div>
+                    </div>
+
+                    <div class="dbm-canvas-shell" id="dbm-canvas-shell" aria-label="Візуальний конструктор схеми БД">
+                        <div class="dbm-canvas-inner" id="dbm-canvas-inner"></div>
+                    </div>
+                    <div class="dbm-canvas-scroll-hint">Гортайте схему горизонтально · клік по «1–∞» змінює напрямок або видаляє зв'язок</div>
+
+                    <div class="dbm-actions-bar">
+                        <div class="dbm-actions-left">
+                            <button type="button" class="dbm-btn-primary" id="dbm-btn-check">✓ Перевірити схему</button>
+                            <button type="button" class="dbm-btn-primary" id="dbm-btn-next" hidden>Наступна задача →</button>
+                            <div id="dbm-ai-slot" hidden></div>
+                        </div>
+                        <div class="dbm-actions-right">
+                            <button type="button" class="dbm-link-btn" id="dbm-btn-hint">Підказка</button>
+                            <button type="button" class="dbm-link-btn" id="dbm-btn-ddl" aria-expanded="false" aria-controls="dbm-ddl-box">SQL DDL ▾</button>
+                        </div>
+                    </div>
+
+                    <div class="dbm-hint-box" id="dbm-hint-box" hidden>
+                        <strong>Підказка:</strong> <span id="dbm-hint-text"></span>
+                    </div>
+
+                    <div class="dbm-ddl-box" id="dbm-ddl-box" hidden>
+                        <div class="dbm-ddl-head">
+                            <span class="dbm-ddl-label">SQL DDL</span>
+                            <button type="button" class="dbm-ddl-copy-btn" id="dbm-ddl-copy">Копіювати</button>
+                        </div>
+                        <pre><code id="dbm-ddl-code"></code></pre>
+                    </div>
+
+                    <div class="dbm-results" id="dbm-results" hidden aria-live="polite"></div>
+                </div>
+            </div>
+
+            <p class="dbm-footer-note">Прототип конструктора схем БД · перевірка працює локально у браузері</p>
+        </div>
+    </section>
+
+    <div class="dbm-rel-popover" id="dbm-rel-edit-popover" role="dialog" aria-label="Редагування зв'язку" hidden></div>
+
+    <script id="dbm-data" type="application/json">{embedded_json}</script>
+    <script src="{root}assets/js/ai-handoff.js?v={AI_HANDOFF_JS_VERSION}"></script>
+    <script src="{root}assets/js/db-modeling.js?v={DB_MODELING_JS_VERSION}"></script>"""
+
+    footer = render_footer(site, root, is_home=False)
+    return f"{head}\n<body class=\"page-dbm\">\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
+
+
 def main():
     site = json.loads((DATA_DIR / "site.json").read_text(encoding="utf-8"))
     oly_data = json.loads((DATA_DIR / "olympiads.json").read_text(encoding="utf-8"))
     subpages = json.loads((DATA_DIR / "subpages.json").read_text(encoding="utf-8"))
     sql_data = json.loads((DATA_DIR / "sql_trainer.json").read_text(encoding="utf-8"))
+    dbm_data = json.loads((DATA_DIR / "db_modeling.json").read_text(encoding="utf-8"))
 
     (ROOT_DIR / "index.html").write_text(build_home(site), encoding="utf-8")
     (ROOT_DIR / "olympiads").mkdir(parents=True, exist_ok=True)
     (ROOT_DIR / "olympiads" / "index.html").write_text(build_olympiads(site, oly_data), encoding="utf-8")
     (ROOT_DIR / "sql").mkdir(parents=True, exist_ok=True)
     (ROOT_DIR / "sql" / "index.html").write_text(build_sql_trainer(site, sql_data), encoding="utf-8")
+    (ROOT_DIR / "db-design").mkdir(parents=True, exist_ok=True)
+    (ROOT_DIR / "db-design" / "index.html").write_text(build_db_modeling(site, dbm_data), encoding="utf-8")
 
-    routes = ["/", "/olympiads/", "/sql/"]
+    routes = ["/", "/olympiads/", "/sql/", "/db-design/"]
     for slug, meta in subpages.items():
         out_dir = ROOT_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
