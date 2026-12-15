@@ -1016,7 +1016,13 @@
         }
       ],
       "solutions": [],
-      "videos": []
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=1IgoaEO1I9A",
+          "external": "Розбір завдання з Excel (furniture.xlsx) від Максима Паламарюка (канал Сергія Карявки) — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2022/2023",
