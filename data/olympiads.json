@@ -50,6 +50,22 @@
       "year": "2026/2027",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "note": "20 грудня 2026 · тема «Вода»",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Методичні рекомендації",
+          "url": "https://drive.google.com/file/d/1M3RdZEmIQ3oFjlz1OvjWjkjNBUOeEPWR/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2026/2027",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "note": "1 листопада 2026",
       "stage": "І",
       "city": "Єдині завдання",
