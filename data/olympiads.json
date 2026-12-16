@@ -515,7 +515,12 @@
           "url": "https://drive.google.com/file/d/13CNGr1dH9xdZ6yJCe78XHz-wskVx3-NE/view?usp=sharing"
         }
       ],
-      "videos": []
+      "videos": [
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=yRnIuaW1faw"
+        }
+      ]
     },
     {
       "year": "2024/2025",
