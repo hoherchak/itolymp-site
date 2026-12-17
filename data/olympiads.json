@@ -855,9 +855,14 @@
           "external": "Розбір завдання «Дерево» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         },
         {
-          "label": "Word",
+          "label": "Word (канал Людмили Гаршиної)",
           "url": "https://www.youtube.com/watch?v=UJiZQS64ZgQ",
           "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Word (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=NmGDl-AaY-Y",
+          "external": "Розбір завдання «Дерево» від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         },
         {
           "label": "PowerPoint",
@@ -865,9 +870,14 @@
           "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
         },
         {
-          "label": "Access",
+          "label": "Access (канал Людмили Гаршиної)",
           "url": "https://www.youtube.com/watch?v=bNFESX4niFA",
           "external": "Розбір завдання «Дерево» від Людмили Гаршиної — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=4AKSOnlO-pM",
+          "external": "Розбір завдання «Дерево» від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -1042,6 +1052,11 @@
           "label": "Excel",
           "url": "https://www.youtube.com/watch?v=1IgoaEO1I9A",
           "external": "Розбір завдання з Excel (furniture.xlsx) від Максима Паламарюка (канал Сергія Карявки) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=EqsVSQBAPxY",
+          "external": "Розбір завдання з Access (1 тур обласної олімпіади) від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -1724,12 +1739,32 @@
           "url": "https://www.youtube.com/watch?v=-I4m3t09EeQ"
         },
         {
+          "label": "Excel · ч. 1 (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=rwld1_k-sQ0",
+          "external": "Розбір завдання «Біотопний акваріум» (ч. 1) від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel · ч. 2 (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=afQGw2sF96Q",
+          "external": "Розбір завдання «Біотопний акваріум» (ч. 2) від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel · ч. 3 (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=hUEtVyJ0yRM",
+          "external": "Розбір завдання «Біотопний акваріум» (ч. 3) від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
           "label": "PowerPoint",
           "url": "https://www.youtube.com/watch?v=ilE3e9pLFjY"
         },
         {
           "label": "Access",
           "url": "https://www.youtube.com/watch?v=PidW0T4pNnA"
+        },
+        {
+          "label": "Access (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=5SSgrp-enFA",
+          "external": "Розбір завдання «Домашній акваріум» від Кирила Жигарєва (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -2066,6 +2101,11 @@
         {
           "label": "Дивитись",
           "url": "https://www.youtube.com/watch?v=rASeVcbTS-A"
+        },
+        {
+          "label": "PowerPoint (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=E4bIcEHNpAM",
+          "external": "Розбір завдання «SOS-тренажер» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -2355,6 +2395,11 @@
           "label": "Excel (канал ліцею № 1, м. Полтава)",
           "url": "https://www.youtube.com/watch?v=iGfzQhSER-8",
           "external": "Розбір завдання «Архітектура» (хронологія стилів) від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel · Illumination (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=YsCI8nw5wEc",
+          "external": "Розбір завдання «illumination» від Кирила Жигарєва (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
