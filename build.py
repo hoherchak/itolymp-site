@@ -7,6 +7,7 @@ Usage:
 import hashlib
 import html as htmllib
 import json
+import re
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -408,28 +409,111 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 </div>
             </div>""")
 
-    def render_cell_links(items: list, css_cls: str, icon: str) -> str:
+    def render_doc_links(items: list, icon: str) -> str:
         if not items:
             return '<span class="archive-empty">—</span>'
         parts = []
         for x in items:
-            external_msg = x.get("external")
-            partial_msg = x.get("partial")
-            if external_msg:
-                cls = f"archive-link {css_cls} external"
-                tip_attr = f' data-tooltip="{esc(external_msg)}" title="{esc(external_msg)}"'
-            elif partial_msg:
-                cls = f"archive-link {css_cls} partial"
-                tip_attr = f' data-tooltip="{esc(partial_msg)}" title="{esc(partial_msg)}"'
-            else:
-                cls = f"archive-link {css_cls}"
-                tip_attr = ""
             item_icon = x.get("icon", icon)
             parts.append(
-                f'<a class="{cls}" href="{esc(x["url"])}" target="_blank" rel="noopener"{tip_attr}>'
+                f'<a class="archive-link doc" href="{esc(x["url"])}" target="_blank" rel="noopener">'
                 f'<i class="{esc(item_icon)}"></i> {esc(x["label"])}</a>'
             )
         return f'<div class="archive-links">{" ".join(parts)}</div>'
+
+    def extract_external_source(item: dict) -> str:
+        if item.get("source"):
+            return str(item["source"]).strip()
+        ext = item.get("external", "")
+        if "ліцей № 1, м. Полтава" in ext or "ліцею № 1, м. Полтава" in ext:
+            return "Ліцей № 1, Полтава"
+        if "Людмили Гаршиної" in ext:
+            return "Л. Гаршина"
+        if "Максима Паламарюка" in ext:
+            return "М. Паламарюк"
+        m = re.search(r'каналу\s+«([^»]+)»', ext)
+        if m:
+            return m.group(1).strip()
+        m2 = re.search(r'від\s+([^—(]+)', ext)
+        if m2:
+            return m2.group(1).strip()
+        return "Сторонній канал"
+
+    def clean_video_label(raw_label: str, is_external: bool, is_partial: bool) -> str:
+        lbl = (raw_label or "").strip()
+        if lbl == "Дивитись":
+            return "Повний розбір"
+        if is_external:
+            lbl = re.sub(r'\s*\(канал[^)]*\)\s*', '', lbl).strip()
+        if is_partial:
+            lbl = re.sub(r'\s*\(урок\)\s*', '', lbl).strip()
+        return lbl or "Розбір"
+
+    def render_video_cell(items: list) -> str:
+        if not items:
+            return '<span class="archive-empty">—</span>'
+        ours_full = []
+        ours_partial = []
+        ext_groups = []
+        ext_map = {}
+
+        for x in items:
+            if x.get("external"):
+                src = extract_external_source(x)
+                if src not in ext_map:
+                    ext_map[src] = []
+                    ext_groups.append((src, ext_map[src]))
+                ext_map[src].append(x)
+            elif x.get("partial"):
+                ours_partial.append(x)
+            else:
+                ours_full.append(x)
+
+        blocks = []
+        ours_all = ours_full + ours_partial
+        if ours_all:
+            pills = []
+            for x in ours_all:
+                partial_msg = x.get("partial")
+                item_icon = x.get("icon", "lni-youtube")
+                label = clean_video_label(x.get("label", ""), is_external=False, is_partial=bool(partial_msg))
+                if partial_msg:
+                    tip_attr = f' data-tooltip="{esc(partial_msg)}" title="{esc(partial_msg)}"'
+                    pills.append(
+                        f'<a class="archive-link video video-partial" href="{esc(x["url"])}" target="_blank" rel="noopener"{tip_attr}>'
+                        f'<i class="{esc(item_icon)}"></i> <span>{esc(label)}</span><span class="video-scope-tag">· урок</span></a>'
+                    )
+                else:
+                    pills.append(
+                        f'<a class="archive-link video video-ours" href="{esc(x["url"])}" target="_blank" rel="noopener" title="Офіційний розбір каналу it:olymp">'
+                        f'<i class="{esc(item_icon)}"></i> <span>{esc(label)}</span></a>'
+                    )
+            blocks.append(
+                f'<div class="video-group video-group-ours">'
+                f'<span class="video-source-label video-source-ours">it:olymp</span>'
+                f'<div class="video-pills">{"".join(pills)}</div>'
+                f'</div>'
+            )
+
+        for src_name, src_items in ext_groups:
+            pills = []
+            for x in src_items:
+                ext_msg = x.get("external", "")
+                item_icon = x.get("icon", "lni-youtube")
+                label = clean_video_label(x.get("label", ""), is_external=True, is_partial=False)
+                tip_attr = f' data-tooltip="{esc(ext_msg)}" title="{esc(ext_msg)}"' if ext_msg else ""
+                pills.append(
+                    f'<a class="archive-link video video-ext" href="{esc(x["url"])}" target="_blank" rel="noopener"{tip_attr}>'
+                    f'<i class="{esc(item_icon)}"></i> <span>{esc(label)}</span><span class="video-ext-arrow" aria-hidden="true">↗</span></a>'
+                )
+            blocks.append(
+                f'<div class="video-group video-group-ext">'
+                f'<span class="video-source-label">{esc(src_name)}</span>'
+                f'<div class="video-pills">{"".join(pills)}</div>'
+                f'</div>'
+            )
+
+        return f'<div class="archive-video-stack">{"".join(blocks)}</div>'
 
     def stage_level(year_str: str, stage_str: str, comp_str: str, note_str: str = "") -> str:
         if not comp_str.startswith("Олімпіада") or note_str == "UOI":
@@ -489,14 +573,26 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             return ROMAN_TO_STAGE_KEY.get(base, "")
         return ""
 
-    def render_archive_section(sec_id: str, title: str, subtitle: str, sec_rows: list, nested: bool = False) -> str:
+    def render_archive_section(
+        sec_id: str,
+        title: str,
+        subtitle: str,
+        sec_rows: list,
+        nested: bool = False,
+        mode: str = "oit",
+    ) -> str:
         if not sec_rows:
             return ""
+        col_count = 4 if mode == "ioit" else 5
         rows_html = []
         years_ordered = []
         stages_present = set()
         regions_present = set()
+        has_any_our_video = False
+        has_any_ext_video = False
+        has_any_video_in_section = False
         prev_year = None
+
         for row in sec_rows:
             year = row["year"]
             if year not in years_ordered:
@@ -505,7 +601,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 prev_year = year
                 year_label = f"{year} навчальний рік" if "/" in year else f"{year} роки"
                 rows_html.append(f"""                        <tr class="year-group-row" data-group-year="{esc(year)}">
-                            <td colspan="6">{esc(year_label)}</td>
+                            <td colspan="{col_count}">{esc(year_label)}</td>
                         </tr>""")
 
             comp = row["competition"]
@@ -518,20 +614,70 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             city = row.get("city", "—")
             if city and city != "—":
                 regions_present.add(city)
-            note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
+
+            tasks = row.get("tasks", [])
+            solutions = row.get("solutions", [])
+            videos = row.get("videos", [])
+            row_has_ours = any(not v.get("external") for v in videos)
+            row_has_ext = any(v.get("external") for v in videos)
+            row_has_any = len(videos) > 0
+            if row_has_ours:
+                has_any_our_video = True
+            if row_has_ext:
+                has_any_ext_video = True
+            if row_has_any:
+                has_any_video_in_section = True
+
             if stage and stage != "—":
                 level_html = f'<span class="stage-level">{esc(level)}</span>' if level else ""
                 stage_html = f'<div class="stage-cell"><span class="stage-name">{esc(stage)}</span>{level_html}</div>'
             else:
                 stage_html = '<span class="archive-empty">—</span>'
-            rows_html.append(f"""                        <tr class="archive-data-row" data-year="{esc(year)}" data-stage="{esc(stage_key)}" data-region="{esc(city)}">
-                            <td class="col-comp"><div class="comp-info"><span class="comp-name">{esc(comp)}</span>{note_html}</div></td>
-                            <td class="col-stage">{stage_html}</td>
-                            <td class="col-city">{esc(city)}</td>
-                            <td class="col-links">{render_cell_links(row.get('tasks', []), 'doc', 'lni-files')}</td>
-                            <td class="col-links">{render_cell_links(row.get('solutions', []), 'doc', 'lni-check-mark-circle')}</td>
-                            <td class="col-video">{render_cell_links(row.get('videos', []), 'video', 'lni-youtube')}</td>
-                        </tr>""")
+
+            tasks_cls = "col-links" + ("" if tasks else " is-empty-cell")
+            sols_cls = "col-links" + ("" if solutions else " is-empty-cell")
+            vid_cls = "col-video" + ("" if videos else " is-empty-cell")
+
+            if mode == "ioit":
+                ioit_meta = note or comp
+                meta_html = f'<span class="comp-note">{esc(ioit_meta)}</span>' if ioit_meta else ""
+                first_cells = (
+                    f'<td class="col-stage-ioit" data-col-label="Етап">'
+                    f'<div class="stage-cell"><span class="stage-name">{esc(stage)}</span>{meta_html}</div>'
+                    f'</td>'
+                )
+            elif mode == "informatics":
+                sub_parts = [p for p in (city if city != "—" else "", note) if p]
+                sub_html = f'<span class="comp-note">{esc(" · ".join(sub_parts))}</span>' if sub_parts else ""
+                first_cells = (
+                    f'<td class="col-stage" data-col-label="Етап">{stage_html}</td>\n'
+                    f'                            <td class="col-region" data-col-label="Змагання">'
+                    f'<div class="comp-info"><span class="comp-name">{esc(comp)}</span>{sub_html}</div></td>'
+                )
+            else:
+                # mode == "oit": concise 5-column layout without repeating section title 156 times
+                has_region = bool(city and city != "—")
+                note_html = f'<span class="comp-note">{esc(note)}</span>' if note else ""
+                region_display = (
+                    f'<span class="region-name">{esc(city)}</span>'
+                    if has_region
+                    else '<span class="archive-empty">—</span>'
+                )
+                region_cls = "col-region" + ("" if (has_region or note) else " is-empty-cell")
+                first_cells = (
+                    f'<td class="col-stage" data-col-label="Етап">{stage_html}</td>\n'
+                    f'                            <td class="{region_cls}" data-col-label="Регіон">'
+                    f'<div class="comp-info">{region_display}{note_html}</div></td>'
+                )
+
+            rows_html.append(
+                f"""                        <tr class="archive-data-row" data-year="{esc(year)}" data-stage="{esc(stage_key)}" data-region="{esc(city)}" data-has-our-video="{'1' if row_has_ours else '0'}" data-has-any-video="{'1' if row_has_any else '0'}">
+                            {first_cells}
+                            <td class="{tasks_cls}" data-col-label="Завдання">{render_doc_links(tasks, 'lni-files')}</td>
+                            <td class="{sols_cls}" data-col-label="Розв'язки">{render_doc_links(solutions, 'lni-check-mark-circle')}</td>
+                            <td class="{vid_cls}" data-col-label="Відеорозбір">{render_video_cell(videos)}</td>
+                        </tr>"""
+            )
 
         year_options = "\n".join(
             f'                                <option value="{esc(y)}">{esc(y)}</option>'
@@ -583,11 +729,50 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                                 </select>
                             </div>""")
 
+        if has_any_video_in_section and (has_any_our_video or has_any_ext_video):
+            video_select_id = f"{sec_id}-video-filter"
+            v_opts = ['                                    <option value="all">Усі</option>']
+            if has_any_our_video:
+                v_opts.append('                                    <option value="ours">Лише it:olymp</option>')
+            if has_any_ext_video or has_any_our_video:
+                v_opts.append('                                    <option value="any">Усі з відео</option>')
+            filter_groups.append(f"""                            <div class="filter-group">
+                                <label class="filter-label" for="{esc(video_select_id)}">Відео:</label>
+                                <select id="{esc(video_select_id)}" class="archive-select" data-archive-video-filter>
+{chr(10).join(v_opts)}
+                                </select>
+                            </div>""")
+
+        if mode == "ioit":
+            thead_html = """                                <tr>
+                                    <th class="th-stage-ioit">Етап / Турнір</th>
+                                    <th class="th-links">Завдання</th>
+                                    <th class="th-links">Розв'язки</th>
+                                    <th class="th-video">Відеорозбір</th>
+                                </tr>"""
+        elif mode == "informatics":
+            thead_html = """                                <tr>
+                                    <th class="th-stage">Етап</th>
+                                    <th class="th-region">Змагання</th>
+                                    <th class="th-links">Завдання</th>
+                                    <th class="th-links">Розв'язки</th>
+                                    <th class="th-video">Відеорозбір</th>
+                                </tr>"""
+        else:
+            thead_html = """                                <tr>
+                                    <th class="th-stage">Етап</th>
+                                    <th class="th-region">Регіон</th>
+                                    <th class="th-links">Завдання</th>
+                                    <th class="th-links">Розв'язки</th>
+                                    <th class="th-video">Відеорозбір</th>
+                                </tr>"""
+
         wrap_cls = "archive-nested-subsection" if nested else "archive-subsection"
         hdr_cls = "archive-nested-header" if nested else "archive-subsection-header"
         title_tag = "h6" if nested else "h5"
         title_cls = "archive-nested-title" if nested else "archive-subsection-title"
         sub_cls = "archive-nested-subtitle" if nested else "archive-subsection-subtitle"
+        table_cls = f"table olympiad-archive-table archive-table-{mode}"
         return f"""                <div class="{wrap_cls}" id="{esc(sec_id)}" data-archive-section>
                     <div class="{hdr_cls}">
                         <{title_tag} class="{title_cls}">{esc(title)}</{title_tag}>
@@ -603,21 +788,14 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                         </div>
                     </div>
                     <div class="table-responsive olympiad-table-wrap">
-                        <table class="table olympiad-archive-table">
+                        <table class="{table_cls}">
                             <thead>
-                                <tr>
-                                    <th>Змагання</th>
-                                    <th>Етап</th>
-                                    <th>Регіон</th>
-                                    <th>Завдання</th>
-                                    <th>Розв'язки</th>
-                                    <th>Відеорозбір</th>
-                                </tr>
+{thead_html}
                             </thead>
                             <tbody>
 {chr(10).join(rows_html)}
                                 <tr class="archive-empty-row" data-archive-empty style="display:none;">
-                                    <td colspan="6" class="text-center archive-no-results">За вибраними фільтрами нічого не знайдено. <button type="button" class="archive-empty-reset" data-archive-reset>Скинути фільтри</button></td>
+                                    <td colspan="{col_count}" class="text-center archive-no-results">За вибраними фільтрами нічого не знайдено. <button type="button" class="archive-empty-reset" data-archive-reset>Скинути фільтри</button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -653,6 +831,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             "ІОІТ у номінації ІСБД (2015–2018) та Дистанційний турнір з ІТ (2013–2015).",
             isdb_rows,
             nested=True,
+            mode="ioit",
         ),
         render_archive_section(
             "archive-web",
@@ -660,6 +839,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             "ІОІТ у номінації «Веб-технології» (2016–2018).",
             web_rows,
             nested=True,
+            mode="ioit",
         ),
     ]))
 
@@ -683,6 +863,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             "Олімпіада з інформаційних технологій",
             "Всеукраїнська учнівська олімпіада з інформаційних технологій — районні, міські, обласні та всеукраїнські етапи.",
             oit_rows,
+            mode="oit",
         ),
         ioit_section_html,
         render_archive_section(
@@ -690,6 +871,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             "Олімпіада з інформатики",
             "Олімпіади та відбіркові тури з інформатики (спортивного програмування).",
             informatics_rows,
+            mode="informatics",
         ),
     ]))
 
@@ -706,6 +888,13 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                     <a class="archive-nav-btn page-scroll" href="#archive-ioit">Інтернет-олімпіада з інформаційних технологій</a>
                     <a class="archive-nav-btn page-scroll" href="#archive-informatics">Олімпіада з інформатики</a>
                 </div>
+                <div class="archive-video-legend" aria-label="Позначення відеорозборів">
+                    <span class="legend-item"><span class="legend-pill legend-pill-ours"><i class="lni-youtube"></i> Excel</span> — розбір <strong>it:olymp</strong></span>
+                    <span class="legend-sep" aria-hidden="true">·</span>
+                    <span class="legend-item"><span class="legend-pill legend-pill-partial"><i class="lni-youtube"></i> Excel <span class="video-scope-tag">· урок</span></span> — фрагмент уроку it:olymp</span>
+                    <span class="legend-sep" aria-hidden="true">·</span>
+                    <span class="legend-item"><span class="legend-pill legend-pill-ext"><i class="lni-youtube"></i> Excel <span class="video-ext-arrow" aria-hidden="true">↗</span></span> — сторонній канал</span>
+                </div>
 {subsections_html}
             </div>"""
 
@@ -715,6 +904,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             var yearSelect = section.querySelector('[data-archive-year-filter]');
             var stageSelect = section.querySelector('[data-archive-stage-filter]');
             var regionSelect = section.querySelector('[data-archive-region-filter]');
+            var videoSelect = section.querySelector('[data-archive-video-filter]');
             var resetBtns = section.querySelectorAll('[data-archive-reset]');
             var toolbarResetBtn = section.querySelector('.archive-filters [data-archive-reset]');
             var rows = section.querySelectorAll('tbody tr.archive-data-row');
@@ -726,20 +916,29 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 var year = yearSelect ? yearSelect.value : 'all';
                 var stage = stageSelect ? stageSelect.value : 'all';
                 var region = regionSelect ? regionSelect.value : 'all';
-                var hasActive = (year !== 'all' || stage !== 'all' || region !== 'all');
+                var video = videoSelect ? videoSelect.value : 'all';
+                var hasActive = (year !== 'all' || stage !== 'all' || region !== 'all' || video !== 'all');
                 var visibleByYear = {};
                 var total = 0;
 
                 if (yearSelect) yearSelect.classList.toggle('is-active', year !== 'all');
                 if (stageSelect) stageSelect.classList.toggle('is-active', stage !== 'all');
                 if (regionSelect) regionSelect.classList.toggle('is-active', region !== 'all');
+                if (videoSelect) videoSelect.classList.toggle('is-active', video !== 'all');
                 if (toolbarResetBtn) toolbarResetBtn.hidden = !hasActive;
+                section.dataset.videoFilter = video;
 
                 rows.forEach(function (tr) {
+                    var videoMatch = (
+                        video === 'all' ||
+                        (video === 'ours' && tr.dataset.hasOurVideo === '1') ||
+                        (video === 'any' && tr.dataset.hasAnyVideo === '1')
+                    );
                     var show = (
                         (year === 'all' || tr.dataset.year === year) &&
                         (stage === 'all' || tr.dataset.stage === stage) &&
-                        (region === 'all' || tr.dataset.region === region)
+                        (region === 'all' || tr.dataset.region === region) &&
+                        videoMatch
                     );
                     tr.style.display = show ? '' : 'none';
                     if (show) {
@@ -758,7 +957,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                 }
             }
 
-            [yearSelect, stageSelect, regionSelect].forEach(function (sel) {
+            [yearSelect, stageSelect, regionSelect, videoSelect].forEach(function (sel) {
                 if (sel) sel.addEventListener('change', applyFilters);
             });
 
@@ -767,6 +966,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
                     if (yearSelect) yearSelect.value = 'all';
                     if (stageSelect) stageSelect.value = 'all';
                     if (regionSelect) regionSelect.value = 'all';
+                    if (videoSelect) videoSelect.value = 'all';
                     applyFilters();
                 });
             });
@@ -774,7 +974,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
     })();
     </script>"""
 
-    content = f"""    <section id="content" class="pricing-area pricing-one pt-95 pb-100">
+    content = f"""    <section id="content" class="pricing-area pricing-one pt-50 pb-100">
         <div class="container">
 {chr(10).join(seasons_html)}
 {archive_section}
@@ -793,7 +993,7 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
 {filter_script}"""
 
     footer = render_footer(site, root, is_home=False)
-    return f"{head}\n<body>\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
+    return f"{head}\n<body class=\"page-olympiads\">\n    <header class=\"header-area\">\n{navbar}\n\n{hero}\n    </header>\n\n{content}\n\n{footer}"
 
 
 def build_subpage(site: dict, meta: dict) -> str:
