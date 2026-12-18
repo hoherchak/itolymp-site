@@ -1647,6 +1647,11 @@
         {
           "label": "Дивитись",
           "url": "https://www.youtube.com/watch?v=QyhLVv0uRLI"
+        },
+        {
+          "label": "Access (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=CWszFiYR6jo",
+          "external": "Розбір завдання «ЗНО» від Кирила Жигарєва (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -1703,6 +1708,11 @@
         {
           "label": "Excel",
           "url": "https://www.youtube.com/watch?v=30HCbvskwck"
+        },
+        {
+          "label": "Excel · Stellarium (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=aeYCURofVUY",
+          "external": "Розбір завдання «Excel-Stellarium» від Олександра Ромашка (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -2276,6 +2286,37 @@
       "year": "2018/2019",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/16x-Jvy67iQAZjlsYjxkasvz5UZk7oHHF/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1IA_KSENXVC9Pd0X8Atz8sexz_wDc4MGD/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/15GwNhn3Ssytx_E4eaWi8sOyOnsfHXN20/view?usp=sharing"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=Rc7-N_kQfIs",
+          "external": "Розбір цікавих елементів завдання «Полтавщина святкує» від Олександра Ромашка (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "stage": "ІІ",
       "city": "Тернопільська обл.",
       "tasks": [
@@ -2465,6 +2506,16 @@
           "label": "Excel",
           "url": "https://www.youtube.com/watch?v=Cbb2P3D-8Fw",
           "partial": "Частковий розбір фрагмента завдання в рамках уроку «Хитрощі діаграм ІІІ»"
+        },
+        {
+          "label": "Excel · ч. 1 (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=tnCVRVdZEso",
+          "external": "Розбір завдання «Рейтинги телеканалів» (ч. 1) від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Excel · ч. 2 (канал ліцею № 1, м. Полтава)",
+          "url": "https://www.youtube.com/watch?v=p5n-dd1vDe0",
+          "external": "Розбір завдання «Рейтинги телеканалів» (ч. 2) від Дениса Койнаша (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
     },
@@ -2534,8 +2585,8 @@
       "city": "Запорізька обл.",
       "tasks": [
         {
-          "label": "Word",
-          "url": "https://drive.google.com/drive/folders/1b05zM3w7AUy2oq2r6ieBozg-Mj6e8rNC?usp=sharing"
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1gGvyu8gLgnvPm4bWhxTi-5bTsexyfd4e/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -2612,6 +2663,59 @@
       ],
       "solutions": [],
       "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/12_JcNBAWm7DILHFFKQFRShA6PrD8VxSn/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1eLjMlnElrvL0Zh9JwXmgrDa7GXBqf1UV/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=HoggTgZTZ38",
+          "external": "Розбір завдання з Excel від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1fVngmoamN67UfqtRXICfFcwGyq9xe8sx/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/15JL6UJmupqVvi1fTWYNpzycQlx1gAl18/view?usp=sharing"
+        }
+      ],
+      "videos": [
+        {
+          "label": "Excel",
+          "url": "https://www.youtube.com/watch?v=zd76vtpBaHc",
+          "external": "Розбір завдання «ЗНО з української мови» від Олександра Ромашка (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
+        }
+      ]
     },
     {
       "year": "2017/2018",
