@@ -310,6 +310,11 @@
           "label": "Excel (ч. 2)",
           "url": "https://www.youtube.com/watch?v=62YaruQlybY",
           "external": "Розбір завдання «Яблунева ненажера» від каналу «Сучасна інформатика» — відео не з каналу it:olymp"
+        },
+        {
+          "label": "Access",
+          "url": "https://www.youtube.com/watch?v=beM45VeTFus",
+          "external": "Розбір завдання «Продажі техніки Apple» від каналу «Інформатика просто» — відео не з каналу it:olymp"
         }
       ]
     },
@@ -1386,6 +1391,22 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1NPZ8ouYc5i1b_jn96gxG-_du7eb2VzG2/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Вірусна активність»",
+      "stage": "ІІ",
+      "city": "Черкаська обл.",
+      "tasks": [
+        {
+          "label": "Excel",
+          "url": "https://drive.google.com/file/d/1X_TqzaiMSLjZw87-GvCdY2WOAjFpl26_/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -2956,6 +2977,22 @@
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "Відбори · ІІ тур",
+      "city": "м. Київ",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1ifo8dwpBlkGsmaeJ6jMKM6xhdg9mTDKF/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
@@ -3252,7 +3289,7 @@
       "tasks": [
         {
           "label": "Умови",
-          "url": "https://drive.google.com/file/d/1mUZhEXAVAT3DtCe_VwykzR2k9XKDM2Jl/view?usp=sharing"
+          "url": "https://drive.google.com/file/d/1E5ciUEWok8nY2Hdac2td65Zk9X7Hu7UU/view?usp=sharing"
         },
         {
           "label": "Критерії",
@@ -3262,7 +3299,7 @@
       "solutions": [
         {
           "label": "Авторські",
-          "url": "https://drive.google.com/file/d/1rb_4e0gqy7ZKGL8T6dTgM2tISgz4iKRY/view?usp=sharing"
+          "url": "https://drive.google.com/file/d/1L_ZU_lISafnFURf0-ZatvEB4_5WcusIn/view?usp=sharing"
         }
       ],
       "videos": []
@@ -3597,6 +3634,22 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "Відбори · ІІ тур",
+      "city": "м. Київ",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1-4zLsmixsoUcm0qY3up_V61u_is5PToo/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
@@ -3795,6 +3848,11 @@
           "label": "Word",
           "url": "https://www.youtube.com/watch?v=G6W7QgoQaB8",
           "partial": "Частковий розбір фрагмента завдання в рамках уроку «Графіка ІІ» курсу Word"
+        },
+        {
+          "label": "Word",
+          "url": "https://www.youtube.com/watch?v=Vogi3UitR98",
+          "external": "Офіційний вебінар-розбір І туру І етапу від каналу «Дистанційний турнір з інформаційних технологій» — відео не з каналу it:olymp"
         }
       ]
     },

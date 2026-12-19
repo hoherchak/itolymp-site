@@ -1,0 +1,843 @@
+{
+  "_doc": "Реєстр уже перевірених YouTube-відео, каналів і архівів для скілу itolymp-site-maintenance. Щоденний ретроспективний пошук пропускає відео ID із rejected_videos і сканує checked_channels лише новіше за latest_video_published.",
+  "last_full_inventory": "2026-12-19",
+  "checked_channels": {
+    "UCXAUEq8addC_yW8627Pg_gg": {
+      "name": "Олімп інформаційних технологій - it:olymp",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-12-19",
+      "status": "primary_official"
+    },
+    "UC0EWtJSAlAAUqEDnesfvLAw": {
+      "name": "Інформатичний профіль. Ліцей № 1, м. Полтава (@informatika_licey_1)",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-11-12",
+      "status": "mixed_ui_check_new_only"
+    },
+    "UCP_036g7z43YNVmN8uaaaaA": {
+      "name": "Людмила Гаршина",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2025-05-31",
+      "status": "verified_uk"
+    },
+    "UCjketeF1epqD5z6esQUuMOw": {
+      "name": "Сучасна інформатика",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-10-27",
+      "status": "verified_uk"
+    },
+    "UCT0-u3XBgvs4-7mxMWe-0UQ": {
+      "name": "Якось у школі",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-12-03",
+      "status": "mixed_ui_check_new_only"
+    },
+    "UC03jLFO-ZhElV7mOpm3clpg": {
+      "name": "Сергій Сергійович Карявка",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2024-03-05",
+      "status": "mixed_ui_check_new_only"
+    },
+    "UCN9HZaUEGknkwxPz8lU5aiw": {
+      "name": "Вчитель Фізики та Інформатики",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-12-08",
+      "status": "verified_uk"
+    },
+    "UCQVrSbFvxm2gdR8m54M3ogA": {
+      "name": "Анастасія Вовк (@informatikazllogos)",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-02-23",
+      "status": "mixed_ui_check_new_only"
+    },
+    "UCqZ0i_In_VWsQPUqmiOvg-Q": {
+      "name": "Тетяна Геращенко",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-11-13",
+      "status": "verified_uk_mostly_prep"
+    },
+    "UCy7a8EAxopeTLPh_qz5Wh-Q": {
+      "name": "Інформатика просто",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-10-27",
+      "status": "verified_uk"
+    },
+    "UCR1lTUuRJTfOD6PbrWOidwA": {
+      "name": "Дистанційний турнір з інформаційних технологій (ДТІТ)",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2014-11-29",
+      "status": "archived_complete"
+    },
+    "UClSd2RvKFR67rGQNWK8ZFPQ": {
+      "name": "Інформатичний навігатор",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2023-12-12",
+      "status": "verified_uk_prep_only"
+    },
+    "UCBtS1s2ryw2s0qwSwrX5haw": {
+      "name": "Дмитро Покришень",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2025-04-02",
+      "status": "ru_office_ui_historical"
+    },
+    "UCVp6QR1nmDtYeTJK-DlTIfA": {
+      "name": "Інформатика Благодатнівська ЗОШ",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2022-01-31",
+      "status": "ru_office_ui_historical"
+    },
+    "UC3IvqHXhunxxYlEEGohhU9w": {
+      "name": "Alina N",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2018-12-14",
+      "status": "ru_language_and_ui"
+    },
+    "UC-FKRz0STH_HF9-J9rMJ3ng": {
+      "name": "Lazarus уроки",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2021-04-14",
+      "status": "ru_office_ui_historical"
+    },
+    "UCEuNIHUiNOJW9ltrXJWIDSg": {
+      "name": "Pro100",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2026-09-16",
+      "status": "prep_and_school_stage"
+    },
+    "UCCCB2YKIcw4OabOba9objpA": {
+      "name": "Ліцей Інформатика",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2025-11-12",
+      "status": "ru_office_ui"
+    },
+    "UCvhouq-UXbPGdVk6Ns0cAhA": {
+      "name": "IvanInform",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2023-12-13",
+      "status": "ru_office_ui"
+    },
+    "UCWZCVNwUR5kvGQ392MWPp2w": {
+      "name": "Хмельницький ОІППО ім. А. Назаренка",
+      "last_checked": "2026-12-19",
+      "latest_video_published": "2019-06-19",
+      "status": "prep_lectures_only"
+    }
+  },
+  "rejected_videos": {
+    "kPkbgzqDYgQ": {
+      "url": "https://www.youtube.com/watch?v=kPkbgzqDYgQ",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Завдання з III етапу ВСЕУКРАЇНСЬКОЇ УЧНІВСЬКОЇ ОЛІМПІАДИ З ІТ 2 тур, EXCEL",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "PYpjA36pemo": {
+      "url": "https://www.youtube.com/watch?v=PYpjA36pemo",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Всеукраїнська УЧНІВСЬКА Інтернет-олімпіада з ІТ 2022 н.р. Текстовий редактор Кріптовалюта",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "ZtwPG0nMbto": {
+      "url": "https://www.youtube.com/watch?v=ZtwPG0nMbto",
+      "channel": "Якось у школі",
+      "title": "Підготовка до олімпіади з інформаційних технологій. Word. Документ 0001",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "vF1kXQVZO1E": {
+      "url": "https://www.youtube.com/watch?v=vF1kXQVZO1E",
+      "channel": "Анастасія Вовк",
+      "title": "Розбір завдання Word РАЙОННОЇ ОЛІМПІАДИ З ІНФОРМАЦІЙНИХ ТЕХНОЛОГІЙ (2017-2018)",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "s4G2FrUY3WE": {
+      "url": "https://www.youtube.com/watch?v=s4G2FrUY3WE",
+      "channel": "Ліцей Інформатика",
+      "title": "розбір задачі по текстовому процесору. Олімпіада ІКТ І етап, 2025 р.",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "aKbQXcsHHkM": {
+      "url": "https://www.youtube.com/watch?v=aKbQXcsHHkM",
+      "channel": "Сергій Сергійович Карявка",
+      "title": "Розбір районної олімпіади з ІТ 2022р.",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "zTAEnsgYsY8": {
+      "url": "https://www.youtube.com/watch?v=zTAEnsgYsY8",
+      "channel": "Дистанційний турнір з інформаційних технологій",
+      "title": "Розбір І туру І етапу: Редактор презентацій PowerPoint",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "zFAIii0Mb48": {
+      "url": "https://www.youtube.com/watch?v=zFAIii0Mb48",
+      "channel": "Дистанційний турнір з інформаційних технологій",
+      "title": "Розбір І туру І етапу Дистанційного турніру (повний запис, містить частину з рос. UI)",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "gJQpftSbmsQ": {
+      "url": "https://www.youtube.com/watch?v=gJQpftSbmsQ",
+      "channel": "Дистанційний турнір з інформаційних технологій",
+      "title": "Розбір І туру І етапу: Табличний процесор Excel (дубль qvB_gxzIU6c на @itolymp)",
+      "reason": "duplicate",
+      "checked_at": "2026-12-19"
+    },
+    "qXNgxpWO0yw": {
+      "url": "https://www.youtube.com/watch?v=qXNgxpWO0yw",
+      "channel": "Lazarus уроки",
+      "title": "ВСЕУКРАЇНСЬКА УЧНІВСЬКА ОЛІМПІАДА З ІТ ІIІ етап Задача «Радар»",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "5E46z_a3-X4": {
+      "url": "https://www.youtube.com/watch?v=5E46z_a3-X4",
+      "channel": "Lazarus уроки",
+      "title": "Excel Олімпіада з ІКТ Слідчий експеримент",
+      "reason": "not_archive_task",
+      "checked_at": "2026-12-19"
+    },
+    "hw28SmZCtJo": {
+      "url": "https://www.youtube.com/watch?v=hw28SmZCtJo",
+      "channel": "Михайло Дериведмідь",
+      "title": "завдання олімпіади ІКТ з powerpoint перезалив з поясненням",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "-6PgWaxI1eo": {
+      "url": "https://www.youtube.com/watch?v=-6PgWaxI1eo",
+      "channel": "IvanInform",
+      "title": "Олімпіадне завдання (Word) з Інформаційних технологій",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "vVqI1522fKk": {
+      "url": "https://www.youtube.com/watch?v=vVqI1522fKk",
+      "channel": "Alina N",
+      "title": "Всеукраїнська олімпіада з інформаційних технологій (ІКТ) 2018 Excel",
+      "reason": "ru_language_and_ui",
+      "checked_at": "2026-12-19"
+    },
+    "nomeLCV4JbE": {
+      "url": "https://www.youtube.com/watch?v=nomeLCV4JbE",
+      "channel": "Alina N",
+      "title": "Розбір завдання IV етапу Всеукраїнської олімпіади з ІТ (ІКТ) illuminations в Excel",
+      "reason": "ru_language_and_ui",
+      "checked_at": "2026-12-19"
+    },
+    "aRG6oY8K6Qg": {
+      "url": "https://www.youtube.com/watch?v=aRG6oY8K6Qg",
+      "channel": "Alina N",
+      "title": "Розбір завдань IV етапу олімпіади з інформаційних технологій (ІКТ) Excel",
+      "reason": "ru_language_and_ui",
+      "checked_at": "2026-12-19"
+    },
+    "bRSIwFAmoWg": {
+      "url": "https://www.youtube.com/watch?v=bRSIwFAmoWg",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади з ІТ. Архітектура України. 4 етап 2017-2018 1 тур",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "v8oM9Yb4nWo": {
+      "url": "https://www.youtube.com/watch?v=v8oM9Yb4nWo",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ IV етап 2016 2017 Частина 1",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "2XNpFecZE38": {
+      "url": "https://www.youtube.com/watch?v=2XNpFecZE38",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ IV етап 2016 2017 Частина 2",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "fm_XoVH4xGs": {
+      "url": "https://www.youtube.com/watch?v=fm_XoVH4xGs",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ IV етап 2015 2016",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "0ek0YvPf_C0": {
+      "url": "https://www.youtube.com/watch?v=0ek0YvPf_C0",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ. ІІІ етап 2014-2015 Частина 1",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "bhzETVUHZzk": {
+      "url": "https://www.youtube.com/watch?v=bhzETVUHZzk",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ. ІІІ етап 2014-2015 Частина 2",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "qN5PfTG5esE": {
+      "url": "https://www.youtube.com/watch?v=qN5PfTG5esE",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади з ІТ. Lego. 4 етап 2017-2018 2 тур",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "92mMyvoIG3M": {
+      "url": "https://www.youtube.com/watch?v=92mMyvoIG3M",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання 4 етапу 1 туру 2018-2019 ІТ База даних Автомобілі",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "MiIif-I-6mI": {
+      "url": "https://www.youtube.com/watch?v=MiIif-I-6mI",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ. ІІІ етап 2018-2019 ІТ БД Аеропорти",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "ccfLfxnXaw4": {
+      "url": "https://www.youtube.com/watch?v=ccfLfxnXaw4",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІІ етап 2019 2020 Дніпро БД Fish",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "_UbabB47Xlo": {
+      "url": "https://www.youtube.com/watch?v=_UbabB47Xlo",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІ етап 2019-2020 ІТ Чернігів БД Споруди",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "FrJ0PmlYhYE": {
+      "url": "https://www.youtube.com/watch?v=FrJ0PmlYhYE",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІ етап 2019-2020 Хмельницький БД Нобелівські лауреати",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "b13WLuX4oz0": {
+      "url": "https://www.youtube.com/watch?v=b13WLuX4oz0",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІ етап 2019-2020 Вінниця БД Магазин",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "ztB6kKIckM4": {
+      "url": "https://www.youtube.com/watch?v=ztB6kKIckM4",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІ етап 2019 2020 Дніпро БД Камери",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "bhQH4Cto87Y": {
+      "url": "https://www.youtube.com/watch?v=bhQH4Cto87Y",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІ етап 2018-2019 Вінниця БД Еко",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "x74oKtjsA6M": {
+      "url": "https://www.youtube.com/watch?v=x74oKtjsA6M",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІ етап 2016-2017 Вінниця БД Кодування",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "yV5zWXvjhJk": {
+      "url": "https://www.youtube.com/watch?v=yV5zWXvjhJk",
+      "channel": "Дмитро Покришень",
+      "title": "Єнот полоскун. Завдання з баз даних ІІ етап 2017 2018 рік",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "-LdbaQ8HALE": {
+      "url": "https://www.youtube.com/watch?v=-LdbaQ8HALE",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ ІІ етап Вінниця",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "Jfi7QNhBRKI": {
+      "url": "https://www.youtube.com/watch?v=Jfi7QNhBRKI",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання першої Всеукраїнської on-line олімпіади ІТ 2020 БД Netflix",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "Dv6dv_5-qGU": {
+      "url": "https://www.youtube.com/watch?v=Dv6dv_5-qGU",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ. IV етап 2017-2018 ІОІТ",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "4F5BCU-YtL4": {
+      "url": "https://www.youtube.com/watch?v=4F5BCU-YtL4",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ. ІІІ етап 2017-2018 Інтернет олімпіада",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "rMv3p1Cfnys": {
+      "url": "https://www.youtube.com/watch?v=rMv3p1Cfnys",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади ІТ. ІІІ етап 2018-2019 ІОІТ",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "cd6Jba9H6Tk": {
+      "url": "https://www.youtube.com/watch?v=cd6Jba9H6Tk",
+      "channel": "Дмитро Покришень",
+      "title": "Підготовка до олімпіади. IV етап 2018-2019 ІОІТ",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "RK99UIQH2io": {
+      "url": "https://www.youtube.com/watch?v=RK99UIQH2io",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних І етап 2019-2020 ІОІТ БД Лікарня",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "w8h17lNjnZk": {
+      "url": "https://www.youtube.com/watch?v=w8h17lNjnZk",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІІІ етап 2019-2020 ІОІТ БД Лікарня",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "ue4NmMtC334": {
+      "url": "https://www.youtube.com/watch?v=ue4NmMtC334",
+      "channel": "Дмитро Покришень",
+      "title": "Розбір завдання з баз даних ІОІТ 2020 2021 БД Волонтери",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "hAWM-eqytOw": {
+      "url": "https://www.youtube.com/watch?v=hAWM-eqytOw",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіадне завдання з ІКТ ІІІ етап (Ексель, словник термінів)",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "sGQB_4UKpxQ": {
+      "url": "https://www.youtube.com/watch?v=sGQB_4UKpxQ",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіадне завдання з ІКТ ІІІ етап (Ексель)",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "tDXE54xCpEs": {
+      "url": "https://www.youtube.com/watch?v=tDXE54xCpEs",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіадне завдання з екселя (VI Всеукраїнська олімпіада) ІКТ ІІІ етап",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "RC6l5sQBj-w": {
+      "url": "https://www.youtube.com/watch?v=RC6l5sQBj-w",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіадне завдання (ЕКСЕЛЬ) ІІІ етап VI Всеукраїнська олімпіада з ІТ",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "gDZdrONKkUc": {
+      "url": "https://www.youtube.com/watch?v=gDZdrONKkUc",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіадне завдання (ЕКСЕЛЬ) ІІІ етап VI Всеукраїнська олімпіада з ІТ",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "0OBaFx8pKwA": {
+      "url": "https://www.youtube.com/watch?v=0OBaFx8pKwA",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Ексель. Олімпіадне завдання ІІІ етап VI Всеукраїнська олімпіада з ІТ",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "2VDmexVef9A": {
+      "url": "https://www.youtube.com/watch?v=2VDmexVef9A",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіадне завдання (ЕКСЕЛЬ) ІІІ етап VIII Всеукраїнська олімпіада з ІТ",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "Ks3rWjv9tI4": {
+      "url": "https://www.youtube.com/watch?v=Ks3rWjv9tI4",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіада з ІКТ ІІІ етап. Аркуш runways of world airports",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "oVWdex7wzxY": {
+      "url": "https://www.youtube.com/watch?v=oVWdex7wzxY",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіада з ІКТ ІІІ етап. Аркуш runways of Ukraine",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "p2YXwx3GarI": {
+      "url": "https://www.youtube.com/watch?v=p2YXwx3GarI",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіада з ІКТ ІІІ етап. Аркуш Luggage",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "qNHqD8bJoUQ": {
+      "url": "https://www.youtube.com/watch?v=qNHqD8bJoUQ",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіада з ІКТ ІІ етап м.Черкаси, аркуш Вірусна активність в Україні",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "5bVV9TMB1nI": {
+      "url": "https://www.youtube.com/watch?v=5bVV9TMB1nI",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіада з ІКТ ІІ етап м.Черкаси. Аркуш Аналіз загроз по областях",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "ppky7RA-7mU": {
+      "url": "https://www.youtube.com/watch?v=ppky7RA-7mU",
+      "channel": "Інформатика Благодатнівська ЗОШ",
+      "title": "Олімпіада з ІКТ ІІ етап м.Черкаси. Аркуш Шкідливі програми",
+      "reason": "ru_office_ui",
+      "checked_at": "2026-12-19"
+    },
+    "emcm8oGgJuA": {
+      "url": "https://www.youtube.com/watch?v=emcm8oGgJuA",
+      "channel": "Pro100",
+      "title": "Завдання (MS EXCEL) І етапу Всеукраїнської олімпіади з ІТ «Графік доставки» (2021 — шкільний етап)",
+      "reason": "school_stage",
+      "checked_at": "2026-12-19"
+    },
+    "85DUq1kha4Y": {
+      "url": "https://www.youtube.com/watch?v=85DUq1kha4Y",
+      "channel": "Pro100",
+      "title": "Олімпіадні завдання. Інформаційні технології. MS Word. Для Підготовки.",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "8hNXAaBVk5g": {
+      "url": "https://www.youtube.com/watch?v=8hNXAaBVk5g",
+      "channel": "Pro100",
+      "title": "Олімпіада ІКТ 2. MS WORD. Вставка та форматування зображень. Автофігури",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "eTUmKa4y5EI": {
+      "url": "https://www.youtube.com/watch?v=eTUmKa4y5EI",
+      "channel": "Pro100",
+      "title": "Олімпіада ІКТ 1. MS WORD. Форматування шрифту, списки, стилі",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "adrPf1Z6Swo": {
+      "url": "https://www.youtube.com/watch?v=adrPf1Z6Swo",
+      "channel": "Pro100",
+      "title": "Використання анімаційних ефектів MS PowerPoint. Підготовка до олімпіади",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "drBuxCm06G8": {
+      "url": "https://www.youtube.com/watch?v=drBuxCm06G8",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Сучасна інформатика - успішне майбутнє. 2 тур 2022-2023 н.р., Excel «Математика»",
+      "reason": "not_vseukr_oit",
+      "checked_at": "2026-12-19"
+    },
+    "tS0WHl_WT5E": {
+      "url": "https://www.youtube.com/watch?v=tS0WHl_WT5E",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Сучасна інформатика - успішне майбутнє. 2 тур 2022-2023 н.р., PowerPoint «Сонячна система»",
+      "reason": "not_vseukr_oit",
+      "checked_at": "2026-12-19"
+    },
+    "QAlNDOnFifU": {
+      "url": "https://www.youtube.com/watch?v=QAlNDOnFifU",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Чемпіонат м. Полтава. 1 тур 2022-2023 н.р., Access «Edu_Smart»",
+      "reason": "not_vseukr_oit",
+      "checked_at": "2026-12-19"
+    },
+    "eYv8N-lD79o": {
+      "url": "https://www.youtube.com/watch?v=eYv8N-lD79o",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Розбір завдання чемпіонату «Сучасна інформатика – успішне майбутнє»",
+      "reason": "not_vseukr_oit",
+      "checked_at": "2026-12-19"
+    },
+    "e6SSVJSJINo": {
+      "url": "https://www.youtube.com/watch?v=e6SSVJSJINo",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Розбір завдання чемпіонату «Сучасна інформатика – успішне майбутнє». Презентація «Новий рік»",
+      "reason": "not_vseukr_oit",
+      "checked_at": "2026-12-19"
+    },
+    "YwAm7RdfO5o": {
+      "url": "https://www.youtube.com/watch?v=YwAm7RdfO5o",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Розбір завдання чемпіонату «Сучасна інформатика – успішне майбутнє». Excel «Гра»",
+      "reason": "not_vseukr_oit",
+      "checked_at": "2026-12-19"
+    },
+    "OrVAS5qYtoo": {
+      "url": "https://www.youtube.com/watch?v=OrVAS5qYtoo",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Завдання Діаграма продажу в Microsoft Excel. Підготовка до олімпіади з ІТ",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "dyPLayPE1Xw": {
+      "url": "https://www.youtube.com/watch?v=dyPLayPE1Xw",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Ітеративні обрахування та рекурсія в Microsoft Excel. Підготовка до олімпіад",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "9QE45Y17s9A": {
+      "url": "https://www.youtube.com/watch?v=9QE45Y17s9A",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Завдання Генератор фраз в Microsoft Excel. Підготовка до олімпіади з ІТ",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "E2HVnrosLY4": {
+      "url": "https://www.youtube.com/watch?v=E2HVnrosLY4",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Різні види фільтрування даних за допомогою запитів в Microsoft Access",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "RAD6K9GvZsE": {
+      "url": "https://www.youtube.com/watch?v=RAD6K9GvZsE",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Підготовка до ІТ олімпіади. Microsoft Excel. Випадаючий список з функцією пошук",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "cstfXrKgqps": {
+      "url": "https://www.youtube.com/watch?v=cstfXrKgqps",
+      "channel": "Ліцей № 1, м. Полтава",
+      "title": "Готуємося до олімпіади з ІТ разом. Побудова Точкової діаграми в Excel",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "vz5uF4pkL7I": {
+      "url": "https://www.youtube.com/watch?v=vz5uF4pkL7I",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 1. Готуємося до олімпіади з інформаційних технологій. MS WORD",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "quVLn2XQc_I": {
+      "url": "https://www.youtube.com/watch?v=quVLn2XQc_I",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 2. Готуємося до олімпіади з інформаційних технологій. MS WORD",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "0iq7lmpmFp4": {
+      "url": "https://www.youtube.com/watch?v=0iq7lmpmFp4",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 3. Готуємося до олімпіади з інформаційних технологій. MS EXCEL. Частина 1",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "0sikVWuna28": {
+      "url": "https://www.youtube.com/watch?v=0sikVWuna28",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 3. Готуємося до олімпіади з інформаційних технологій. MS EXCEL. Частина 2",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "9woGRcr-5oE": {
+      "url": "https://www.youtube.com/watch?v=9woGRcr-5oE",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 4. Готуємося до олімпіади з інформаційних технологій. MS PowerPoint",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "YrjjYIzWyRU": {
+      "url": "https://www.youtube.com/watch?v=YrjjYIzWyRU",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 5. Готуємося до олімпіади з інформаційних технологій. MS POWER POINT",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "EJMSLUeo3ME": {
+      "url": "https://www.youtube.com/watch?v=EJMSLUeo3ME",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 6. Готуємося до олімпіади з інформаційних технологій. MS EXCEL",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "m85Wf3UKNno": {
+      "url": "https://www.youtube.com/watch?v=m85Wf3UKNno",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 7. Готуємося до олімпіади з інформаційних технологій. MS WORD",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "Znc9j9tcEQE": {
+      "url": "https://www.youtube.com/watch?v=Znc9j9tcEQE",
+      "channel": "Тетяна Геращенко",
+      "title": "Олімпіада з ІТ / База даних access / Створення таблиць (ч. 1)",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "CdOdgf9fODU": {
+      "url": "https://www.youtube.com/watch?v=CdOdgf9fODU",
+      "channel": "Тетяна Геращенко",
+      "title": "Олімпіада з ІТ / Майстер підстановок access (ч. 2)",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "HnH5CYkfykM": {
+      "url": "https://www.youtube.com/watch?v=HnH5CYkfykM",
+      "channel": "Тетяна Геращенко",
+      "title": "Олімпіада з ІТ / Запити в access (ч. 3)",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "kWXiMWMKLHs": {
+      "url": "https://www.youtube.com/watch?v=kWXiMWMKLHs",
+      "channel": "Тетяна Геращенко",
+      "title": "Олімпіада з ІТ / Power point / Тригери / Презентація Гриби",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "NBE-GiVIzMw": {
+      "url": "https://www.youtube.com/watch?v=NBE-GiVIzMw",
+      "channel": "Тетяна Геращенко",
+      "title": "Тригер і кнопка дій у презентації PowerPoint / Підготовка до олімпіади з ІТ",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "QGrEqpNabmU": {
+      "url": "https://www.youtube.com/watch?v=QGrEqpNabmU",
+      "channel": "Тетяна Геращенко",
+      "title": "Кнопки дій в презентаціях / Підготовка до олімпіади з ІКТ",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "RS08NI8tcCo": {
+      "url": "https://www.youtube.com/watch?v=RS08NI8tcCo",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 1. Тренер Олег Савіцький",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "1ZxuwxIbQSk": {
+      "url": "https://www.youtube.com/watch?v=1ZxuwxIbQSk",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 2. Тренер Дмитро Кедрун",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "q_7PdD7a2xA": {
+      "url": "https://www.youtube.com/watch?v=q_7PdD7a2xA",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 3. Тренер Олег Савіцький",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "xk-W8BERN8g": {
+      "url": "https://www.youtube.com/watch?v=xk-W8BERN8g",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 4. Тренер Дмитро Кедрун",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "UJYemfa3ieg": {
+      "url": "https://www.youtube.com/watch?v=UJYemfa3ieg",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 5. Тренер Олег Савіцький",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "9F74AjCwOww": {
+      "url": "https://www.youtube.com/watch?v=9F74AjCwOww",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 6. Тренер Олег Савіцький",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "dBdMkCq2zP8": {
+      "url": "https://www.youtube.com/watch?v=dBdMkCq2zP8",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 7. Тренер Дмитро Кедрун",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    },
+    "piuJ_wPcKo8": {
+      "url": "https://www.youtube.com/watch?v=piuJ_wPcKo8",
+      "channel": "Хмельницький ОІППО ім. А. Назаренка",
+      "title": "Підготовка до олімпіади з ІТ. Заняття 8. Тренер Дмитро Кедрун",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-19"
+    }
+  },
+  "checked_sources": {
+    "it-science.com.ua": {
+      "url": "https://it-science.com.ua/olympiads/",
+      "last_checked": "2026-12-19",
+      "notes": "Повністю звірено всі 28 нешкільних етапів (2014/2015–2026/2027). 2016/2017 Луганськ на сайті є помилково підписаним файлом 2015/2016 (уже є в архіві). Неавторські розв'язки IT-Science не копіюються."
+    },
+    "kievoit.ippo.kubg.edu.ua": {
+      "url": "https://kievoit.ippo.kubg.edu.ua/kievoit/office.html",
+      "last_checked": "2026-12-19",
+      "notes": "Повністю звірено ІІ, ІІІ етапи та Відбори 2012–2025. Додано 2014/2015 і 2016/2017 Відбори ІІ тур та виправлено 2015/2016 ІІІ·ІІ тур. Старі 404-файли (2012-1, 2013-1, 2014 авторські, 2023-2 авторські, частина відборів 2014–2017) недоступні."
+    },
+    "it.moippo.mk.ua": {
+      "url": "https://it.moippo.mk.ua/olimpiady-turniry/",
+      "last_checked": "2026-12-19",
+      "notes": "Повністю звірено 2015/2016–2025/2026: усі унікальні миколаївські та єдині тури вже в архіві."
+    },
+    "ict.ippo.edu.te.ua": {
+      "url": "http://ict.ippo.edu.te.ua/olimp/",
+      "last_checked": "2026-12-19",
+      "notes": "Повністю звірено 2018–2025: 2024/2025 ІІ етап (Smartphones) і 2023/2024 ІІІ етап збігаються з єдиними завданнями; 2018/2019 і 2023/2024 ІІ етап Тернопільської обл. уже в архіві."
+    },
+    "choippo.edu.ua": {
+      "url": "https://choippo.edu.ua/?page_id=1299",
+      "last_checked": "2026-12-19",
+      "notes": "Перевірено 2018/2019–2024/2025: на сторінках лише накази/протоколи (завдання Чернігівської обл. вже є в архіві)."
+    },
+    "man.dn.ua": {
+      "url": "https://man.dn.ua/olimpiady/2026-2027",
+      "last_checked": "2026-12-19",
+      "notes": "І етап 2026/2027 уже в архіві; папка ІІ етапу 2026/2027 ще не містить ІТ (тур 20 грудня 2026)."
+    },
+    "kman.kyiv.ua": {
+      "url": "https://kman.kyiv.ua/ua/Zavdannya-ta-vidpovidi-2026-2027",
+      "last_checked": "2026-12-19",
+      "notes": "І етап 2026/2027 уже в архіві; ІІ етап 2026/2027 ще порожній."
+    },
+    "oman.lviv.ua": {
+      "url": "https://oman.lviv.ua/olimpiady-2026/",
+      "last_checked": "2026-12-19",
+      "notes": "І етап 2025/2026 і 2026/2027 уже в архіві; ІІ етап 2026/2027 ще без ІТ."
+    },
+    "vvman.lutsk.ua": {
+      "url": "http://vvman.lutsk.ua/n2.php",
+      "last_checked": "2026-12-19",
+      "notes": "Поки опубліковано лише біологію та польську мову 2026/2027."
+    },
+    "kyivobl-man.in.ua": {
+      "url": "https://kyivobl-man.in.ua/zavdannya-vidpovidi/",
+      "last_checked": "2026-12-19",
+      "notes": "Комірки ІТ 9–11 класів на сторінці завдань порожні (без посилань)."
+    },
+    "man.gov.ua": {
+      "url": "https://man.gov.ua/all-ukrainian-olympiads",
+      "last_checked": "2026-12-19",
+      "notes": "Лише протоколи 2026 року, нових збірників завдань немає."
+    }
+  }
+}
