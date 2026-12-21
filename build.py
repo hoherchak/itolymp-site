@@ -289,14 +289,13 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
         for p in site["portals"]
     )
     about_href = "#about" if is_home else f"{root}#about"
-    portfolio_href = "#portfolio" if is_home else f"{root}#portfolio"
     news_href = "#news" if is_home else f"{root}#news"
 
     return f"""    <footer id="footer" class="contact-area">
-        <div class="footer-widget pt-70 pb-100">
+        <div class="footer-widget">
             <div class="container">
                 <div class="row">
-                    <div class="col-xl-3 col-lg-4 col-sm-12">
+                    <div class="col-lg-3 col-md-6 col-sm-12">
                         <div class="footer-support">
                             <span class="mail"><a href="mailto:{esc(email)}">{esc(email)}</a></span>
                         </div>
@@ -306,23 +305,29 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             <li><a href="{esc(soc['facebook'])}" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
                         </ul>
                     </div>
-                    <div class="col-xl-3 col-lg-3 col-sm-5">
+                    <div class="col-lg-2 col-md-3 col-6">
                         <div class="footer-link">
                             <h6 class="footer-title">it:olymp</h6>
                             <ul>
                                 <li><a href="{root}olympiads/">Архів олімпіад</a></li>
                                 <li><a href="{root}sql/">Тренажер запитів</a></li>
-                                <li><a href="{root}excel/0/">Курс Excel</a></li>
-                                <li><a href="{root}word/0/">Курс Word</a></li>
-                                <li><a href="{root}access/">Бази даних та SQL</a></li>
-                                <li><a href="{root}python/0/">Курс Python</a></li>
                                 <li><a href="{about_href}">Про нас</a></li>
-                                <li><a href="{portfolio_href}">Проєкти</a></li>
                                 <li><a href="{news_href}">Спільнота</a></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="col-xl-6 col-lg-5 col-sm-7">
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Курси</h6>
+                            <ul>
+                                <li><a href="{root}excel/0/">Таблиці (Excel)</a></li>
+                                <li><a href="{root}word/0/">Документи (Word)</a></li>
+                                <li><a href="{root}access/">Бази даних та SQL</a></li>
+                                <li><a href="{root}python/0/">Python</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-12 col-sm-12">
                         <div class="footer-link">
                             <h6 class="footer-title">Наші портали</h6>
                             <ul>
@@ -1634,7 +1639,7 @@ COURSE_PROGRESS_SCRIPT = """    <script>
                 btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
                 btn.setAttribute('aria-label', isDone ? 'Зняти позначку пройденого уроку' : 'Позначити урок пройденим');
                 btn.title = isDone ? 'Пройдено (натисніть, щоб зняти)' : 'Позначити пройденим';
-                btn.innerHTML = '<span aria-hidden="true">' + (isDone ? '✓' : '') + '</span>';
+                btn.innerHTML = '<span aria-hidden="true">✓</span>';
                 card.classList.toggle('is-lesson-done', isDone);
             }
             syncBtn();
@@ -1658,9 +1663,79 @@ COURSE_PROGRESS_SCRIPT = """    <script>
     </script>"""
 
 
+COURSE_SVG_ICONS = {
+    "grid": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
+    "formula": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H7l6 8-6 8h11"/></svg>',
+    "branch": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7"/><path d="M18 8.5c0 4-3 5.5-12 5.5"/></svg>',
+    "type": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+    "calendar": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    "chart": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>',
+    "filter": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+    "search": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    "wand": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>',
+    "database": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M20 12c0 1.66-3.58 3-8 3s-8-1.34-8-3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/></svg>',
+    "network": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="7" height="6" rx="1.5"/><rect x="15" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M5.5 9v3h13V9"/><path d="M12 12v3"/></svg>',
+    "terminal": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+    "code": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    "layers": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    "image": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    "list": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+    "doc": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>',
+    "cpu": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="5"/><line x1="15" y1="1" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="23"/><line x1="15" y1="19" x2="15" y2="23"/><line x1="1" y1="9" x2="5" y2="9"/><line x1="1" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="23" y2="9"/><line x1="19" y1="15" x2="23" y2="15"/></svg>',
+    "compass": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    "award": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.12"/></svg>',
+    "sliders": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+}
+
+COURSE_DEFAULT_ICON = {
+    "excel": "grid",
+    "word": "doc",
+    "powerpoint": "layers",
+    "access": "database",
+    "python": "terminal",
+    "robotics": "cpu",
+    "web": "code",
+}
+
+LESSON_ICON_RULES = [
+    ("calendar", ("дат", "час", "календар")),
+    ("chart", ("діаграм", "графік", "візуаліз", "гістограм", "статистик")),
+    ("filter", ("фільтр", "сортуван", "зведен", "підсумк", "умовн")),
+    ("search", ("пошук", "замін", "підстановк", "вибірк", "select")),
+    ("wand", ("автозаповн", "анімац", "морфінг", "переход", "ефект")),
+    ("type", ("форматуван", "формат вивед", "текстов", "стил", "шрифт", "абзац")),
+    ("branch", ("логічн", "розгалужен", "if", "else", "elif", "тригер", "алгоритм", "цикл")),
+    ("network", ("зв'язк", "зв’язк", "сутніст", "er-", "концептуал", "модел", "структур", "draw.io", "нормаліз")),
+    ("formula", ("формул", "функц", "математич", "арифметич", "обчислен", "ділення", "посилан", "масив", "бітов", "числен", "кодуван")),
+    ("mail", ("розсилк", "імпорт", "експорт", "форми", "форм ", "звіт", "макрос")),
+    ("image", ("графіка", "графіки", "зображен", "медіа", "мультимедіа", "ілюстрац", "малюн")),
+    ("list", ("списк", "зміст", "колонтитул", "нумерац")),
+    ("award", ("практикум", "практичн", "проєкт", "проект", "азбук", "астроном", "гори", "маятник", "льодовик", "укрзалізниц", "олімпіад", "задач")),
+    ("terminal", ("sql", "запит", "python", "colab", "replit", "введенн", "виведенн", "print", "input")),
+    ("code", ("html", "css", "flexbox", "верстк", "розмітк", "код", "веброзроб")),
+    ("layers", ("презентац", "слайд", "блоков", "адаптив", "дизайн", "тренд")),
+    ("cpu", ("робот", "датчик", "збірк", "віртуальн", "арканоїд", "веж", "пилосмок", "змінн")),
+    ("compass", ("навігац", "кросбраузер", "інструмент", "аудитор", "види сайт", "історі", "як слід", "як не слід")),
+    ("database", ("баз", "субд", "access", "sqlite", "реляційн", "цілісніст", "атрибут", "інформаційн")),
+    ("sliders", ("налаштув", "підготовк", "параметр", "дані")),
+    ("grid", ("таблиц", "комірк")),
+    ("doc", ("документ", "реферат", "вступ")),
+]
+
+
+def pick_lesson_icon(title: str, theme_key: str) -> str:
+    low = title.lower()
+    for icon_name, keywords in LESSON_ICON_RULES:
+        if any(kw in low for kw in keywords):
+            return COURSE_SVG_ICONS[icon_name]
+    return COURSE_SVG_ICONS[COURSE_DEFAULT_ICON.get(theme_key, "doc")]
+
+
 def transform_course_partial(body: str, meta: dict, root: str) -> tuple[str, int]:
-    """Modernize legacy course partial HTML: responsive lazy embeds, numbered lesson cards, breadcrumbs, toolbar, CTA."""
+    """Modernize legacy course partial HTML: responsive lazy embeds, themed icon lesson cards, breadcrumbs, toolbar, CTA."""
     slug = meta["slug"]
+    theme_key = slug.split("/")[0]
     lesson_count = len(re.findall(r'class="single-blog\b', body))
 
     # 1. Wrap fixed-size YouTube iframes into responsive 16:9 lazy-loaded containers
@@ -1687,18 +1762,18 @@ def transform_course_partial(body: str, meta: dict, root: str) -> tuple[str, int
     )
     body = re.sub(r'<p class="text">\s*</p>', "", body)
 
-    # 3. Replace repeated identical course icons inside lesson cards with crisp numbered badges (01, 02, ...)
+    # 3. Replace repeated PNG thumbs inside lesson cards with course-themed, topic-matched vector icon badges
     if lesson_count > 0:
-        counter = [0]
+        def _replace_card_thumb(m: re.Match) -> str:
+            title_plain = re.sub(r'<[^>]+>', '', m.group(2)).strip()
+            svg = pick_lesson_icon(title_plain, theme_key)
+            return f'<div class="lesson-icon-badge" aria-hidden="true">{svg}</div>{m.group(1)}{m.group(2)}{m.group(3)}'
 
-        def _replace_thumb(_m: re.Match) -> str:
-            counter[0] += 1
-            return f'<div class="lesson-num-badge" aria-hidden="true">{counter[0]:02d}</div>'
-
-        body = re.sub(r'<div class="blog-image">[\s\S]*?</div>', _replace_thumb, body)
-        # Drop plain redundant "<span>Урок 1</span>" when the numbered badge already displays the lesson number,
-        # while keeping rich subtitles like "<span>Урок 4. Практична робота №1</span>"
-        body = re.sub(r'<span>\s*Урок\s+\d+\s*</span>', '', body)
+        body = re.sub(
+            r'<div class="blog-image">[\s\S]*?</div>(\s*<div class="blog-content[^>]*>\s*<h4 class="blog-title">)([\s\S]*?)(</h4>)',
+            _replace_card_thumb,
+            body,
+        )
 
     # 4. Tighten section top padding & inject breadcrumb
     body = re.sub(r'\bpt-95\b', 'pt-25', body, count=1)
@@ -1774,6 +1849,7 @@ def transform_course_partial(body: str, meta: dict, root: str) -> tuple[str, int
 
 def build_subpage(site: dict, meta: dict) -> str:
     slug = meta["slug"]
+    theme_key = slug.split("/")[0]
     root = "../" * meta["depth"]
     domain = site["domain"].rstrip("/")
     canonical_path = f"/{slug}/"
@@ -1817,7 +1893,7 @@ def build_subpage(site: dict, meta: dict) -> str:
     compact_hdr = render_compact_header(meta["hero_title"], meta["hero_subtitle"])
     progress_script = f"\n{COURSE_PROGRESS_SCRIPT}" if lesson_count > 0 else ""
     footer = render_footer(site, root, is_home=False)
-    return f"{head}\n<body class=\"page-course\">\n    <header class=\"header-area\">\n{navbar}\n\n{compact_hdr}\n    </header>\n\n{body}{progress_script}\n\n{footer}"
+    return f"{head}\n<body class=\"page-course course-theme-{esc(theme_key)}\">\n    <header class=\"header-area\">\n{navbar}\n\n{compact_hdr}\n    </header>\n\n{body}{progress_script}\n\n{footer}"
 
 
 def build_404(site: dict) -> str:
