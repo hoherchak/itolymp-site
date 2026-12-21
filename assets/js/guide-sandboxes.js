@@ -398,6 +398,7 @@
                 '</div>' +
                 (isErr ? '<p class="gsb-note">Коду <code>P-999</code> немає в діапазоні — <code>' + (state.mode === 'vlookup' ? 'VLOOKUP' : 'MATCH') + '</code> повертає <code>#N/A</code>. Обгорни у <code>IFERROR(...; "Не знайдено")</code> або використай <code>XLOOKUP</code>.</p>' : '');
 
+            root.querySelectorAll('.gsb-formula-code').forEach(enhanceExcelCodeEl);
             root.querySelector('[data-el-code]').addEventListener('change', function (e) {
                 state.code = e.target.value;
                 render();
@@ -464,6 +465,7 @@
                     '<div class="gsb-formula-bar"><span class="gsb-fx">fx</span><code class="gsb-formula-code">' + esc(fCnt) + '</code><span class="gsb-result-badge">= ' + cnt + '</span></div>' +
                 '</div>';
 
+            root.querySelectorAll('.gsb-formula-code').forEach(enhanceExcelCodeEl);
             root.querySelector('[data-es-city]').addEventListener('change', function (e) { state.city = e.target.value; render(); });
             root.querySelector('[data-es-min]').addEventListener('change', function (e) { state.minSum = Number(e.target.value); render(); });
         }
@@ -800,6 +802,405 @@
     }
 
     /* ============================================================
+       4. EXCEL FORMULA PARAMETER TOOLTIPS (hover / tap / focus)
+       ============================================================ */
+    var EXCEL_FN_DOCS = {
+        SUM: { repeat: function (i) { return { name: 'number' + (i + 1), desc: 'Діапазон клітинок або число, значення яких потрібно додати (текст і порожні клітинки ігноруються).' }; } },
+        AVERAGE: { repeat: function (i) { return { name: 'number' + (i + 1), desc: 'Діапазон клітинок або число для обчислення середнього арифметичного (порожні та текст не враховуються).' }; } },
+        COUNT: { repeat: function (i) { return { name: 'value' + (i + 1), desc: 'Діапазон, у якому підраховуються лише клітинки з числами (текст і порожні пропускаються).' }; } },
+        COUNTA: { repeat: function (i) { return { name: 'value' + (i + 1), desc: 'Діапазон, у якому підраховуються всі непорожні клітинки — і числа, і текст.' }; } },
+        MAX: { repeat: function (i) { return { name: 'number' + (i + 1), desc: 'Діапазон або значення, серед яких шукається найбільше число.' }; } },
+        MIN: { repeat: function (i) { return { name: 'number' + (i + 1), desc: 'Діапазон або значення, серед яких шукається найменше число.' }; } },
+        AND: { repeat: function (i) { return { name: 'logical' + (i + 1), desc: 'Логічна умова №' + (i + 1) + ': AND поверне TRUE лише тоді, коли виконуються ВСІ перелічені умови.' }; } },
+        OR: { repeat: function (i) { return { name: 'logical' + (i + 1), desc: 'Логічна умова №' + (i + 1) + ': OR поверне TRUE, якщо виконується хоча б одна з умов.' }; } },
+        NOT: { params: [
+            { name: 'logical', desc: 'Умова, результат якої інвертується (TRUE стає FALSE і навпаки).' }
+        ] },
+        IF: { params: [
+            { name: 'logical_test', desc: 'Логічна умова, яка перевіряється і дає TRUE (істина) або FALSE (хиба).' },
+            { name: 'value_if_true', desc: 'Значення або формула, яке повернеться, якщо умова виконується (TRUE).' },
+            { name: 'value_if_false', opt: true, desc: 'Значення або формула, яке повернеться, якщо умова НЕ виконується (FALSE).' }
+        ] },
+        IFS: { repeat: function (i) {
+            var k = Math.floor(i / 2) + 1;
+            if (i % 2 === 0) return { name: 'logical_test' + k, desc: 'Умова №' + k + ': перевіряється по черзі; спрацьовує перша істинна. TRUE в кінці працює як «інакше».' };
+            return { name: 'value_if_true' + k, desc: 'Результат, який поверне IFS, якщо спрацювала умова №' + k + '.' };
+        } },
+        IFERROR: { params: [
+            { name: 'value', desc: 'Формула або вираз, результат якого перевіряється на помилку (#N/A, #DIV/0!, #VALUE! тощо).' },
+            { name: 'value_if_error', desc: 'Запасне значення, яке підставиться замість помилки (наприклад, 0 або "Не знайдено").' }
+        ] },
+        VLOOKUP: { params: [
+            { name: 'lookup_value', desc: 'Значення, яке шукаємо (наприклад, код товару з клітинки E2).' },
+            { name: 'table_array', desc: 'Таблиця пошуку (фіксуй із $). Шукане значення обов’язково має бути в її ПЕРШОМУ стовпці.' },
+            { name: 'col_index_num', desc: 'Номер стовпця в таблиці (починаючи з 1), із якого потрібно взяти результат.' },
+            { name: 'range_lookup', opt: true, desc: 'Режим збігу: 0 або FALSE — точний пошук (потрібен у 99% задач); 1 або TRUE — приблизний.' }
+        ] },
+        XLOOKUP: { params: [
+            { name: 'lookup_value', desc: 'Значення, яке шукаємо (код, ім’я або ID).' },
+            { name: 'lookup_array', desc: 'Стовпець або рядок, у якому Excel шукатиме збіг.' },
+            { name: 'return_array', desc: 'Стовпець або рядок такої ж довжини, звідки взяти результат (може бути навіть ліворуч!).' },
+            { name: 'if_not_found', opt: true, desc: 'Текст або число, яке повернеться замість #N/A, якщо збіг не знайдено.' },
+            { name: 'match_mode', opt: true, desc: 'Тип збігу: 0 — точний (за замовчуванням), -1 — найближчий менший, 2 — із масками * та ?.' },
+            { name: 'search_mode', opt: true, desc: 'Напрямок пошуку: 1 — зверху вниз (за замовчуванням), -1 — знизу вгору (останній збіг).' }
+        ] },
+        INDEX: { params: [
+            { name: 'array', desc: 'Діапазон клітинок, із якого потрібно витягнути значення.' },
+            { name: 'row_num', desc: 'Номер рядка в діапазоні (часто обчислюється через MATCH).' },
+            { name: 'column_num', opt: true, desc: 'Номер стовпця в діапазоні (потрібен, якщо діапазон має кілька стовпців).' }
+        ] },
+        MATCH: { params: [
+            { name: 'lookup_value', desc: 'Значення, позицію якого шукаємо.' },
+            { name: 'lookup_array', desc: 'Один стовпець або один рядок, у якому шукаємо значення.' },
+            { name: 'match_type', opt: true, desc: 'Тип збігу: 0 — точний пошук (повертає порядковий номер рядка або стовпця).' }
+        ] },
+        SUMIFS: { repeat: function (i) {
+            if (i === 0) return { name: 'sum_range', desc: 'Діапазон чисел, які потрібно підсумувати (у SUMIFS він завжди стоїть ПЕРШИМ!).' };
+            var k = Math.floor((i - 1) / 2) + 1;
+            if ((i - 1) % 2 === 0) return { name: 'criteria_range' + k, desc: 'Діапазон для перевірки умови №' + k + ' (має збігатися за розміром із діапазоном суми).' };
+            return { name: 'criteria' + k, desc: 'Критерій №' + k + ': текст ("Київ"), порівняння (">100") або вираз із клітинкою (">"&F1).' };
+        } },
+        COUNTIFS: { repeat: function (i) {
+            var k = Math.floor(i / 2) + 1;
+            if (i % 2 === 0) return { name: 'criteria_range' + k, desc: 'Діапазон клітинок для перевірки умови №' + k + '.' };
+            return { name: 'criteria' + k, desc: 'Критерій №' + k + ': значення, маска ("Ноут*") або порівняння ("<>Львів", ">=10").' };
+        } },
+        AVERAGEIFS: { repeat: function (i) {
+            if (i === 0) return { name: 'average_range', desc: 'Діапазон чисел, середнє яких обчислюємо (стоїть першим).' };
+            var k = Math.floor((i - 1) / 2) + 1;
+            if ((i - 1) % 2 === 0) return { name: 'criteria_range' + k, desc: 'Діапазон для перевірки умови №' + k + '.' };
+            return { name: 'criteria' + k, desc: 'Критерій №' + k + ', за яким відбираються рядки для обчислення середнього.' };
+        } },
+        COUNTIF: { params: [
+            { name: 'range', desc: 'Діапазон клітинок, у якому перевіряється умова.' },
+            { name: 'criteria', desc: 'Умова або значення, кількість збігів якого підраховуємо.' }
+        ] },
+        SUMIF: { params: [
+            { name: 'range', desc: 'Діапазон, у якому перевіряється критерій.' },
+            { name: 'criteria', desc: 'Умова відбору клітинок.' },
+            { name: 'sum_range', opt: true, desc: 'Діапазон чисел для підсумовування (якщо відрізняється від першого).' }
+        ] },
+        TEXT: { params: [
+            { name: 'value', desc: 'Число або дата, яку потрібно перетворити на відформатований текст.' },
+            { name: 'format_text', desc: 'Шаблон формату в лапках, наприклад "dd.mm.yyyy" або "0.00".' }
+        ] },
+        LEFT: { params: [
+            { name: 'text', desc: 'Текстовий рядок або клітинка, з початку якої беремо символи.' },
+            { name: 'num_chars', opt: true, desc: 'Скільки перших символів зліва повернути (за замовчуванням 1).' }
+        ] },
+        RIGHT: { params: [
+            { name: 'text', desc: 'Текстовий рядок або клітинка, з кінця якої беремо символи.' },
+            { name: 'num_chars', opt: true, desc: 'Скільки останніх символів справа повернути.' }
+        ] },
+        MID: { params: [
+            { name: 'text', desc: 'Початковий текст або клітинка.' },
+            { name: 'start_num', desc: 'Позиція першого символу (нумерація починається з 1).' },
+            { name: 'num_chars', desc: 'Кількість символів, які потрібно вирізати.' }
+        ] },
+        MOD: { params: [
+            { name: 'number', desc: 'Ділене число (наприклад, номер поточного рядка ROW()).' },
+            { name: 'divisor', desc: 'Дільник — функція поверне остачу від ділення на це число.' }
+        ] },
+        ROUND: { params: [
+            { name: 'number', desc: 'Число або формула для округлення.' },
+            { name: 'num_digits', desc: 'Кількість знаків після коми (0 — округлення до цілого).' }
+        ] },
+        ROW: { params: [
+            { name: 'reference', opt: true, desc: 'Необов’язкове посилання на клітинку; без аргументів повертає номер поточного рядка.' }
+        ] }
+    };
+
+    function getExcelParamDoc(fnName, argIdx) {
+        var entry = EXCEL_FN_DOCS[fnName];
+        if (!entry) return null;
+        if (entry.repeat) return entry.repeat(argIdx);
+        if (entry.params && entry.params[argIdx]) return entry.params[argIdx];
+        return null;
+    }
+
+    function annotateExcelExpr(src, stats) {
+        var out = '';
+        var i = 0;
+        var n = src.length;
+        while (i < n) {
+            // Preserve string literals untouched
+            if (src[i] === '"') {
+                var j = i + 1;
+                while (j < n) {
+                    if (src[j] === '"') {
+                        if (j + 1 < n && src[j + 1] === '"') { j += 2; continue; }
+                        j++;
+                        break;
+                    }
+                    j++;
+                }
+                out += esc(src.slice(i, j));
+                i = j;
+                continue;
+            }
+            // Match uppercase Excel function call NAME(
+            if (/[A-Z]/.test(src[i]) && (i === 0 || !/[A-Za-z0-9_.]/.test(src[i - 1]))) {
+                var endName = i;
+                while (endName < n && /[A-Z0-9.]/.test(src[endName])) endName++;
+                var fnName = src.slice(i, endName);
+                if (endName < n && src[endName] === '(' && EXCEL_FN_DOCS[fnName]) {
+                    // Find matching closing parenthesis
+                    var depth = 0;
+                    var inStr = false;
+                    var closeIdx = -1;
+                    var argSplits = [];
+                    for (var k = endName; k < n; k++) {
+                        var ch = src[k];
+                        if (ch === '"') {
+                            if (inStr && k + 1 < n && src[k + 1] === '"') { k++; continue; }
+                            inStr = !inStr;
+                            continue;
+                        }
+                        if (inStr) continue;
+                        if (ch === '(') depth++;
+                        else if (ch === ')') {
+                            depth--;
+                            if (depth === 0) { closeIdx = k; break; }
+                        } else if (ch === ';' && depth === 1) {
+                            argSplits.push(k);
+                        }
+                    }
+                    if (closeIdx !== -1) {
+                        var innerStart = endName + 1;
+                        var innerRaw = src.slice(innerStart, closeIdx);
+                        if (!innerRaw.trim()) {
+                            out += esc(src.slice(i, closeIdx + 1));
+                            i = closeIdx + 1;
+                            continue;
+                        }
+                        out += esc(fnName + '(');
+                        var segStart = innerStart;
+                        argSplits.push(closeIdx);
+                        for (var aIdx = 0; aIdx < argSplits.length; aIdx++) {
+                            var segEnd = argSplits[aIdx];
+                            var rawArg = src.slice(segStart, segEnd);
+                            var m = rawArg.match(/^(\s*)([\s\S]*?)(\s*)$/);
+                            var lead = m ? m[1] : '';
+                            var core = m ? m[2] : rawArg;
+                            var trail = m ? m[3] : '';
+                            var doc = core ? getExcelParamDoc(fnName, aIdx) : null;
+                            var innerHtml = annotateExcelExpr(core, stats);
+                            if (doc) {
+                                stats.count++;
+                                var hasNested = innerHtml.indexOf('class="xf-arg') !== -1;
+                                out += esc(lead) +
+                                    '<span class="xf-arg' + (hasNested ? ' has-nested' : '') + '" tabindex="0" ' +
+                                        'data-xf-fn="' + esc(fnName) + '" ' +
+                                        'data-xf-idx="' + (aIdx + 1) + '" ' +
+                                        'data-xf-name="' + esc(doc.name) + '" ' +
+                                        'data-xf-opt="' + (doc.opt ? '1' : '0') + '" ' +
+                                        'data-xf-desc="' + esc(doc.desc) + '">' +
+                                        innerHtml +
+                                    '</span>' + esc(trail);
+                            } else {
+                                out += esc(lead) + innerHtml + esc(trail);
+                            }
+                            if (aIdx < argSplits.length - 1) out += ';';
+                            segStart = segEnd + 1;
+                        }
+                        out += ')';
+                        i = closeIdx + 1;
+                        continue;
+                    }
+                }
+            }
+            out += esc(src[i]);
+            i++;
+        }
+        return out;
+    }
+
+    function enhanceExcelCodeEl(el) {
+        if (!el || el.dataset.xfDone === '1') return false;
+        var text = el.textContent || '';
+        if (text.indexOf('=') === -1 || text.indexOf('(') === -1) return false;
+        var stats = { count: 0 };
+        var lines = text.split('\n');
+        var rendered = lines.map(function (ln) {
+            if (ln.trim().charAt(0) === '=' && ln.indexOf('(') !== -1) {
+                return annotateExcelExpr(ln, stats);
+            }
+            return esc(ln);
+        }).join('\n');
+        if (!stats.count) return false;
+        el.innerHTML = rendered;
+        el.dataset.xfDone = '1';
+        el.classList.add('has-xf-args');
+        return true;
+    }
+
+    var xfTipEl = null;
+    var xfActiveArg = null;
+    var xfPinned = false;
+
+    function ensureXfTooltip() {
+        if (xfTipEl) return xfTipEl;
+        xfTipEl = document.createElement('div');
+        xfTipEl.className = 'xf-tooltip';
+        xfTipEl.setAttribute('role', 'tooltip');
+        xfTipEl.hidden = true;
+        document.body.appendChild(xfTipEl);
+        return xfTipEl;
+    }
+
+    function hideXfTooltip() {
+        if (xfActiveArg) {
+            xfActiveArg.classList.remove('is-active');
+            xfActiveArg = null;
+        }
+        xfPinned = false;
+        if (xfTipEl) {
+            xfTipEl.hidden = true;
+            xfTipEl.classList.remove('is-visible');
+        }
+    }
+
+    function showXfTooltip(argEl, pin) {
+        var tip = ensureXfTooltip();
+        if (xfActiveArg && xfActiveArg !== argEl) {
+            xfActiveArg.classList.remove('is-active');
+        }
+        xfActiveArg = argEl;
+        xfPinned = !!pin;
+        argEl.classList.add('is-active');
+
+        var fn = argEl.dataset.xfFn || '';
+        var idx = argEl.dataset.xfIdx || '';
+        var name = argEl.dataset.xfName || '';
+        var isOpt = argEl.dataset.xfOpt === '1';
+        var desc = argEl.dataset.xfDesc || '';
+
+        tip.innerHTML =
+            '<div class="xf-tip-head">' +
+                '<span class="xf-tip-fn">' + esc(fn) + '</span>' +
+                '<span class="xf-tip-sep">·</span>' +
+                '<span class="xf-tip-param">параметр ' + esc(idx) + ' — <code>' + esc(name) + '</code></span>' +
+                (isOpt ? '<span class="xf-tip-opt">необов’язковий</span>' : '') +
+            '</div>' +
+            '<div class="xf-tip-desc">' + esc(desc) + '</div>';
+
+        tip.hidden = false;
+        tip.classList.remove('is-below');
+
+        var rect = argEl.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var margin = 12;
+        var gap = 10;
+
+        var left = rect.left + rect.width / 2 - tipRect.width / 2;
+        if (left < margin) left = margin;
+        if (left + tipRect.width > vw - margin) left = vw - margin - tipRect.width;
+
+        var top = rect.top - tipRect.height - gap;
+        var below = false;
+        if (top < 64) {
+            top = rect.bottom + gap;
+            below = true;
+        }
+
+        var arrowX = Math.max(16, Math.min(tipRect.width - 16, rect.left + rect.width / 2 - left));
+        tip.style.left = Math.round(left) + 'px';
+        tip.style.top = Math.round(top) + 'px';
+        tip.style.setProperty('--xf-arrow-x', Math.round(arrowX) + 'px');
+        tip.classList.toggle('is-below', below);
+        tip.classList.add('is-visible');
+    }
+
+    function initExcelFormulaTooltips() {
+        var isExcelGuide = document.body && document.body.classList.contains('course-theme-excel');
+        if (!isExcelGuide) return;
+
+        var article = document.querySelector('.guide-article');
+        if (!article) return;
+
+        var addedCodeHint = false;
+        article.querySelectorAll('pre.guide-pre.lang-excel code').forEach(function (codeEl) {
+            if (enhanceExcelCodeEl(codeEl) && !addedCodeHint) {
+                var block = codeEl.closest('.guide-code-block');
+                if (block && !block.querySelector('.xf-code-hint')) {
+                    var hint = document.createElement('div');
+                    hint.className = 'xf-code-hint';
+                    hint.textContent = 'Наведи або натисни на підкреслений параметр, щоб побачити його опис';
+                    block.appendChild(hint);
+                    addedCodeHint = true;
+                }
+            }
+        });
+
+        var addedTableHint = false;
+        article.querySelectorAll('.guide-table td code, .guide-p code, .guide-callout code, .guide-faq-item code, .guide-list code').forEach(function (codeEl) {
+            if (enhanceExcelCodeEl(codeEl) && !addedTableHint) {
+                var tblWrap = codeEl.closest('.guide-table-wrap');
+                if (tblWrap && !(tblWrap.nextElementSibling && tblWrap.nextElementSibling.classList.contains('xf-table-hint'))) {
+                    var thint = document.createElement('div');
+                    thint.className = 'xf-table-hint';
+                    thint.textContent = 'Наведи або натисни на підкреслений параметр у формулі, щоб побачити його опис';
+                    tblWrap.insertAdjacentElement('afterend', thint);
+                    addedTableHint = true;
+                }
+            }
+        });
+
+        document.addEventListener('mouseover', function (e) {
+            var arg = e.target && e.target.closest ? e.target.closest('.xf-arg') : null;
+            if (arg) {
+                if (xfActiveArg !== arg) showXfTooltip(arg, false);
+            } else if (xfActiveArg && !xfPinned && (!e.target.closest || !e.target.closest('.xf-tooltip'))) {
+                hideXfTooltip();
+            }
+        });
+
+        document.addEventListener('mouseout', function (e) {
+            if (!xfActiveArg || xfPinned) return;
+            var rel = e.relatedTarget;
+            if (rel && rel.closest && (rel.closest('.xf-arg') || rel.closest('.xf-tooltip'))) return;
+            hideXfTooltip();
+        });
+
+        document.addEventListener('click', function (e) {
+            var arg = e.target && e.target.closest ? e.target.closest('.xf-arg') : null;
+            if (arg) {
+                e.stopPropagation();
+                if (xfActiveArg === arg && xfPinned) hideXfTooltip();
+                else showXfTooltip(arg, true);
+                return;
+            }
+            if (xfActiveArg && (!e.target.closest || !e.target.closest('.xf-tooltip'))) {
+                hideXfTooltip();
+            }
+        });
+
+        document.addEventListener('focusin', function (e) {
+            var arg = e.target && e.target.closest ? e.target.closest('.xf-arg') : null;
+            if (arg) showXfTooltip(arg, false);
+        });
+
+        document.addEventListener('focusout', function (e) {
+            if (!xfActiveArg || xfPinned) return;
+            var rel = e.relatedTarget;
+            if (rel && rel.closest && rel.closest('.xf-arg')) return;
+            hideXfTooltip();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && xfActiveArg) hideXfTooltip();
+        });
+
+        window.addEventListener('scroll', function () {
+            if (xfActiveArg) hideXfTooltip();
+        }, { passive: true });
+        window.addEventListener('resize', function () {
+            if (xfActiveArg) hideXfTooltip();
+        });
+    }
+
+    /* ============================================================
        BOOTSTRAP ALL SANDBOXES ON PAGE
        ============================================================ */
     document.querySelectorAll('[data-guide-sandbox]').forEach(function (el) {
@@ -815,4 +1216,6 @@
         else if (kind === 'word-sections') initWordSections(el);
         else if (kind === 'word-toc') initWordToc(el);
     });
+
+    initExcelFormulaTooltips();
 })();
