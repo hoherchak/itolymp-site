@@ -109,6 +109,12 @@
   border-radius: 6px;
 }
 
+.navbar .navbar-nav .nav-item .sub-menu li.sub-menu-sep {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid #e2e8f0;
+}
+
 .navbar .navbar-nav .nav-item .sub-menu li.active > a {
   color: var(--main-color);
   background: rgba(0, 103, 244, 0.1);

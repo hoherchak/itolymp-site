@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=5315ec5c">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Підзапити та WITH (CTE) у SQL","description":"Як писати підзапити та CTE (WITH) у SQL: вибірка вище середнього, пошук рядка з максимумом, IN vs EXISTS та чиста структура складних запитів.","url":"https://itolymp.com/guides/sql-subqueries-cte/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Підзапити та WITH (CTE) у SQL","item":"https://itolymp.com/guides/sql-subqueries-cte/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи працює WITH (CTE) у нашому онлайн-тренажері SQL?","acceptedAnswer":{"@type":"Answer","text":"Так! Тренажер працює на сучасному SQLite прямо в браузері, тож підтримує WITH (CTE), вкладені підзапити та віконні функції (ROW_NUMBER, RANK)."}},{"@type":"Question","name":"А в Microsoft Access WITH підтримується?","acceptedAnswer":{"@type":"Answer","text":"Ні, в MS Access замість WITH зберігають проміжний запит під окремим ім’ям і звертаються до нього в наступному запиті (або використовують підзапит у FROM)."}}]}</script>
@@ -76,7 +76,7 @@
                                     <li class="nav-item">
                                         <a href="../../olympiads/">Олімпіади</a>
                                     </li>
-                                    <li class="nav-item has-dropdown">
+                                    <li class="nav-item has-dropdown active">
                                         <a href="../../#features">Курси <i class="lni-chevron-down nav-caret"></i></a>
                                         <ul class="sub-menu">
                                             <li><a href="../../excel/0/">Excel (Таблиці)</a></li>
@@ -86,10 +86,8 @@
                                             <li><a href="../../python/0/">Python</a></li>
                                             <li><a href="../../robotics/0/">Робототехніка (LEGO)</a></li>
                                             <li><a href="../../web/0/">Веб-технології</a></li>
+                                            <li class="sub-menu-sep active"><a href="../../guides/">Шпаргалки та гайди</a></li>
                                         </ul>
-                                    </li>
-                                    <li class="nav-item active">
-                                        <a href="../../guides/">Шпаргалки</a>
                                     </li>
                                     <li class="nav-item has-dropdown">
                                         <a href="../../sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>

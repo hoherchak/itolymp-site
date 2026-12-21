@@ -153,8 +153,9 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
         "access", "access/0", "access/1", "access/2",
         "python/0", "robotics/0", "web/0",
     }
-    courses_active = " active" if active in course_slugs else ""
-    guides_active = " active" if active == "guides" or active.startswith("guides/") else ""
+    is_guides = active == "guides" or active.startswith("guides/")
+    courses_active = " active" if (active in course_slugs or is_guides) else ""
+    guides_sub_cls = ' class="sub-menu-sep active"' if is_guides else ' class="sub-menu-sep"'
     tools_slugs = {"sql"}
     tools_active = " active" if active in tools_slugs else ""
 
@@ -184,10 +185,8 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
                                             <li{sub_cls({"python/0"})}><a href="{root}python/0/">Python</a></li>
                                             <li{sub_cls({"robotics/0"})}><a href="{root}robotics/0/">Робототехніка (LEGO)</a></li>
                                             <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
+                                            <li{guides_sub_cls}><a href="{root}guides/">Шпаргалки та гайди</a></li>
                                         </ul>
-                                    </li>
-                                    <li class="nav-item{guides_active}">
-                                        <a href="{root}guides/">Шпаргалки</a>
                                     </li>
                                     <li class="nav-item has-dropdown{tools_active}">
                                         <a href="{root}sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>
