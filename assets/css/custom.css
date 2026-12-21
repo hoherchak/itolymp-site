@@ -4249,9 +4249,40 @@ body.sql-er-modal-open {
   margin-top: 0;
 }
 
+#footer .footer-link ul.footer-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 8px 22px;
+  justify-content: start;
+}
+
+#footer .footer-link ul.footer-courses-grid li a {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
 @media (max-width: 991px) {
   #footer .footer-link {
     margin-top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  #footer .footer-link ul.footer-nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+
+  #footer .footer-link ul.footer-nav-list li a {
+    margin-top: 0;
+  }
+
+  #footer .footer-link ul.footer-courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
   }
 }
 

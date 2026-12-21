@@ -295,7 +295,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
         <div class="footer-widget">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="col-lg-2 col-md-4 col-12">
                         <div class="footer-support">
                             <span class="mail"><a href="mailto:{esc(email)}">{esc(email)}</a></span>
                         </div>
@@ -305,10 +305,10 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             <li><a href="{esc(soc['facebook'])}" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
                         </ul>
                     </div>
-                    <div class="col-lg-2 col-md-3 col-6">
+                    <div class="col-lg-2 col-md-3 col-12">
                         <div class="footer-link">
                             <h6 class="footer-title">it:olymp</h6>
-                            <ul>
+                            <ul class="footer-nav-list">
                                 <li><a href="{root}olympiads/">Архів олімпіад</a></li>
                                 <li><a href="{root}sql/">Тренажер запитів</a></li>
                                 <li><a href="{about_href}">Про нас</a></li>
@@ -316,18 +316,21 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             </ul>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-md-3 col-6">
+                    <div class="col-lg-3 col-md-5 col-12">
                         <div class="footer-link">
                             <h6 class="footer-title">Курси</h6>
-                            <ul>
-                                <li><a href="{root}excel/0/">Таблиці (Excel)</a></li>
-                                <li><a href="{root}word/0/">Документи (Word)</a></li>
-                                <li><a href="{root}access/">Бази даних та SQL</a></li>
+                            <ul class="footer-courses-grid">
+                                <li><a href="{root}excel/0/">Excel</a></li>
+                                <li><a href="{root}word/0/">Word</a></li>
+                                <li><a href="{root}powerpoint/0/">PowerPoint</a></li>
+                                <li><a href="{root}access/">Бази даних</a></li>
                                 <li><a href="{root}python/0/">Python</a></li>
+                                <li><a href="{root}robotics/0/">Робототехніка</a></li>
+                                <li><a href="{root}web/0/">Вебтехнології</a></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="col-lg-5 col-md-12 col-sm-12">
+                    <div class="col-lg-5 col-md-12 col-12">
                         <div class="footer-link">
                             <h6 class="footer-title">Наші портали</h6>
                             <ul>
