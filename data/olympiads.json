@@ -1422,6 +1422,38 @@
     },
     {
       "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Районний тур",
+      "stage": "ІІ · ІІ тур",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1WmlMusehgurLQ-bp-0HE_R33H8ummBIs/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "Тур громад (ОТГ)",
+      "stage": "ІІ · І тур",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1Y5A1pWiE7lNv77rrJU17fDZ4Hvgx8RzS/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
       "note": "",
@@ -1520,6 +1552,22 @@
           "url": "https://drive.google.com/drive/folders/1yyIpYdB1Mgzqgu7CCBvpHdvEkD-SQlzQ?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2020/2021",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1giKX0BU9MYY-75uVFYzTewoYHUlPbAkU/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -1877,6 +1925,22 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1dSOU7HqeXQwM_tr_FhGqMNSrzYEJGzWM/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2019/2020",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "м. Київ",
       "tasks": [
@@ -1994,7 +2058,16 @@
           "url": "https://drive.google.com/file/d/1-wDLQAlw9gfgQfIYE16d-b5m2-Pgs__o/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "PowerPoint",
+          "url": "https://drive.google.com/file/d/1Q2fMcHJoluBGUXFlm6F0vtFhinVArwhd/view?usp=sharing"
+        },
+        {
+          "label": "Excel (9 кл.)",
+          "url": "https://drive.google.com/file/d/1hbGGyk3xCI-S40Ip1nXWAEU_7xvmEYcR/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
@@ -2200,6 +2273,22 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1cXXrjmizAaHBTClsREv-8ikk3r9jX0yH/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "м. Київ",
       "tasks": [
@@ -2231,7 +2320,7 @@
       "tasks": [
         {
           "label": "Умови",
-          "url": "https://drive.google.com/file/d/1D4EIWv1BHYfAcYT4wqfskVGaiAuMfyZD/view?usp=sharing"
+          "url": "https://drive.google.com/file/d/1JJR0UOfsDFEYpOAE5btYYJ_b6Mzh_DSX/view?usp=sharing"
         },
         {
           "label": "Excel",
@@ -2603,6 +2692,22 @@
           "url": "https://drive.google.com/file/d/1UWn0gkK4Rh29kyTsb3lqR77g9CLfTakV/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1VLC_lDaT-8_2sRuDS6J1833nZdM0m8hA/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -3063,6 +3168,22 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1OS3ZvQx6F3tFCq21Pu51GZpqGBz203-5/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "м. Київ",
       "tasks": [
@@ -3119,6 +3240,26 @@
           "external": "Розбір завдання «Цифра Три» від Людмили Гаршиної — відео не з каналу it:olymp"
         }
       ]
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/16JH5NbGhXKdJD3VZfCOEnG90FaIe5bS8/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1SqwFLaLf_GlSP7hIqnxx9SOQPrCXRRbm/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
     },
     {
       "year": "2016/2017",
@@ -3376,12 +3517,32 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1r3tuq8cugTOg7i26BbnhU2LM3YHU3uGo/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "Львівська обл.",
       "tasks": [
         {
-          "label": "Word",
-          "url": "https://drive.google.com/drive/folders/1tOCT6aO29W3tji4P6OpUQ860cLmCNSmb?usp=sharing"
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1QNx8M7kaCeF6wXvwj4ubSqG_kUl7UprL/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1Vk-7jMj-UHnXBi-m6z4GNY8AD3iAwjmg/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -3701,6 +3862,22 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/16JvpIBo_Az1dHfnJ1c0lAsdj5Zl8YxZv/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "Дніпропетровська обл.",
       "tasks": [
@@ -3747,6 +3924,22 @@
           "url": "https://drive.google.com/file/d/1rqd0Ej7A5bg7H7NJMpa87297PcxwGFj5/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1ty-_T6fUD-S_AKR3dKemBXQ9qhgUu9L_/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -3966,6 +4159,26 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/11Wce6j_UbEhhrtbrsFEMFFcj9SadALjq/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1o-arjZjlcl01HE9o8F55l9Yswj8ONWN8/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2013/2014",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "м. Київ",
       "tasks": [
@@ -4007,6 +4220,26 @@
           "external": "Розбір завдання «Знаки зодіаку» від каналу «Якось у школі» — відео не з каналу it:olymp"
         }
       ]
+    },
+    {
+      "year": "2013/2014",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1pZGjsj50M9uSRaTD8iUL6-Z2tb5uvrWy/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1gXhWihbU7VYWQMhkU-JbaSSfTrw9vQvf/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
     },
     {
       "year": "2013/2014",
@@ -4235,6 +4468,42 @@
       "videos": []
     },
     {
+      "year": "2012/2013",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1maofNNyYd351boStXRaAOXYOU8GDMvy2/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2012/2013",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1HVsGCX7iowE6tf8EaKuW_QuYc5Z0uQcC/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/146i2NcBJovq3qAQEYa9aFRNL2zp1Wuzi/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2011/2012",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -4308,12 +4577,48 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1JxAZxMXUY2GSs8Aac_7igWfDQqFzOrf9/view?usp=sharing"
+        },
+        {
+          "label": "Критерії",
+          "url": "https://drive.google.com/file/d/1N6ERpnJE2jSZPyYDIaYY5lCU6xY1OD-a/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІ",
       "city": "Дніпропетровська обл.",
       "tasks": [
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1T8ulbUn4nqD4Do3C4LGkPddR2-BGa3gS/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Львівська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1-bL28wut-a-n5VuKW4RNfuV-Y_-IeS7c/view?usp=sharing"
         }
       ],
       "solutions": [],
