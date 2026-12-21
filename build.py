@@ -38,6 +38,12 @@ SQL_TRAINER_JS_VERSION = (
     if SQL_TRAINER_JS_PATH.exists()
     else "dev"
 )
+ANALYTICS_JS_PATH = ROOT_DIR / "assets" / "js" / "analytics.js"
+ANALYTICS_JS_VERSION = (
+    hashlib.sha256(ANALYTICS_JS_PATH.read_bytes()).hexdigest()[:8]
+    if ANALYTICS_JS_PATH.exists()
+    else "dev"
+)
 
 
 def esc(val: str) -> str:
@@ -62,13 +68,26 @@ def render_head(
     adsense = site.get("adsense_client", "")
     ga_block = ""
     if ga_id:
-        ga_block = f"""    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>
+        ga_block = f"""    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){{dataLayer.push(arguments);}}
-      gtag('js', new Date());
-      gtag('config', '{esc(ga_id)}');
+      (function () {{
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {{
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {{}});
+        }};
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', '{esc(ga_id)}');
+      }})();
     </script>"""
     ads_block = ""
     if adsense:
@@ -369,6 +388,7 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
     <script src="{root}assets/js/slick.min.js"></script>
     <script src="{root}assets/js/jquery.magnific-popup.min.js"></script>
     <script src="{root}assets/js/main.js"></script>
+    <script src="{root}assets/js/analytics.js?v={ANALYTICS_JS_VERSION}"></script>
 </body>
 </html>
 """
@@ -1653,6 +1673,18 @@ COURSE_PROGRESS_SCRIPT = """    <script>
                 syncBtn();
                 updateProgress();
                 applyFilters();
+                if (typeof window.itolympTrack === 'function') {
+                    var titleEl = card.querySelector('.blog-title');
+                    var numEl = card.querySelector('.blog-content > span');
+                    window.itolympTrack('lesson_progress_toggle', {
+                        course: grid.dataset.courseSlug || location.pathname.replace(/^\\/+|\\/+$/g, ''),
+                        lesson_number: numEl ? numEl.textContent.trim().slice(0, 30) : key,
+                        lesson_title: titleEl ? titleEl.textContent.trim().slice(0, 100) : '',
+                        completed: doneSet.has(key),
+                        completed_count: doneSet.size,
+                        total_count: total,
+                    });
+                }
             });
             card.appendChild(btn);
         });

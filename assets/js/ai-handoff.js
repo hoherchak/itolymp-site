@@ -330,6 +330,13 @@
     var fullPrompt = String(promptText || "");
     if (!fullPrompt) return;
 
+    if (typeof global.itolympTrack === "function") {
+      global.itolympTrack("ai_handoff_click", {
+        provider: String(providerId || ""),
+        page_path: global.location ? String(global.location.pathname || "/") : "/",
+      });
+    }
+
     // 1. Copy synchronously FIRST while current document has focus!
     copyTextSync(fullPrompt);
 
