@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=dd61edbe">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=273af382">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Нумерація сторінок і колонтитули у MS Word","description":"Як прибрати номер з титульної сторінки або почати нумерацію з 3-ї сторінки в Microsoft Word за допомогою розриву розділів і кнопки «Як у попередньому».","url":"https://itolymp.com/guides/word-page-numbers-sections/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-word.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Нумерація сторінок і колонтитули у MS Word","item":"https://itolymp.com/guides/word-page-numbers-sections/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 10. Підготовка документів — it:olymp","description":"Як прибрати номер з титульної сторінки або почати нумерацію з 3-ї сторінки в Microsoft Word за допомогою розриву розділів і кнопки «Як у попередньому».","thumbnailUrl":"https://i.ytimg.com/vi/Wke8C63ghdI/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/Wke8C63ghdI","contentUrl":"https://youtu.be/Wke8C63ghdI","inLanguage":"uk"}</script>
@@ -140,6 +140,7 @@
                 <ul>
                             <li><a href="#skip-first">Випадок 1: прибрати номер лише з 1-ї (титульної) сторінки</a></li>
                             <li><a href="#from-third">Випадок 2: почати нумерацію з 3-ї сторінки (розриви розділів)</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                 </ul>
@@ -158,6 +159,13 @@
                             <div class="guide-callout-title">Найчастіша помилка</div>
                             <p>Кнопку «Як у попередньому» треба вимикати окремо для верхнього і для нижнього колонтитулів, а ще вона стає активною лише тоді, коли курсор стоїть у Розділі 2 (або вище).</p>
                         </div>
+                    </section>
+                    <section class="guide-section guide-sandbox-section" id="sandbox">
+                        <div class="guide-sandbox-head">
+                            <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
+                            <h2 class="guide-h2">Спробуй на практиці: розрив розділу і «Як у попередньому»</h2>
+                        </div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;word-sections&quot;,&quot;title&quot;:&quot;Спробуй на практиці: розрив розділу і «Як у попередньому»&quot;}"></div>
                     </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
@@ -213,6 +221,7 @@
                         <ul class="guide-toc-list">
                             <li><a href="#skip-first">Випадок 1: прибрати номер лише з 1-ї (титульної) сторінки</a></li>
                             <li><a href="#from-third">Випадок 2: почати нумерацію з 3-ї сторінки (розриви розділів)</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                         </ul>
@@ -274,7 +283,7 @@
 
             function mountIframe(vid, title) {
                 var iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
                 iframe.title = title || 'Відеоурок it:olymp';
                 iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
                 iframe.allowFullscreen = true;
@@ -286,6 +295,12 @@
             player.addEventListener('click', function () {
                 if (player.dataset.loaded === '1') return;
                 mountIframe(player.dataset.vid, player.dataset.title);
+            });
+            player.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && player.dataset.loaded !== '1') {
+                    e.preventDefault();
+                    mountIframe(player.dataset.vid, player.dataset.title);
+                }
             });
 
             switches.forEach(function (btn) {
@@ -316,6 +331,7 @@
         }
     })();
     </script>
+    <script src="../../assets/js/guide-sandboxes.js?v=781379a7"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

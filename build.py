@@ -38,6 +38,12 @@ SQL_TRAINER_JS_VERSION = (
     if SQL_TRAINER_JS_PATH.exists()
     else "dev"
 )
+GUIDE_SANDBOXES_JS_PATH = ROOT_DIR / "assets" / "js" / "guide-sandboxes.js"
+GUIDE_SANDBOXES_JS_VERSION = (
+    hashlib.sha256(GUIDE_SANDBOXES_JS_PATH.read_bytes()).hexdigest()[:8]
+    if GUIDE_SANDBOXES_JS_PATH.exists()
+    else "dev"
+)
 
 
 def esc(val: str) -> str:
@@ -2534,7 +2540,7 @@ GUIDE_COPY_SCRIPT = """    <script>
 
             function mountIframe(vid, title) {
                 var iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
                 iframe.title = title || 'Відеоурок it:olymp';
                 iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
                 iframe.allowFullscreen = true;
@@ -2546,6 +2552,12 @@ GUIDE_COPY_SCRIPT = """    <script>
             player.addEventListener('click', function () {
                 if (player.dataset.loaded === '1') return;
                 mountIframe(player.dataset.vid, player.dataset.title);
+            });
+            player.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && player.dataset.loaded !== '1') {
+                    e.preventDefault();
+                    mountIframe(player.dataset.vid, player.dataset.title);
+                }
             });
 
             switches.forEach(function (btn) {
@@ -2818,11 +2830,14 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
         cat = cats[g["category"]]
         theme = g["theme"]
         videos = g.get("videos", [])
+        sandbox = g.get("sandbox")
 
         toc_links = "\n".join(
             f'                            <li><a href="#{esc(sec["id"])}">{esc(sec["heading"])}</a></li>'
             for sec in g["sections"]
         )
+        if sandbox:
+            toc_links += '\n                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>'
         if videos:
             toc_links += '\n                            <li><a href="#video">Відеоурок it:olymp</a></li>'
         if g.get("faq"):
@@ -2835,6 +2850,19 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
                         <h2 class="guide-h2">{esc(sec['heading'])}</h2>
 {blocks_html}
                     </section>""")
+
+        sandbox_html = ""
+        sandbox_script = ""
+        if sandbox:
+            sb_json = esc(json.dumps(sandbox, ensure_ascii=False, separators=(",", ":")))
+            sandbox_html = f"""                    <section class="guide-section guide-sandbox-section" id="sandbox">
+                        <div class="guide-sandbox-head">
+                            <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
+                            <h2 class="guide-h2">{esc(sandbox['title'])}</h2>
+                        </div>
+                        <div class="guide-sandbox" data-guide-sandbox="{sb_json}"></div>
+                    </section>"""
+            sandbox_script = f'\n    <script src="{g_root}assets/js/guide-sandboxes.js?v={GUIDE_SANDBOXES_JS_VERSION}"></script>'
 
         video_html = ""
         video_schema = None
@@ -2977,6 +3005,7 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
             <div class="guide-layout">
                 <article class="guide-article">
 {"".join(sections_html)}
+{sandbox_html}
 {video_html}
 {faq_html}
 {related_html}
@@ -3007,7 +3036,7 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
             </div>
         </div>
     </section>
-{GUIDE_COPY_SCRIPT}"""
+{GUIDE_COPY_SCRIPT}{sandbox_script}"""
         g_footer = render_footer(site, g_root, is_home=False)
         generated.append((
             g_path,

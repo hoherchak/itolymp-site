@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=dd61edbe">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=273af382">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"IF, SUMIFS та COUNTIFS в Excel","description":"Як писати умови в Excel: IF з AND/OR, багатокритеріальні SUMIFS і COUNTIFS, порівняння з клітинкою (\">\"&F1), шаблони * та типові помилки.","url":"https://itolymp.com/guides/excel-if-sumifs/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-excel.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"IF, SUMIFS та COUNTIFS в Excel","item":"https://itolymp.com/guides/excel-if-sumifs/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 6. Логічні функції — it:olymp","description":"Як писати умови в Excel: IF з AND/OR, багатокритеріальні SUMIFS і COUNTIFS, порівняння з клітинкою (\">\"&F1), шаблони * та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/JCHv_g6OOjo/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/JCHv_g6OOjo","contentUrl":"https://youtu.be/JCHv_g6OOjo","inLanguage":"uk"}</script>
@@ -141,6 +141,7 @@
                             <li><a href="#if-and-or">IF у зв’язці з AND та OR</a></li>
                             <li><a href="#sumifs-countifs">SUMIFS та COUNTIFS за кількома умовами</a></li>
                             <li><a href="#cell-criteria">Порівняння з клітинкою — головна пастка олімпіад</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                 </ul>
@@ -202,6 +203,13 @@
                             <p>Зірочка <code>*</code> замінює будь-яку кількість символів (<code>&quot;*Київ*&quot;</code>), знак питання <code>?</code> — рівно один символ (<code>&quot;А?-10&quot;</code>), а тильда <code>~</code> дозволяє шукати саму зірочку (<code>&quot;~*&quot;</code>).</p>
                         </div>
                     </section>
+                    <section class="guide-section guide-sandbox-section" id="sandbox">
+                        <div class="guide-sandbox-head">
+                            <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
+                            <h2 class="guide-h2">Спробуй на практиці: живий SUMIFS і COUNTIFS</h2>
+                        </div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;excel-sumifs&quot;,&quot;title&quot;:&quot;Спробуй на практиці: живий SUMIFS і COUNTIFS&quot;}"></div>
+                    </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
                             <h2 class="guide-h2">Відеоуроки it:olymp до теми</h2>
@@ -261,6 +269,7 @@
                             <li><a href="#if-and-or">IF у зв’язці з AND та OR</a></li>
                             <li><a href="#sumifs-countifs">SUMIFS та COUNTIFS за кількома умовами</a></li>
                             <li><a href="#cell-criteria">Порівняння з клітинкою — головна пастка олімпіад</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                         </ul>
@@ -322,7 +331,7 @@
 
             function mountIframe(vid, title) {
                 var iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
                 iframe.title = title || 'Відеоурок it:olymp';
                 iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
                 iframe.allowFullscreen = true;
@@ -334,6 +343,12 @@
             player.addEventListener('click', function () {
                 if (player.dataset.loaded === '1') return;
                 mountIframe(player.dataset.vid, player.dataset.title);
+            });
+            player.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && player.dataset.loaded !== '1') {
+                    e.preventDefault();
+                    mountIframe(player.dataset.vid, player.dataset.title);
+                }
             });
 
             switches.forEach(function (btn) {
@@ -364,6 +379,7 @@
         }
     })();
     </script>
+    <script src="../../assets/js/guide-sandboxes.js?v=781379a7"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

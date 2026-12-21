@@ -268,7 +268,11 @@
           "title": "Урок 10. Функції та масиви І",
           "url": "https://youtu.be/6Uyfmz6YKX8"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "excel-formulas",
+        "title": "Спробуй на практиці: COUNT vs COUNTA"
+      }
     },
     {
       "slug": "excel-vlookup-xlookup",
@@ -428,7 +432,11 @@
           "title": "Урок 12. Функції та масиви ІІ",
           "url": "https://youtu.be/TERdpMwgZos"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "excel-lookup",
+        "title": "Спробуй на практиці: XLOOKUP, VLOOKUP і #N/A"
+      }
     },
     {
       "slug": "excel-if-sumifs",
@@ -587,7 +595,11 @@
           "title": "Урок 14. Знаки підстановки",
           "url": "https://youtu.be/8cAaFQ8FxsA"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "excel-sumifs",
+        "title": "Спробуй на практиці: живий SUMIFS і COUNTIFS"
+      }
     },
     {
       "slug": "excel-conditional-formatting",
@@ -708,7 +720,11 @@
           "title": "Урок 18. Умовне форматування",
           "url": "https://youtu.be/4csAofKSBoA"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "excel-cf",
+        "title": "Спробуй на практиці: чому $D2 працює, а $D$2 — ні"
+      }
     },
     {
       "slug": "excel-shortcuts",
@@ -1106,7 +1122,27 @@
           "title": "Урок 26. Шаблони",
           "url": "https://youtu.be/6OrkBZbli-E"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "sql",
+        "title": "Спробуй на практиці: виконай SQL прямо тут",
+        "tables_hint": "Таблиці: participants(id, name, region_id, year, score), regions(id, city)",
+        "schema": "CREATE TABLE regions (id INTEGER PRIMARY KEY, city TEXT);CREATE TABLE participants (id INTEGER PRIMARY KEY, name TEXT, region_id INTEGER, year INTEGER, score INTEGER);INSERT INTO regions VALUES (1,'Київ'),(2,'Львів'),(3,'Дніпро'),(4,'Харків');INSERT INTO participants VALUES (1,'Андрій',1,2026,95),(2,'Олена',1,2026,88),(3,'Максим',1,2026,91),(4,'Ірина',2,2026,94),(5,'Тарас',2,2026,86),(6,'Софія',2,2026,90),(7,'Богдан',3,2026,82),(8,'Наталія',3,2026,NULL),(9,'Дмитро',4,2025,97);",
+        "presets": [
+          {
+            "label": "Повний SELECT + GROUP BY",
+            "sql": "SELECT   r.city, COUNT(*) AS cnt, ROUND(AVG(p.score), 1) AS avg_score\nFROM     participants AS p\nJOIN     regions AS r ON p.region_id = r.id\nWHERE    p.year = 2026 AND p.score IS NOT NULL\nGROUP BY r.city\nHAVING   COUNT(*) >= 2\nORDER BY avg_score DESC, r.city ASC;"
+          },
+          {
+            "label": "Пошук NULL (IS NULL)",
+            "sql": "SELECT name, year, score\nFROM   participants\nWHERE  score IS NULL;"
+          },
+          {
+            "label": "Топ-3 учасники 2026",
+            "sql": "SELECT p.name, r.city, p.score\nFROM   participants AS p\nJOIN   regions AS r ON p.region_id = r.id\nWHERE  p.year = 2026 AND p.score IS NOT NULL\nORDER BY p.score DESC\nLIMIT 3;"
+          }
+        ]
+      }
     },
     {
       "slug": "sql-join",
@@ -1256,7 +1292,31 @@
           "title": "Урок 29. Об'єднання ІІІ",
           "url": "https://youtu.be/6qTZezHi5hA"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "sql",
+        "title": "Спробуй на практиці: INNER JOIN vs LEFT JOIN",
+        "tables_hint": "Таблиці: students(id, name), submissions(id, student_id, task_id, score), tasks(id, title, year)",
+        "schema": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT, year INTEGER);CREATE TABLE submissions (id INTEGER PRIMARY KEY, student_id INTEGER, task_id INTEGER, score INTEGER);INSERT INTO students VALUES (1,'Андрій'),(2,'Олена'),(3,'Максим'),(4,'Ірина');INSERT INTO tasks VALUES (10,'База «Бібліотека»',2026),(11,'Облік рейсів',2026),(12,'Архів 2025',2025);INSERT INTO submissions VALUES (1,1,10,95),(2,1,11,88),(3,3,10,82),(4,4,12,91);",
+        "presets": [
+          {
+            "label": "INNER JOIN",
+            "sql": "SELECT s.name, sub.score\nFROM students AS s\nINNER JOIN submissions AS sub\n  ON s.id = sub.student_id;"
+          },
+          {
+            "label": "LEFT JOIN (усі учні)",
+            "sql": "SELECT s.name,\n       sub.score AS raw_score,\n       COALESCE(sub.score, 0) AS score_or_zero\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id;"
+          },
+          {
+            "label": "Без зданих робіт",
+            "sql": "SELECT s.name\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id\nWHERE sub.student_id IS NULL;"
+          },
+          {
+            "label": "3 таблиці (2026)",
+            "sql": "SELECT s.name, t.title, sub.score\nFROM students AS s\nJOIN submissions AS sub ON s.id = sub.student_id\nJOIN tasks AS t ON t.id = sub.task_id\nWHERE t.year = 2026;"
+          }
+        ]
+      }
     },
     {
       "slug": "sql-group-by-having",
@@ -1379,7 +1439,23 @@
           "title": "Урок 32. Групування ІІІ",
           "url": "https://youtu.be/tryEi_oXTtg"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "sql",
+        "title": "Спробуй на практиці: WHERE, HAVING і пастка COUNT(*)",
+        "tables_hint": "Таблиці: results(id, region, year, score), categories(id, name), products(id, name, category_id)",
+        "schema": "CREATE TABLE results (id INTEGER PRIMARY KEY, region TEXT, year INTEGER, score INTEGER);CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category_id INTEGER);INSERT INTO results VALUES (1,'Київ',2026,95),(2,'Київ',2026,88),(3,'Київ',2026,91),(4,'Київ',2026,84),(5,'Київ',2026,92),(6,'Львів',2026,96),(7,'Львів',2026,89),(8,'Львів',2026,90),(9,'Львів',2026,85),(10,'Львів',2026,94),(11,'Одеса',2026,99),(12,'Одеса',2026,80),(13,'Київ',2025,70);INSERT INTO categories VALUES (1,'Ноутбуки'),(2,'Монітори'),(3,'Планшети (порожня)');INSERT INTO products VALUES (1,'ThinkPad',1),(2,'MacBook',1),(3,'Dell 27\"',2);",
+        "presets": [
+          {
+            "label": "WHERE + GROUP BY + HAVING",
+            "sql": "SELECT region,\n       COUNT(*) AS participants,\n       ROUND(AVG(score), 1) AS avg_score\nFROM results\nWHERE year = 2026\nGROUP BY region\nHAVING COUNT(*) >= 5\nORDER BY avg_score DESC;"
+          },
+          {
+            "label": "COUNT(*) vs COUNT(p.id)",
+            "sql": "SELECT c.name,\n       COUNT(*) AS wrong_star,\n       COUNT(p.id) AS right_count\nFROM categories AS c\nLEFT JOIN products AS p ON c.id = p.category_id\nGROUP BY c.id, c.name\nORDER BY right_count DESC;"
+          }
+        ]
+      }
     },
     {
       "slug": "sql-subqueries-cte",
@@ -1490,7 +1566,31 @@
           "a": "Ні, в MS Access замість WITH зберігають проміжний запит під окремим ім’ям і звертаються до нього в наступному запиті (або використовують підзапит у FROM)."
         }
       ],
-      "videos": []
+      "videos": [],
+      "sandbox": {
+        "kind": "sql",
+        "title": "Спробуй на практиці: підзапити та WITH (CTE)",
+        "tables_hint": "Таблиці: schools(id, name), results(id, name, region, school_id, score)",
+        "schema": "CREATE TABLE schools (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE results (id INTEGER PRIMARY KEY, name TEXT, region TEXT, school_id INTEGER, score INTEGER);INSERT INTO schools VALUES (1,'Ліцей №145'),(2,'ФМЛ Львів'),(3,'Гімназія №12');INSERT INTO results VALUES (1,'Андрій','Київ',1,98),(2,'Олена','Львів',2,98),(3,'Максим','Київ',1,86),(4,'Ірина','Львів',2,92),(5,'Тарас','Одеса',3,78),(6,'Софія','Одеса',3,82);",
+        "presets": [
+          {
+            "label": "Вище середнього",
+            "sql": "SELECT name, score\nFROM results\nWHERE score > (SELECT AVG(score) FROM results)\nORDER BY score DESC;"
+          },
+          {
+            "label": "Усі переможці (MAX)",
+            "sql": "SELECT name, region, score\nFROM results\nWHERE score = (SELECT MAX(score) FROM results);"
+          },
+          {
+            "label": "WITH (CTE) по областях",
+            "sql": "WITH region_stats AS (\n  SELECT region, AVG(score) AS avg_score\n  FROM results\n  GROUP BY region\n)\nSELECT region, ROUND(avg_score, 1) AS avg_score\nFROM region_stats\nWHERE avg_score > (SELECT AVG(avg_score) FROM region_stats)\nORDER BY avg_score DESC;"
+          },
+          {
+            "label": "EXISTS (школи ≥ 90)",
+            "sql": "SELECT sc.name\nFROM schools AS sc\nWHERE EXISTS (\n  SELECT 1 FROM results AS r\n  WHERE r.school_id = sc.id AND r.score >= 90\n);"
+          }
+        ]
+      }
     },
     {
       "slug": "word-styles-toc",
@@ -1585,7 +1685,11 @@
           "title": "Урок 12. Реферат",
           "url": "https://youtu.be/SQFpvAZtzNo"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "word-toc",
+        "title": "Спробуй на практиці: як стилі формують автозміст"
+      }
     },
     {
       "slug": "word-page-numbers-sections",
@@ -1683,7 +1787,11 @@
           "title": "Урок 12. Реферат",
           "url": "https://youtu.be/SQFpvAZtzNo"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "word-sections",
+        "title": "Спробуй на практиці: розрив розділу і «Як у попередньому»"
+      }
     },
     {
       "slug": "word-find-replace",
@@ -1853,7 +1961,11 @@
           "title": "Урок 2. Пошук та заміна",
           "url": "https://youtu.be/rRCrPCvcGIE"
         }
-      ]
+      ],
+      "sandbox": {
+        "kind": "word-replace",
+        "title": "Спробуй на практиці: живий Ctrl+H зі спецсимволами"
+      }
     }
   ]
 }

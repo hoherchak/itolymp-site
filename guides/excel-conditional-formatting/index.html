@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=dd61edbe">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=273af382">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Умовне форматування в Excel: формули та підсвічування рядків","description":"Як виділити весь рядок в Excel за умовою в одному стовпці, підсвітити дублікати, прострочені дати й максимуми — покрокова шпаргалка з прикладами формул.","url":"https://itolymp.com/guides/excel-conditional-formatting/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-excel.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Умовне форматування в Excel: формули та підсвічування рядків","item":"https://itolymp.com/guides/excel-conditional-formatting/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 18. Умовне форматування — it:olymp","description":"Як виділити весь рядок в Excel за умовою в одному стовпці, підсвітити дублікати, прострочені дати й максимуми — покрокова шпаргалка з прикладами формул.","thumbnailUrl":"https://i.ytimg.com/vi/4csAofKSBoA/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/4csAofKSBoA","contentUrl":"https://youtu.be/4csAofKSBoA","inLanguage":"uk"}</script>
@@ -141,6 +141,7 @@
                             <li><a href="#highlight-row">Як підсвітити весь рядок за умовою в одному стовпці</a></li>
                             <li><a href="#recipes">5 готових формул для умовного форматування</a></li>
                             <li><a href="#priority">Порядок правил і «Зупинити, якщо істина»</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                 </ul>
@@ -166,6 +167,13 @@
                     </section>                    <section class="guide-section" id="priority">
                         <h2 class="guide-h2">Порядок правил і «Зупинити, якщо істина»</h2>
                         <p class="guide-p">Відкрийте <strong>Умовне форматування → Керування правилами</strong>: правила застосовуються зверху вниз. Якщо кілька умов можуть спрацювати одночасно (наприклад, «Прострочено» важливіше за «У роботі»), підніміть пріоритетне правило вгору та позначте прапорець <strong>Зупинити, якщо істина</strong>.</p>
+                    </section>
+                    <section class="guide-section guide-sandbox-section" id="sandbox">
+                        <div class="guide-sandbox-head">
+                            <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
+                            <h2 class="guide-h2">Спробуй на практиці: чому $D2 працює, а $D$2 — ні</h2>
+                        </div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;excel-cf&quot;,&quot;title&quot;:&quot;Спробуй на практиці: чому $D2 працює, а $D$2 — ні&quot;}"></div>
                     </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
@@ -225,6 +233,7 @@
                             <li><a href="#highlight-row">Як підсвітити весь рядок за умовою в одному стовпці</a></li>
                             <li><a href="#recipes">5 готових формул для умовного форматування</a></li>
                             <li><a href="#priority">Порядок правил і «Зупинити, якщо істина»</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                         </ul>
@@ -286,7 +295,7 @@
 
             function mountIframe(vid, title) {
                 var iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
                 iframe.title = title || 'Відеоурок it:olymp';
                 iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
                 iframe.allowFullscreen = true;
@@ -298,6 +307,12 @@
             player.addEventListener('click', function () {
                 if (player.dataset.loaded === '1') return;
                 mountIframe(player.dataset.vid, player.dataset.title);
+            });
+            player.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && player.dataset.loaded !== '1') {
+                    e.preventDefault();
+                    mountIframe(player.dataset.vid, player.dataset.title);
+                }
             });
 
             switches.forEach(function (btn) {
@@ -328,6 +343,7 @@
         }
     })();
     </script>
+    <script src="../../assets/js/guide-sandboxes.js?v=781379a7"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

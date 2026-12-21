@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=dd61edbe">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=273af382">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Шпаргалка SQL на одній сторінці","description":"Повна коротка шпаргалка SQL українською: порядок виконання SELECT, фільтри WHERE (IN, BETWEEN, LIKE, IS NULL), агрегація GROUP BY/HAVING, JOIN та сортування — з прикладами.","url":"https://itolymp.com/guides/sql-cheatsheet/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Шпаргалка SQL на одній сторінці","item":"https://itolymp.com/guides/sql-cheatsheet/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 22. Прості запити — it:olymp","description":"Повна коротка шпаргалка SQL українською: порядок виконання SELECT, фільтри WHERE (IN, BETWEEN, LIKE, IS NULL), агрегація GROUP BY/HAVING, JOIN та сортування — з прикладами.","thumbnailUrl":"https://i.ytimg.com/vi/b_NJb-2ZJEA/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/b_NJb-2ZJEA","contentUrl":"https://youtu.be/b_NJb-2ZJEA","inLanguage":"uk"}</script>
@@ -141,6 +141,7 @@
                             <li><a href="#order">Порядок запису vs порядок виконання SELECT</a></li>
                             <li><a href="#where">Оператори фільтрації WHERE</a></li>
                             <li><a href="#agg">Агрегатні функції та унікальні значення</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                 </ul>
@@ -194,6 +195,13 @@ LIMIT    10;                                              -- 7. Обмеженн
 FROM schools
 ORDER BY region;</code></pre>
                         </div>
+                    </section>
+                    <section class="guide-section guide-sandbox-section" id="sandbox">
+                        <div class="guide-sandbox-head">
+                            <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
+                            <h2 class="guide-h2">Спробуй на практиці: виконай SQL прямо тут</h2>
+                        </div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: виконай SQL прямо тут&quot;,&quot;tables_hint&quot;:&quot;Таблиці: participants(id, name, region_id, year, score), regions(id, city)&quot;,&quot;schema&quot;:&quot;CREATE TABLE regions (id INTEGER PRIMARY KEY, city TEXT);CREATE TABLE participants (id INTEGER PRIMARY KEY, name TEXT, region_id INTEGER, year INTEGER, score INTEGER);INSERT INTO regions VALUES (1,&#x27;Київ&#x27;),(2,&#x27;Львів&#x27;),(3,&#x27;Дніпро&#x27;),(4,&#x27;Харків&#x27;);INSERT INTO participants VALUES (1,&#x27;Андрій&#x27;,1,2026,95),(2,&#x27;Олена&#x27;,1,2026,88),(3,&#x27;Максим&#x27;,1,2026,91),(4,&#x27;Ірина&#x27;,2,2026,94),(5,&#x27;Тарас&#x27;,2,2026,86),(6,&#x27;Софія&#x27;,2,2026,90),(7,&#x27;Богдан&#x27;,3,2026,82),(8,&#x27;Наталія&#x27;,3,2026,NULL),(9,&#x27;Дмитро&#x27;,4,2025,97);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;Повний SELECT + GROUP BY&quot;,&quot;sql&quot;:&quot;SELECT   r.city, COUNT(*) AS cnt, ROUND(AVG(p.score), 1) AS avg_score\nFROM     participants AS p\nJOIN     regions AS r ON p.region_id = r.id\nWHERE    p.year = 2026 AND p.score IS NOT NULL\nGROUP BY r.city\nHAVING   COUNT(*) &gt;= 2\nORDER BY avg_score DESC, r.city ASC;&quot;},{&quot;label&quot;:&quot;Пошук NULL (IS NULL)&quot;,&quot;sql&quot;:&quot;SELECT name, year, score\nFROM   participants\nWHERE  score IS NULL;&quot;},{&quot;label&quot;:&quot;Топ-3 учасники 2026&quot;,&quot;sql&quot;:&quot;SELECT p.name, r.city, p.score\nFROM   participants AS p\nJOIN   regions AS r ON p.region_id = r.id\nWHERE  p.year = 2026 AND p.score IS NOT NULL\nORDER BY p.score DESC\nLIMIT 3;&quot;}]}"></div>
                     </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
@@ -254,6 +262,7 @@ ORDER BY region;</code></pre>
                             <li><a href="#order">Порядок запису vs порядок виконання SELECT</a></li>
                             <li><a href="#where">Оператори фільтрації WHERE</a></li>
                             <li><a href="#agg">Агрегатні функції та унікальні значення</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                         </ul>
@@ -315,7 +324,7 @@ ORDER BY region;</code></pre>
 
             function mountIframe(vid, title) {
                 var iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
                 iframe.title = title || 'Відеоурок it:olymp';
                 iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
                 iframe.allowFullscreen = true;
@@ -327,6 +336,12 @@ ORDER BY region;</code></pre>
             player.addEventListener('click', function () {
                 if (player.dataset.loaded === '1') return;
                 mountIframe(player.dataset.vid, player.dataset.title);
+            });
+            player.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && player.dataset.loaded !== '1') {
+                    e.preventDefault();
+                    mountIframe(player.dataset.vid, player.dataset.title);
+                }
             });
 
             switches.forEach(function (btn) {
@@ -357,6 +372,7 @@ ORDER BY region;</code></pre>
         }
     })();
     </script>
+    <script src="../../assets/js/guide-sandboxes.js?v=781379a7"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

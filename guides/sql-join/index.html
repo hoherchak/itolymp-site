@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=dd61edbe">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=273af382">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"JOIN у SQL: INNER, LEFT та пошук записів без пари","description":"Пояснення всіх типів JOIN у SQL на наочних міні-таблицях: INNER JOIN, LEFT JOIN, пошук записів без пари (IS NULL), з’єднання 3+ таблиць та типові помилки.","url":"https://itolymp.com/guides/sql-join/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"JOIN у SQL: INNER, LEFT та пошук записів без пари","item":"https://itolymp.com/guides/sql-join/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 27. Об'єднання І — it:olymp","description":"Пояснення всіх типів JOIN у SQL на наочних міні-таблицях: INNER JOIN, LEFT JOIN, пошук записів без пари (IS NULL), з’єднання 3+ таблиць та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/nUyO7saJ3Xc/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/nUyO7saJ3Xc","contentUrl":"https://youtu.be/nUyO7saJ3Xc","inLanguage":"uk"}</script>
@@ -141,6 +141,7 @@
                             <li><a href="#tables">Дві навчальні таблиці</a></li>
                             <li><a href="#inner-vs-left">INNER JOIN vs LEFT JOIN</a></li>
                             <li><a href="#multi-join">З’єднання 3+ таблиць і обережно з умовами у WHERE</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                 </ul>
@@ -215,6 +216,13 @@ WHERE t.year = 2026;</code></pre>
                             <p>Якщо після <code>LEFT JOIN</code> дописати <code>WHERE sub.score &gt; 50</code>, усі рядки з <code>NULL</code> зникнуть і запит перетвориться на <code>INNER JOIN</code>. Переносьте умову для правої таблиці прямо в <code>ON</code>: <code>LEFT JOIN submissions sub ON s.id = sub.student_id AND sub.score &gt; 50</code>.</p>
                         </div>
                     </section>
+                    <section class="guide-section guide-sandbox-section" id="sandbox">
+                        <div class="guide-sandbox-head">
+                            <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
+                            <h2 class="guide-h2">Спробуй на практиці: INNER JOIN vs LEFT JOIN</h2>
+                        </div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: INNER JOIN vs LEFT JOIN&quot;,&quot;tables_hint&quot;:&quot;Таблиці: students(id, name), submissions(id, student_id, task_id, score), tasks(id, title, year)&quot;,&quot;schema&quot;:&quot;CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT, year INTEGER);CREATE TABLE submissions (id INTEGER PRIMARY KEY, student_id INTEGER, task_id INTEGER, score INTEGER);INSERT INTO students VALUES (1,&#x27;Андрій&#x27;),(2,&#x27;Олена&#x27;),(3,&#x27;Максим&#x27;),(4,&#x27;Ірина&#x27;);INSERT INTO tasks VALUES (10,&#x27;База «Бібліотека»&#x27;,2026),(11,&#x27;Облік рейсів&#x27;,2026),(12,&#x27;Архів 2025&#x27;,2025);INSERT INTO submissions VALUES (1,1,10,95),(2,1,11,88),(3,3,10,82),(4,4,12,91);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;INNER JOIN&quot;,&quot;sql&quot;:&quot;SELECT s.name, sub.score\nFROM students AS s\nINNER JOIN submissions AS sub\n  ON s.id = sub.student_id;&quot;},{&quot;label&quot;:&quot;LEFT JOIN (усі учні)&quot;,&quot;sql&quot;:&quot;SELECT s.name,\n       sub.score AS raw_score,\n       COALESCE(sub.score, 0) AS score_or_zero\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id;&quot;},{&quot;label&quot;:&quot;Без зданих робіт&quot;,&quot;sql&quot;:&quot;SELECT s.name\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id\nWHERE sub.student_id IS NULL;&quot;},{&quot;label&quot;:&quot;3 таблиці (2026)&quot;,&quot;sql&quot;:&quot;SELECT s.name, t.title, sub.score\nFROM students AS s\nJOIN submissions AS sub ON s.id = sub.student_id\nJOIN tasks AS t ON t.id = sub.task_id\nWHERE t.year = 2026;&quot;}]}"></div>
+                    </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
                             <h2 class="guide-h2">Відеоуроки it:olymp до теми</h2>
@@ -274,6 +282,7 @@ WHERE t.year = 2026;</code></pre>
                             <li><a href="#tables">Дві навчальні таблиці</a></li>
                             <li><a href="#inner-vs-left">INNER JOIN vs LEFT JOIN</a></li>
                             <li><a href="#multi-join">З’єднання 3+ таблиць і обережно з умовами у WHERE</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
                             <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                         </ul>
@@ -335,7 +344,7 @@ WHERE t.year = 2026;</code></pre>
 
             function mountIframe(vid, title) {
                 var iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
                 iframe.title = title || 'Відеоурок it:olymp';
                 iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
                 iframe.allowFullscreen = true;
@@ -347,6 +356,12 @@ WHERE t.year = 2026;</code></pre>
             player.addEventListener('click', function () {
                 if (player.dataset.loaded === '1') return;
                 mountIframe(player.dataset.vid, player.dataset.title);
+            });
+            player.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && player.dataset.loaded !== '1') {
+                    e.preventDefault();
+                    mountIframe(player.dataset.vid, player.dataset.title);
+                }
             });
 
             switches.forEach(function (btn) {
@@ -377,6 +392,7 @@ WHERE t.year = 2026;</code></pre>
         }
     })();
     </script>
+    <script src="../../assets/js/guide-sandboxes.js?v=781379a7"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">
