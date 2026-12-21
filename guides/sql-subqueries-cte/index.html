@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Як писати підзапити та CTE (WITH) у SQL: вибірка вище середнього, пошук рядка з максимумом, IN vs EXISTS та чиста структура складних запитів.">
+    <title>Підзапити та WITH (CTE) у SQL: максимум, середнє і топ-N :: it:olymp</title>
+    <link rel="canonical" href="https://itolymp.com/guides/sql-subqueries-cte/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:url" content="https://itolymp.com/guides/sql-subqueries-cte/">
+    <meta property="og:title" content="Підзапити та WITH (CTE) у SQL: максимум, середнє і топ-N :: it:olymp">
+    <meta property="og:description" content="Як писати підзапити та CTE (WITH) у SQL: вибірка вище середнього, пошук рядка з максимумом, IN vs EXISTS та чиста структура складних запитів.">
+    <meta property="og:site_name" content="it:olymp - Олімп інформаційних технологій">
+    <meta property="og:image" content="https://itolymp.com/assets/images/og/og-sql.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Підзапити та WITH (CTE) у SQL: максимум, середнє і топ-N :: it:olymp">
+    <meta name="twitter:description" content="Як писати підзапити та CTE (WITH) у SQL: вибірка вище середнього, пошук рядка з максимумом, IN vs EXISTS та чиста структура складних запитів.">
+    <meta name="twitter:image" content="https://itolymp.com/assets/images/og/og-sql.png">
+
+    <style>
+        :root {
+          --main-color: #005ad5;
+          --darker-color: #0067f4;
+        }
+    </style>
+
+    <link rel="icon" href="../../assets/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/slick.css">
+    <link rel="stylesheet" href="../../assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="../../assets/css/LineIcons.css">
+    <link rel="stylesheet" href="../../assets/css/default.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/disabled.css">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=321ba685">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Підзапити та WITH (CTE) у SQL","description":"Як писати підзапити та CTE (WITH) у SQL: вибірка вище середнього, пошук рядка з максимумом, IN vs EXISTS та чиста структура складних запитів.","url":"https://itolymp.com/guides/sql-subqueries-cte/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Підзапити та WITH (CTE) у SQL","item":"https://itolymp.com/guides/sql-subqueries-cte/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи працює WITH (CTE) у нашому онлайн-тренажері SQL?","acceptedAnswer":{"@type":"Answer","text":"Так! Тренажер працює на сучасному SQLite прямо в браузері, тож підтримує WITH (CTE), вкладені підзапити та віконні функції (ROW_NUMBER, RANK)."}},{"@type":"Question","name":"А в Microsoft Access WITH підтримується?","acceptedAnswer":{"@type":"Answer","text":"Ні, в MS Access замість WITH зберігають проміжний запит під окремим ім’ям і звертаються до нього в наступному запиті (або використовують підзапит у FROM)."}}]}</script>
+    <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ZYL44995F3');
+    </script>
+</head>
+<body class="page-course page-guide course-theme-access">
+    <header class="header-area">
+        <div class="navbar-area navbar-one navbar-transparent">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="navbar navbar-expand-lg">
+                            <a class="navbar-brand white" href="../../">
+                                it:olymp
+                            </a>
+
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarOne" aria-controls="navbarOne" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                            </button>
+
+                            <div class="collapse navbar-collapse sub-menu-bar" id="navbarOne">
+                                <ul class="navbar-nav m-auto">
+                                    <li class="nav-item">
+                                        <a href="../../">Головна</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../olympiads/">Олімпіади</a>
+                                    </li>
+                                    <li class="nav-item has-dropdown">
+                                        <a href="../../#features">Курси <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../../excel/0/">Excel (Таблиці)</a></li>
+                                            <li><a href="../../word/0/">Word (Текстовий процесор)</a></li>
+                                            <li><a href="../../powerpoint/0/">PowerPoint (Презентації)</a></li>
+                                            <li><a href="../../access/">Бази даних (Access)</a></li>
+                                            <li><a href="../../python/0/">Python</a></li>
+                                            <li><a href="../../robotics/0/">Робототехніка (LEGO)</a></li>
+                                            <li><a href="../../web/0/">Веб-технології</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item active">
+                                        <a href="../../guides/">Шпаргалки</a>
+                                    </li>
+                                    <li class="nav-item has-dropdown">
+                                        <a href="../../sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../../sql/">Тренажер запитів <span class="nav-beta-pill">бета</span></a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../#about">Про нас</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../#portfolio">Проєкти</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="navbar-btn d-none d-sm-inline-block">
+                                <ul>
+                                    <li><a class="light nav-tg-btn" href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
+                                    <li><a class="light nav-icon-btn" href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                                    <li><a class="light nav-icon-btn" href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="home" class="page-compact-header">
+            <div class="container">
+                <h1 class="page-compact-title">Підзапити та WITH (CTE) у SQL</h1>
+                <p class="page-compact-subtitle">Як порівняти значення із середнім, знайти всіх лідерів із максимальним балом і розкласти складний запит на кроки</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="pricing-area pt-25 pb-80">
+        <div class="container">
+            <div class="guide-top-row">
+                <nav class="site-breadcrumbs" aria-label="Навігаційний ланцюжок"><a class="site-crumb-link" href="../../">Головна</a><span class="site-crumb-sep" aria-hidden="true">/</span><a class="site-crumb-link" href="../../guides/">Шпаргалки</a><span class="site-crumb-sep" aria-hidden="true">/</span><span class="site-crumb-current" aria-current="page">SQL і бази даних</span></nav>
+                <span class="guide-read-time">5 хв читання</span>
+            </div>
+
+            <details class="guide-toc-mobile">
+                <summary>Зміст шпаргалки</summary>
+                <ul>
+                            <li><a href="#scalar">Скалярний підзапит: порівняння із середнім або максимумом</a></li>
+                            <li><a href="#in-exists">Підзапити зі списком: IN та EXISTS</a></li>
+                            <li><a href="#cte">WITH (CTE) — чиста альтернатива громіздким вкладеним запитам</a></li>
+                            <li><a href="#faq">Часті запитання</a></li>
+                </ul>
+            </details>
+
+            <div class="guide-layout">
+                <article class="guide-article">
+                    <section class="guide-section" id="scalar">
+                        <h2 class="guide-h2">Скалярний підзапит: порівняння із середнім або максимумом</h2>
+                        <p class="guide-p">У <code>WHERE</code> не можна написати <code>score &gt; AVG(score)</code>. Натомість обчисліть середнє або максимум вкладеним запитом, що повертає <strong>одне число</strong>:</p>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Усі учасники, які набрали більше за середній бал</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>SELECT name, score
+FROM results
+WHERE score &gt; (SELECT AVG(score) FROM results)
+ORDER BY score DESC;</code></pre>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Усі переможці з максимальним балом (навіть якщо їх кілька!)</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>SELECT name, score
+FROM results
+WHERE score = (SELECT MAX(score) FROM results);</code></pre>
+                        </div>
+                        <div class="guide-callout guide-callout-tip">
+                            <div class="guide-callout-title">Чому це краще за ORDER BY score DESC LIMIT 1?</div>
+                            <p>LIMIT 1 поверне лише одного учасника, навіть якщо 3 людей набрали однаковий максимальний бал. Підзапит із MAX() гарантовано поверне всіх лідерів.</p>
+                        </div>
+                    </section>                    <section class="guide-section" id="in-exists">
+                        <h2 class="guide-h2">Підзапити зі списком: IN та EXISTS</h2>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Школи, у яких є принаймні один учасник із балом ≥ 90</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>SELECT name
+FROM schools AS sc
+WHERE EXISTS (
+  SELECT 1
+  FROM results AS r
+  WHERE r.school_id = sc.id AND r.score &gt;= 90
+);</code></pre>
+                        </div>
+                        <div class="guide-callout guide-callout-warn">
+                            <div class="guide-callout-title">Обережно з NOT IN при наявності NULL</div>
+                            <p>Якщо підзапит у NOT IN поверне бодай один NULL, увесь зовнішній запит поверне 0 рядків. Використовуйте NOT EXISTS або додайте WHERE col IS NOT NULL у підзапит.</p>
+                        </div>
+                    </section>                    <section class="guide-section" id="cte">
+                        <h2 class="guide-h2">WITH (CTE) — чиста альтернатива громіздким вкладеним запитам</h2>
+                        <p class="guide-p">Конструкція <code>WITH</code> (Common Table Expression) дозволяє назвати проміжну таблицю й читати складний запит зверху вниз, як звичайний алгоритм:</p>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Області, чий середній бал вищий за середній по всій країні</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>WITH region_stats AS (
+  SELECT region, AVG(score) AS avg_score
+  FROM results
+  GROUP BY region
+)
+SELECT region, ROUND(avg_score, 1) AS avg_score
+FROM region_stats
+WHERE avg_score &gt; (SELECT AVG(avg_score) FROM region_stats)
+ORDER BY avg_score DESC;</code></pre>
+                        </div>
+                    </section>
+                    <section class="guide-section guide-faq" id="faq">
+                        <h2 class="guide-h2">Часті запитання</h2>
+                        <details class="guide-faq-item">
+                            <summary>Чи працює WITH (CTE) у нашому онлайн-тренажері SQL?</summary>
+                            <p>Так! Тренажер працює на сучасному SQLite прямо в браузері, тож підтримує WITH (CTE), вкладені підзапити та віконні функції (ROW_NUMBER, RANK).</p>
+                        </details>
+                        <details class="guide-faq-item">
+                            <summary>А в Microsoft Access WITH підтримується?</summary>
+                            <p>Ні, в MS Access замість WITH зберігають проміжний запит під окремим ім’ям і звертаються до нього в наступному запиті (або використовують підзапит у FROM).</p>
+                        </details>
+                    </section>
+                    <div class="guide-related">
+                        <h3 class="guide-related-heading">Інші шпаргалки · SQL і бази даних</h3>
+                        <div class="guide-related-grid">
+                        <a class="guide-related-card" href="../sql-cheatsheet/">
+                            <span class="guide-related-title">Шпаргалка SQL на одній сторінці</span>
+                            <span class="guide-related-meta">5 хв →</span>
+                        </a>
+                        <a class="guide-related-card" href="../sql-join/">
+                            <span class="guide-related-title">JOIN у SQL: INNER, LEFT та пошук записів без пари</span>
+                            <span class="guide-related-meta">5 хв →</span>
+                        </a>
+                        <a class="guide-related-card" href="../sql-group-by-having/">
+                            <span class="guide-related-title">GROUP BY і HAVING у SQL: групування без помилок</span>
+                            <span class="guide-related-meta">4 хв →</span>
+                        </a>
+                        </div>
+                    </div>
+                    <div class="course-crosslink-card">
+                        <div class="course-crosslink-body">
+                            <h3>Випробуйте підзапити на складніших задачах</h3>
+                            <p>У тренажері запитів є обласні та всеукраїнські бази даних, де підзапити й WITH розкриваються на повну.</p>
+                        </div>
+                        <div class="course-crosslink-actions">
+                            <a class="course-cta-btn primary" href="../../sql/">Перейти в тренажер SQL</a>
+                            <a class="course-cta-btn secondary" href="../../guides/sql-cheatsheet/">Повна шпаргалка SQL</a>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="guide-sidebar" aria-label="Навігація по шпаргалці">
+                    <div class="guide-toc-card">
+                        <div class="guide-toc-title">Зміст</div>
+                        <ul class="guide-toc-list">
+                            <li><a href="#scalar">Скалярний підзапит: порівняння із середнім або максимумом</a></li>
+                            <li><a href="#in-exists">Підзапити зі списком: IN та EXISTS</a></li>
+                            <li><a href="#cte">WITH (CTE) — чиста альтернатива громіздким вкладеним запитам</a></li>
+                            <li><a href="#faq">Часті запитання</a></li>
+                        </ul>
+                        <div class="guide-toc-footer">
+                            <a class="guide-toc-back" href="../../guides/">← Усі шпаргалки</a>
+                            <a class="guide-toc-course" href="../../sql/">Тренажер запитів SQL</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var wrap = btn.closest('.guide-code-block');
+                var pre = wrap ? wrap.querySelector('pre code') : null;
+                if (!pre) return;
+                var text = pre.textContent || '';
+                function done() {
+                    var orig = btn.dataset.origLabel || btn.textContent;
+                    btn.dataset.origLabel = orig;
+                    btn.textContent = 'Скопійовано ✓';
+                    btn.classList.add('is-copied');
+                    setTimeout(function () {
+                        btn.textContent = orig;
+                        btn.classList.remove('is-copied');
+                    }, 1600);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () {
+                        var ta = document.createElement('textarea');
+                        ta.value = text;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        document.body.removeChild(ta);
+                        done();
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta);
+                    done();
+                }
+            });
+        });
+    })();
+    </script>
+
+    <footer id="footer" class="contact-area">
+        <div class="footer-widget">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-2 col-md-4 col-12">
+                        <div class="footer-support">
+                            <span class="mail"><a href="mailto:it@itolymp.com">it@itolymp.com</a></span>
+                        </div>
+                        <ul class="social">
+                            <li><a href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram"><i class="lni-telegram"></i></a></li>
+                            <li><a href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                            <li><a href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">it:olymp</h6>
+                            <ul class="footer-nav-list">
+                                <li><a href="../../olympiads/">Архів олімпіад</a></li>
+                                <li><a href="../../guides/">Шпаргалки</a></li>
+                                <li><a href="../../sql/">Тренажер запитів</a></li>
+                                <li><a href="../../#about">Про нас</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-5 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Курси</h6>
+                            <ul class="footer-courses-grid">
+                                <li><a href="../../excel/0/">Excel</a></li>
+                                <li><a href="../../word/0/">Word</a></li>
+                                <li><a href="../../powerpoint/0/">PowerPoint</a></li>
+                                <li><a href="../../access/">Бази даних</a></li>
+                                <li><a href="../../python/0/">Python</a></li>
+                                <li><a href="../../robotics/0/">Робототехніка</a></li>
+                                <li><a href="../../web/0/">Вебтехнології</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-12 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Наші портали</h6>
+                            <ul>
+                                <li><a href="https://isdb.itolymp.com/" target="_blank" rel="noopener">isdb:olymp — посібник «Інформаційні системи та бази даних»</a></li>
+                                <li><a href="https://ioit.itolymp.com/" target="_blank" rel="noopener">ioit:olymp — матеріали Інтернет-олімпіад з ІТ 2013–2018 років</a></li>
+                                <li><a href="https://contest.itolymp.com/" target="_blank" rel="noopener">contest:olymp — система проведення онлайн-змагань</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="copyright text-center">
+                            <p class="text">it:olymp © 2013–2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="lni-chevron-up"></i></a>
+
+    <script src="../../assets/js/vendor/modernizr-3.6.0.min.js"></script>
+    <script src="../../assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../../assets/js/bootstrap.min.js"></script>
+    <script src="../../assets/js/popper.min.js"></script>
+    <script src="../../assets/js/isotope.pkgd.min.js"></script>
+    <script src="../../assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../../assets/js/jquery.easing.min.js"></script>
+    <script src="../../assets/js/scrolling-nav.js"></script>
+    <script src="../../assets/js/ajax-contact.js"></script>
+    <script src="../../assets/js/slick.min.js"></script>
+    <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>

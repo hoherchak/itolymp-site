@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Як підтягнути дані з іншої таблиці в Excel: порівняння VLOOKUP, XLOOKUP та INDEX+MATCH на живому прикладі, точний збіг (0), виправлення #N/A та абсолютні посилання.">
+    <title>VLOOKUP, XLOOKUP та INDEX + MATCH в Excel: приклади пошуку :: it:olymp</title>
+    <link rel="canonical" href="https://itolymp.com/guides/excel-vlookup-xlookup/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:url" content="https://itolymp.com/guides/excel-vlookup-xlookup/">
+    <meta property="og:title" content="VLOOKUP, XLOOKUP та INDEX + MATCH в Excel: приклади пошуку :: it:olymp">
+    <meta property="og:description" content="Як підтягнути дані з іншої таблиці в Excel: порівняння VLOOKUP, XLOOKUP та INDEX+MATCH на живому прикладі, точний збіг (0), виправлення #N/A та абсолютні посилання.">
+    <meta property="og:site_name" content="it:olymp - Олімп інформаційних технологій">
+    <meta property="og:image" content="https://itolymp.com/assets/images/og/og-excel.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VLOOKUP, XLOOKUP та INDEX + MATCH в Excel: приклади пошуку :: it:olymp">
+    <meta name="twitter:description" content="Як підтягнути дані з іншої таблиці в Excel: порівняння VLOOKUP, XLOOKUP та INDEX+MATCH на живому прикладі, точний збіг (0), виправлення #N/A та абсолютні посилання.">
+    <meta name="twitter:image" content="https://itolymp.com/assets/images/og/og-excel.png">
+
+    <style>
+        :root {
+          --main-color: #005ad5;
+          --darker-color: #0067f4;
+        }
+    </style>
+
+    <link rel="icon" href="../../assets/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/slick.css">
+    <link rel="stylesheet" href="../../assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="../../assets/css/LineIcons.css">
+    <link rel="stylesheet" href="../../assets/css/default.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/disabled.css">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=321ba685">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"VLOOKUP, XLOOKUP та INDEX + MATCH в Excel","description":"Як підтягнути дані з іншої таблиці в Excel: порівняння VLOOKUP, XLOOKUP та INDEX+MATCH на живому прикладі, точний збіг (0), виправлення #N/A та абсолютні посилання.","url":"https://itolymp.com/guides/excel-vlookup-xlookup/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-excel.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"VLOOKUP, XLOOKUP та INDEX + MATCH в Excel","item":"https://itolymp.com/guides/excel-vlookup-xlookup/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як приховати помилку #N/A, якщо товару немає в довіднику?","acceptedAnswer":{"@type":"Answer","text":"У XLOOKUP просто передайте 4-й аргумент (наприклад \"Немає\" або 0). Для VLOOKUP та INDEX+MATCH обгорніть формулу в IFERROR: =IFERROR(VLOOKUP(E2; $A$2:$C$5; 3; 0); 0)."}},{"@type":"Question","name":"Коли варто ставити 1 (TRUE) замість 0 (FALSE) у VLOOKUP?","acceptedAnswer":{"@type":"Answer","text":"Лише для інтервальних шкал (наприклад, переведення балів 0–100 в оцінки чи тарифи доставки за вагою), коли перший стовпець довідника обов’язково відсортований за зростанням."}}]}</script>
+    <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-ZYL44995F3');
+    </script>
+</head>
+<body class="page-course page-guide course-theme-excel">
+    <header class="header-area">
+        <div class="navbar-area navbar-one navbar-transparent">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="navbar navbar-expand-lg">
+                            <a class="navbar-brand white" href="../../">
+                                it:olymp
+                            </a>
+
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarOne" aria-controls="navbarOne" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                            </button>
+
+                            <div class="collapse navbar-collapse sub-menu-bar" id="navbarOne">
+                                <ul class="navbar-nav m-auto">
+                                    <li class="nav-item">
+                                        <a href="../../">Головна</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../olympiads/">Олімпіади</a>
+                                    </li>
+                                    <li class="nav-item has-dropdown">
+                                        <a href="../../#features">Курси <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../../excel/0/">Excel (Таблиці)</a></li>
+                                            <li><a href="../../word/0/">Word (Текстовий процесор)</a></li>
+                                            <li><a href="../../powerpoint/0/">PowerPoint (Презентації)</a></li>
+                                            <li><a href="../../access/">Бази даних (Access)</a></li>
+                                            <li><a href="../../python/0/">Python</a></li>
+                                            <li><a href="../../robotics/0/">Робототехніка (LEGO)</a></li>
+                                            <li><a href="../../web/0/">Веб-технології</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item active">
+                                        <a href="../../guides/">Шпаргалки</a>
+                                    </li>
+                                    <li class="nav-item has-dropdown">
+                                        <a href="../../sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../../sql/">Тренажер запитів <span class="nav-beta-pill">бета</span></a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../#about">Про нас</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../#portfolio">Проєкти</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="navbar-btn d-none d-sm-inline-block">
+                                <ul>
+                                    <li><a class="light nav-tg-btn" href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
+                                    <li><a class="light nav-icon-btn" href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                                    <li><a class="light nav-icon-btn" href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="home" class="page-compact-header">
+            <div class="container">
+                <h1 class="page-compact-title">VLOOKUP, XLOOKUP та INDEX + MATCH в Excel</h1>
+                <p class="page-compact-subtitle">Як підтягнути ціну, назву чи бал з іншої таблиці без ручного копіювання і помилок #N/A</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="pricing-area pt-25 pb-80">
+        <div class="container">
+            <div class="guide-top-row">
+                <nav class="site-breadcrumbs" aria-label="Навігаційний ланцюжок"><a class="site-crumb-link" href="../../">Головна</a><span class="site-crumb-sep" aria-hidden="true">/</span><a class="site-crumb-link" href="../../guides/">Шпаргалки</a><span class="site-crumb-sep" aria-hidden="true">/</span><span class="site-crumb-current" aria-current="page">Excel</span></nav>
+                <span class="guide-read-time">5 хв читання</span>
+            </div>
+
+            <details class="guide-toc-mobile">
+                <summary>Зміст шпаргалки</summary>
+                <ul>
+                            <li><a href="#example-data">Приклад таблиці-довідника</a></li>
+                            <li><a href="#vlookup">Спосіб 1: VLOOKUP (працює у всіх версіях Excel)</a></li>
+                            <li><a href="#xlookup">Спосіб 2: XLOOKUP (найзручніший в Excel 2021 / 365)</a></li>
+                            <li><a href="#index-match">Спосіб 3: INDEX + MATCH (універсальна класика для олімпіад)</a></li>
+                            <li><a href="#faq">Часті запитання</a></li>
+                </ul>
+            </details>
+
+            <div class="guide-layout">
+                <article class="guide-article">
+                    <section class="guide-section" id="example-data">
+                        <h2 class="guide-h2">Приклад таблиці-довідника</h2>
+                        <p class="guide-p">Припустімо, у діапазоні <code>A2:C5</code> маємо прайс-лист, а в клітинці <code>E2</code> введено код товару <code>P-102</code>, для якого потрібно автоматично знайти ціну.</p>
+                        <div class="guide-table-wrap">
+                            <table class="guide-table is-spreadsheet">
+                                <thead><tr><th class="sheet-row-num">#</th><th>A · Код</th><th>B · Товар</th><th>C · Ціна, грн</th></tr></thead>
+                                <tbody><tr><td class="sheet-row-num">2</td><td>P-101</td><td>Клавіатура</td><td>1250</td></tr><tr><td class="sheet-row-num">3</td><td>P-102</td><td>Миша бездротова</td><td>890</td></tr><tr><td class="sheet-row-num">4</td><td>P-103</td><td>Навушники</td><td>2100</td></tr><tr><td class="sheet-row-num">5</td><td>P-104</td><td>Килимок XL</td><td>420</td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>                    <section class="guide-section" id="vlookup">
+                        <h2 class="guide-h2">Спосіб 1: VLOOKUP (працює у всіх версіях Excel)</h2>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Точний пошук ціни (3-й стовпець таблиці A2:C5)</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-excel"><code>=VLOOKUP(E2; $A$2:$C$5; 3; 0)</code></pre>
+                        </div>
+                        <ul class="guide-list"><li><code>E2</code> — шуканий код товару.</li><li><code>$A$2:$C$5</code> — таблиця-довідник (фіксуємо знаками <code>$</code>, щоб не зсунулася при протягуванні).</li><li><code>3</code> — номер стовпця з результатом усередині виділеної таблиці (<code>A</code>=1, <code>B</code>=2, <code>C</code>=3).</li><li><code>0</code> (або <code>FALSE</code>) — <strong>обов’язково для точного збігу</strong>. Без <code>0</code> Excel вважатиме таблицю відсортованою й видасть неправильне значення!</li></ul>
+                    </section>                    <section class="guide-section" id="xlookup">
+                        <h2 class="guide-h2">Спосіб 2: XLOOKUP (найзручніший в Excel 2021 / 365)</h2>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Пошук без підрахунку номерів стовпців і з текстом замість #N/A</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-excel"><code>=XLOOKUP(E2; $A$2:$A$5; $C$2:$C$5; &quot;Товар не знайдено&quot;)</code></pre>
+                        </div>
+                        <p class="guide-p"><code>XLOOKUP</code> шукає точно за замовчуванням, не ламається при вставці нових стовпців, вміє шукати <strong>ліворуч</strong> і має вбудований аргумент на випадок відсутності збігу.</p>
+                    </section>                    <section class="guide-section" id="index-match">
+                        <h2 class="guide-h2">Спосіб 3: INDEX + MATCH (універсальна класика для олімпіад)</h2>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Знайти назву товару (стовпець B) або код (стовпець A) за ціною чи назвою</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-excel"><code>=INDEX($A$2:$A$5; MATCH(E2; $B$2:$B$5; 0))</code></pre>
+                        </div>
+                        <p class="guide-p">Якщо на олімпіаді або робочому комп’ютері стоїть Excel 2016/2019 без <code>XLOOKUP</code>, зв’язка <code>INDEX + MATCH</code> дає ту саму свободу: можна шукати в будь-якому стовпці й повертати значення навіть <strong>лівіше</strong> від шуканого.</p>
+                        <div class="guide-callout guide-callout-warn">
+                            <div class="guide-callout-title">Чому VLOOKUP або MATCH повертає #N/A, хоча значення точно є?</div>
+                            <p>У 90% випадків причина одна з трьох: 1) зайвий пробіл наприкінці тексту (перевірте через TRIM), 2) в одній таблиці код збережено як число, а в іншій як текст, 3) забули зафіксувати діапазон довідника знаком $.</p>
+                        </div>
+                    </section>
+                    <section class="guide-section guide-faq" id="faq">
+                        <h2 class="guide-h2">Часті запитання</h2>
+                        <details class="guide-faq-item">
+                            <summary>Як приховати помилку #N/A, якщо товару немає в довіднику?</summary>
+                            <p>У XLOOKUP просто передайте 4-й аргумент (наприклад &quot;Немає&quot; або 0). Для VLOOKUP та INDEX+MATCH обгорніть формулу в IFERROR: =IFERROR(VLOOKUP(E2; $A$2:$C$5; 3; 0); 0).</p>
+                        </details>
+                        <details class="guide-faq-item">
+                            <summary>Коли варто ставити 1 (TRUE) замість 0 (FALSE) у VLOOKUP?</summary>
+                            <p>Лише для інтервальних шкал (наприклад, переведення балів 0–100 в оцінки чи тарифи доставки за вагою), коли перший стовпець довідника обов’язково відсортований за зростанням.</p>
+                        </details>
+                    </section>
+                    <div class="guide-related">
+                        <h3 class="guide-related-heading">Інші шпаргалки · Excel</h3>
+                        <div class="guide-related-grid">
+                        <a class="guide-related-card" href="../excel-formulas/">
+                            <span class="guide-related-title">Головні формули Excel: шпаргалка на одній сторінці</span>
+                            <span class="guide-related-meta">5 хв →</span>
+                        </a>
+                        <a class="guide-related-card" href="../excel-if-sumifs/">
+                            <span class="guide-related-title">IF, SUMIFS та COUNTIFS в Excel</span>
+                            <span class="guide-related-meta">4 хв →</span>
+                        </a>
+                        <a class="guide-related-card" href="../excel-conditional-formatting/">
+                            <span class="guide-related-title">Умовне форматування в Excel: формули та підсвічування рядків</span>
+                            <span class="guide-related-meta">4 хв →</span>
+                        </a>
+                        </div>
+                    </div>
+                    <div class="course-crosslink-card">
+                        <div class="course-crosslink-body">
+                            <h3>Готові закріпити функції пошуку на задачах?</h3>
+                            <p>У відеокурсі Excel є окремі заняття з посилань, масивів і підстановок, а в архіві олімпіад — десятки практичних таблиць.</p>
+                        </div>
+                        <div class="course-crosslink-actions">
+                            <a class="course-cta-btn primary" href="../../excel/0/">Перейти до курсу Excel</a>
+                            <a class="course-cta-btn secondary" href="../../guides/excel-if-sumifs/">Гайд з IF і SUMIFS</a>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="guide-sidebar" aria-label="Навігація по шпаргалці">
+                    <div class="guide-toc-card">
+                        <div class="guide-toc-title">Зміст</div>
+                        <ul class="guide-toc-list">
+                            <li><a href="#example-data">Приклад таблиці-довідника</a></li>
+                            <li><a href="#vlookup">Спосіб 1: VLOOKUP (працює у всіх версіях Excel)</a></li>
+                            <li><a href="#xlookup">Спосіб 2: XLOOKUP (найзручніший в Excel 2021 / 365)</a></li>
+                            <li><a href="#index-match">Спосіб 3: INDEX + MATCH (універсальна класика для олімпіад)</a></li>
+                            <li><a href="#faq">Часті запитання</a></li>
+                        </ul>
+                        <div class="guide-toc-footer">
+                            <a class="guide-toc-back" href="../../guides/">← Усі шпаргалки</a>
+                            <a class="guide-toc-course" href="../../excel/0/">Відеокурс Excel (39 уроків)</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var wrap = btn.closest('.guide-code-block');
+                var pre = wrap ? wrap.querySelector('pre code') : null;
+                if (!pre) return;
+                var text = pre.textContent || '';
+                function done() {
+                    var orig = btn.dataset.origLabel || btn.textContent;
+                    btn.dataset.origLabel = orig;
+                    btn.textContent = 'Скопійовано ✓';
+                    btn.classList.add('is-copied');
+                    setTimeout(function () {
+                        btn.textContent = orig;
+                        btn.classList.remove('is-copied');
+                    }, 1600);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () {
+                        var ta = document.createElement('textarea');
+                        ta.value = text;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        document.body.removeChild(ta);
+                        done();
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta);
+                    done();
+                }
+            });
+        });
+    })();
+    </script>
+
+    <footer id="footer" class="contact-area">
+        <div class="footer-widget">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-2 col-md-4 col-12">
+                        <div class="footer-support">
+                            <span class="mail"><a href="mailto:it@itolymp.com">it@itolymp.com</a></span>
+                        </div>
+                        <ul class="social">
+                            <li><a href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram"><i class="lni-telegram"></i></a></li>
+                            <li><a href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                            <li><a href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">it:olymp</h6>
+                            <ul class="footer-nav-list">
+                                <li><a href="../../olympiads/">Архів олімпіад</a></li>
+                                <li><a href="../../guides/">Шпаргалки</a></li>
+                                <li><a href="../../sql/">Тренажер запитів</a></li>
+                                <li><a href="../../#about">Про нас</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-5 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Курси</h6>
+                            <ul class="footer-courses-grid">
+                                <li><a href="../../excel/0/">Excel</a></li>
+                                <li><a href="../../word/0/">Word</a></li>
+                                <li><a href="../../powerpoint/0/">PowerPoint</a></li>
+                                <li><a href="../../access/">Бази даних</a></li>
+                                <li><a href="../../python/0/">Python</a></li>
+                                <li><a href="../../robotics/0/">Робототехніка</a></li>
+                                <li><a href="../../web/0/">Вебтехнології</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-12 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Наші портали</h6>
+                            <ul>
+                                <li><a href="https://isdb.itolymp.com/" target="_blank" rel="noopener">isdb:olymp — посібник «Інформаційні системи та бази даних»</a></li>
+                                <li><a href="https://ioit.itolymp.com/" target="_blank" rel="noopener">ioit:olymp — матеріали Інтернет-олімпіад з ІТ 2013–2018 років</a></li>
+                                <li><a href="https://contest.itolymp.com/" target="_blank" rel="noopener">contest:olymp — система проведення онлайн-змагань</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="copyright text-center">
+                            <p class="text">it:olymp © 2013–2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="lni-chevron-up"></i></a>
+
+    <script src="../../assets/js/vendor/modernizr-3.6.0.min.js"></script>
+    <script src="../../assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../../assets/js/bootstrap.min.js"></script>
+    <script src="../../assets/js/popper.min.js"></script>
+    <script src="../../assets/js/isotope.pkgd.min.js"></script>
+    <script src="../../assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../../assets/js/jquery.easing.min.js"></script>
+    <script src="../../assets/js/scrolling-nav.js"></script>
+    <script src="../../assets/js/ajax-contact.js"></script>
+    <script src="../../assets/js/slick.min.js"></script>
+    <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="../../assets/js/main.js"></script>
+</body>
+</html>

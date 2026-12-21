@@ -148,6 +148,7 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
         "python/0", "robotics/0", "web/0",
     }
     courses_active = " active" if active in course_slugs else ""
+    guides_active = " active" if active == "guides" or active.startswith("guides/") else ""
     tools_slugs = {"sql"}
     tools_active = " active" if active in tools_slugs else ""
 
@@ -178,6 +179,9 @@ def render_navbar(site: dict, root: str, is_home: bool = False, active: str = ""
                                             <li{sub_cls({"robotics/0"})}><a href="{root}robotics/0/">Робототехніка (LEGO)</a></li>
                                             <li{sub_cls({"web/0"})}><a href="{root}web/0/">Веб-технології</a></li>
                                         </ul>
+                                    </li>
+                                    <li class="nav-item{guides_active}">
+                                        <a href="{root}guides/">Шпаргалки</a>
                                     </li>
                                     <li class="nav-item has-dropdown{tools_active}">
                                         <a href="{root}sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>
@@ -289,7 +293,6 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
         for p in site["portals"]
     )
     about_href = "#about" if is_home else f"{root}#about"
-    news_href = "#news" if is_home else f"{root}#news"
 
     return f"""    <footer id="footer" class="contact-area">
         <div class="footer-widget">
@@ -310,9 +313,9 @@ def render_footer(site: dict, root: str, is_home: bool = False) -> str:
                             <h6 class="footer-title">it:olymp</h6>
                             <ul class="footer-nav-list">
                                 <li><a href="{root}olympiads/">Архів олімпіад</a></li>
+                                <li><a href="{root}guides/">Шпаргалки</a></li>
                                 <li><a href="{root}sql/">Тренажер запитів</a></li>
                                 <li><a href="{about_href}">Про нас</a></li>
-                                <li><a href="{news_href}">Спільнота</a></li>
                             </ul>
                         </div>
                     </div>
@@ -2200,6 +2203,7 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
                             <li><strong>Шаблони <code>LIKE</code>:</strong> використовуйте <code>%</code> для будь-якої послідовності символів і <code>_</code> для одного символу (наприклад, <code>LIKE '%iPhone%'</code>).</li>
                             <li><strong>Обмеження й дати:</strong> для перших N рядків додавайте <code>LIMIT N</code> наприкінці; рік і місяць витягуйте через <code>strftime('%Y', date)</code> / <code>strftime('%m', date)</code>, а різницю дат у днях — через <code>julianday()</code>.</li>
                             <li><strong>З'єднання та фільтрація:</strong> кілька <code>JOIN</code> поспіль не потребують вкладених дужок; рядки пишіть в одинарних лапках (<code>'значення'</code>), а порожні значення перевіряйте через <code>IS NULL</code> / <code>IS NOT NULL</code>.</li>
+                            <li><strong>Повні гайди:</strong> <a href="{root}guides/sql-cheatsheet/">Шпаргалка SQL</a> · <a href="{root}guides/sql-join/">JOIN простими словами</a> · <a href="{root}guides/sql-group-by-having/">GROUP BY і HAVING</a> · <a href="{root}guides/sql-subqueries-cte/">Підзапити та WITH</a>.</li>
                         </ul>
                     </details>
                 </div>
@@ -2272,11 +2276,450 @@ def build_sql_trainer(site: dict, sql_data: dict) -> str:
     return f"{head}\n<body class=\"page-sql\">\n    <header class=\"header-area\">\n{navbar}\n\n{tool_header}\n    </header>\n\n{content}\n\n{footer}"
 
 
+def render_inline_md(text: str) -> str:
+    """Safely escape text and render inline `code`, **bold**, and *italic* spans (including bold wrapping code)."""
+    code_spans: list[str] = []
+
+    def _stash_code(m: re.Match) -> str:
+        idx = len(code_spans)
+        code_spans.append(f"<code>{esc(m.group(1))}</code>")
+        return f"\x00CODE{idx}\x00"
+
+    s = re.sub(r"`([^`]+)`", _stash_code, text)
+    s = esc(s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<em>\1</em>", s)
+    for idx, html in enumerate(code_spans):
+        s = s.replace(f"\x00CODE{idx}\x00", html)
+    return s
+
+
+GUIDE_HUB_SCRIPT = """    <script>
+    (function () {
+        var grid = document.querySelector('[data-guides-grid]');
+        if (!grid) return;
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-guide-card]'));
+        var pills = Array.prototype.slice.call(document.querySelectorAll('[data-guide-cat]'));
+        var searchInput = document.querySelector('[data-guide-search]');
+        var emptyEl = document.querySelector('[data-guides-empty]');
+        var countEl = document.querySelector('[data-guides-visible]');
+        var activeCat = 'all';
+
+        function apply() {
+            var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            var visible = 0;
+            cards.forEach(function (card) {
+                var catOk = activeCat === 'all' || card.dataset.category === activeCat;
+                var qOk = !q || (card.dataset.search || '').toLowerCase().indexOf(q) !== -1;
+                var show = catOk && qOk;
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            if (emptyEl) emptyEl.hidden = visible !== 0;
+            if (countEl) {
+                var filtered = activeCat !== 'all' || Boolean(q);
+                countEl.hidden = !filtered;
+                if (filtered) countEl.textContent = 'Показано: ' + visible;
+            }
+        }
+
+        pills.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                activeCat = btn.dataset.guideCat || 'all';
+                pills.forEach(function (p) {
+                    var on = p === btn;
+                    p.classList.toggle('is-active', on);
+                    p.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                apply();
+            });
+        });
+
+        if (searchInput) searchInput.addEventListener('input', apply);
+        apply();
+    })();
+    </script>"""
+
+
+GUIDE_COPY_SCRIPT = """    <script>
+    (function () {
+        document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var wrap = btn.closest('.guide-code-block');
+                var pre = wrap ? wrap.querySelector('pre code') : null;
+                if (!pre) return;
+                var text = pre.textContent || '';
+                function done() {
+                    var orig = btn.dataset.origLabel || btn.textContent;
+                    btn.dataset.origLabel = orig;
+                    btn.textContent = 'Скопійовано ✓';
+                    btn.classList.add('is-copied');
+                    setTimeout(function () {
+                        btn.textContent = orig;
+                        btn.classList.remove('is-copied');
+                    }, 1600);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () {
+                        var ta = document.createElement('textarea');
+                        ta.value = text;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        document.body.removeChild(ta);
+                        done();
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta);
+                    done();
+                }
+            });
+        });
+    })();
+    </script>"""
+
+
+def render_guide_block(block: dict) -> str:
+    btype = block["type"]
+    if btype == "p":
+        return f'                        <p class="guide-p">{render_inline_md(block["text"])}</p>'
+    if btype == "code":
+        label = esc(block.get("label", ""))
+        lang = esc(block.get("lang", "text"))
+        code = esc(block["code"])
+        return f"""                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">{label}</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-{lang}"><code>{code}</code></pre>
+                        </div>"""
+    if btype == "table":
+        is_sheet = bool(block.get("spreadsheet"))
+        code_cols = set(block.get("code_cols", []))
+        cls = "guide-table is-spreadsheet" if is_sheet else "guide-table"
+        ths = "".join(f"<th>{esc(h)}</th>" for h in block["headers"])
+        rows_html = []
+        for r_idx, row in enumerate(block["rows"], start=2):
+            tds = []
+            if is_sheet:
+                tds.append(f'<td class="sheet-row-num">{r_idx}</td>')
+            for c_idx, cell in enumerate(row):
+                if c_idx in code_cols:
+                    tds.append(f'<td><code>{esc(cell)}</code></td>')
+                else:
+                    tds.append(f"<td>{render_inline_md(cell)}</td>")
+            rows_html.append("<tr>" + "".join(tds) + "</tr>")
+        head_row = ("<th class=\"sheet-row-num\">#</th>" if is_sheet else "") + ths
+        return f"""                        <div class="guide-table-wrap">
+                            <table class="{cls}">
+                                <thead><tr>{head_row}</tr></thead>
+                                <tbody>{"".join(rows_html)}</tbody>
+                            </table>
+                        </div>"""
+    if btype == "shortcuts":
+        rows = []
+        for item in block["items"]:
+            keys_html = '<span class="guide-kbd-plus">+</span>'.join(
+                f'<kbd class="guide-kbd">{esc(k)}</kbd>' for k in item["keys"]
+            )
+            rows.append(
+                f'<div class="guide-shortcut-row">'
+                f'<div class="guide-shortcut-keys">{keys_html}</div>'
+                f'<div class="guide-shortcut-desc">{render_inline_md(item["desc"])}</div>'
+                f'</div>'
+            )
+        return f'                        <div class="guide-shortcuts">{"".join(rows)}</div>'
+    if btype == "steps":
+        lis = "".join(f"<li>{render_inline_md(it)}</li>" for it in block["items"])
+        return f'                        <ol class="guide-steps">{lis}</ol>'
+    if btype == "list":
+        lis = "".join(f"<li>{render_inline_md(it)}</li>" for it in block["items"])
+        return f'                        <ul class="guide-list">{lis}</ul>'
+    if btype == "callout":
+        kind = "warn" if block.get("kind") == "warn" else "tip"
+        return f"""                        <div class="guide-callout guide-callout-{kind}">
+                            <div class="guide-callout-title">{esc(block["title"])}</div>
+                            <p>{render_inline_md(block["text"])}</p>
+                        </div>"""
+    return ""
+
+
+def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
+    """Build /guides/ hub page and all individual /guides/<slug>/ SEO guide pages."""
+    domain = site["domain"].rstrip("/")
+    guides = guides_data["guides"]
+    cats = {c["id"]: c for c in guides_data["categories"]}
+    generated: list[tuple[str, str]] = []
+
+    # --- 1. Hub page: /guides/ ---
+    hub = guides_data["hub"]
+    root = "../"
+    canonical_hub = "/guides/"
+    cat_counts = {c["id"]: sum(1 for g in guides if g["category"] == c["id"]) for c in guides_data["categories"]}
+
+    filter_pills = [
+        f'<button type="button" class="guide-cat-pill is-active" data-guide-cat="all" aria-pressed="true">Усі ({len(guides)})</button>'
+    ]
+    for c in guides_data["categories"]:
+        pill_text = c.get("pill_label", c["label"])
+        filter_pills.append(
+            f'<button type="button" class="guide-cat-pill theme-{esc(c["theme"])}" data-guide-cat="{esc(c["id"])}" aria-pressed="false">'
+            f'{esc(pill_text)} ({cat_counts[c["id"]]})</button>'
+        )
+
+    cards_html = []
+    for g in guides:
+        cat = cats[g["category"]]
+        svg = COURSE_SVG_ICONS.get(g.get("icon", "doc"), COURSE_SVG_ICONS["doc"])
+        search_blob = " ".join([g["h1"], g["summary"], cat["label"]] + g.get("keywords", []))
+        cards_html.append(f"""                <div class="col-lg-6 d-flex" data-guide-card data-category="{esc(g['category'])}" data-search="{esc(search_blob)}">
+                    <a class="guide-hub-card theme-{esc(g['theme'])}" href="{esc(g['slug'])}/">
+                        <div class="guide-hub-icon" aria-hidden="true">{svg}</div>
+                        <div class="guide-hub-body">
+                            <div class="guide-hub-meta">
+                                <span class="guide-hub-cat">{esc(cat.get('pill_label', cat['label']))}</span>
+                                <span class="guide-hub-dot" aria-hidden="true">·</span>
+                                <span class="guide-hub-time">{esc(g['read_time'])}</span>
+                                <span class="guide-hub-arrow" aria-hidden="true">→</span>
+                            </div>
+                            <h2 class="guide-hub-title">{esc(g['h1'])}</h2>
+                            <p class="guide-hub-summary">{esc(g['summary'])}</p>
+                        </div>
+                    </a>
+                </div>""")
+
+    hub_schema = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": hub["hero_title"],
+        "description": hub["description"],
+        "url": f"{domain}{canonical_hub}",
+        "inLanguage": "uk",
+        "isPartOf": {"@type": "WebSite", "name": "it:olymp", "url": f"{domain}/"},
+    }
+    hub_crumbs = make_breadcrumb_schema(domain, [("Головна", "/"), ("Шпаргалки", canonical_hub)])
+    hub_head = render_head(
+        site,
+        hub["title"],
+        hub["description"],
+        canonical_hub,
+        root,
+        og_image=hub.get("og_image", "assets/images/og/og-guides.png"),
+        json_ld=[hub_schema, hub_crumbs],
+    )
+    hub_nav = render_navbar(site, root, is_home=False, active="guides")
+    hub_hdr = render_compact_header(hub["hero_title"], hub["hero_subtitle"])
+    hub_crumbs_html = render_breadcrumbs([("Головна", root), ("Шпаргалки та гайди", None)])
+    hub_body = f"""    <section class="pricing-area pt-25 pb-80">
+        <div class="container">
+            {hub_crumbs_html}
+
+            <div class="guide-hub-toolbar">
+                <div class="guide-cat-pills" role="group" aria-label="Фільтр за темою">
+                    {"".join(filter_pills)}
+                </div>
+                <div class="guide-hub-search-wrap">
+                    <label for="guides-search-input" class="sr-only">Пошук шпаргалки</label>
+                    <input id="guides-search-input" type="search" class="course-search-input" placeholder="Пошук: VLOOKUP, JOIN, колонтитули…" data-guide-search>
+                    <span class="course-visible-count" data-guides-visible hidden></span>
+                </div>
+            </div>
+
+            <p class="course-empty-state" data-guides-empty hidden>За вашим запитом шпаргалок не знайдено.</p>
+
+            <div class="row guide-hub-grid" data-guides-grid>
+{"".join(cards_html)}
+            </div>
+
+            <div class="course-crosslink-card">
+                <div class="course-crosslink-body">
+                    <h3>Закріпіть теорію на практиці</h3>
+                    <p>Пишіть SQL-запити онлайн у нашому тренажері або переглядайте реальні олімпіадні завдання з відеорозборами.</p>
+                </div>
+                <div class="course-crosslink-actions">
+                    <a class="course-cta-btn primary" href="{root}sql/">Тренажер запитів SQL</a>
+                    <a class="course-cta-btn secondary" href="{root}olympiads/">Архів олімпіад</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{GUIDE_HUB_SCRIPT}"""
+    hub_footer = render_footer(site, root, is_home=False)
+    generated.append((
+        canonical_hub,
+        f"{hub_head}\n<body class=\"page-guides-hub\">\n    <header class=\"header-area\">\n{hub_nav}\n\n{hub_hdr}\n    </header>\n\n{hub_body}\n\n{hub_footer}",
+    ))
+
+    # --- 2. Individual guide pages: /guides/<slug>/ ---
+    for g in guides:
+        g_root = "../../"
+        g_path = f"/guides/{g['slug']}/"
+        cat = cats[g["category"]]
+        theme = g["theme"]
+
+        toc_links = "\n".join(
+            f'                            <li><a href="#{esc(sec["id"])}">{esc(sec["heading"])}</a></li>'
+            for sec in g["sections"]
+        )
+        if g.get("faq"):
+            toc_links += '\n                            <li><a href="#faq">Часті запитання</a></li>'
+
+        sections_html = []
+        for sec in g["sections"]:
+            blocks_html = "\n".join(render_guide_block(b) for b in sec["blocks"])
+            sections_html.append(f"""                    <section class="guide-section" id="{esc(sec['id'])}">
+                        <h2 class="guide-h2">{esc(sec['heading'])}</h2>
+{blocks_html}
+                    </section>""")
+
+        faq_html = ""
+        faq_schema = None
+        if g.get("faq"):
+            faq_items = "\n".join(
+                f"""                        <details class="guide-faq-item">
+                            <summary>{esc(item['q'])}</summary>
+                            <p>{render_inline_md(item['a'])}</p>
+                        </details>"""
+                for item in g["faq"]
+            )
+            faq_html = f"""                    <section class="guide-section guide-faq" id="faq">
+                        <h2 class="guide-h2">Часті запитання</h2>
+{faq_items}
+                    </section>"""
+            faq_schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": item["q"],
+                        "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+                    }
+                    for item in g["faq"]
+                ],
+            }
+
+        siblings = [other for other in guides if other["category"] == g["category"] and other["slug"] != g["slug"]]
+        rel_cards = "\n".join(
+            f"""                        <a class="guide-related-card" href="../{esc(other['slug'])}/">
+                            <span class="guide-related-title">{esc(other['h1'])}</span>
+                            <span class="guide-related-meta">{esc(other['read_time'])} →</span>
+                        </a>"""
+            for other in siblings[:3]
+        )
+        related_html = f"""                    <div class="guide-related">
+                        <h3 class="guide-related-heading">Інші шпаргалки · {esc(cat['label'])}</h3>
+                        <div class="guide-related-grid">
+{rel_cards}
+                        </div>
+                    </div>""" if siblings else ""
+
+        cta = g["cta"]
+        sec_btn = ""
+        if cta.get("secondary_href") and cta.get("secondary_text"):
+            sec_btn = f'<a class="course-cta-btn secondary" href="{g_root}{esc(cta["secondary_href"])}">{esc(cta["secondary_text"])}</a>'
+
+        article_schema = {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "headline": g["h1"],
+            "description": g["description"],
+            "url": f"{domain}{g_path}",
+            "inLanguage": "uk",
+            "author": {"@type": "Organization", "name": "it:olymp", "url": f"{domain}/"},
+            "publisher": {"@type": "Organization", "name": "it:olymp", "url": f"{domain}/"},
+            "image": f"{domain}/{g['og_image']}",
+        }
+        schemas = [
+            article_schema,
+            make_breadcrumb_schema(domain, [("Головна", "/"), ("Шпаргалки", "/guides/"), (g["h1"], g_path)]),
+        ]
+        if faq_schema:
+            schemas.append(faq_schema)
+
+        g_head = render_head(
+            site,
+            g["title"],
+            g["description"],
+            g_path,
+            g_root,
+            og_image=g["og_image"],
+            og_type="article",
+            json_ld=schemas,
+        )
+        g_nav = render_navbar(site, g_root, is_home=False, active=f"guides/{g['slug']}")
+        g_hdr = render_compact_header(g["h1"], g["subtitle"])
+        g_crumbs = render_breadcrumbs([("Головна", g_root), ("Шпаргалки", f"{g_root}guides/"), (cat["label"], None)])
+        rel_course = g["related_course"]
+
+        g_body = f"""    <section class="pricing-area pt-25 pb-80">
+        <div class="container">
+            <div class="guide-top-row">
+                {g_crumbs}
+                <span class="guide-read-time">{esc(g['read_time'])} читання</span>
+            </div>
+
+            <details class="guide-toc-mobile">
+                <summary>Зміст шпаргалки</summary>
+                <ul>
+{toc_links}
+                </ul>
+            </details>
+
+            <div class="guide-layout">
+                <article class="guide-article">
+{"".join(sections_html)}
+{faq_html}
+{related_html}
+                    <div class="course-crosslink-card">
+                        <div class="course-crosslink-body">
+                            <h3>{esc(cta['title'])}</h3>
+                            <p>{esc(cta['text'])}</p>
+                        </div>
+                        <div class="course-crosslink-actions">
+                            <a class="course-cta-btn primary" href="{g_root}{esc(cta['primary_href'])}">{esc(cta['primary_text'])}</a>
+                            {sec_btn}
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="guide-sidebar" aria-label="Навігація по шпаргалці">
+                    <div class="guide-toc-card">
+                        <div class="guide-toc-title">Зміст</div>
+                        <ul class="guide-toc-list">
+{toc_links}
+                        </ul>
+                        <div class="guide-toc-footer">
+                            <a class="guide-toc-back" href="{g_root}guides/">← Усі шпаргалки</a>
+                            <a class="guide-toc-course" href="{g_root}{esc(rel_course['href'])}">{esc(rel_course['label'])}</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+{GUIDE_COPY_SCRIPT}"""
+        g_footer = render_footer(site, g_root, is_home=False)
+        generated.append((
+            g_path,
+            f"{g_head}\n<body class=\"page-course page-guide course-theme-{esc(theme)}\">\n    <header class=\"header-area\">\n{g_nav}\n\n{g_hdr}\n    </header>\n\n{g_body}\n\n{g_footer}",
+        ))
+
+    return generated
+
+
 def main():
     site = json.loads((DATA_DIR / "site.json").read_text(encoding="utf-8"))
     oly_data = json.loads((DATA_DIR / "olympiads.json").read_text(encoding="utf-8"))
     subpages = json.loads((DATA_DIR / "subpages.json").read_text(encoding="utf-8"))
     sql_data = json.loads((DATA_DIR / "sql_trainer.json").read_text(encoding="utf-8"))
+    guides_data = json.loads((DATA_DIR / "guides.json").read_text(encoding="utf-8"))
 
     (ROOT_DIR / "index.html").write_text(build_home(site), encoding="utf-8")
     (ROOT_DIR / "olympiads").mkdir(parents=True, exist_ok=True)
@@ -2297,6 +2740,12 @@ def main():
         (out_dir / "index.html").write_text(build_subpage(site, meta), encoding="utf-8")
         routes.append(f"/{slug}/")
 
+    for route, html in build_guides_pages(site, guides_data):
+        out_dir = ROOT_DIR / route.strip("/")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(html, encoding="utf-8")
+        routes.append(route)
+
     (ROOT_DIR / "404.html").write_text(build_404(site), encoding="utf-8")
     (ROOT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -2305,7 +2754,7 @@ def main():
     def _prio(r: str) -> str:
         if r == "/":
             return "1.0"
-        if r in ("/olympiads/", "/sql/"):
+        if r in ("/olympiads/", "/sql/", "/guides/"):
             return "0.9"
         if r.startswith("/olympiads/"):
             return "0.75"

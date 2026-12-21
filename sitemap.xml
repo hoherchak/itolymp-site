@@ -48,4 +48,17 @@
   <url><loc>https://itolymp.com/robotics/0/</loc><priority>0.85</priority></url>
   <url><loc>https://itolymp.com/web/0/</loc><priority>0.85</priority></url>
   <url><loc>https://itolymp.com/word/0/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/</loc><priority>0.9</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-formulas/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-vlookup-xlookup/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-if-sumifs/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-conditional-formatting/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-shortcuts/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-cheatsheet/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-join/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-group-by-having/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-subqueries-cte/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/word-styles-toc/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/word-page-numbers-sections/</loc><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/word-find-replace/</loc><priority>0.85</priority></url>
 </urlset>
