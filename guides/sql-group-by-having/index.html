@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
+    <title>GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp</title>
+    <link rel="canonical" href="https://itolymp.com/guides/sql-group-by-having/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:url" content="https://itolymp.com/guides/sql-group-by-having/">
+    <meta property="og:title" content="GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp">
+    <meta property="og:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
+    <meta property="og:site_name" content="it:olymp - Олімп інформаційних технологій">
+    <meta property="og:image" content="https://itolymp.com/assets/images/og/og-sql.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp">
+    <meta name="twitter:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
+    <meta name="twitter:image" content="https://itolymp.com/assets/images/og/og-sql.png">
+
+    <style>
+        :root {
+          --main-color: #005ad5;
+          --darker-color: #0067f4;
+        }
+    </style>
+
+    <link rel="icon" href="../../assets/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/slick.css">
+    <link rel="stylesheet" href="../../assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="../../assets/css/LineIcons.css">
+    <link rel="stylesheet" href="../../assets/css/default.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/disabled.css">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=5315ec5c">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GROUP BY і HAVING у SQL: групування без помилок","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.","url":"https://itolymp.com/guides/sql-group-by-having/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"GROUP BY і HAVING у SQL: групування без помилок","item":"https://itolymp.com/guides/sql-group-by-having/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 30. Групування І — it:olymp","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/sFojOTHRSUg","contentUrl":"https://youtu.be/sFojOTHRSUg","inLanguage":"uk"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи можна групувати за кількома стовпцями одночасно?","acceptedAnswer":{"@type":"Answer","text":"Так: GROUP BY year, region створить окрему групу для кожної унікальної пари (рік + область)."}},{"@type":"Question","name":"Як порахувати кількість унікальних клієнтів у кожному місті?","acceptedAnswer":{"@type":"Answer","text":"Використай COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city."}}]}</script>
+    <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
+    </script>
+</head>
+<body class="page-course page-guide course-theme-access">
+    <header class="header-area">
+        <div class="navbar-area navbar-one navbar-transparent">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <nav class="navbar navbar-expand-lg">
+                            <a class="navbar-brand white" href="../../">
+                                it:olymp
+                            </a>
+
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarOne" aria-controls="navbarOne" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                                <span class="toggler-icon"></span>
+                            </button>
+
+                            <div class="collapse navbar-collapse sub-menu-bar" id="navbarOne">
+                                <ul class="navbar-nav m-auto">
+                                    <li class="nav-item">
+                                        <a href="../../">Головна</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../olympiads/">Олімпіади</a>
+                                    </li>
+                                    <li class="nav-item has-dropdown active">
+                                        <a href="../../#features">Курси <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../../excel/0/">Excel (Таблиці)</a></li>
+                                            <li><a href="../../word/0/">Word (Текстовий процесор)</a></li>
+                                            <li><a href="../../powerpoint/0/">PowerPoint (Презентації)</a></li>
+                                            <li><a href="../../access/">Бази даних (Access)</a></li>
+                                            <li><a href="../../python/0/">Python</a></li>
+                                            <li><a href="../../robotics/0/">Робототехніка (LEGO)</a></li>
+                                            <li><a href="../../web/0/">Веб-технології</a></li>
+                                            <li class="sub-menu-sep active"><a href="../../guides/">Шпаргалки та гайди</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item has-dropdown">
+                                        <a href="../../sql/">Інструменти <i class="lni-chevron-down nav-caret"></i></a>
+                                        <ul class="sub-menu">
+                                            <li><a href="../../sql/">Тренажер запитів <span class="nav-beta-pill">бета</span></a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../#about">Про нас</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="../../#portfolio">Проєкти</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="navbar-btn d-none d-sm-inline-block">
+                                <ul>
+                                    <li><a class="light nav-tg-btn" href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
+                                    <li><a class="light nav-icon-btn" href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                                    <li><a class="light nav-icon-btn" href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="home" class="page-compact-header">
+            <div class="container">
+                <h1 class="page-compact-title">GROUP BY і HAVING у SQL: групування без помилок</h1>
+                <p class="page-compact-subtitle">Чим WHERE відрізняється від HAVING, як не помилитися в COUNT і як порахувати статистику по групах</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="pricing-area pt-25 pb-80">
+        <div class="container">
+            <div class="guide-top-row">
+                <nav class="site-breadcrumbs" aria-label="Навігаційний ланцюжок"><a class="site-crumb-link" href="../../">Головна</a><span class="site-crumb-sep" aria-hidden="true">/</span><a class="site-crumb-link" href="../../guides/">Шпаргалки</a><span class="site-crumb-sep" aria-hidden="true">/</span><span class="site-crumb-current" aria-current="page">SQL і бази даних</span></nav>
+                <span class="guide-read-time">4 хв читання</span>
+            </div>
+
+            <details class="guide-toc-mobile">
+                <summary>Зміст шпаргалки</summary>
+                <ul>
+                            <li><a href="#where-vs-having">Головне правило: WHERE vs HAVING</a></li>
+                            <li><a href="#count-trap">Пастка COUNT(*) після LEFT JOIN</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
+                            <li><a href="#video">Відеоурок it:olymp</a></li>
+                            <li><a href="#faq">Часті запитання</a></li>
+                </ul>
+            </details>
+
+            <div class="guide-layout">
+                <article class="guide-article">
+                    <section class="guide-section" id="where-vs-having">
+                        <h2 class="guide-h2">Головне правило: WHERE vs HAVING</h2>
+                        <p class="guide-p">Уяви, що <code>GROUP BY region</code> розкладає всі рядки таблиці по окремих <strong>«стопках»</strong> — одна стопка для Києва, одна для Львова, одна для Одеси — і вже всередині кожної стопки рахує кількість (<code>COUNT</code>) або середній бал (<code>AVG</code>).</p>
+                        <div class="guide-table-wrap">
+                            <table class="guide-table">
+                                <thead><tr><th>Критерій</th><th>WHERE</th><th>HAVING</th></tr></thead>
+                                <tbody><tr><td>Коли спрацьовує</td><td>До групування (фільтрує окремі рядки)</td><td>Після GROUP BY (фільтрує готові групи)</td></tr><tr><td>Агрегатні функції</td><td>Заборонені (COUNT, SUM викличуть помилку)</td><td>Дозволені (HAVING COUNT(*) &gt;= 5)</td></tr><tr><td>Приклад</td><td>WHERE year = 2026</td><td>HAVING AVG(score) &gt; 80</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Поєднання WHERE + GROUP BY + HAVING в одному запиті</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>SELECT region,
+       COUNT(*) AS participants,
+       ROUND(AVG(score), 1) AS avg_score
+FROM results
+WHERE year = 2026
+GROUP BY region
+HAVING COUNT(*) &gt;= 5
+ORDER BY avg_score DESC;</code></pre>
+                        </div>
+                    </section>                    <section class="guide-section" id="count-trap">
+                        <h2 class="guide-h2">Пастка COUNT(*) після LEFT JOIN</h2>
+                        <p class="guide-p">Якщо ти робиш <code>LEFT JOIN</code>, щоб показати навіть ті категорії чи учнів, у яких <strong>0 записів</strong> у правій таблиці, <code>COUNT(*)</code> поверне <strong>1 замість 0</strong> (бо сам рядок із <code>NULL</code> існує!).</p>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Правильно рахувати за стовпцем із правої таблиці, а не через *</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>SELECT c.name, COUNT(p.id) AS products_count
+FROM categories AS c
+LEFT JOIN products AS p ON c.id = p.category_id
+GROUP BY c.id, c.name
+ORDER BY products_count DESC;</code></pre>
+                        </div>
+                        <div class="guide-callout guide-callout-warn">
+                            <div class="guide-callout-title">Золоте правило SELECT при GROUP BY</div>
+                            <p>Кожен стовпець у <code>SELECT</code> повинен бути або вказаний у <code>GROUP BY</code>, або обгорнутий в агрегатну функцію (<code>SUM</code>, <code>COUNT</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>). Погано: <code>SELECT region, name, AVG(score) ... GROUP BY region</code> (яке саме ім’я показати для цілої області?). Добре: <code>SELECT region, AVG(score) ... GROUP BY region</code>.</p>
+                        </div>
+                    </section>
+                    <section class="guide-section guide-sandbox-section" id="sandbox">
+                        <div class="guide-sandbox-head">
+                            <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
+                            <h2 class="guide-h2">Спробуй на практиці: WHERE, HAVING і пастка COUNT(*)</h2>
+                        </div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: WHERE, HAVING і пастка COUNT(*)&quot;,&quot;tables_hint&quot;:&quot;Таблиці: results(id, region, year, score), categories(id, name), products(id, name, category_id)&quot;,&quot;schema&quot;:&quot;CREATE TABLE results (id INTEGER PRIMARY KEY, region TEXT, year INTEGER, score INTEGER);CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category_id INTEGER);INSERT INTO results VALUES (1,&#x27;Київ&#x27;,2026,95),(2,&#x27;Київ&#x27;,2026,88),(3,&#x27;Київ&#x27;,2026,91),(4,&#x27;Київ&#x27;,2026,84),(5,&#x27;Київ&#x27;,2026,92),(6,&#x27;Львів&#x27;,2026,96),(7,&#x27;Львів&#x27;,2026,89),(8,&#x27;Львів&#x27;,2026,90),(9,&#x27;Львів&#x27;,2026,85),(10,&#x27;Львів&#x27;,2026,94),(11,&#x27;Одеса&#x27;,2026,99),(12,&#x27;Одеса&#x27;,2026,80),(13,&#x27;Київ&#x27;,2025,70);INSERT INTO categories VALUES (1,&#x27;Ноутбуки&#x27;),(2,&#x27;Монітори&#x27;),(3,&#x27;Планшети (порожня)&#x27;);INSERT INTO products VALUES (1,&#x27;ThinkPad&#x27;,1),(2,&#x27;MacBook&#x27;,1),(3,&#x27;Dell 27\&quot;&#x27;,2);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;WHERE + GROUP BY + HAVING&quot;,&quot;sql&quot;:&quot;SELECT region,\n       COUNT(*) AS participants,\n       ROUND(AVG(score), 1) AS avg_score\nFROM results\nWHERE year = 2026\nGROUP BY region\nHAVING COUNT(*) &gt;= 5\nORDER BY avg_score DESC;&quot;},{&quot;label&quot;:&quot;Без HAVING (усі міста)&quot;,&quot;sql&quot;:&quot;-- Без HAVING видно й Одесу (лише 2 учасники)\nSELECT region,\n       COUNT(*) AS participants,\n       ROUND(AVG(score), 1) AS avg_score\nFROM results\nWHERE year = 2026\nGROUP BY region\nORDER BY avg_score DESC;&quot;},{&quot;label&quot;:&quot;COUNT(*) vs COUNT(p.id)&quot;,&quot;sql&quot;:&quot;SELECT c.name,\n       COUNT(*) AS wrong_star,\n       COUNT(p.id) AS right_count\nFROM categories AS c\nLEFT JOIN products AS p ON c.id = p.category_id\nGROUP BY c.id, c.name\nORDER BY right_count DESC;&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;pair-plus&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;categories&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;products&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;category_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;}]},{&quot;name&quot;:&quot;results&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;region&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;year&quot;,&quot;type&quot;:&quot;INT&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;categories&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;products&quot;,&quot;toCol&quot;:&quot;category_id&quot;}],&quot;preview&quot;:{&quot;categories&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;],&quot;rows&quot;:[[1,&quot;Ноутбуки&quot;],[2,&quot;Монітори&quot;],[3,&quot;Планшети (порожня)&quot;]]},&quot;products&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;,&quot;category_id&quot;],&quot;rows&quot;:[[1,&quot;ThinkPad&quot;,1],[2,&quot;MacBook&quot;,1],[3,&quot;Dell 27\&quot;&quot;,2]]},&quot;results&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;region&quot;,&quot;year&quot;,&quot;score&quot;],&quot;rows&quot;:[[1,&quot;Київ&quot;,2026,95],[2,&quot;Київ&quot;,2026,88],[3,&quot;Київ&quot;,2026,91],[4,&quot;Київ&quot;,2026,84],[5,&quot;Київ&quot;,2026,92],[6,&quot;Львів&quot;,2026,96],[7,&quot;Львів&quot;,2026,89],[8,&quot;Львів&quot;,2026,90],[9,&quot;Львів&quot;,2026,85],[10,&quot;Львів&quot;,2026,94],[11,&quot;Одеса&quot;,2026,99],[12,&quot;Одеса&quot;,2026,80],[13,&quot;Київ&quot;,2025,70]]}}}}"></div>
+                    </section>
+                    <section class="guide-section guide-video-section" id="video">
+                        <div class="guide-video-top">
+                            <h2 class="guide-h2">Відеоуроки it:olymp до теми</h2>
+                            <a class="guide-video-ext" href="https://youtu.be/sFojOTHRSUg" target="_blank" rel="noopener" data-guide-video-ext>Відкрити на YouTube ↗</a>
+                        </div>
+                        <div class="guide-video-player" data-guide-video-player data-vid="sFojOTHRSUg" data-title="Урок 30. Групування І" role="button" tabindex="0" aria-label="Відтворити відео: Урок 30. Групування І">
+                            <img src="https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg" alt="Урок 30. Групування І" loading="lazy">
+                            <span class="guide-video-play" aria-hidden="true">▶</span>
+                        </div>
+                        <div class="guide-video-meta-caption" data-guide-video-title>Урок 30. Групування І</div>
+                        <div class="guide-video-switcher" role="group" aria-label="Відеоуроки до теми"><button type="button" class="guide-video-pill is-active" data-guide-video-switch data-vid="sFojOTHRSUg" data-title="Урок 30. Групування І" data-url="https://youtu.be/sFojOTHRSUg" aria-pressed="true"><i class="lni-youtube" aria-hidden="true"></i> Урок 30. Групування І</button><button type="button" class="guide-video-pill" data-guide-video-switch data-vid="Bfm5LAjgDQI" data-title="Урок 31. Групування ІІ" data-url="https://youtu.be/Bfm5LAjgDQI" aria-pressed="false"><i class="lni-youtube" aria-hidden="true"></i> Урок 31. Групування ІІ</button><button type="button" class="guide-video-pill" data-guide-video-switch data-vid="tryEi_oXTtg" data-title="Урок 32. Групування ІІІ" data-url="https://youtu.be/tryEi_oXTtg" aria-pressed="false"><i class="lni-youtube" aria-hidden="true"></i> Урок 32. Групування ІІІ</button></div>
+                    </section>
+                    <section class="guide-section guide-faq" id="faq">
+                        <h2 class="guide-h2">Часті запитання</h2>
+                        <details class="guide-faq-item">
+                            <summary>Чи можна групувати за кількома стовпцями одночасно?</summary>
+                            <p>Так: GROUP BY year, region створить окрему групу для кожної унікальної пари (рік + область).</p>
+                        </details>
+                        <details class="guide-faq-item">
+                            <summary>Як порахувати кількість унікальних клієнтів у кожному місті?</summary>
+                            <p>Використай COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city.</p>
+                        </details>
+                    </section>
+                    <div class="guide-related">
+                        <h3 class="guide-related-heading">Інші шпаргалки · SQL і бази даних</h3>
+                        <div class="guide-related-grid">
+                        <a class="guide-related-card" href="../sql-cheatsheet/">
+                            <span class="guide-related-title">Шпаргалка SQL на одній сторінці</span>
+                            <span class="guide-related-meta">5 хв →</span>
+                        </a>
+                        <a class="guide-related-card" href="../sql-join/">
+                            <span class="guide-related-title">JOIN у SQL: INNER, LEFT та пошук записів без пари</span>
+                            <span class="guide-related-meta">5 хв →</span>
+                        </a>
+                        <a class="guide-related-card" href="../sql-subqueries-cte/">
+                            <span class="guide-related-title">Підзапити та WITH (CTE) у SQL</span>
+                            <span class="guide-related-meta">5 хв →</span>
+                        </a>
+                        </div>
+                    </div>
+                    <div class="course-crosslink-card">
+                        <div class="course-crosslink-body">
+                            <h3>Перевір знання GROUP BY у тренажері</h3>
+                            <p>Розв’яжи кілька олімпіадних задач на групування й агрегацію прямо в браузері з миттєвою перевіркою.</p>
+                        </div>
+                        <div class="course-crosslink-actions">
+                            <a class="course-cta-btn primary" href="../../sql/">Відкрити тренажер запитів</a>
+                            <a class="course-cta-btn secondary" href="../../guides/sql-subqueries-cte/">Гайд із підзапитів і CTE</a>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="guide-sidebar" aria-label="Навігація по шпаргалці">
+                    <div class="guide-toc-card">
+                        <div class="guide-toc-title">Зміст</div>
+                        <ul class="guide-toc-list">
+                            <li><a href="#where-vs-having">Головне правило: WHERE vs HAVING</a></li>
+                            <li><a href="#count-trap">Пастка COUNT(*) після LEFT JOIN</a></li>
+                            <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
+                            <li><a href="#video">Відеоурок it:olymp</a></li>
+                            <li><a href="#faq">Часті запитання</a></li>
+                        </ul>
+                        <div class="guide-toc-footer">
+                            <a class="guide-toc-back" href="../../guides/">← Усі шпаргалки</a>
+                            <a class="guide-toc-course" href="../../sql/">Тренажер запитів SQL</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+    <script>
+    (function () {
+        document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var wrap = btn.closest('.guide-code-block');
+                var pre = wrap ? wrap.querySelector('pre code') : null;
+                if (!pre) return;
+                var text = pre.textContent || '';
+                function done() {
+                    var orig = btn.dataset.origLabel || btn.textContent;
+                    btn.dataset.origLabel = orig;
+                    btn.textContent = 'Скопійовано ✓';
+                    btn.classList.add('is-copied');
+                    setTimeout(function () {
+                        btn.textContent = orig;
+                        btn.classList.remove('is-copied');
+                    }, 1600);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () {
+                        var ta = document.createElement('textarea');
+                        ta.value = text;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (e) {}
+                        document.body.removeChild(ta);
+                        done();
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta);
+                    done();
+                }
+            });
+        });
+
+        // Lightweight click-to-play YouTube lesson player & switcher
+        var player = document.querySelector('[data-guide-video-player]');
+        if (player) {
+            var titleEl = document.querySelector('[data-guide-video-title]');
+            var extLink = document.querySelector('[data-guide-video-ext]');
+            var switches = Array.prototype.slice.call(document.querySelectorAll('[data-guide-video-switch]'));
+
+            function mountIframe(vid, title) {
+                var iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.title = title || 'Відеоурок it:olymp';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                player.innerHTML = '';
+                player.appendChild(iframe);
+                player.dataset.loaded = '1';
+            }
+
+            player.addEventListener('click', function () {
+                if (player.dataset.loaded === '1') return;
+                mountIframe(player.dataset.vid, player.dataset.title);
+            });
+            player.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && player.dataset.loaded !== '1') {
+                    e.preventDefault();
+                    mountIframe(player.dataset.vid, player.dataset.title);
+                }
+            });
+
+            switches.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var vid = btn.dataset.vid;
+                    var title = btn.dataset.title;
+                    var url = btn.dataset.url;
+                    switches.forEach(function (b) {
+                        var on = b === btn;
+                        b.classList.toggle('is-active', on);
+                        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    player.dataset.vid = vid;
+                    player.dataset.title = title;
+                    if (titleEl) titleEl.textContent = title;
+                    if (extLink && url) extLink.href = url;
+                    if (player.dataset.loaded === '1') {
+                        mountIframe(vid, title);
+                    } else {
+                        var img = player.querySelector('img');
+                        if (img) {
+                            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
+                            img.alt = title;
+                        }
+                    }
+                });
+            });
+        }
+    })();
+    </script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
+
+    <footer id="footer" class="contact-area">
+        <div class="footer-widget">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-2 col-md-4 col-12">
+                        <div class="footer-support">
+                            <span class="mail"><a href="mailto:it@itolymp.com">it@itolymp.com</a></span>
+                        </div>
+                        <ul class="social">
+                            <li><a href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram"><i class="lni-telegram"></i></a></li>
+                            <li><a href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
+                            <li><a href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">it:olymp</h6>
+                            <ul class="footer-nav-list">
+                                <li><a href="../../olympiads/">Архів олімпіад</a></li>
+                                <li><a href="../../guides/">Шпаргалки</a></li>
+                                <li><a href="../../sql/">Тренажер запитів</a></li>
+                                <li><a href="../../#about">Про нас</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-5 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Курси</h6>
+                            <ul class="footer-courses-grid">
+                                <li><a href="../../excel/0/">Excel</a></li>
+                                <li><a href="../../word/0/">Word</a></li>
+                                <li><a href="../../powerpoint/0/">PowerPoint</a></li>
+                                <li><a href="../../access/">Бази даних</a></li>
+                                <li><a href="../../python/0/">Python</a></li>
+                                <li><a href="../../robotics/0/">Робототехніка</a></li>
+                                <li><a href="../../web/0/">Вебтехнології</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-12 col-12">
+                        <div class="footer-link">
+                            <h6 class="footer-title">Наші портали</h6>
+                            <ul>
+                                <li><a href="https://isdb.itolymp.com/" target="_blank" rel="noopener">isdb:olymp — посібник «Інформаційні системи та бази даних»</a></li>
+                                <li><a href="https://ioit.itolymp.com/" target="_blank" rel="noopener">ioit:olymp — матеріали Інтернет-олімпіад з ІТ 2013–2018 років</a></li>
+                                <li><a href="https://contest.itolymp.com/" target="_blank" rel="noopener">contest:olymp — система проведення онлайн-змагань</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="copyright text-center">
+                            <p class="text">it:olymp © 2013–2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="lni-chevron-up"></i></a>
+
+    <script src="../../assets/js/vendor/modernizr-3.6.0.min.js"></script>
+    <script src="../../assets/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="../../assets/js/bootstrap.min.js"></script>
+    <script src="../../assets/js/popper.min.js"></script>
+    <script src="../../assets/js/isotope.pkgd.min.js"></script>
+    <script src="../../assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="../../assets/js/jquery.easing.min.js"></script>
+    <script src="../../assets/js/scrolling-nav.js"></script>
+    <script src="../../assets/js/ajax-contact.js"></script>
+    <script src="../../assets/js/slick.min.js"></script>
+    <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
+</body>
+</html>
