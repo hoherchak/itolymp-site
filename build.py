@@ -2298,6 +2298,12 @@ GUIDE_HUB_SCRIPT = """    <script>
     (function () {
         var grid = document.querySelector('[data-guides-grid]');
         if (!grid) return;
+        var indexEl = document.getElementById('guides-search-index');
+        var indexList = [];
+        try { indexList = JSON.parse((indexEl && indexEl.textContent) || '[]'); } catch (e) {}
+        var indexBySlug = {};
+        indexList.forEach(function (entry) { indexBySlug[entry.slug] = entry; });
+
         var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-guide-card]'));
         var pills = Array.prototype.slice.call(document.querySelectorAll('[data-guide-cat]'));
         var searchInput = document.querySelector('[data-guide-search]');
@@ -2305,37 +2311,175 @@ GUIDE_HUB_SCRIPT = """    <script>
         var countEl = document.querySelector('[data-guides-visible]');
         var activeCat = 'all';
 
-        function apply() {
-            var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
-            var visible = 0;
-            cards.forEach(function (card) {
-                var catOk = activeCat === 'all' || card.dataset.category === activeCat;
-                var qOk = !q || (card.dataset.search || '').toLowerCase().indexOf(q) !== -1;
-                var show = catOk && qOk;
-                card.style.display = show ? '' : 'none';
-                if (show) visible++;
+        function escHtml(s) {
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escRegExp(s) {
+            return s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+        }
+
+        function buildSnippet(text, rawPhrase, tokens) {
+            var low = text.toLowerCase();
+            var pos = rawPhrase.length >= 2 ? low.indexOf(rawPhrase) : -1;
+            if (pos === -1) {
+                var sorted = tokens.slice().sort(function (a, b) { return b.length - a.length; });
+                for (var i = 0; i < sorted.length; i++) {
+                    var p = low.indexOf(sorted[i]);
+                    if (p !== -1) { pos = p; break; }
+                }
+            }
+            if (pos === -1) pos = 0;
+            var start = Math.max(0, pos - 42);
+            var end = Math.min(text.length, pos + 115);
+            var slice = text.slice(start, end).trim();
+            if (start > 0) slice = '…' + slice;
+            if (end < text.length) slice = slice + '…';
+            var safe = escHtml(slice);
+            if (rawPhrase.length >= 2 && low.indexOf(rawPhrase) !== -1) {
+                var phraseRe = new RegExp('(' + escRegExp(rawPhrase) + ')', 'gi');
+                return safe.replace(phraseRe, '<mark>$1</mark>');
+            }
+            var hlTokens = tokens.filter(function (t) { return t.length >= 2; });
+            if (!hlTokens.length) hlTokens = tokens;
+            var re = new RegExp('(' + hlTokens.map(escRegExp).join('|') + ')', 'gi');
+            return safe.replace(re, '<mark>$1</mark>');
+        }
+
+        function matchGuide(slug, tokens) {
+            var entry = indexBySlug[slug];
+            if (!entry) return { ok: true, score: 0, section: null };
+            var fullLow = entry.full.toLowerCase();
+            for (var i = 0; i < tokens.length; i++) {
+                if (fullLow.indexOf(tokens[i]) === -1) {
+                    return { ok: false, score: 0, section: null };
+                }
+            }
+            var score = 1;
+            var titleLow = entry.title.toLowerCase();
+            tokens.forEach(function (tok) {
+                if (titleLow.indexOf(tok) !== -1) score += 6;
             });
+            var bestSec = null;
+            var bestSecHits = 0;
+            (entry.sections || []).forEach(function (sec) {
+                var secLow = (sec.heading + ' ' + sec.text).toLowerCase();
+                var hits = 0;
+                tokens.forEach(function (tok) {
+                    if (secLow.indexOf(tok) !== -1) hits++;
+                    if (sec.heading.toLowerCase().indexOf(tok) !== -1) score += 2;
+                });
+                if (hits > bestSecHits) {
+                    bestSecHits = hits;
+                    bestSec = sec;
+                }
+            });
+            return { ok: true, score: score, section: bestSec };
+        }
+
+        function setCategory(cat) {
+            activeCat = cat || 'all';
+            pills.forEach(function (p) {
+                var on = (p.dataset.guideCat || 'all') === activeCat;
+                p.classList.toggle('is-active', on);
+                p.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+
+        function apply() {
+            var raw = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            var tokens = raw ? raw.split(/\\s+/).filter(Boolean) : [];
+            var matched = [];
+
+            cards.forEach(function (card, origIdx) {
+                var catOk = activeCat === 'all' || card.dataset.category === activeCat;
+                var link = card.querySelector('a.guide-hub-card');
+                var hitEl = card.querySelector('[data-search-hit]');
+                var slug = card.dataset.slug || '';
+
+                if (!catOk) {
+                    card.classList.add('is-hidden');
+                    card.hidden = true;
+                    if (hitEl) { hitEl.hidden = true; hitEl.innerHTML = ''; }
+                    if (link) link.setAttribute('href', slug + '/');
+                    return;
+                }
+
+                if (!tokens.length) {
+                    card.classList.remove('is-hidden');
+                    card.hidden = false;
+                    if (hitEl) { hitEl.hidden = true; hitEl.innerHTML = ''; }
+                    if (link) link.setAttribute('href', slug + '/');
+                    matched.push({ card: card, score: 0, origIdx: origIdx });
+                    return;
+                }
+
+                var res = matchGuide(slug, tokens);
+                if (!res.ok) {
+                    card.classList.add('is-hidden');
+                    card.hidden = true;
+                    if (hitEl) { hitEl.hidden = true; hitEl.innerHTML = ''; }
+                    if (link) link.setAttribute('href', slug + '/');
+                    return;
+                }
+
+                card.classList.remove('is-hidden');
+                card.hidden = false;
+                if (hitEl && res.section) {
+                    hitEl.innerHTML = '<span class="guide-search-hit-sec">' + escHtml(res.section.heading) + ':</span> ' + buildSnippet(res.section.text, raw, tokens);
+                    hitEl.hidden = false;
+                } else if (hitEl) {
+                    hitEl.hidden = true;
+                    hitEl.innerHTML = '';
+                }
+                if (link) {
+                    link.setAttribute('href', slug + '/' + (res.section && res.section.id ? '#' + res.section.id : ''));
+                }
+                matched.push({ card: card, score: res.score, origIdx: origIdx });
+            });
+
+            // Reorder by relevance when searching, restore natural order when cleared
+            if (tokens.length) {
+                matched.sort(function (a, b) { return b.score - a.score || a.origIdx - b.origIdx; });
+            } else {
+                matched.sort(function (a, b) { return a.origIdx - b.origIdx; });
+            }
+            matched.forEach(function (m) { grid.appendChild(m.card); });
+
+            var visible = matched.length;
             if (emptyEl) emptyEl.hidden = visible !== 0;
             if (countEl) {
-                var filtered = activeCat !== 'all' || Boolean(q);
+                var filtered = activeCat !== 'all' || tokens.length > 0;
                 countEl.hidden = !filtered;
-                if (filtered) countEl.textContent = 'Показано: ' + visible;
+                if (filtered) countEl.textContent = 'Знайдено: ' + visible;
             }
         }
 
         pills.forEach(function (btn) {
             btn.addEventListener('click', function () {
-                activeCat = btn.dataset.guideCat || 'all';
-                pills.forEach(function (p) {
-                    var on = p === btn;
-                    p.classList.toggle('is-active', on);
-                    p.setAttribute('aria-pressed', on ? 'true' : 'false');
-                });
+                setCategory(btn.dataset.guideCat || 'all');
                 apply();
             });
         });
 
         if (searchInput) searchInput.addEventListener('input', apply);
+
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var urlCat = params.get('cat');
+            var urlQ = params.get('q');
+            if (urlCat && pills.some(function (p) { return p.dataset.guideCat === urlCat; })) {
+                setCategory(urlCat);
+            }
+            if (urlQ && searchInput) {
+                searchInput.value = urlQ;
+            }
+        } catch (e) {}
+
         apply();
     })();
     </script>"""
@@ -2380,6 +2524,56 @@ GUIDE_COPY_SCRIPT = """    <script>
                 }
             });
         });
+
+        // Lightweight click-to-play YouTube lesson player & switcher
+        var player = document.querySelector('[data-guide-video-player]');
+        if (player) {
+            var titleEl = document.querySelector('[data-guide-video-title]');
+            var extLink = document.querySelector('[data-guide-video-ext]');
+            var switches = Array.prototype.slice.call(document.querySelectorAll('[data-guide-video-switch]'));
+
+            function mountIframe(vid, title) {
+                var iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.title = title || 'Відеоурок it:olymp';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                player.innerHTML = '';
+                player.appendChild(iframe);
+                player.dataset.loaded = '1';
+            }
+
+            player.addEventListener('click', function () {
+                if (player.dataset.loaded === '1') return;
+                mountIframe(player.dataset.vid, player.dataset.title);
+            });
+
+            switches.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var vid = btn.dataset.vid;
+                    var title = btn.dataset.title;
+                    var url = btn.dataset.url;
+                    switches.forEach(function (b) {
+                        var on = b === btn;
+                        b.classList.toggle('is-active', on);
+                        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    player.dataset.vid = vid;
+                    player.dataset.title = title;
+                    if (titleEl) titleEl.textContent = title;
+                    if (extLink && url) extLink.href = url;
+                    if (player.dataset.loaded === '1') {
+                        mountIframe(vid, title);
+                    } else {
+                        var img = player.querySelector('img');
+                        if (img) {
+                            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
+                            img.alt = title;
+                        }
+                    }
+                });
+            });
+        }
     })();
     </script>"""
 
@@ -2450,8 +2644,64 @@ def render_guide_block(block: dict) -> str:
     return ""
 
 
+def _strip_md(text: str) -> str:
+    s = re.sub(r"`([^`]+)`", r"\1", text)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"\1", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _extract_section_text(sec: dict) -> str:
+    parts = []
+    for b in sec.get("blocks", []):
+        bt = b["type"]
+        if bt == "p":
+            parts.append(_strip_md(b["text"]))
+        elif bt == "code":
+            if b.get("label"):
+                parts.append(b["label"])
+            parts.append(b["code"])
+        elif bt == "table":
+            parts.append(" ".join(b.get("headers", [])))
+            for row in b.get("rows", []):
+                parts.append(" ".join(_strip_md(str(c)) for c in row))
+        elif bt == "shortcuts":
+            for it in b.get("items", []):
+                parts.append("+".join(it.get("keys", [])) + " " + _strip_md(it.get("desc", "")))
+        elif bt in ("steps", "list"):
+            for it in b.get("items", []):
+                parts.append(_strip_md(it))
+        elif bt == "callout":
+            parts.append(b.get("title", "") + " " + _strip_md(b.get("text", "")))
+    return re.sub(r"\s+", " ", " ".join(parts)).strip()
+
+
+def _extract_guide_search_entry(g: dict, cat: dict) -> dict:
+    sections = []
+    full_parts = [g["h1"], g["subtitle"], g["summary"], cat["label"], cat.get("pill_label", "")]
+    full_parts.extend(g.get("keywords", []))
+    for sec in g.get("sections", []):
+        sec_text = _extract_section_text(sec)
+        sections.append({"id": sec["id"], "heading": sec["heading"], "text": sec_text})
+        full_parts.append(sec["heading"])
+        full_parts.append(sec_text)
+    if g.get("faq"):
+        faq_text = " ".join(f"{it['q']} {_strip_md(it['a'])}" for it in g["faq"])
+        sections.append({"id": "faq", "heading": "Часті запитання", "text": faq_text})
+        full_parts.append(faq_text)
+    for v in g.get("videos", []):
+        full_parts.append(v.get("title", ""))
+    return {
+        "slug": g["slug"],
+        "cat": g["category"],
+        "title": g["h1"],
+        "sections": sections,
+        "full": re.sub(r"\s+", " ", " ".join(full_parts)).strip(),
+    }
+
+
 def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
-    """Build /guides/ hub page and all individual /guides/<slug>/ SEO guide pages."""
+    """Build /guides/ hub page (with full-text search) and all individual /guides/<slug>/ SEO guide pages."""
     domain = site["domain"].rstrip("/")
     guides = guides_data["guides"]
     cats = {c["id"]: c for c in guides_data["categories"]}
@@ -2473,12 +2723,13 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
             f'{esc(pill_text)} ({cat_counts[c["id"]]})</button>'
         )
 
+    search_index = []
     cards_html = []
     for g in guides:
         cat = cats[g["category"]]
         svg = COURSE_SVG_ICONS.get(g.get("icon", "doc"), COURSE_SVG_ICONS["doc"])
-        search_blob = " ".join([g["h1"], g["summary"], cat["label"]] + g.get("keywords", []))
-        cards_html.append(f"""                <div class="col-lg-6 d-flex" data-guide-card data-category="{esc(g['category'])}" data-search="{esc(search_blob)}">
+        search_index.append(_extract_guide_search_entry(g, cat))
+        cards_html.append(f"""                <div class="col-lg-6 guide-hub-col" data-guide-card data-slug="{esc(g['slug'])}" data-category="{esc(g['category'])}">
                     <a class="guide-hub-card theme-{esc(g['theme'])}" href="{esc(g['slug'])}/">
                         <div class="guide-hub-icon" aria-hidden="true">{svg}</div>
                         <div class="guide-hub-body">
@@ -2490,9 +2741,12 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
                             </div>
                             <h2 class="guide-hub-title">{esc(g['h1'])}</h2>
                             <p class="guide-hub-summary">{esc(g['summary'])}</p>
+                            <div class="guide-search-hit" data-search-hit hidden></div>
                         </div>
                     </a>
                 </div>""")
+
+    embedded_index = json.dumps(search_index, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     hub_schema = {
         "@context": "https://schema.org",
@@ -2525,8 +2779,8 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
                     {"".join(filter_pills)}
                 </div>
                 <div class="guide-hub-search-wrap">
-                    <label for="guides-search-input" class="sr-only">Пошук шпаргалки</label>
-                    <input id="guides-search-input" type="search" class="course-search-input" placeholder="Пошук: VLOOKUP, JOIN, колонтитули…" data-guide-search>
+                    <label for="guides-search-input" class="sr-only">Повнотекстовий пошук по шпаргалках</label>
+                    <input id="guides-search-input" type="search" class="course-search-input" placeholder="Пошук по всіх текстах: IFERROR, IS NULL, ^p, F4…" data-guide-search>
                     <span class="course-visible-count" data-guides-visible hidden></span>
                 </div>
             </div>
@@ -2549,6 +2803,7 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
             </div>
         </div>
     </section>
+    <script id="guides-search-index" type="application/json">{embedded_index}</script>
 {GUIDE_HUB_SCRIPT}"""
     hub_footer = render_footer(site, root, is_home=False)
     generated.append((
@@ -2562,11 +2817,14 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
         g_path = f"/guides/{g['slug']}/"
         cat = cats[g["category"]]
         theme = g["theme"]
+        videos = g.get("videos", [])
 
         toc_links = "\n".join(
             f'                            <li><a href="#{esc(sec["id"])}">{esc(sec["heading"])}</a></li>'
             for sec in g["sections"]
         )
+        if videos:
+            toc_links += '\n                            <li><a href="#video">Відеоурок it:olymp</a></li>'
         if g.get("faq"):
             toc_links += '\n                            <li><a href="#faq">Часті запитання</a></li>'
 
@@ -2577,6 +2835,48 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
                         <h2 class="guide-h2">{esc(sec['heading'])}</h2>
 {blocks_html}
                     </section>""")
+
+        video_html = ""
+        video_schema = None
+        if videos:
+            v0 = videos[0]
+            vid0 = esc(v0["id"])
+            vtitle0 = esc(v0["title"])
+            vurl0 = esc(v0["url"])
+            switcher_html = ""
+            if len(videos) > 1:
+                btns = []
+                for idx, v in enumerate(videos):
+                    active_cls = " is-active" if idx == 0 else ""
+                    pressed = "true" if idx == 0 else "false"
+                    btns.append(
+                        f'<button type="button" class="guide-video-pill{active_cls}" data-guide-video-switch '
+                        f'data-vid="{esc(v["id"])}" data-title="{esc(v["title"])}" data-url="{esc(v["url"])}" '
+                        f'aria-pressed="{pressed}"><i class="lni-youtube" aria-hidden="true"></i> {esc(v["title"])}</button>'
+                    )
+                switcher_html = f'\n                        <div class="guide-video-switcher" role="group" aria-label="Відеоуроки до теми">{"".join(btns)}</div>'
+            video_heading = "Відеоуроки it:olymp до теми" if len(videos) > 1 else "Відеоурок it:olymp до теми"
+            video_html = f"""                    <section class="guide-section guide-video-section" id="video">
+                        <div class="guide-video-top">
+                            <h2 class="guide-h2">{video_heading}</h2>
+                            <a class="guide-video-ext" href="{vurl0}" target="_blank" rel="noopener" data-guide-video-ext>Відкрити на YouTube ↗</a>
+                        </div>
+                        <div class="guide-video-player" data-guide-video-player data-vid="{vid0}" data-title="{vtitle0}" role="button" tabindex="0" aria-label="Відтворити відео: {vtitle0}">
+                            <img src="https://i.ytimg.com/vi/{vid0}/hqdefault.jpg" alt="{vtitle0}" loading="lazy">
+                            <span class="guide-video-play" aria-hidden="true">▶</span>
+                        </div>
+                        <div class="guide-video-meta-caption" data-guide-video-title>{vtitle0}</div>{switcher_html}
+                    </section>"""
+            video_schema = {
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                "name": f"{v0['title']} — it:olymp",
+                "description": g["description"],
+                "thumbnailUrl": f"https://i.ytimg.com/vi/{v0['id']}/hqdefault.jpg",
+                "embedUrl": f"https://www.youtube.com/embed/{v0['id']}",
+                "contentUrl": v0["url"],
+                "inLanguage": "uk",
+            }
 
         faq_html = ""
         faq_schema = None
@@ -2640,6 +2940,8 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
             article_schema,
             make_breadcrumb_schema(domain, [("Головна", "/"), ("Шпаргалки", "/guides/"), (g["h1"], g_path)]),
         ]
+        if video_schema:
+            schemas.append(video_schema)
         if faq_schema:
             schemas.append(faq_schema)
 
@@ -2675,6 +2977,7 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
             <div class="guide-layout">
                 <article class="guide-article">
 {"".join(sections_html)}
+{video_html}
 {faq_html}
 {related_html}
                     <div class="course-crosslink-card">

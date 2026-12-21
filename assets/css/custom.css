@@ -5720,3 +5720,174 @@ body.sql-er-modal-open {
   }
 }
 
+/* Filterable guide hub column (replaces Bootstrap !important d-flex) */
+.guide-hub-col {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.guide-hub-col.is-hidden,
+.guide-hub-col[hidden] {
+  display: none !important;
+}
+
+/* Full-text search match snippet inside hub card */
+.guide-search-hit {
+  margin-top: 9px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.guide-search-hit[hidden] {
+  display: none;
+}
+
+.guide-search-hit-sec {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.guide-search-hit mark {
+  background: #fef08a;
+  color: #0f172a;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* Specific @itolymp video lesson section inside guides */
+.guide-video-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.guide-video-top .guide-h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.guide-video-ext {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--course-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.guide-video-ext:hover {
+  color: var(--course-accent-dark);
+  text-decoration: underline;
+}
+
+.guide-video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #0f172a;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+}
+
+.guide-video-player img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.guide-video-player:hover img {
+  transform: scale(1.02);
+  opacity: 0.92;
+}
+
+.guide-video-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.guide-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.94);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.guide-video-player:hover .guide-video-play {
+  background: #dc2626;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.guide-cat-pill.is-active:hover {
+  color: #fff;
+  opacity: 0.94;
+}
+
+.guide-video-meta-caption {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.guide-video-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.guide-video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--course-border);
+  background: #fff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.guide-video-pill:hover {
+  background: var(--course-tint);
+  color: var(--course-accent-dark);
+}
+
+.guide-video-pill.is-active {
+  background: var(--course-accent);
+  border-color: var(--course-accent);
+  color: #fff;
+}

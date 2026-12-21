@@ -37,9 +37,10 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=321ba685">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=dd61edbe">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GROUP BY і HAVING у SQL: групування без помилок","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та підрахунок часток.","url":"https://itolymp.com/guides/sql-group-by-having/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"GROUP BY і HAVING у SQL: групування без помилок","item":"https://itolymp.com/guides/sql-group-by-having/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 30. Групування І — it:olymp","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та підрахунок часток.","thumbnailUrl":"https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/sFojOTHRSUg","contentUrl":"https://youtu.be/sFojOTHRSUg","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи можна групувати за кількома стовпцями одночасно?","acceptedAnswer":{"@type":"Answer","text":"Так: GROUP BY year, region створить окрему групу для кожної унікальної пари (рік + область)."}},{"@type":"Question","name":"Як порахувати кількість унікальних клієнтів у кожному місті?","acceptedAnswer":{"@type":"Answer","text":"Використайте COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -139,6 +140,7 @@
                 <ul>
                             <li><a href="#where-vs-having">Головне правило: WHERE vs HAVING</a></li>
                             <li><a href="#count-trap">Пастка COUNT(*) після LEFT JOIN</a></li>
+                            <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                 </ul>
             </details>
@@ -186,6 +188,18 @@ ORDER BY products_count DESC;</code></pre>
                             <p>Кожен стовпець у SELECT повинен бути або вказаний у GROUP BY, або обгорнутий в агрегатну функцію (SUM, COUNT, AVG, MIN, MAX).</p>
                         </div>
                     </section>
+                    <section class="guide-section guide-video-section" id="video">
+                        <div class="guide-video-top">
+                            <h2 class="guide-h2">Відеоуроки it:olymp до теми</h2>
+                            <a class="guide-video-ext" href="https://youtu.be/sFojOTHRSUg" target="_blank" rel="noopener" data-guide-video-ext>Відкрити на YouTube ↗</a>
+                        </div>
+                        <div class="guide-video-player" data-guide-video-player data-vid="sFojOTHRSUg" data-title="Урок 30. Групування І" role="button" tabindex="0" aria-label="Відтворити відео: Урок 30. Групування І">
+                            <img src="https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg" alt="Урок 30. Групування І" loading="lazy">
+                            <span class="guide-video-play" aria-hidden="true">▶</span>
+                        </div>
+                        <div class="guide-video-meta-caption" data-guide-video-title>Урок 30. Групування І</div>
+                        <div class="guide-video-switcher" role="group" aria-label="Відеоуроки до теми"><button type="button" class="guide-video-pill is-active" data-guide-video-switch data-vid="sFojOTHRSUg" data-title="Урок 30. Групування І" data-url="https://youtu.be/sFojOTHRSUg" aria-pressed="true"><i class="lni-youtube" aria-hidden="true"></i> Урок 30. Групування І</button><button type="button" class="guide-video-pill" data-guide-video-switch data-vid="Bfm5LAjgDQI" data-title="Урок 31. Групування ІІ" data-url="https://youtu.be/Bfm5LAjgDQI" aria-pressed="false"><i class="lni-youtube" aria-hidden="true"></i> Урок 31. Групування ІІ</button><button type="button" class="guide-video-pill" data-guide-video-switch data-vid="tryEi_oXTtg" data-title="Урок 32. Групування ІІІ" data-url="https://youtu.be/tryEi_oXTtg" aria-pressed="false"><i class="lni-youtube" aria-hidden="true"></i> Урок 32. Групування ІІІ</button></div>
+                    </section>
                     <section class="guide-section guide-faq" id="faq">
                         <h2 class="guide-h2">Часті запитання</h2>
                         <details class="guide-faq-item">
@@ -232,6 +246,7 @@ ORDER BY products_count DESC;</code></pre>
                         <ul class="guide-toc-list">
                             <li><a href="#where-vs-having">Головне правило: WHERE vs HAVING</a></li>
                             <li><a href="#count-trap">Пастка COUNT(*) після LEFT JOIN</a></li>
+                            <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                         </ul>
                         <div class="guide-toc-footer">
@@ -282,6 +297,56 @@ ORDER BY products_count DESC;</code></pre>
                 }
             });
         });
+
+        // Lightweight click-to-play YouTube lesson player & switcher
+        var player = document.querySelector('[data-guide-video-player]');
+        if (player) {
+            var titleEl = document.querySelector('[data-guide-video-title]');
+            var extLink = document.querySelector('[data-guide-video-ext]');
+            var switches = Array.prototype.slice.call(document.querySelectorAll('[data-guide-video-switch]'));
+
+            function mountIframe(vid, title) {
+                var iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.title = title || 'Відеоурок it:olymp';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                player.innerHTML = '';
+                player.appendChild(iframe);
+                player.dataset.loaded = '1';
+            }
+
+            player.addEventListener('click', function () {
+                if (player.dataset.loaded === '1') return;
+                mountIframe(player.dataset.vid, player.dataset.title);
+            });
+
+            switches.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var vid = btn.dataset.vid;
+                    var title = btn.dataset.title;
+                    var url = btn.dataset.url;
+                    switches.forEach(function (b) {
+                        var on = b === btn;
+                        b.classList.toggle('is-active', on);
+                        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    player.dataset.vid = vid;
+                    player.dataset.title = title;
+                    if (titleEl) titleEl.textContent = title;
+                    if (extLink && url) extLink.href = url;
+                    if (player.dataset.loaded === '1') {
+                        mountIframe(vid, title);
+                    } else {
+                        var img = player.querySelector('img');
+                        if (img) {
+                            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
+                            img.alt = title;
+                        }
+                    }
+                });
+            });
+        }
     })();
     </script>
 

@@ -37,9 +37,10 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=321ba685">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=dd61edbe">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Шпаргалка SQL на одній сторінці","description":"Повна коротка шпаргалка SQL українською: порядок виконання SELECT, фільтри WHERE (IN, BETWEEN, LIKE, IS NULL), агрегація GROUP BY/HAVING, JOIN та сортування — з прикладами.","url":"https://itolymp.com/guides/sql-cheatsheet/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Шпаргалка SQL на одній сторінці","item":"https://itolymp.com/guides/sql-cheatsheet/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 22. Прості запити — it:olymp","description":"Повна коротка шпаргалка SQL українською: порядок виконання SELECT, фільтри WHERE (IN, BETWEEN, LIKE, IS NULL), агрегація GROUP BY/HAVING, JOIN та сортування — з прикладами.","thumbnailUrl":"https://i.ytimg.com/vi/b_NJb-2ZJEA/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/b_NJb-2ZJEA","contentUrl":"https://youtu.be/b_NJb-2ZJEA","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чим відрізняється синтаксис SQL у MS Access від SQLite?","acceptedAnswer":{"@type":"Answer","text":"У MS Access для шаблонів LIKE використовується * і ? (замість % і _ у стандартному SQL/SQLite), для обмеження кількості — SELECT TOP 10 (замість LIMIT 10), а при 3+ таблицях JOIN треба брати в дужки."}},{"@type":"Question","name":"Чи чутливий SQL до регістру ключових слів?","acceptedAnswer":{"@type":"Answer","text":"Ключові слова (SELECT, FROM, WHERE) нечутливі до регістру — писати їх ВЕЛИКИМИ літерами прийнято для читабельності. А от порівняння тексту всередині лапок у SQLite може залежати від регістру (особливо для кирилиці)."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -140,6 +141,7 @@
                             <li><a href="#order">Порядок запису vs порядок виконання SELECT</a></li>
                             <li><a href="#where">Оператори фільтрації WHERE</a></li>
                             <li><a href="#agg">Агрегатні функції та унікальні значення</a></li>
+                            <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                 </ul>
             </details>
@@ -193,6 +195,18 @@ FROM schools
 ORDER BY region;</code></pre>
                         </div>
                     </section>
+                    <section class="guide-section guide-video-section" id="video">
+                        <div class="guide-video-top">
+                            <h2 class="guide-h2">Відеоуроки it:olymp до теми</h2>
+                            <a class="guide-video-ext" href="https://youtu.be/b_NJb-2ZJEA" target="_blank" rel="noopener" data-guide-video-ext>Відкрити на YouTube ↗</a>
+                        </div>
+                        <div class="guide-video-player" data-guide-video-player data-vid="b_NJb-2ZJEA" data-title="Урок 22. Прості запити" role="button" tabindex="0" aria-label="Відтворити відео: Урок 22. Прості запити">
+                            <img src="https://i.ytimg.com/vi/b_NJb-2ZJEA/hqdefault.jpg" alt="Урок 22. Прості запити" loading="lazy">
+                            <span class="guide-video-play" aria-hidden="true">▶</span>
+                        </div>
+                        <div class="guide-video-meta-caption" data-guide-video-title>Урок 22. Прості запити</div>
+                        <div class="guide-video-switcher" role="group" aria-label="Відеоуроки до теми"><button type="button" class="guide-video-pill is-active" data-guide-video-switch data-vid="b_NJb-2ZJEA" data-title="Урок 22. Прості запити" data-url="https://youtu.be/b_NJb-2ZJEA" aria-pressed="true"><i class="lni-youtube" aria-hidden="true"></i> Урок 22. Прості запити</button><button type="button" class="guide-video-pill" data-guide-video-switch data-vid="oV0m1An5Cec" data-title="Урок 24. Вибірка" data-url="https://youtu.be/oV0m1An5Cec" aria-pressed="false"><i class="lni-youtube" aria-hidden="true"></i> Урок 24. Вибірка</button><button type="button" class="guide-video-pill" data-guide-video-switch data-vid="6OrkBZbli-E" data-title="Урок 26. Шаблони" data-url="https://youtu.be/6OrkBZbli-E" aria-pressed="false"><i class="lni-youtube" aria-hidden="true"></i> Урок 26. Шаблони</button></div>
+                    </section>
                     <section class="guide-section guide-faq" id="faq">
                         <h2 class="guide-h2">Часті запитання</h2>
                         <details class="guide-faq-item">
@@ -240,6 +254,7 @@ ORDER BY region;</code></pre>
                             <li><a href="#order">Порядок запису vs порядок виконання SELECT</a></li>
                             <li><a href="#where">Оператори фільтрації WHERE</a></li>
                             <li><a href="#agg">Агрегатні функції та унікальні значення</a></li>
+                            <li><a href="#video">Відеоурок it:olymp</a></li>
                             <li><a href="#faq">Часті запитання</a></li>
                         </ul>
                         <div class="guide-toc-footer">
@@ -290,6 +305,56 @@ ORDER BY region;</code></pre>
                 }
             });
         });
+
+        // Lightweight click-to-play YouTube lesson player & switcher
+        var player = document.querySelector('[data-guide-video-player]');
+        if (player) {
+            var titleEl = document.querySelector('[data-guide-video-title]');
+            var extLink = document.querySelector('[data-guide-video-ext]');
+            var switches = Array.prototype.slice.call(document.querySelectorAll('[data-guide-video-switch]'));
+
+            function mountIframe(vid, title) {
+                var iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+                iframe.title = title || 'Відеоурок it:olymp';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                player.innerHTML = '';
+                player.appendChild(iframe);
+                player.dataset.loaded = '1';
+            }
+
+            player.addEventListener('click', function () {
+                if (player.dataset.loaded === '1') return;
+                mountIframe(player.dataset.vid, player.dataset.title);
+            });
+
+            switches.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var vid = btn.dataset.vid;
+                    var title = btn.dataset.title;
+                    var url = btn.dataset.url;
+                    switches.forEach(function (b) {
+                        var on = b === btn;
+                        b.classList.toggle('is-active', on);
+                        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    player.dataset.vid = vid;
+                    player.dataset.title = title;
+                    if (titleEl) titleEl.textContent = title;
+                    if (extLink && url) extLink.href = url;
+                    if (player.dataset.loaded === '1') {
+                        mountIframe(vid, title);
+                    } else {
+                        var img = player.querySelector('img');
+                        if (img) {
+                            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
+                            img.alt = title;
+                        }
+                    }
+                });
+            });
+        }
     })();
     </script>
 
