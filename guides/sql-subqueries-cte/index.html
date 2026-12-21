@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Підзапити та WITH (CTE) у SQL","description":"Як писати підзапити та CTE (WITH) у SQL: вибірка вище середнього, пошук рядка з максимумом, IN vs EXISTS та чиста структура складних запитів.","url":"https://itolymp.com/guides/sql-subqueries-cte/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Підзапити та WITH (CTE) у SQL","item":"https://itolymp.com/guides/sql-subqueries-cte/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи працює WITH (CTE) у нашому онлайн-тренажері SQL?","acceptedAnswer":{"@type":"Answer","text":"Так! Тренажер працює на сучасному SQLite прямо в браузері, тож підтримує WITH (CTE), вкладені підзапити та віконні функції (ROW_NUMBER, RANK)."}},{"@type":"Question","name":"А в Microsoft Access WITH підтримується?","acceptedAnswer":{"@type":"Answer","text":"Ні, в MS Access замість WITH зберігають проміжний запит під окремим ім’ям і звертаються до нього в наступному запиті (або використовують підзапит у FROM)."}}]}</script>
@@ -137,7 +137,7 @@
             <details class="guide-toc-mobile">
                 <summary>Зміст шпаргалки</summary>
                 <ul>
-                            <li><a href="#scalar">Скалярний підзапит: порівняння із середнім або максимумом</a></li>
+                            <li><a href="#scalar">Підзапит, що повертає одне число (скалярний)</a></li>
                             <li><a href="#in-exists">Підзапити зі списком: IN та EXISTS</a></li>
                             <li><a href="#cte">WITH (CTE) — чиста альтернатива громіздким вкладеним запитам</a></li>
                             <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
@@ -148,8 +148,8 @@
             <div class="guide-layout">
                 <article class="guide-article">
                     <section class="guide-section" id="scalar">
-                        <h2 class="guide-h2">Скалярний підзапит: порівняння із середнім або максимумом</h2>
-                        <p class="guide-p">У <code>WHERE</code> не можна написати <code>score &gt; AVG(score)</code>. Натомість обчисліть середнє або максимум вкладеним запитом, що повертає <strong>одне число</strong>:</p>
+                        <h2 class="guide-h2">Підзапит, що повертає одне число (скалярний)</h2>
+                        <p class="guide-p">У <code>WHERE</code> не можна написати <code>score &gt; AVG(score)</code>. Натомість обчисли середнє або максимум вкладеним запитом у дужках, який повертає <strong>одне число</strong>:</p>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
                                 <span class="guide-code-label">Усі учасники, які набрали більше за середній бал</span>
@@ -175,9 +175,24 @@ WHERE score = (SELECT MAX(score) FROM results);</code></pre>
                         </div>
                     </section>                    <section class="guide-section" id="in-exists">
                         <h2 class="guide-h2">Підзапити зі списком: IN та EXISTS</h2>
+                        <p class="guide-p">Якщо підзапит повертає <strong>список значень</strong> (наприклад, ID усіх сильних шкіл), його зручно перевіряти через <strong><code>IN (...)</code></strong>:</p>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
-                                <span class="guide-code-label">Школи, у яких є принаймні один учасник із балом ≥ 90</span>
+                                <span class="guide-code-label">Через IN: школи, чий id є у списку результатів із балом ≥ 90</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>SELECT name
+FROM schools
+WHERE id IN (
+  SELECT school_id
+  FROM results
+  WHERE score &gt;= 90
+);</code></pre>
+                        </div>
+                        <p class="guide-p">Другий спосіб — <strong><code>EXISTS</code></strong>: для кожної школи база перевіряє, чи існує в <code>results</code> хоча б один її учень із балом ≥ 90. Запис <code>SELECT 1</code> тут — просто коротка заглушка («чи є хоч якийсь рядок»), бо самі стовпці нам не важливі:</p>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Через EXISTS: школи, у яких є принаймні один учасник із балом ≥ 90</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
                             <pre class="guide-pre lang-sql"><code>SELECT name
@@ -190,7 +205,7 @@ WHERE EXISTS (
                         </div>
                         <div class="guide-callout guide-callout-warn">
                             <div class="guide-callout-title">Обережно з NOT IN при наявності NULL</div>
-                            <p>Якщо підзапит у NOT IN поверне бодай один NULL, увесь зовнішній запит поверне 0 рядків. Використовуйте NOT EXISTS або додайте WHERE col IS NOT NULL у підзапит.</p>
+                            <p>Якщо підзапит у <code>NOT IN</code> поверне бодай один <code>NULL</code>, увесь зовнішній запит поверне 0 рядків. Використовуй <code>NOT EXISTS</code> або додай <code>WHERE col IS NOT NULL</code> у підзапит.</p>
                         </div>
                     </section>                    <section class="guide-section" id="cte">
                         <h2 class="guide-h2">WITH (CTE) — чиста альтернатива громіздким вкладеним запитам</h2>
@@ -216,7 +231,7 @@ ORDER BY avg_score DESC;</code></pre>
                             <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
                             <h2 class="guide-h2">Спробуй на практиці: підзапити та WITH (CTE)</h2>
                         </div>
-                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: підзапити та WITH (CTE)&quot;,&quot;tables_hint&quot;:&quot;Таблиці: schools(id, name), results(id, name, region, school_id, score)&quot;,&quot;schema&quot;:&quot;CREATE TABLE schools (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE results (id INTEGER PRIMARY KEY, name TEXT, region TEXT, school_id INTEGER, score INTEGER);INSERT INTO schools VALUES (1,&#x27;Ліцей №145&#x27;),(2,&#x27;ФМЛ Львів&#x27;),(3,&#x27;Гімназія №12&#x27;);INSERT INTO results VALUES (1,&#x27;Андрій&#x27;,&#x27;Київ&#x27;,1,98),(2,&#x27;Олена&#x27;,&#x27;Львів&#x27;,2,98),(3,&#x27;Максим&#x27;,&#x27;Київ&#x27;,1,86),(4,&#x27;Ірина&#x27;,&#x27;Львів&#x27;,2,92),(5,&#x27;Тарас&#x27;,&#x27;Одеса&#x27;,3,78),(6,&#x27;Софія&#x27;,&#x27;Одеса&#x27;,3,82);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;Вище середнього&quot;,&quot;sql&quot;:&quot;SELECT name, score\nFROM results\nWHERE score &gt; (SELECT AVG(score) FROM results)\nORDER BY score DESC;&quot;},{&quot;label&quot;:&quot;Усі переможці (MAX)&quot;,&quot;sql&quot;:&quot;SELECT name, region, score\nFROM results\nWHERE score = (SELECT MAX(score) FROM results);&quot;},{&quot;label&quot;:&quot;WITH (CTE) по областях&quot;,&quot;sql&quot;:&quot;WITH region_stats AS (\n  SELECT region, AVG(score) AS avg_score\n  FROM results\n  GROUP BY region\n)\nSELECT region, ROUND(avg_score, 1) AS avg_score\nFROM region_stats\nWHERE avg_score &gt; (SELECT AVG(avg_score) FROM region_stats)\nORDER BY avg_score DESC;&quot;},{&quot;label&quot;:&quot;EXISTS (школи ≥ 90)&quot;,&quot;sql&quot;:&quot;SELECT sc.name\nFROM schools AS sc\nWHERE EXISTS (\n  SELECT 1 FROM results AS r\n  WHERE r.school_id = sc.id AND r.score &gt;= 90\n);&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;pair&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;schools&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;results&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;region&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;school_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;schools&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;results&quot;,&quot;toCol&quot;:&quot;school_id&quot;}]}}"></div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: підзапити та WITH (CTE)&quot;,&quot;tables_hint&quot;:&quot;Таблиці: schools(id, name), results(id, name, region, school_id, score)&quot;,&quot;schema&quot;:&quot;CREATE TABLE schools (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE results (id INTEGER PRIMARY KEY, name TEXT, region TEXT, school_id INTEGER, score INTEGER);INSERT INTO schools VALUES (1,&#x27;Ліцей №145&#x27;),(2,&#x27;ФМЛ Львів&#x27;),(3,&#x27;Гімназія №12&#x27;);INSERT INTO results VALUES (1,&#x27;Андрій&#x27;,&#x27;Київ&#x27;,1,98),(2,&#x27;Олена&#x27;,&#x27;Львів&#x27;,2,98),(3,&#x27;Максим&#x27;,&#x27;Київ&#x27;,1,86),(4,&#x27;Ірина&#x27;,&#x27;Львів&#x27;,2,92),(5,&#x27;Тарас&#x27;,&#x27;Одеса&#x27;,3,78),(6,&#x27;Софія&#x27;,&#x27;Одеса&#x27;,3,82);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;Вище середнього&quot;,&quot;sql&quot;:&quot;SELECT name, score\nFROM results\nWHERE score &gt; (SELECT AVG(score) FROM results)\nORDER BY score DESC;&quot;},{&quot;label&quot;:&quot;Усі переможці (MAX)&quot;,&quot;sql&quot;:&quot;SELECT name, region, score\nFROM results\nWHERE score = (SELECT MAX(score) FROM results);&quot;},{&quot;label&quot;:&quot;WITH (CTE) по областях&quot;,&quot;sql&quot;:&quot;WITH region_stats AS (\n  SELECT region, AVG(score) AS avg_score\n  FROM results\n  GROUP BY region\n)\nSELECT region, ROUND(avg_score, 1) AS avg_score\nFROM region_stats\nWHERE avg_score &gt; (SELECT AVG(avg_score) FROM region_stats)\nORDER BY avg_score DESC;&quot;},{&quot;label&quot;:&quot;IN (школи ≥ 90)&quot;,&quot;sql&quot;:&quot;SELECT name\nFROM schools\nWHERE id IN (\n  SELECT school_id FROM results WHERE score &gt;= 90\n);&quot;},{&quot;label&quot;:&quot;EXISTS (школи ≥ 90)&quot;,&quot;sql&quot;:&quot;SELECT sc.name\nFROM schools AS sc\nWHERE EXISTS (\n  SELECT 1 FROM results AS r\n  WHERE r.school_id = sc.id AND r.score &gt;= 90\n);&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;pair&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;schools&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;results&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;region&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;school_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;schools&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;results&quot;,&quot;toCol&quot;:&quot;school_id&quot;}],&quot;preview&quot;:{&quot;schools&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;],&quot;rows&quot;:[[1,&quot;Ліцей №145&quot;],[2,&quot;ФМЛ Львів&quot;],[3,&quot;Гімназія №12&quot;]]},&quot;results&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;,&quot;region&quot;,&quot;school_id&quot;,&quot;score&quot;],&quot;rows&quot;:[[1,&quot;Андрій&quot;,&quot;Київ&quot;,1,98],[2,&quot;Олена&quot;,&quot;Львів&quot;,2,98],[3,&quot;Максим&quot;,&quot;Київ&quot;,1,86],[4,&quot;Ірина&quot;,&quot;Львів&quot;,2,92],[5,&quot;Тарас&quot;,&quot;Одеса&quot;,3,78],[6,&quot;Софія&quot;,&quot;Одеса&quot;,3,82]]}}}}"></div>
                     </section>
 
                     <section class="guide-section guide-faq" id="faq">
@@ -249,7 +264,7 @@ ORDER BY avg_score DESC;</code></pre>
                     </div>
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
-                            <h3>Випробуйте підзапити на складніших задачах</h3>
+                            <h3>Випробуй підзапити на складніших задачах</h3>
                             <p>У тренажері запитів є обласні та всеукраїнські бази даних, де підзапити й WITH розкриваються на повну.</p>
                         </div>
                         <div class="course-crosslink-actions">
@@ -263,7 +278,7 @@ ORDER BY avg_score DESC;</code></pre>
                     <div class="guide-toc-card">
                         <div class="guide-toc-title">Зміст</div>
                         <ul class="guide-toc-list">
-                            <li><a href="#scalar">Скалярний підзапит: порівняння із середнім або максимумом</a></li>
+                            <li><a href="#scalar">Підзапит, що повертає одне число (скалярний)</a></li>
                             <li><a href="#in-exists">Підзапити зі списком: IN та EXISTS</a></li>
                             <li><a href="#cte">WITH (CTE) — чиста альтернатива громіздким вкладеним запитам</a></li>
                             <li><a href="#sandbox">Інтерактивна пісочниця</a></li>
@@ -375,7 +390,7 @@ ORDER BY avg_score DESC;</code></pre>
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

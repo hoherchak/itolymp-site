@@ -34,7 +34,7 @@
                     locateFile: function (f) { return 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/' + f; }
                 }).then(resolve, reject);
             };
-            sc.onerror = function () { reject(new Error('Не вдалося завантажити SQL рушій (перевірте інтернет)')); };
+            sc.onerror = function () { reject(new Error('Не вдалося завантажити SQL рушій (перевір інтернет)')); };
             document.head.appendChild(sc);
         });
         return sqlPromise;
@@ -43,12 +43,13 @@
     function buildErHtml(er) {
         if (!er || !er.tables || !er.tables.length) return '';
         var layout = er.layout || 'pair';
+        var hasPreview = er.preview && Object.keys(er.preview).length > 0;
         var cards = er.tables.map(function (tbl, idx) {
             var cols = (tbl.cols || []).map(function (col) {
                 var key = col.key || '';
                 var badge = key === 'PK'
-                    ? '<span class="gsb-er-key is-pk" title="Первинний ключ">PK</span>'
-                    : (key === 'FK' ? '<span class="gsb-er-key is-fk" title="Зовнішній ключ">FK</span>' : '');
+                    ? '<span class="gsb-er-key is-pk" title="Первинний ключ — унікальний ID рядка">PK</span>'
+                    : (key === 'FK' ? '<span class="gsb-er-key is-fk" title="Зовнішній ключ — зв’язок з іншою таблицею">FK</span>' : '');
                 return '<button type="button" class="gsb-er-col' + (key ? ' has-' + key.toLowerCase() : '') + '" data-er-col="' + esc(col.name) + '" data-er-insert="' + esc(col.name) + '" title="Вставити ' + esc(col.name) + ' у запит">' +
                     '<span class="gsb-er-col-left">' + badge + '<span class="gsb-er-col-name">' + esc(col.name) + '</span></span>' +
                     (col.type ? '<span class="gsb-er-col-type">' + esc(col.type) + '</span>' : '') +
@@ -60,19 +61,39 @@
             '</div>';
         }).join('');
 
+        var previewBtn = hasPreview
+            ? '<button type="button" class="gsb-er-data-btn" data-er-data-toggle aria-expanded="false">Дані таблиць ▾</button>'
+            : '';
+
+        var previewBox = '';
+        if (hasPreview) {
+            var tabNames = er.tables.map(function (t) { return t.name; }).filter(function (n) { return er.preview[n]; });
+            var tabsHtml = tabNames.map(function (tname, i) {
+                var count = er.preview[tname].rows.length;
+                return '<button type="button" class="gsb-er-tab' + (i === 0 ? ' is-active' : '') + '" data-er-tab="' + esc(tname) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(tname) + ' <span>(' + count + ')</span></button>';
+            }).join('');
+            previewBox =
+                '<div class="gsb-er-data" data-er-data-box hidden>' +
+                    '<div class="gsb-er-tabs" role="group" aria-label="Таблиці бази даних">' + tabsHtml + '</div>' +
+                    '<div class="gsb-er-data-table" data-er-data-table></div>' +
+                '</div>';
+        }
+
         return '<div class="gsb-er" data-gsb-er>' +
             '<div class="gsb-er-bar">' +
                 '<span class="gsb-er-title">Схема даних</span>' +
                 '<span class="gsb-er-legend">' +
-                    '<span><i class="gsb-er-dot is-pk"></i>PK</span>' +
-                    '<span><i class="gsb-er-dot is-fk"></i>FK</span>' +
+                    '<span><i class="gsb-er-dot is-pk"></i>PK — унікальний ID</span>' +
+                    '<span><i class="gsb-er-dot is-fk"></i>FK — зв’язок</span>' +
                     '<span class="gsb-er-tip">· натисни поле, щоб вставити</span>' +
+                    previewBtn +
                 '</span>' +
             '</div>' +
             '<div class="gsb-er-canvas layout-' + esc(layout) + '" data-gsb-er-canvas>' +
                 '<svg class="gsb-er-svg" data-gsb-er-svg aria-hidden="true"></svg>' +
                 '<div class="gsb-er-grid layout-' + esc(layout) + '">' + cards + '</div>' +
             '</div>' +
+            previewBox +
         '</div>';
     }
 
@@ -82,6 +103,43 @@
         if (!canvas || !svg) return;
         var relations = (er && er.relations) || [];
         var hoveredTable = null;
+
+        // Wire collapsible preview data drawer
+        var dataToggle = root.querySelector('[data-er-data-toggle]');
+        var dataBox = root.querySelector('[data-er-data-box]');
+        var dataTableWrap = root.querySelector('[data-er-data-table]');
+        if (dataToggle && dataBox && dataTableWrap && er && er.preview) {
+            var tabBtns = Array.prototype.slice.call(root.querySelectorAll('[data-er-tab]'));
+            function renderPreviewTable(tname) {
+                var info = er.preview[tname];
+                if (!info) return;
+                tabBtns.forEach(function (b) {
+                    var on = b.dataset.erTab === tname;
+                    b.classList.toggle('is-active', on);
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                var ths = info.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('');
+                var trs = info.rows.map(function (row) {
+                    return '<tr>' + row.map(function (v) {
+                        if (v === null || v === undefined) return '<td><span class="gsb-null">NULL</span></td>';
+                        return '<td>' + esc(v) + '</td>';
+                    }).join('') + '</tr>';
+                }).join('');
+                dataTableWrap.innerHTML = '<div class="guide-table-wrap"><table class="guide-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table></div>';
+            }
+            dataToggle.addEventListener('click', function () {
+                var open = dataBox.hidden;
+                dataBox.hidden = !open;
+                dataToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                dataToggle.textContent = open ? 'Сховати дані ▴' : 'Дані таблиць ▾';
+                if (open && !dataTableWrap.innerHTML && tabBtns[0]) {
+                    renderPreviewTable(tabBtns[0].dataset.erTab);
+                }
+            });
+            tabBtns.forEach(function (b) {
+                b.addEventListener('click', function () { renderPreviewTable(b.dataset.erTab); });
+            });
+        }
 
         function fmt(n) { return Math.round(n * 10) / 10; }
 
@@ -379,6 +437,7 @@
             }).join('');
 
             root.innerHTML =
+                '<p class="gsb-subhint">Спробуй вибрати <code>P-999</code> у списку і перемкнути між <code>XLOOKUP</code> та <code>VLOOKUP</code>, щоб побачити різницю з помилкою <code>#N/A</code>:</p>' +
                 '<div class="gsb-controls">' +
                     '<label class="gsb-field"><span>Клітинка E2 (код):</span><select class="gsb-select" data-el-code>' + opts + '</select></label>' +
                     '<div class="gsb-chips" role="group" aria-label="Функція пошуку">' +
@@ -396,7 +455,9 @@
                     '<code class="gsb-formula-code">' + esc(formula) + '</code>' +
                     '<span class="gsb-result-badge' + (isErr ? ' is-err' : '') + '">= ' + esc(result) + '</span>' +
                 '</div>' +
-                (isErr ? '<p class="gsb-note">Коду <code>P-999</code> немає в діапазоні — <code>' + (state.mode === 'vlookup' ? 'VLOOKUP' : 'MATCH') + '</code> повертає <code>#N/A</code>. Обгорни у <code>IFERROR(...; "Не знайдено")</code> або використай <code>XLOOKUP</code>.</p>' : '');
+                (isErr
+                    ? '<p class="gsb-note is-warn">Коду <code>P-999</code> немає в діапазоні — <code>' + (state.mode === 'vlookup' ? 'VLOOKUP' : 'MATCH') + '</code> повертає <code>#N/A</code>. Обгорни у <code>IFERROR(...; "Не знайдено")</code> або використай <code>XLOOKUP</code>.</p>'
+                    : (!found ? '<p class="gsb-note is-ok">Коду <code>P-999</code> немає в таблиці, але <code>XLOOKUP</code> завдяки 4-му параметру акуратно повертає <code>"Не знайдено"</code> замість <code>#N/A</code>!</p>' : ''));
 
             root.querySelectorAll('.gsb-formula-code').forEach(enhanceExcelCodeEl);
             root.querySelector('[data-el-code]').addEventListener('change', function (e) {
@@ -441,6 +502,11 @@
 
             var fSum = '=SUMIFS(C2:C6; A2:A6; "' + state.city + '"; C2:C6; ">"&F1)';
             var fCnt = '=COUNTIFS(A2:A6; "' + state.city + '"; C2:C6; ">"&F1)';
+            var summaryNote = state.city === '*'
+                ? 'Зірочка <code>*</code> означає <strong>будь-яке місто</strong> — зараз умові <code>&gt; ' + state.minSum.toLocaleString('uk-UA') + '</code> відповідають ' + cnt + ' рядк. (підсвічені зеленим).'
+                : (cnt > 0
+                    ? 'Під обидві умови (<code>' + esc(state.city) + '</code> і <code>&gt; ' + state.minSum.toLocaleString('uk-UA') + '</code>) підходять ' + cnt + ' рядк. — зверни увагу на <code>"&gt;"&amp;F1</code> у формулі.'
+                    : 'Жоден рядок не відповідає обом умовам одночасно — спробуй зменшити поріг <code>F1</code> або обрати <code>*</code>.');
 
             root.innerHTML =
                 '<div class="gsb-controls">' +
@@ -463,7 +529,8 @@
                 '<div class="gsb-formula-stack">' +
                     '<div class="gsb-formula-bar"><span class="gsb-fx">fx</span><code class="gsb-formula-code">' + esc(fSum) + '</code><span class="gsb-result-badge">= ' + total.toLocaleString('uk-UA') + '</span></div>' +
                     '<div class="gsb-formula-bar"><span class="gsb-fx">fx</span><code class="gsb-formula-code">' + esc(fCnt) + '</code><span class="gsb-result-badge">= ' + cnt + '</span></div>' +
-                '</div>';
+                '</div>' +
+                '<p class="gsb-note">' + summaryNote + '</p>';
 
             root.querySelectorAll('.gsb-formula-code').forEach(enhanceExcelCodeEl);
             root.querySelector('[data-es-city]').addEventListener('change', function (e) { state.city = e.target.value; render(); });
@@ -539,6 +606,7 @@
             var avg = nums.length ? (sum / nums.length) : 0;
             var mx = nums.length ? Math.max.apply(null, nums) : 0;
             var resEl = root.querySelector('[data-ef-stats]');
+            var noteEl = root.querySelector('[data-ef-note]');
             if (!resEl) return;
             resEl.innerHTML =
                 '<div class="gsb-stat"><span>SUM(B2:B6)</span><strong>' + sum + '</strong></div>' +
@@ -546,6 +614,20 @@
                 '<div class="gsb-stat"><span>COUNT(B2:B6)</span><strong>' + nums.length + '</strong></div>' +
                 '<div class="gsb-stat"><span>COUNTA(B2:B6)</span><strong>' + nonEmpty + '</strong></div>' +
                 '<div class="gsb-stat"><span>MAX(B2:B6)</span><strong>' + mx + '</strong></div>';
+            if (noteEl) {
+                var hasZero = nums.some(function (n) { return n === 0; });
+                var textCnt = nonEmpty - nums.length;
+                if (hasZero) {
+                    noteEl.className = 'gsb-note is-warn';
+                    noteEl.innerHTML = 'Зверни увагу: <code>0</code> — це <strong>число</strong>, тому воно увійшло в <code>COUNT</code> (' + nums.length + ') і помітно знизило середнє <code>AVERAGE</code>! Порожню клітинку Excel ігнорує, а нуль — ні.';
+                } else if (textCnt > 0) {
+                    noteEl.className = 'gsb-note';
+                    noteEl.innerHTML = 'Зараз у стовпці B є текст (<code>н/а</code>), тому <code>COUNT</code> = ' + nums.length + ' (лише числа), а <code>COUNTA</code> = ' + nonEmpty + ' (усі непорожні). Спробуй вписати Тарасу <code>0</code> і подивись на <code>AVERAGE</code>!';
+                } else {
+                    noteEl.className = 'gsb-note is-ok';
+                    noteEl.innerHTML = 'Тексту немає — усі заповнені клітинки є числами, тому <code>COUNT</code> і <code>COUNTA</code> збігаються (' + nums.length + ').';
+                }
+            }
         }
 
         var trs = rows.map(function (r, i) {
@@ -557,12 +639,13 @@
         }).join('');
 
         root.innerHTML =
-            '<p class="gsb-subhint">Зміни числа або впиши текст (наприклад <code>н/а</code>) у стовпці B — зверни увагу на різницю між <code>COUNT</code> (лише числа) та <code>COUNTA</code> (усі непорожні):</p>' +
+            '<p class="gsb-subhint">Зміни числа, впиши текст (<code>н/а</code>) або постав Тарасу <code>0</code> замість порожньої клітинки — і подивись, як реагують <code>COUNT</code>, <code>COUNTA</code> та <code>AVERAGE</code>:</p>' +
             '<div class="guide-table-wrap"><table class="guide-table is-spreadsheet gsb-formulas-table">' +
                 '<thead><tr><th class="sheet-row-num">#</th><th>A · Учасник</th><th class="gsb-col-edit">B · Бал (редагується)</th></tr></thead>' +
                 '<tbody>' + trs + '</tbody>' +
             '</table></div>' +
-            '<div class="gsb-stats-row" data-ef-stats></div>';
+            '<div class="gsb-stats-row" data-ef-stats></div>' +
+            '<p class="gsb-note" data-ef-note></p>';
 
         root.querySelectorAll('[data-ef-idx]').forEach(function (inp) {
             inp.addEventListener('input', function () {
@@ -571,6 +654,183 @@
             });
         });
         calc();
+    }
+
+    function initExcelShortcuts(root) {
+        var tasks = [
+            {
+                id: 'f4',
+                prompt: 'Зафіксуй посилання C2 (зроби абсолютним $C$2), щоб формула не зсунулась при протягуванні:',
+                answer: 'F4',
+                options: ['F4', 'F2', 'Ctrl + D', 'Ctrl + 1'],
+                explain: 'F4 циклічно перемикає C2 → $C$2 → C$2 → $C2 (на ноутбуках інколи Fn+F4). Натисни F4 ще раз, щоб побачити цикл!'
+            },
+            {
+                id: 'autosum',
+                prompt: 'Курсор стоїть у порожній клітинці B5 під числами. Встав миттєву автосуму =SUM(B2:B4):',
+                answer: 'Alt + =',
+                options: ['Ctrl + S', 'Alt + =', 'Ctrl + Shift + %', 'Ctrl + Enter'],
+                explain: 'Alt + = автоматично вставляє =SUM(...) для всіх чисел над клітинкою!'
+            },
+            {
+                id: 'formulas',
+                prompt: 'Перед здачею роботи швидко покажи ВСІ формули на аркуші замість результатів:',
+                answer: 'Ctrl + ` (~)',
+                options: ['Ctrl + ` (~)', 'Ctrl + F', 'F2', 'Alt + Enter'],
+                explain: 'Ctrl + ` (~ під Esc) перемикає весь аркуш у режим показу формул — одразу видно, де формула, а де вписано вручну!'
+            },
+            {
+                id: 'jump',
+                prompt: 'Курсор стоїть на B2. Миттєво перестрибни в останній заповнений рядок стовпця (B4):',
+                answer: 'Ctrl + ↓',
+                options: ['Ctrl + Home', 'Ctrl + ↓', 'Shift + Space', 'Ctrl + Backspace'],
+                explain: 'Ctrl + стрілка миттєво стрибає до краю таблиці, навіть якщо в ній 10 000 рядків.'
+            },
+            {
+                id: 'selectall',
+                prompt: 'Виділи всю таблицю A1:C4 одним натисканням без миші:',
+                answer: 'Ctrl + A',
+                options: ['Ctrl + Space', 'Ctrl + T', 'Ctrl + A', 'Ctrl + D'],
+                explain: 'Перше натискання Ctrl + A виділяє поточну таблицю, а повторне — весь аркуш.'
+            },
+            {
+                id: 'filter',
+                prompt: 'Увімкни стрілочки автофільтра в шапці таблиці:',
+                answer: 'Ctrl + Shift + L',
+                options: ['Ctrl + Shift + L', 'Ctrl + 1', 'Ctrl + Alt + V', 'Ctrl + ;'],
+                explain: 'Ctrl + Shift + L миттєво вмикає або вимикає фільтри в заголовку таблиці.'
+            }
+        ];
+
+        var step = 0;
+        var solved = false;
+        var wrongChoice = '';
+        var f4Cycle = 0;
+        var f4States = ['C2', '$C$2', 'C$2', '$C2'];
+
+        function matchKeyEvent(e, id) {
+            if (id === 'f4') return e.key === 'F4';
+            if (id === 'autosum') return e.altKey && (e.key === '=' || e.code === 'Equal');
+            if (id === 'formulas') return (e.ctrlKey || e.metaKey) && (e.key === '`' || e.key === '~' || e.code === 'Backquote');
+            if (id === 'jump') return (e.ctrlKey || e.metaKey) && e.key === 'ArrowDown';
+            if (id === 'selectall') return (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'a';
+            if (id === 'filter') return (e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l';
+            return false;
+        }
+
+        function choose(opt) {
+            var cur = tasks[step];
+            if (opt === cur.answer) {
+                if (cur.id === 'f4') {
+                    f4Cycle = solved ? ((f4Cycle + 1) % 4) : 1;
+                }
+                solved = true;
+                wrongChoice = '';
+            } else {
+                wrongChoice = opt;
+            }
+            render();
+        }
+
+        function render() {
+            var cur = tasks[step];
+            var showFormulas = cur.id === 'formulas' && solved;
+            var hasFilter = cur.id === 'filter' && solved;
+            var selAll = cur.id === 'selectall' && solved;
+            var activeRow = (cur.id === 'jump' && solved) ? 2 : (cur.id === 'autosum' ? 3 : 0);
+            var f4Ref = f4States[cur.id === 'f4' && solved ? f4Cycle : 0];
+
+            var dataRows = [
+                { name: 'Андрій', val: '92', res: showFormulas ? '=B2/$C$1' : '92%' },
+                { name: 'Олена', val: '85', res: showFormulas ? '=B3/$C$1' : '85%' },
+                { name: 'Ірина', val: '100', res: showFormulas ? '=B4/$C$1' : '100%' }
+            ];
+
+            var fxText = '=B2/' + f4Ref;
+            if (cur.id === 'autosum') fxText = solved ? '=SUM(B2:B4)' : '(порожня клітинка B5)';
+            else if (cur.id === 'formulas') fxText = solved ? 'Режим перегляду формул увімкнено!' : '=B2/$C$1';
+            else if (cur.id === 'jump') fxText = solved ? 'Активна клітинка: B4 (100)' : 'Активна клітинка: B2 (92)';
+            else if (cur.id === 'selectall') fxText = solved ? 'Виділено діапазон A1:C4' : 'Активна клітинка: B2';
+            else if (cur.id === 'filter') fxText = solved ? 'Автофільтр увімкнено в шапці A1:C1' : 'Активна клітинка: A1';
+
+            var trs = dataRows.map(function (r, idx) {
+                var isCellHit = (cur.id === 'jump' && activeRow === idx) || (cur.id === 'f4' && idx === 0);
+                return '<tr class="' + (selAll ? 'gsb-row-hit' : '') + '">' +
+                    '<td class="sheet-row-num">' + (idx + 2) + '</td>' +
+                    '<td>' + esc(r.name) + '</td>' +
+                    '<td class="' + (isCellHit && cur.id === 'jump' ? 'gsb-cell-key' : '') + '">' + esc(r.val) + '</td>' +
+                    '<td class="' + (isCellHit && cur.id === 'f4' ? 'gsb-cell-key' : (showFormulas ? 'gsb-cell-val' : '')) + '">' + esc(cur.id === 'f4' && idx === 0 ? '=B2/' + f4Ref : r.res) + '</td>' +
+                '</tr>';
+            }).join('');
+
+            if (cur.id === 'autosum') {
+                trs += '<tr class="' + (solved ? 'gsb-row-hit' : '') + '">' +
+                    '<td class="sheet-row-num">5</td>' +
+                    '<td><strong>Разом</strong></td>' +
+                    '<td class="' + (solved ? 'gsb-cell-val' : 'gsb-cell-key') + '">' + (solved ? '277' : '…') + '</td>' +
+                    '<td></td>' +
+                '</tr>';
+            }
+
+            var filterArrow = hasFilter ? ' <span class="gsb-sc-filter">▾</span>' : '';
+            var optsHtml = cur.options.map(function (opt) {
+                var cls = 'gsb-sc-keybtn';
+                if (solved && opt === cur.answer) cls += ' is-ok';
+                else if (wrongChoice === opt) cls += ' is-wrong';
+                return '<button type="button" class="' + cls + '" data-sc-opt="' + esc(opt) + '">' + esc(opt) + '</button>';
+            }).join('');
+
+            var noteHtml = '';
+            if (solved) {
+                noteHtml = '<p class="gsb-note is-ok"><strong>Правильно (' + esc(cur.answer) + ')!</strong> ' + esc(cur.explain) + '</p>';
+            } else if (wrongChoice) {
+                noteHtml = '<p class="gsb-note is-warn"><strong>' + esc(wrongChoice) + '</strong> робить іншу дію — спробуй іншу комбінацію!</p>';
+            }
+
+            root.innerHTML =
+                '<div class="gsb-sc-top">' +
+                    '<span class="gsb-sc-badge">Завдання ' + (step + 1) + ' з ' + tasks.length + '</span>' +
+                    '<span class="gsb-hint gsb-hint-kbd">Можна тиснути прямо на клавіатурі</span>' +
+                    '<div class="gsb-sc-nav">' +
+                        '<button type="button" class="gsb-btn-ghost gsb-btn-sm" data-sc-prev' + (step === 0 ? ' disabled' : '') + '>← Назад</button>' +
+                        '<button type="button" class="gsb-btn-ghost gsb-btn-sm" data-sc-next>' + (step === tasks.length - 1 ? 'Спочатку ↻' : 'Далі →') + '</button>' +
+                    '</div>' +
+                '</div>' +
+                '<p class="gsb-sc-prompt">' + esc(cur.prompt) + '</p>' +
+                '<div class="gsb-formula-bar"><span class="gsb-fx">fx</span><code class="gsb-formula-code">' + esc(fxText) + '</code></div>' +
+                '<div class="guide-table-wrap"><table class="guide-table is-spreadsheet">' +
+                    '<thead><tr class="' + (selAll ? 'gsb-row-hit' : '') + '"><th class="sheet-row-num">#</th><th>A · Учень' + filterArrow + '</th><th>B · Бал' + filterArrow + '</th><th>C · Результат' + filterArrow + '</th></tr></thead>' +
+                    '<tbody>' + trs + '</tbody>' +
+                '</table></div>' +
+                '<div class="gsb-sc-keys" role="group" aria-label="Вибери гарячу клавішу">' + optsHtml + '</div>' +
+                noteHtml;
+
+            root.querySelectorAll('[data-sc-opt]').forEach(function (b) {
+                b.addEventListener('click', function () { choose(b.dataset.scOpt); });
+            });
+            root.querySelector('[data-sc-prev]').addEventListener('click', function () {
+                if (step > 0) { step--; solved = false; wrongChoice = ''; f4Cycle = 0; render(); }
+            });
+            root.querySelector('[data-sc-next]').addEventListener('click', function () {
+                step = (step + 1) % tasks.length;
+                solved = false; wrongChoice = ''; f4Cycle = 0; render();
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (!root.isConnected) return;
+            var tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            var rect = root.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+            var cur = tasks[step];
+            if (matchKeyEvent(e, cur.id)) {
+                e.preventDefault();
+                choose(cur.answer);
+            }
+        });
+
+        render();
     }
 
     /* ============================================================
@@ -615,6 +875,7 @@
         }
 
         root.innerHTML =
+            '<p class="gsb-subhint">Натисни готовий рецепт або кнопку «Замінити все», щоб почистити текст нижче від зайвих пробілів, порожніх рядків і розривів:</p>' +
             '<div class="gsb-chips" role="group" aria-label="Готові рецепти заміни">' +
                 '<button type="button" class="gsb-chip is-active" data-wr-preset="^w| " aria-pressed="true">Зайві пробіли (<code class="gsb-tok">^w</code> → пробіл)</button>' +
                 '<button type="button" class="gsb-chip" data-wr-preset="^p^p|^p" aria-pressed="false">Порожні абзаци (<code class="gsb-tok">^p^p</code> → <code class="gsb-tok">^p</code>)</button>' +
@@ -677,7 +938,11 @@
             text = text.replace(re, function (m) {
                 return repStr.replace(/\^&/g, m);
             });
-            lastMsg = count ? ('Виконано замін: ' + count) : 'Збігів не знайдено';
+            if (count && f === '^p^p' && /\n\n/.test(text)) {
+                lastMsg = 'Замін: ' + count + ' · залишився ще порожній абзац — натисни ще раз!';
+            } else {
+                lastMsg = count ? ('Виконано замін: ' + count) : 'Збігів не знайдено';
+            }
             paint();
         }
 
@@ -703,19 +968,19 @@
     }
 
     function initWordSections(root) {
-        var state = { hasBreak: true, linkPrev: false, startAt: 3 };
+        var state = { hasBreak: true, linkPrev: true, startAt: 3 };
 
         function render() {
             var p1, p2, p3, statusText, isOk;
             if (!state.hasBreak) {
                 p1 = '1'; p2 = '2'; p3 = '3';
-                statusText = 'Без розриву розділу після 2-ї сторінки всі сторінки мають спільний колонтитул — номери стоять усюди.';
+                statusText = 'Без розриву розділу після 2-ї сторінки всі сторінки мають спільний колонтитул — номери стоять усюди. Увімкни розрив розділу!';
                 isOk = false;
             } else if (state.linkPrev) {
                 p1 = '1';
                 p2 = '2';
                 p3 = String(state.startAt);
-                statusText = 'Кнопка «Як у попередньому» ще активна — додавання або видалення номера в Розділі 2 автоматично змінює й Розділ 1!';
+                statusText = 'Зараз кнопка «Як у попередньому» ще увімкнена — тому номери стоять і на титульній сторінці, і на змісті. Зніми цю галочку, щоб від’єднати Розділ 2!';
                 isOk = false;
             } else {
                 p1 = '—'; p2 = '—'; p3 = String(state.startAt);
@@ -730,8 +995,8 @@
                     '<div class="gsb-labeled-chips">' +
                         '<span class="gsb-group-label">Нумерація:</span>' +
                         '<div class="gsb-chips" role="group" aria-label="Почати нумерацію з">' +
-                            '<button type="button" class="gsb-chip' + (state.startAt === 3 ? ' is-active' : '') + '" data-ws-start="3">Продовжити (3)</button>' +
-                            '<button type="button" class="gsb-chip' + (state.startAt === 1 ? ' is-active' : '') + '" data-ws-start="1">Почати з 1</button>' +
+                            '<button type="button" class="gsb-chip' + (state.startAt === 3 ? ' is-active' : '') + '" data-ws-start="3"' + (state.hasBreak ? '' : ' disabled') + '>Продовжити (3)</button>' +
+                            '<button type="button" class="gsb-chip' + (state.startAt === 1 ? ' is-active' : '') + '" data-ws-start="1"' + (state.hasBreak ? '' : ' disabled') + '>Почати з 1</button>' +
                         '</div>' +
                     '</div>' +
                 '</div>' +
@@ -755,7 +1020,7 @@
         var lines = [
             { text: '1. Вступ', style: 'h1', page: 3 },
             { text: '1.1. Мета та завдання роботи', style: 'h2', page: 4 },
-            { text: 'Основний текст абзацу реферату…', style: 'normal', page: 4 },
+            { text: 'Основний текст абзацу реферату…', style: 'normal', page: 4, isBody: true },
             { text: '2. Висновки', style: 'manual', page: 8 }
         ];
         var styles = [
@@ -784,12 +1049,24 @@
                 : '<p class="gsb-placeholder">Жодного заголовка зі стилем Заголовок 1/2 — зміст порожній.</p>';
 
             var hasManual = lines.some(function (ln) { return ln.style === 'manual'; });
+            var bodyInToc = lines.some(function (ln) { return ln.isBody && (ln.style === 'h1' || ln.style === 'h2'); });
+            var noteHtml = '';
+            if (bodyInToc) {
+                noteHtml = '<p class="gsb-note is-warn">Ой! Звичайний абзац тексту потрапив у зміст, бо отримав стиль заголовка. Поверни йому стиль <code>Звичайний</code>!</p>';
+            } else if (hasManual) {
+                noteHtml = '<p class="gsb-note is-warn">Зверни увагу: «2. Висновки» оформлено <strong>вручну жирним 16pt</strong>, тому Word не бачить його у змісті. Зміни стиль на <code>Заголовок 1</code>!</p>';
+            } else if (!tocEntries.length) {
+                noteHtml = '<p class="gsb-note is-warn">Зміст порожній — признач розділам стиль <code>Заголовок 1</code> або <code>Заголовок 2</code>.</p>';
+            } else {
+                noteHtml = '<p class="gsb-note is-ok">Усі потрібні розділи мають правильні стилі й автоматично з’явилися у змісті.</p>';
+            }
+
             root.innerHTML =
                 '<div class="gsb-toc-split">' +
                     '<div class="gsb-toc-col"><div class="gsb-col-head">Абзаци документа (зміни стиль)</div>' + leftHtml + '</div>' +
                     '<div class="gsb-toc-col gsb-toc-preview"><div class="gsb-col-head">Автоматичний зміст Word</div>' + rightHtml + '</div>' +
                 '</div>' +
-                (hasManual ? '<p class="gsb-note is-warn">Зверни увагу: «2. Висновки» оформлено <strong>вручну жирним 16pt</strong>, тому Word не бачить його у змісті. Зміни стиль на <code>Заголовок 1</code>!</p>' : '<p class="gsb-note is-ok">Усі потрібні розділи мають правильні стилі й автоматично з’явилися у змісті.</p>');
+                noteHtml;
 
             root.querySelectorAll('[data-wt-idx]').forEach(function (sel) {
                 sel.addEventListener('change', function () {
@@ -1212,6 +1489,7 @@
         else if (kind === 'excel-sumifs') initExcelSumifs(el);
         else if (kind === 'excel-cf') initExcelCf(el);
         else if (kind === 'excel-formulas') initExcelFormulas(el);
+        else if (kind === 'excel-shortcuts') initExcelShortcuts(el);
         else if (kind === 'word-replace') initWordReplace(el);
         else if (kind === 'word-sections') initWordSections(el);
         else if (kind === 'word-toc') initWordToc(el);

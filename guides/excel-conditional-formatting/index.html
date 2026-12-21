@@ -37,11 +37,11 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Умовне форматування в Excel: формули та підсвічування рядків","description":"Як виділити весь рядок в Excel за умовою в одному стовпці, підсвітити дублікати, прострочені дати й максимуми — покрокова шпаргалка з прикладами формул.","url":"https://itolymp.com/guides/excel-conditional-formatting/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-excel.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Умовне форматування в Excel: формули та підсвічування рядків","item":"https://itolymp.com/guides/excel-conditional-formatting/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 18. Умовне форматування — it:olymp","description":"Як виділити весь рядок в Excel за умовою в одному стовпці, підсвітити дублікати, прострочені дати й максимуми — покрокова шпаргалка з прикладами формул.","thumbnailUrl":"https://i.ytimg.com/vi/4csAofKSBoA/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/4csAofKSBoA","contentUrl":"https://youtu.be/4csAofKSBoA","inLanguage":"uk"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чому правило «з’їхало» на один рядок вниз?","acceptedAnswer":{"@type":"Answer","text":"Ви виділили таблицю разом із заголовком (A1:E50), але в формулі написали $D2 замість $D1. Номер рядка у формулі завжди має збігатися з першим рядком виділення."}},{"@type":"Question","name":"Як швидко перевірити, які клітинки мають умовне форматування?","acceptedAnswer":{"@type":"Answer","text":"Натисніть Ctrl+G → Виділити… → Умовні формати (або відкрийте Керування правилами → Показати правила для: Цей аркуш)."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чому правило «з’їхало» на один рядок вниз?","acceptedAnswer":{"@type":"Answer","text":"Скоріш за все, ти виділив таблицю разом із заголовком (A1:E50), але в формулі написав $D2 замість $D1. Номер рядка у формулі завжди має збігатися з першим рядком виділення."}},{"@type":"Question","name":"Як швидко перевірити, які клітинки мають умовне форматування?","acceptedAnswer":{"@type":"Answer","text":"Натисни Ctrl+G → Виділити… → Умовні формати (або відкрий Керування правилами → Показати правила для: Цей аркуш)."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
@@ -151,7 +151,7 @@
                 <article class="guide-article">
                     <section class="guide-section" id="highlight-row">
                         <h2 class="guide-h2">Як підсвітити весь рядок за умовою в одному стовпці</h2>
-                        <ol class="guide-steps"><li>Виділіть усю таблицю даних <strong>без заголовка</strong> (наприклад, <code>A2:E50</code>). Зверніть увагу на номер першого виділеного рядка (<code>2</code>).</li><li>Перейдіть у меню <strong>Основне → Умовне форматування → Створити правило → Використати формулу для визначення клітинок, які потрібно відформатувати</strong>.</li><li>Введіть формулу, зафіксувавши <strong>лише стовпець</strong> знаком <code>$</code>, але <strong>не рядок</strong> (наприклад <code>=$D2=&quot;Виконано&quot;</code>).</li><li>Натисніть <strong>Формат…</strong>, оберіть спокійну заливку й підтвердьте <strong>ОК</strong>.</li></ol>
+                        <ol class="guide-steps"><li>Виділи усю таблицю даних <strong>без заголовка</strong> (наприклад, <code>A2:E50</code>). Зверни увагу на номер першого виділеного рядка (<code>2</code>).</li><li>Перейди у меню <strong>Основне → Умовне форматування → Створити правило → Використати формулу для визначення клітинок, які потрібно відформатувати</strong>.</li><li>Введи формулу, зафіксувавши <strong>лише стовпець</strong> знаком <code>$</code>, але <strong>не рядок</strong> (наприклад <code>=$D2=&quot;Виконано&quot;</code>).</li><li>Натисни <strong>Формат…</strong>, обери спокійну заливку й підтвердь <strong>ОК</strong>.</li></ol>
                         <div class="guide-callout guide-callout-warn">
                             <div class="guide-callout-title">Чому не можна писати $D$2?</div>
                             <p>Якщо зафіксувати і рядок ($D$2), Excel перевірятиме лише клітинку D2 для всієї таблиці — і або підсвітить усі рядки одразу, або жодного. Правильно: $D2 (стовпець нерухомий, рядок змінюється).</p>
@@ -161,12 +161,13 @@
                         <div class="guide-table-wrap">
                             <table class="guide-table">
                                 <thead><tr><th>Задача (для діапазону A2:E50)</th><th>Формула правила</th></tr></thead>
-                                <tbody><tr><td>Підсвітити рядки зі статусом «Терміново» у стовпці D</td><td><code>=$D2=&quot;Терміново&quot;</code></td></tr><tr><td>Прострочені дедлайни (дата у C менша за сьогодні)</td><td><code>=AND($C2&lt;&gt;&quot;&quot;; $C2&lt;TODAY())</code></td></tr><tr><td>Повторні (дублікати) значень у стовпці A</td><td><code>=COUNTIF($A$2:$A$50; $A2)&gt;1</code></td></tr><tr><td>Виділити рядок із максимальним балом у стовпці E</td><td><code>=$E2=MAX($E$2:$E$50)</code></td></tr><tr><td>Черезрядкове «зеброве» забарвлення</td><td><code>=MOD(ROW(); 2)=0</code></td></tr></tbody>
+                                <tbody><tr><td>Підсвітити рядки зі статусом «Терміново» у стовпці D</td><td><code>=$D2=&quot;Терміново&quot;</code></td></tr><tr><td>Прострочені дедлайни (дата у C менша за сьогодні; <code>$C2&lt;&gt;&quot;&quot;</code> перевіряє, що клітинка не порожня)</td><td><code>=AND($C2&lt;&gt;&quot;&quot;; $C2&lt;TODAY())</code></td></tr><tr><td>Повторні (дублікати) значень у стовпці A</td><td><code>=COUNTIF($A$2:$A$50; $A2)&gt;1</code></td></tr><tr><td>Виділити рядок із максимальним балом у стовпці E</td><td><code>=$E2=MAX($E$2:$E$50)</code></td></tr><tr><td>Черезрядкове «зеброве» забарвлення (<code>ROW()</code> — номер рядка, <code>MOD(...; 2)=0</code> — парний)</td><td><code>=MOD(ROW(); 2)=0</code></td></tr></tbody>
                             </table>
                         </div>
+                        <p class="guide-p">Навіщо у формулі прострочених дедлайнів перша частина <code>$C2&lt;&gt;&quot;&quot;</code>? Знак <code>&lt;&gt;</code> означає «не дорівнює», а <code>&quot;&quot;</code> — порожній рядок. Без цієї перевірки Excel сприймає порожню клітинку як нуль і помилково фарбує порожні рядки як прострочені!</p>
                     </section>                    <section class="guide-section" id="priority">
                         <h2 class="guide-h2">Порядок правил і «Зупинити, якщо істина»</h2>
-                        <p class="guide-p">Відкрийте <strong>Умовне форматування → Керування правилами</strong>: правила застосовуються зверху вниз. Якщо кілька умов можуть спрацювати одночасно (наприклад, «Прострочено» важливіше за «У роботі»), підніміть пріоритетне правило вгору та позначте прапорець <strong>Зупинити, якщо істина</strong>.</p>
+                        <p class="guide-p">Відкрий <strong>Умовне форматування → Керування правилами</strong>: правила застосовуються зверху вниз. Якщо кілька умов можуть спрацювати одночасно (наприклад, «Прострочено» важливіше за «У роботі»), підніми пріоритетне правило вгору та познач прапорець <strong>Зупинити, якщо істина</strong>.</p>
                     </section>
                     <section class="guide-section guide-sandbox-section" id="sandbox">
                         <div class="guide-sandbox-head">
@@ -190,11 +191,11 @@
                         <h2 class="guide-h2">Часті запитання</h2>
                         <details class="guide-faq-item">
                             <summary>Чому правило «з’їхало» на один рядок вниз?</summary>
-                            <p>Ви виділили таблицю разом із заголовком (A1:E50), але в формулі написали $D2 замість $D1. Номер рядка у формулі завжди має збігатися з першим рядком виділення.</p>
+                            <p>Скоріш за все, ти виділив таблицю разом із заголовком (A1:E50), але в формулі написав $D2 замість $D1. Номер рядка у формулі завжди має збігатися з першим рядком виділення.</p>
                         </details>
                         <details class="guide-faq-item">
                             <summary>Як швидко перевірити, які клітинки мають умовне форматування?</summary>
-                            <p>Натисніть Ctrl+G → Виділити… → Умовні формати (або відкрийте Керування правилами → Показати правила для: Цей аркуш).</p>
+                            <p>Натисни Ctrl+G → Виділити… → Умовні формати (або відкрий Керування правилами → Показати правила для: Цей аркуш).</p>
                         </details>
                     </section>
                     <div class="guide-related">
@@ -217,7 +218,7 @@
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
                             <h3>Потрібно більше практики з оформлення таблиць?</h3>
-                            <p>Дивіться повний курс Excel або тренуйтеся на завданнях ІІ–ІV етапів олімпіад з ІТ.</p>
+                            <p>Дивись повний курс Excel або тренуйся на завданнях ІІ–ІV етапів олімпіад з ІТ.</p>
                         </div>
                         <div class="course-crosslink-actions">
                             <a class="course-cta-btn primary" href="../../excel/0/">Відеокурс Excel</a>
@@ -343,7 +344,7 @@
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

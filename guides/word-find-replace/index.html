@@ -37,11 +37,11 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Пошук і заміна в MS Word: спецсимволи та підстановки","description":"Шпаргалка Пошук і заміна (Ctrl+H) у Microsoft Word: спецсимволи ^p, ^l, ^t, ^s, ^&, видалення зайвих пробілів і порожніх абзаців та знаки підстановки.","url":"https://itolymp.com/guides/word-find-replace/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-word.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Пошук і заміна в MS Word: спецсимволи та підстановки","item":"https://itolymp.com/guides/word-find-replace/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 2. Пошук та заміна — it:olymp","description":"Шпаргалка Пошук і заміна (Ctrl+H) у Microsoft Word: спецсимволи ^p, ^l, ^t, ^s, ^&, видалення зайвих пробілів і порожніх абзаців та знаки підстановки.","thumbnailUrl":"https://i.ytimg.com/vi/rRCrPCvcGIE/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/rRCrPCvcGIE","contentUrl":"https://youtu.be/rRCrPCvcGIE","inLanguage":"uk"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як поміняти колір або стиль лише знайденого тексту, не змінюючи самі слова?","acceptedAnswer":{"@type":"Answer","text":"У полі «Замінити на» залиште порожньо (або впишіть ^&), натисніть Більше >> → Формат → Шрифт/Стиль і оберіть потрібне оформлення."}},{"@type":"Question","name":"Як вставити звичайні «ялинки» або тире замість дефіса?","acceptedAnswer":{"@type":"Answer","text":"Для довгого тире між пробілами шукайте « - » (пробіл-дефіс-пробіл) і замінюйте на «^s— » (нерозривний пробіл + довге тире Alt+0151 + пробіл)."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як поміняти колір або стиль лише знайденого тексту, не змінюючи самі слова?","acceptedAnswer":{"@type":"Answer","text":"У полі «Замінити на» залиш порожньо (або впиши ^&), натисни Більше >> → Формат → Шрифт/Стиль і обери потрібне оформлення."}},{"@type":"Question","name":"Як вставити звичайні «ялинки» або тире замість дефіса?","acceptedAnswer":{"@type":"Answer","text":"Для довгого тире між пробілами шукай « - » (пробіл-дефіс-пробіл) і замінюй на «^s— » (нерозривний пробіл + довге тире Alt+0151 + пробіл). А щоб перетворити прямі лапки \"...\" на українські «ялинки» — просто увімкни в Word Файл → Параметри → Правопис → Параметри автовиправлення → Автоформат під час вводу → «Прямі лапки на парні», і заміни \" на \" через Ctrl+H!"}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
@@ -157,6 +157,7 @@
                                 <tbody><tr><td><code>^p</code></td><td>Знак абзацу (Enter)</td><td>Видалення порожніх рядків або склеювання абзаців</td></tr><tr><td><code>^l</code></td><td>Розрив рядка (Shift+Enter)</td><td>Заміна «м’яких» переносів на звичайні абзаци ^p</td></tr><tr><td><code>^t</code></td><td>Табуляція (Tab)</td><td>Підготовка тексту до перетворення в таблицю</td></tr><tr><td><code>^s</code></td><td>Нерозривний пробіл</td><td>Щоб ініціали чи «100 грн» не розривалися між рядками</td></tr><tr><td><code>^w</code></td><td>Будь-яка кількість пробілів/табів</td><td>Швидке стискання зайвих пробілів до одного</td></tr><tr><td><code>^&amp;</code></td><td>Весь знайдений фрагмент (у «Замінити на»)</td><td>Додавання форматування, лапок або тексту навколо знайденого</td></tr><tr><td><code>^c</code></td><td>Вміст буфера обміну (у «Замінити на»)</td><td>Автоматична вставка картинки чи таблиці замість мітки</td></tr></tbody>
                             </table>
                         </div>
+                        <p class="guide-p">Підказка: символ <strong><code>^</code></strong> вводиться через <code>Shift+6</code> на англійській розкладці, або просто натисни у вікні <code>Ctrl+H</code> кнопку <strong>Більше &gt;&gt; → Спеціальний</strong> і вибери потрібний код зі списку.</p>
                     </section>                    <section class="guide-section" id="recipes">
                         <h2 class="guide-h2">4 рецепти миттєвого очищення тексту</h2>
                         <div class="guide-table-wrap">
@@ -167,10 +168,11 @@
                         </div>
                     </section>                    <section class="guide-section" id="wildcards">
                         <h2 class="guide-h2">Знаки підстановки (Wildcards) — секретна зброя на олімпіадах</h2>
-                        <p class="guide-p">Натисніть <strong>Більше &gt;&gt;</strong> у вікні <code>Ctrl+H</code> і ввімкніть <strong>Знаки підстановки</strong> — тоді Word підтримує шаблони на кшталт регулярних виразів:</p>
+                        <p class="guide-p">Натисни <strong>Більше &gt;&gt;</strong> у вікні <code>Ctrl+H</code> і ввімкни <strong>Знаки підстановки</strong> — тоді Word уміє шукати не конкретні слова, а <strong>шаблони</strong> (наприклад, «будь-який 4-значний рік» або «будь-які два слова поруч»):</p>
+                        <ul class="guide-list"><li><code>[0-9]{4}</code> — рівно <strong>4 цифри</strong> поспіль (наприклад, <code>2026</code>).</li><li><code>\(</code> і <code>\)</code> — пошук <strong>справжніх круглих дужок</strong> у тексті (звичайні <code>(...)</code> у цьому режимі групують фрагменти).</li><li><code>&lt;*&gt;</code> — будь-яке <strong>одне слово</strong> цілком.</li><li><code>\1</code>, <code>\2</code> у полі «Замінити на» — підставляють те, що потрапило в 1-ші чи 2-гі дужки <code>(...)</code>.</li></ul>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
-                                <span class="guide-code-label">Знайти всі числа в круглих дужках (наприклад (2026)) та переставити слова місцями</span>
+                                <span class="guide-code-label">Замінити (2026) на [2026] та поміняти місцями два сусідні слова</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
                             <pre class="guide-pre lang-word"><code>Знайти:      \(([0-9]{4})\)
@@ -181,7 +183,7 @@
                         </div>
                         <div class="guide-callout guide-callout-warn">
                             <div class="guide-callout-title">Важливо при увімкнених «Знаках підстановки»</div>
-                            <p>У режимі підстановок замість ^p у полі «Знайти» потрібно писати ^13 (код символу абзацу), а регістр літер стає чутливим автоматично.</p>
+                            <p>У режимі підстановок замість <code>^p</code> у полі «Знайти» потрібно писати <code>^13</code> (код символу абзацу), а регістр літер стає чутливим автоматично.</p>
                         </div>
                     </section>
                     <section class="guide-section guide-sandbox-section" id="sandbox">
@@ -206,11 +208,11 @@
                         <h2 class="guide-h2">Часті запитання</h2>
                         <details class="guide-faq-item">
                             <summary>Як поміняти колір або стиль лише знайденого тексту, не змінюючи самі слова?</summary>
-                            <p>У полі «Замінити на» залиште порожньо (або впишіть ^&amp;), натисніть Більше &gt;&gt; → Формат → Шрифт/Стиль і оберіть потрібне оформлення.</p>
+                            <p>У полі «Замінити на» залиш порожньо (або впиши ^&amp;), натисни Більше &gt;&gt; → Формат → Шрифт/Стиль і обери потрібне оформлення.</p>
                         </details>
                         <details class="guide-faq-item">
                             <summary>Як вставити звичайні «ялинки» або тире замість дефіса?</summary>
-                            <p>Для довгого тире між пробілами шукайте « - » (пробіл-дефіс-пробіл) і замінюйте на «^s— » (нерозривний пробіл + довге тире Alt+0151 + пробіл).</p>
+                            <p>Для довгого тире між пробілами шукай « - » (пробіл-дефіс-пробіл) і замінюй на «^s— » (нерозривний пробіл + довге тире Alt+0151 + пробіл). А щоб перетворити прямі лапки &quot;...&quot; на українські «ялинки» — просто увімкни в Word Файл → Параметри → Правопис → Параметри автовиправлення → Автоформат під час вводу → «Прямі лапки на парні», і заміни &quot; на &quot; через Ctrl+H!</p>
                         </details>
                     </section>
                     <div class="guide-related">
@@ -228,7 +230,7 @@
                     </div>
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
-                            <h3>Хочете побачити складні приклади Пошуку і заміни?</h3>
+                            <h3>Хочеш побачити складні приклади Пошуку і заміни?</h3>
                             <p>В уроці «Пошук та заміна» нашого курсу MS Word є розбір реальних олімпіадних задач із форматуванням за шаблоном.</p>
                         </div>
                         <div class="course-crosslink-actions">
@@ -355,7 +357,7 @@
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

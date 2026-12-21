@@ -7167,5 +7167,187 @@ body.sql-er-modal-open {
   color: #1e293b;
 }
 
+/* Disabled chips & small ghost buttons */
+.gsb-chip:disabled,
+.gsb-btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.gsb-btn-sm {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+
+/* SQL ER preview data drawer */
+.gsb-er-data-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.gsb-er-data-btn:hover,
+.gsb-er-data-btn[aria-expanded="true"] {
+  background: var(--course-tint);
+  border-color: var(--course-border);
+  color: var(--course-accent-dark);
+}
+
+.gsb-er-data {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.gsb-er-data[hidden] {
+  display: none;
+}
+
+.gsb-er-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.gsb-er-tab {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.gsb-er-tab span {
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.gsb-er-tab.is-active {
+  background: var(--course-accent);
+  border-color: var(--course-accent);
+  color: #fff;
+}
+
+.gsb-er-data-table .guide-table-wrap {
+  background: #fff;
+  margin-bottom: 0;
+}
+
+.gsb-er-data-table .guide-table th,
+.gsb-er-data-table .guide-table td {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+/* Excel Shortcuts interactive trainer sandbox */
+.gsb-sc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gsb-sc-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--course-accent-dark);
+  background: var(--course-tint);
+  border: 1px solid var(--course-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.gsb-sc-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gsb-sc-prompt {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.45;
+}
+
+.gsb-sc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gsb-sc-keybtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1.5px solid #cbd5e1;
+  border-bottom-width: 3px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+
+.gsb-sc-keybtn:hover {
+  background: var(--course-tint);
+  border-color: var(--course-accent);
+  color: var(--course-accent-dark);
+}
+
+.gsb-sc-keybtn:active {
+  transform: translateY(1px);
+}
+
+.gsb-sc-keybtn.is-ok {
+  background: var(--course-accent);
+  border-color: var(--course-accent-dark);
+  color: #fff;
+}
+
+.gsb-sc-keybtn.is-wrong {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.gsb-sc-filter {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--course-accent);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .gsb-sc-keys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
 
 

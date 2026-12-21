@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та підрахунок часток.">
+    <meta name="description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
     <title>GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp</title>
     <link rel="canonical" href="https://itolymp.com/guides/sql-group-by-having/">
 
@@ -12,14 +12,14 @@
     <meta property="og:locale" content="uk_UA">
     <meta property="og:url" content="https://itolymp.com/guides/sql-group-by-having/">
     <meta property="og:title" content="GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp">
-    <meta property="og:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та підрахунок часток.">
+    <meta property="og:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
     <meta property="og:site_name" content="it:olymp - Олімп інформаційних технологій">
     <meta property="og:image" content="https://itolymp.com/assets/images/og/og-sql.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp">
-    <meta name="twitter:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та підрахунок часток.">
+    <meta name="twitter:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
     <meta name="twitter:image" content="https://itolymp.com/assets/images/og/og-sql.png">
 
     <style>
@@ -37,11 +37,11 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GROUP BY і HAVING у SQL: групування без помилок","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та підрахунок часток.","url":"https://itolymp.com/guides/sql-group-by-having/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GROUP BY і HAVING у SQL: групування без помилок","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.","url":"https://itolymp.com/guides/sql-group-by-having/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"GROUP BY і HAVING у SQL: групування без помилок","item":"https://itolymp.com/guides/sql-group-by-having/"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 30. Групування І — it:olymp","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та підрахунок часток.","thumbnailUrl":"https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/sFojOTHRSUg","contentUrl":"https://youtu.be/sFojOTHRSUg","inLanguage":"uk"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи можна групувати за кількома стовпцями одночасно?","acceptedAnswer":{"@type":"Answer","text":"Так: GROUP BY year, region створить окрему групу для кожної унікальної пари (рік + область)."}},{"@type":"Question","name":"Як порахувати кількість унікальних клієнтів у кожному місті?","acceptedAnswer":{"@type":"Answer","text":"Використайте COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 30. Групування І — it:olymp","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/sFojOTHRSUg","contentUrl":"https://youtu.be/sFojOTHRSUg","inLanguage":"uk"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи можна групувати за кількома стовпцями одночасно?","acceptedAnswer":{"@type":"Answer","text":"Так: GROUP BY year, region створить окрему групу для кожної унікальної пари (рік + область)."}},{"@type":"Question","name":"Як порахувати кількість унікальних клієнтів у кожному місті?","acceptedAnswer":{"@type":"Answer","text":"Використай COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
@@ -150,6 +150,7 @@
                 <article class="guide-article">
                     <section class="guide-section" id="where-vs-having">
                         <h2 class="guide-h2">Головне правило: WHERE vs HAVING</h2>
+                        <p class="guide-p">Уяви, що <code>GROUP BY region</code> розкладає всі рядки таблиці по окремих <strong>«стопках»</strong> — одна стопка для Києва, одна для Львова, одна для Одеси — і вже всередині кожної стопки рахує кількість (<code>COUNT</code>) або середній бал (<code>AVG</code>).</p>
                         <div class="guide-table-wrap">
                             <table class="guide-table">
                                 <thead><tr><th>Критерій</th><th>WHERE</th><th>HAVING</th></tr></thead>
@@ -172,7 +173,7 @@ ORDER BY avg_score DESC;</code></pre>
                         </div>
                     </section>                    <section class="guide-section" id="count-trap">
                         <h2 class="guide-h2">Пастка COUNT(*) після LEFT JOIN</h2>
-                        <p class="guide-p">Якщо ви робите <code>LEFT JOIN</code>, щоб показати навіть ті категорії чи учнів, у яких <strong>0 записів</strong> у правій таблиці, <code>COUNT(*)</code> поверне <strong>1 замість 0</strong> (бо сам рядок із <code>NULL</code> існує!).</p>
+                        <p class="guide-p">Якщо ти робиш <code>LEFT JOIN</code>, щоб показати навіть ті категорії чи учнів, у яких <strong>0 записів</strong> у правій таблиці, <code>COUNT(*)</code> поверне <strong>1 замість 0</strong> (бо сам рядок із <code>NULL</code> існує!).</p>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
                                 <span class="guide-code-label">Правильно рахувати за стовпцем із правої таблиці, а не через *</span>
@@ -186,7 +187,7 @@ ORDER BY products_count DESC;</code></pre>
                         </div>
                         <div class="guide-callout guide-callout-warn">
                             <div class="guide-callout-title">Золоте правило SELECT при GROUP BY</div>
-                            <p>Кожен стовпець у SELECT повинен бути або вказаний у GROUP BY, або обгорнутий в агрегатну функцію (SUM, COUNT, AVG, MIN, MAX).</p>
+                            <p>Кожен стовпець у <code>SELECT</code> повинен бути або вказаний у <code>GROUP BY</code>, або обгорнутий в агрегатну функцію (<code>SUM</code>, <code>COUNT</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>). Погано: <code>SELECT region, name, AVG(score) ... GROUP BY region</code> (яке саме ім’я показати для цілої області?). Добре: <code>SELECT region, AVG(score) ... GROUP BY region</code>.</p>
                         </div>
                     </section>
                     <section class="guide-section guide-sandbox-section" id="sandbox">
@@ -194,7 +195,7 @@ ORDER BY products_count DESC;</code></pre>
                             <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
                             <h2 class="guide-h2">Спробуй на практиці: WHERE, HAVING і пастка COUNT(*)</h2>
                         </div>
-                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: WHERE, HAVING і пастка COUNT(*)&quot;,&quot;tables_hint&quot;:&quot;Таблиці: results(id, region, year, score), categories(id, name), products(id, name, category_id)&quot;,&quot;schema&quot;:&quot;CREATE TABLE results (id INTEGER PRIMARY KEY, region TEXT, year INTEGER, score INTEGER);CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category_id INTEGER);INSERT INTO results VALUES (1,&#x27;Київ&#x27;,2026,95),(2,&#x27;Київ&#x27;,2026,88),(3,&#x27;Київ&#x27;,2026,91),(4,&#x27;Київ&#x27;,2026,84),(5,&#x27;Київ&#x27;,2026,92),(6,&#x27;Львів&#x27;,2026,96),(7,&#x27;Львів&#x27;,2026,89),(8,&#x27;Львів&#x27;,2026,90),(9,&#x27;Львів&#x27;,2026,85),(10,&#x27;Львів&#x27;,2026,94),(11,&#x27;Одеса&#x27;,2026,99),(12,&#x27;Одеса&#x27;,2026,80),(13,&#x27;Київ&#x27;,2025,70);INSERT INTO categories VALUES (1,&#x27;Ноутбуки&#x27;),(2,&#x27;Монітори&#x27;),(3,&#x27;Планшети (порожня)&#x27;);INSERT INTO products VALUES (1,&#x27;ThinkPad&#x27;,1),(2,&#x27;MacBook&#x27;,1),(3,&#x27;Dell 27\&quot;&#x27;,2);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;WHERE + GROUP BY + HAVING&quot;,&quot;sql&quot;:&quot;SELECT region,\n       COUNT(*) AS participants,\n       ROUND(AVG(score), 1) AS avg_score\nFROM results\nWHERE year = 2026\nGROUP BY region\nHAVING COUNT(*) &gt;= 5\nORDER BY avg_score DESC;&quot;},{&quot;label&quot;:&quot;COUNT(*) vs COUNT(p.id)&quot;,&quot;sql&quot;:&quot;SELECT c.name,\n       COUNT(*) AS wrong_star,\n       COUNT(p.id) AS right_count\nFROM categories AS c\nLEFT JOIN products AS p ON c.id = p.category_id\nGROUP BY c.id, c.name\nORDER BY right_count DESC;&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;pair-plus&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;categories&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;products&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;category_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;}]},{&quot;name&quot;:&quot;results&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;region&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;year&quot;,&quot;type&quot;:&quot;INT&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;categories&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;products&quot;,&quot;toCol&quot;:&quot;category_id&quot;}]}}"></div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: WHERE, HAVING і пастка COUNT(*)&quot;,&quot;tables_hint&quot;:&quot;Таблиці: results(id, region, year, score), categories(id, name), products(id, name, category_id)&quot;,&quot;schema&quot;:&quot;CREATE TABLE results (id INTEGER PRIMARY KEY, region TEXT, year INTEGER, score INTEGER);CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category_id INTEGER);INSERT INTO results VALUES (1,&#x27;Київ&#x27;,2026,95),(2,&#x27;Київ&#x27;,2026,88),(3,&#x27;Київ&#x27;,2026,91),(4,&#x27;Київ&#x27;,2026,84),(5,&#x27;Київ&#x27;,2026,92),(6,&#x27;Львів&#x27;,2026,96),(7,&#x27;Львів&#x27;,2026,89),(8,&#x27;Львів&#x27;,2026,90),(9,&#x27;Львів&#x27;,2026,85),(10,&#x27;Львів&#x27;,2026,94),(11,&#x27;Одеса&#x27;,2026,99),(12,&#x27;Одеса&#x27;,2026,80),(13,&#x27;Київ&#x27;,2025,70);INSERT INTO categories VALUES (1,&#x27;Ноутбуки&#x27;),(2,&#x27;Монітори&#x27;),(3,&#x27;Планшети (порожня)&#x27;);INSERT INTO products VALUES (1,&#x27;ThinkPad&#x27;,1),(2,&#x27;MacBook&#x27;,1),(3,&#x27;Dell 27\&quot;&#x27;,2);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;WHERE + GROUP BY + HAVING&quot;,&quot;sql&quot;:&quot;SELECT region,\n       COUNT(*) AS participants,\n       ROUND(AVG(score), 1) AS avg_score\nFROM results\nWHERE year = 2026\nGROUP BY region\nHAVING COUNT(*) &gt;= 5\nORDER BY avg_score DESC;&quot;},{&quot;label&quot;:&quot;Без HAVING (усі міста)&quot;,&quot;sql&quot;:&quot;-- Без HAVING видно й Одесу (лише 2 учасники)\nSELECT region,\n       COUNT(*) AS participants,\n       ROUND(AVG(score), 1) AS avg_score\nFROM results\nWHERE year = 2026\nGROUP BY region\nORDER BY avg_score DESC;&quot;},{&quot;label&quot;:&quot;COUNT(*) vs COUNT(p.id)&quot;,&quot;sql&quot;:&quot;SELECT c.name,\n       COUNT(*) AS wrong_star,\n       COUNT(p.id) AS right_count\nFROM categories AS c\nLEFT JOIN products AS p ON c.id = p.category_id\nGROUP BY c.id, c.name\nORDER BY right_count DESC;&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;pair-plus&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;categories&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;products&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;category_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;}]},{&quot;name&quot;:&quot;results&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;region&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;year&quot;,&quot;type&quot;:&quot;INT&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;categories&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;products&quot;,&quot;toCol&quot;:&quot;category_id&quot;}],&quot;preview&quot;:{&quot;categories&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;],&quot;rows&quot;:[[1,&quot;Ноутбуки&quot;],[2,&quot;Монітори&quot;],[3,&quot;Планшети (порожня)&quot;]]},&quot;products&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;,&quot;category_id&quot;],&quot;rows&quot;:[[1,&quot;ThinkPad&quot;,1],[2,&quot;MacBook&quot;,1],[3,&quot;Dell 27\&quot;&quot;,2]]},&quot;results&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;region&quot;,&quot;year&quot;,&quot;score&quot;],&quot;rows&quot;:[[1,&quot;Київ&quot;,2026,95],[2,&quot;Київ&quot;,2026,88],[3,&quot;Київ&quot;,2026,91],[4,&quot;Київ&quot;,2026,84],[5,&quot;Київ&quot;,2026,92],[6,&quot;Львів&quot;,2026,96],[7,&quot;Львів&quot;,2026,89],[8,&quot;Львів&quot;,2026,90],[9,&quot;Львів&quot;,2026,85],[10,&quot;Львів&quot;,2026,94],[11,&quot;Одеса&quot;,2026,99],[12,&quot;Одеса&quot;,2026,80],[13,&quot;Київ&quot;,2025,70]]}}}}"></div>
                     </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
@@ -216,7 +217,7 @@ ORDER BY products_count DESC;</code></pre>
                         </details>
                         <details class="guide-faq-item">
                             <summary>Як порахувати кількість унікальних клієнтів у кожному місті?</summary>
-                            <p>Використайте COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city.</p>
+                            <p>Використай COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city.</p>
                         </details>
                     </section>
                     <div class="guide-related">
@@ -238,8 +239,8 @@ ORDER BY products_count DESC;</code></pre>
                     </div>
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
-                            <h3>Перевірте знання GROUP BY у тренажері</h3>
-                            <p>Розв’яжіть кілька олімпіадних задач на групування й агрегацію прямо в браузері з миттєвою перевіркою.</p>
+                            <h3>Перевір знання GROUP BY у тренажері</h3>
+                            <p>Розв’яжи кілька олімпіадних задач на групування й агрегацію прямо в браузері з миттєвою перевіркою.</p>
                         </div>
                         <div class="course-crosslink-actions">
                             <a class="course-cta-btn primary" href="../../sql/">Відкрити тренажер запитів</a>
@@ -364,7 +365,7 @@ ORDER BY products_count DESC;</code></pre>
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

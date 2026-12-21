@@ -2792,12 +2792,12 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
                 </div>
                 <div class="guide-hub-search-wrap">
                     <label for="guides-search-input" class="sr-only">Повнотекстовий пошук по шпаргалках</label>
-                    <input id="guides-search-input" type="search" class="course-search-input" placeholder="Пошук по всіх текстах: IFERROR, IS NULL, ^p, F4…" data-guide-search>
+                    <input id="guides-search-input" type="search" class="course-search-input" placeholder="Пошук: IFERROR, IS NULL, ^p, F4…" data-guide-search>
                     <span class="course-visible-count" data-guides-visible hidden></span>
                 </div>
             </div>
 
-            <p class="course-empty-state" data-guides-empty hidden>За вашим запитом шпаргалок не знайдено.</p>
+            <p class="course-empty-state" data-guides-empty hidden>За твоїм запитом шпаргалок не знайдено.</p>
 
             <div class="row guide-hub-grid" data-guides-grid>
 {"".join(cards_html)}
@@ -2805,8 +2805,8 @@ def build_guides_pages(site: dict, guides_data: dict) -> list[tuple[str, str]]:
 
             <div class="course-crosslink-card">
                 <div class="course-crosslink-body">
-                    <h3>Закріпіть теорію на практиці</h3>
-                    <p>Пишіть SQL-запити онлайн у нашому тренажері або переглядайте реальні олімпіадні завдання з відеорозборами.</p>
+                    <h3>Закріпи теорію на практиці</h3>
+                    <p>Пиши SQL-запити онлайн у нашому тренажері або переглядай реальні олімпіадні завдання з відеорозборами.</p>
                 </div>
                 <div class="course-crosslink-actions">
                     <a class="course-cta-btn primary" href="{root}sql/">Тренажер запитів SQL</a>

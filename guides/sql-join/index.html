@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"JOIN у SQL: INNER, LEFT та пошук записів без пари","description":"Пояснення всіх типів JOIN у SQL на наочних міні-таблицях: INNER JOIN, LEFT JOIN, пошук записів без пари (IS NULL), з’єднання 3+ таблиць та типові помилки.","url":"https://itolymp.com/guides/sql-join/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"JOIN у SQL: INNER, LEFT та пошук записів без пари","item":"https://itolymp.com/guides/sql-join/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 27. Об'єднання І — it:olymp","description":"Пояснення всіх типів JOIN у SQL на наочних міні-таблицях: INNER JOIN, LEFT JOIN, пошук записів без пари (IS NULL), з’єднання 3+ таблиць та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/nUyO7saJ3Xc/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/nUyO7saJ3Xc","contentUrl":"https://youtu.be/nUyO7saJ3Xc","inLanguage":"uk"}</script>
@@ -151,15 +151,22 @@
                 <article class="guide-article">
                     <section class="guide-section" id="tables">
                         <h2 class="guide-h2">Дві навчальні таблиці</h2>
-                        <p class="guide-p">Нехай у таблиці <code>students</code> є 3 учні, а в <code>submissions</code> — лише 2 здані роботи (Олена ще нічого не здала):</p>
+                        <p class="guide-p">У базі даних інформацію зберігають у <strong>різних таблицях</strong>, щоб не дублювати імена в кожному рядку. Нехай у таблиці <code>students</code> є 3 учні, а в окремій таблиці <code>submissions</code> — лише 2 здані роботи (Олена з <code>id = 2</code> ще нічого не здала):</p>
                         <div class="guide-table-wrap">
                             <table class="guide-table">
-                                <thead><tr><th>students.id</th><th>students.name</th><th>submissions.student_id</th><th>submissions.score</th></tr></thead>
-                                <tbody><tr><td>1</td><td>Андрій</td><td>1</td><td>95</td></tr><tr><td>2</td><td>Олена</td><td>— (немає запису)</td><td>—</td></tr><tr><td>3</td><td>Максим</td><td>3</td><td>82</td></tr></tbody>
+                                <thead><tr><th>Таблиця students · id</th><th>name</th></tr></thead>
+                                <tbody><tr><td>1</td><td>Андрій</td></tr><tr><td>2</td><td>Олена</td></tr><tr><td>3</td><td>Максим</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="guide-table-wrap">
+                            <table class="guide-table">
+                                <thead><tr><th>Таблиця submissions · student_id</th><th>score</th></tr></thead>
+                                <tbody><tr><td>1</td><td>95</td></tr><tr><td>3</td><td>82</td></tr></tbody>
                             </table>
                         </div>
                     </section>                    <section class="guide-section" id="inner-vs-left">
                         <h2 class="guide-h2">INNER JOIN vs LEFT JOIN</h2>
+                        <p class="guide-p">Запис <code>students AS s</code> і <code>submissions AS sub</code> — це просто <strong>короткі псевдоніми</strong>, щоб далі писати <code>s.name</code> замість довгого <code>students.name</code>.</p>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
                                 <span class="guide-code-label">INNER JOIN — лише ті, хто має пару в обох таблицях (Андрій і Максим)</span>
@@ -181,9 +188,10 @@ FROM students AS s
 LEFT JOIN submissions AS sub
   ON s.id = sub.student_id;</code></pre>
                         </div>
+                        <p class="guide-p">Функція <strong><code>COALESCE(sub.score, 0)</code></strong> просто замінює порожнє значення <code>NULL</code> на <code>0</code>. А якщо зустрінеш <strong><code>RIGHT JOIN</code></strong> — це дзеркальний брат <code>LEFT JOIN</code>, де головною стає права таблиця; на практиці його майже завжди замінюють на <code>LEFT JOIN</code>, просто помінявши таблиці місцями.</p>
                         <div class="guide-callout guide-callout-tip">
                             <div class="guide-callout-title">Найчастіший олімпіадний трюк: знайти записи БЕЗ пари</div>
-                            <p>Щоб вивести учнів, які не здали жодної роботи (або товари без продажів), зробіть <code>LEFT JOIN</code> і відфільтруйте <code>WHERE sub.student_id IS NULL</code>.</p>
+                            <p>Щоб вивести учнів, які не здали жодної роботи (або товари без продажів), зроби <code>LEFT JOIN</code> і відфільтруй <code>WHERE sub.student_id IS NULL</code>.</p>
                         </div>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
@@ -200,7 +208,7 @@ WHERE sub.student_id IS NULL;</code></pre>
                         <h2 class="guide-h2">З’єднання 3+ таблиць і обережно з умовами у WHERE</h2>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
-                                <span class="guide-code-label">Ланцюжок JOIN через проміжну таблицю (багато-до-багатьох)</span>
+                                <span class="guide-code-label">Ланцюжок JOIN через проміжну таблицю (один учень здає багато задач, і одну задачу здають багато учнів)</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
                             <pre class="guide-pre lang-sql"><code>SELECT s.name, t.title, sub.score
@@ -213,7 +221,7 @@ WHERE t.year = 2026;</code></pre>
                         </div>
                         <div class="guide-callout guide-callout-warn">
                             <div class="guide-callout-title">Фільтр по правій таблиці ламає LEFT JOIN</div>
-                            <p>Якщо після <code>LEFT JOIN</code> дописати <code>WHERE sub.score &gt; 50</code>, усі рядки з <code>NULL</code> зникнуть і запит перетвориться на <code>INNER JOIN</code>. Переносьте умову для правої таблиці прямо в <code>ON</code>: <code>LEFT JOIN submissions sub ON s.id = sub.student_id AND sub.score &gt; 50</code>.</p>
+                            <p>Якщо після <code>LEFT JOIN</code> дописати <code>WHERE sub.score &gt; 50</code>, усі рядки з <code>NULL</code> зникнуть і запит перетвориться на <code>INNER JOIN</code>. Перенось умову для правої таблиці прямо в <code>ON</code>: <code>LEFT JOIN submissions sub ON s.id = sub.student_id AND sub.score &gt; 50</code>.</p>
                         </div>
                     </section>
                     <section class="guide-section guide-sandbox-section" id="sandbox">
@@ -221,7 +229,7 @@ WHERE t.year = 2026;</code></pre>
                             <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
                             <h2 class="guide-h2">Спробуй на практиці: INNER JOIN vs LEFT JOIN</h2>
                         </div>
-                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: INNER JOIN vs LEFT JOIN&quot;,&quot;tables_hint&quot;:&quot;Таблиці: students(id, name), submissions(id, student_id, task_id, score), tasks(id, title, year)&quot;,&quot;schema&quot;:&quot;CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT, year INTEGER);CREATE TABLE submissions (id INTEGER PRIMARY KEY, student_id INTEGER, task_id INTEGER, score INTEGER);INSERT INTO students VALUES (1,&#x27;Андрій&#x27;),(2,&#x27;Олена&#x27;),(3,&#x27;Максим&#x27;),(4,&#x27;Ірина&#x27;);INSERT INTO tasks VALUES (10,&#x27;База «Бібліотека»&#x27;,2026),(11,&#x27;Облік рейсів&#x27;,2026),(12,&#x27;Архів 2025&#x27;,2025);INSERT INTO submissions VALUES (1,1,10,95),(2,1,11,88),(3,3,10,82),(4,4,12,91);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;INNER JOIN&quot;,&quot;sql&quot;:&quot;SELECT s.name, sub.score\nFROM students AS s\nINNER JOIN submissions AS sub\n  ON s.id = sub.student_id;&quot;},{&quot;label&quot;:&quot;LEFT JOIN (усі учні)&quot;,&quot;sql&quot;:&quot;SELECT s.name,\n       sub.score AS raw_score,\n       COALESCE(sub.score, 0) AS score_or_zero\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id;&quot;},{&quot;label&quot;:&quot;Без зданих робіт&quot;,&quot;sql&quot;:&quot;SELECT s.name\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id\nWHERE sub.student_id IS NULL;&quot;},{&quot;label&quot;:&quot;3 таблиці (2026)&quot;,&quot;sql&quot;:&quot;SELECT s.name, t.title, sub.score\nFROM students AS s\nJOIN submissions AS sub ON s.id = sub.student_id\nJOIN tasks AS t ON t.id = sub.task_id\nWHERE t.year = 2026;&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;bridge&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;students&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;submissions&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;student_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;task_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]},{&quot;name&quot;:&quot;tasks&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;title&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;year&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;students&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;submissions&quot;,&quot;toCol&quot;:&quot;student_id&quot;},{&quot;fromTable&quot;:&quot;tasks&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;submissions&quot;,&quot;toCol&quot;:&quot;task_id&quot;}]}}"></div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: INNER JOIN vs LEFT JOIN&quot;,&quot;tables_hint&quot;:&quot;Таблиці: students(id, name), submissions(id, student_id, task_id, score), tasks(id, title, year)&quot;,&quot;schema&quot;:&quot;CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT);CREATE TABLE tasks (id INTEGER PRIMARY KEY, title TEXT, year INTEGER);CREATE TABLE submissions (id INTEGER PRIMARY KEY, student_id INTEGER, task_id INTEGER, score INTEGER);INSERT INTO students VALUES (1,&#x27;Андрій&#x27;),(2,&#x27;Олена&#x27;),(3,&#x27;Максим&#x27;),(4,&#x27;Ірина&#x27;);INSERT INTO tasks VALUES (10,&#x27;База «Бібліотека»&#x27;,2026),(11,&#x27;Облік рейсів&#x27;,2026),(12,&#x27;Архів 2025&#x27;,2025);INSERT INTO submissions VALUES (1,1,10,95),(2,1,11,88),(3,3,10,82),(4,4,12,91);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;INNER JOIN&quot;,&quot;sql&quot;:&quot;SELECT s.name, sub.score\nFROM students AS s\nINNER JOIN submissions AS sub\n  ON s.id = sub.student_id;&quot;},{&quot;label&quot;:&quot;LEFT JOIN (усі учні)&quot;,&quot;sql&quot;:&quot;SELECT s.name,\n       sub.score AS raw_score,\n       COALESCE(sub.score, 0) AS score_or_zero\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id;&quot;},{&quot;label&quot;:&quot;Без зданих робіт&quot;,&quot;sql&quot;:&quot;SELECT s.name\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id\nWHERE sub.student_id IS NULL;&quot;},{&quot;label&quot;:&quot;3 таблиці (2026)&quot;,&quot;sql&quot;:&quot;SELECT s.name, t.title, sub.score\nFROM students AS s\nJOIN submissions AS sub ON s.id = sub.student_id\nJOIN tasks AS t ON t.id = sub.task_id\nWHERE t.year = 2026;&quot;},{&quot;label&quot;:&quot;Пастка WHERE vs ON&quot;,&quot;sql&quot;:&quot;-- Увага: WHERE sub.score &gt; 50 викидає Олену!\n-- Спробуй перенести AND sub.score &gt; 50 у рядок ON.\nSELECT s.name, sub.score\nFROM students AS s\nLEFT JOIN submissions AS sub\n  ON s.id = sub.student_id\nWHERE sub.score &gt; 50;&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;bridge&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;students&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;submissions&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;student_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;task_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]},{&quot;name&quot;:&quot;tasks&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;title&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;year&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;students&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;submissions&quot;,&quot;toCol&quot;:&quot;student_id&quot;},{&quot;fromTable&quot;:&quot;tasks&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;submissions&quot;,&quot;toCol&quot;:&quot;task_id&quot;}],&quot;preview&quot;:{&quot;students&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;],&quot;rows&quot;:[[1,&quot;Андрій&quot;],[2,&quot;Олена&quot;],[3,&quot;Максим&quot;],[4,&quot;Ірина&quot;]]},&quot;submissions&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;student_id&quot;,&quot;task_id&quot;,&quot;score&quot;],&quot;rows&quot;:[[1,1,10,95],[2,1,11,88],[3,3,10,82],[4,4,12,91]]},&quot;tasks&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;title&quot;,&quot;year&quot;],&quot;rows&quot;:[[10,&quot;База «Бібліотека»&quot;,2026],[11,&quot;Облік рейсів&quot;,2026],[12,&quot;Архів 2025&quot;,2025]]}}}}"></div>
                     </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
@@ -265,7 +273,7 @@ WHERE t.year = 2026;</code></pre>
                     </div>
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
-                            <h3>Потренуйте JOIN на реальних базах даних</h3>
+                            <h3>Потренуй JOIN на реальних базах даних</h3>
                             <p>У тренажері it:olymp можна писати SQL або з’єднувати таблиці візуально перетягуванням полів у конструкторі запитів.</p>
                         </div>
                         <div class="course-crosslink-actions">
@@ -392,7 +400,7 @@ WHERE t.year = 2026;</code></pre>
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

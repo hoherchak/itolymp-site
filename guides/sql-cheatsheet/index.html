@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Шпаргалка SQL на одній сторінці","description":"Повна коротка шпаргалка SQL українською: порядок виконання SELECT, фільтри WHERE (IN, BETWEEN, LIKE, IS NULL), агрегація GROUP BY/HAVING, JOIN та сортування — з прикладами.","url":"https://itolymp.com/guides/sql-cheatsheet/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"Шпаргалка SQL на одній сторінці","item":"https://itolymp.com/guides/sql-cheatsheet/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 22. Прості запити — it:olymp","description":"Повна коротка шпаргалка SQL українською: порядок виконання SELECT, фільтри WHERE (IN, BETWEEN, LIKE, IS NULL), агрегація GROUP BY/HAVING, JOIN та сортування — з прикладами.","thumbnailUrl":"https://i.ytimg.com/vi/b_NJb-2ZJEA/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/b_NJb-2ZJEA","contentUrl":"https://youtu.be/b_NJb-2ZJEA","inLanguage":"uk"}</script>
@@ -151,20 +151,30 @@
                 <article class="guide-article">
                     <section class="guide-section" id="order">
                         <h2 class="guide-h2">Порядок запису vs порядок виконання SELECT</h2>
-                        <p class="guide-p">Щоб безпомилково розуміти, чому псевдонім зі <code>SELECT</code> не можна використати у <code>WHERE</code>, достатньо пам’ятати порядок, у якому СУБД реально виконує запит:</p>
+                        <p class="guide-p">Найпростіший SQL-запит складається всього з трьох частин: <strong>що</strong> показати (<code>SELECT</code>), <strong>звідки</strong> (<code>FROM</code>) і <strong>за якою умовою</strong> (<code>WHERE</code>):</p>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
-                                <span class="guide-code-label">Повний шаблон запиту SELECT (з порядком виконання в коментарях)</span>
+                                <span class="guide-code-label">Базовий запит: вивести імена та бали учасників із результатом від 90</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
-                            <pre class="guide-pre lang-sql"><code>SELECT   city, COUNT(*) AS cnt, AVG(score) AS avg_score  -- 5. Вибір стовпців
-FROM     participants                                     -- 1. Джерело даних
-JOIN     regions ON participants.region_id = regions.id   -- 2. З&#x27;єднання таблиць
-WHERE    year = 2026 AND score IS NOT NULL                -- 3. Фільтр рядків
-GROUP BY city                                             -- 4. Групування
-HAVING   COUNT(*) &gt;= 3                                    -- 4.5. Фільтр груп
-ORDER BY avg_score DESC, city ASC                         -- 6. Сортування
-LIMIT    10;                                              -- 7. Обмеження кількості</code></pre>
+                            <pre class="guide-pre lang-sql"><code>SELECT name, score
+FROM   participants
+WHERE  score &gt;= 90;</code></pre>
+                        </div>
+                        <p class="guide-p">Коли запит стає більшим, важливо знати порядок, у якому програма бази даних (СУБД) реально виконує кожен рядок. Саме тому <strong>псевдонім</strong> (тимчасову назву через <code>AS</code>, як <code>cnt</code> чи <code>avg_score</code>) із <code>SELECT</code> не можна використати у <code>WHERE</code> — бо <code>WHERE</code> виконується раніше:</p>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Повний шаблон SELECT (порядок виконання в коментарях — від 1 до 8)</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-sql"><code>SELECT   r.city, COUNT(*) AS cnt, AVG(p.score) AS avg_score  -- 6. Вибір стовпців
+FROM     participants AS p                                    -- 1. Джерело даних
+JOIN     regions AS r ON p.region_id = r.id                   -- 2. З&#x27;єднання таблиць
+WHERE    p.year = 2026 AND p.score IS NOT NULL                -- 3. Фільтр рядків
+GROUP BY r.city                                               -- 4. Групування
+HAVING   COUNT(*) &gt;= 3                                        -- 5. Фільтр груп
+ORDER BY avg_score DESC, r.city ASC                           -- 7. Сортування
+LIMIT    10;                                                  -- 8. Обмеження кількості</code></pre>
                         </div>
                     </section>                    <section class="guide-section" id="where">
                         <h2 class="guide-h2">Оператори фільтрації WHERE</h2>
@@ -175,11 +185,12 @@ LIMIT    10;                                              -- 7. Обмеженн
                             </table>
                         </div>
                         <div class="guide-callout guide-callout-warn">
-                            <div class="guide-callout-title">Ніколи не пишіть = NULL</div>
-                            <p>Порівняння col = NULL або col &lt;&gt; NULL у SQL завжди повертає UNKNOWN (жодного рядка). Для перевірки порожніх значень завжди використовуйте IS NULL або IS NOT NULL.</p>
+                            <div class="guide-callout-title">Ніколи не пиши = NULL</div>
+                            <p>Порівняння <code>col = NULL</code> або <code>col &lt;&gt; NULL</code> у SQL завжди дає «невідомо» (<code>UNKNOWN</code>), тому рядок ніколи не потрапить у результат. Для перевірки порожніх значень завжди використовуй <code>IS NULL</code> або <code>IS NOT NULL</code>.</p>
                         </div>
                     </section>                    <section class="guide-section" id="agg">
                         <h2 class="guide-h2">Агрегатні функції та унікальні значення</h2>
+                        <p class="guide-p"><strong>Агрегатні функції</strong> згортають багато рядків таблиці в одне підсумкове число (кількість, суму, середнє, мінімум або максимум):</p>
                         <div class="guide-table-wrap">
                             <table class="guide-table">
                                 <thead><tr><th>Функція</th><th>Опис</th></tr></thead>
@@ -188,7 +199,7 @@ LIMIT    10;                                              -- 7. Обмеженн
                         </div>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
-                                <span class="guide-code-label">Унікальні комбінації (DISTINCT) і обчислювані поля</span>
+                                <span class="guide-code-label">Унікальні значення (DISTINCT) без повторів</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
                             <pre class="guide-pre lang-sql"><code>SELECT DISTINCT region
@@ -201,7 +212,7 @@ ORDER BY region;</code></pre>
                             <span class="guide-sandbox-kicker">Інтерактивна пісочниця</span>
                             <h2 class="guide-h2">Спробуй на практиці: виконай SQL прямо тут</h2>
                         </div>
-                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: виконай SQL прямо тут&quot;,&quot;tables_hint&quot;:&quot;Таблиці: participants(id, name, region_id, year, score), regions(id, city)&quot;,&quot;schema&quot;:&quot;CREATE TABLE regions (id INTEGER PRIMARY KEY, city TEXT);CREATE TABLE participants (id INTEGER PRIMARY KEY, name TEXT, region_id INTEGER, year INTEGER, score INTEGER);INSERT INTO regions VALUES (1,&#x27;Київ&#x27;),(2,&#x27;Львів&#x27;),(3,&#x27;Дніпро&#x27;),(4,&#x27;Харків&#x27;);INSERT INTO participants VALUES (1,&#x27;Андрій&#x27;,1,2026,95),(2,&#x27;Олена&#x27;,1,2026,88),(3,&#x27;Максим&#x27;,1,2026,91),(4,&#x27;Ірина&#x27;,2,2026,94),(5,&#x27;Тарас&#x27;,2,2026,86),(6,&#x27;Софія&#x27;,2,2026,90),(7,&#x27;Богдан&#x27;,3,2026,82),(8,&#x27;Наталія&#x27;,3,2026,NULL),(9,&#x27;Дмитро&#x27;,4,2025,97);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;Повний SELECT + GROUP BY&quot;,&quot;sql&quot;:&quot;SELECT   r.city, COUNT(*) AS cnt, ROUND(AVG(p.score), 1) AS avg_score\nFROM     participants AS p\nJOIN     regions AS r ON p.region_id = r.id\nWHERE    p.year = 2026 AND p.score IS NOT NULL\nGROUP BY r.city\nHAVING   COUNT(*) &gt;= 2\nORDER BY avg_score DESC, r.city ASC;&quot;},{&quot;label&quot;:&quot;Пошук NULL (IS NULL)&quot;,&quot;sql&quot;:&quot;SELECT name, year, score\nFROM   participants\nWHERE  score IS NULL;&quot;},{&quot;label&quot;:&quot;Топ-3 учасники 2026&quot;,&quot;sql&quot;:&quot;SELECT p.name, r.city, p.score\nFROM   participants AS p\nJOIN   regions AS r ON p.region_id = r.id\nWHERE  p.year = 2026 AND p.score IS NOT NULL\nORDER BY p.score DESC\nLIMIT 3;&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;pair&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;regions&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;city&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;participants&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;region_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;year&quot;,&quot;type&quot;:&quot;INT&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;regions&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;participants&quot;,&quot;toCol&quot;:&quot;region_id&quot;}]}}"></div>
+                        <div class="guide-sandbox" data-guide-sandbox="{&quot;kind&quot;:&quot;sql&quot;,&quot;title&quot;:&quot;Спробуй на практиці: виконай SQL прямо тут&quot;,&quot;tables_hint&quot;:&quot;Таблиці: participants(id, name, region_id, year, score), regions(id, city)&quot;,&quot;schema&quot;:&quot;CREATE TABLE regions (id INTEGER PRIMARY KEY, city TEXT);CREATE TABLE participants (id INTEGER PRIMARY KEY, name TEXT, region_id INTEGER, year INTEGER, score INTEGER);INSERT INTO regions VALUES (1,&#x27;Київ&#x27;),(2,&#x27;Львів&#x27;),(3,&#x27;Дніпро&#x27;),(4,&#x27;Харків&#x27;);INSERT INTO participants VALUES (1,&#x27;Андрій&#x27;,1,2026,95),(2,&#x27;Олена&#x27;,1,2026,88),(3,&#x27;Максим&#x27;,1,2026,91),(4,&#x27;Ірина&#x27;,2,2026,94),(5,&#x27;Тарас&#x27;,2,2026,86),(6,&#x27;Софія&#x27;,2,2026,90),(7,&#x27;Богдан&#x27;,3,2026,82),(8,&#x27;Наталія&#x27;,3,2026,NULL),(9,&#x27;Дмитро&#x27;,4,2025,97);&quot;,&quot;presets&quot;:[{&quot;label&quot;:&quot;Повний SELECT + GROUP BY&quot;,&quot;sql&quot;:&quot;SELECT   r.city, COUNT(*) AS cnt, ROUND(AVG(p.score), 1) AS avg_score\nFROM     participants AS p\nJOIN     regions AS r ON p.region_id = r.id\nWHERE    p.year = 2026 AND p.score IS NOT NULL\nGROUP BY r.city\nHAVING   COUNT(*) &gt;= 2\nORDER BY avg_score DESC, r.city ASC;&quot;},{&quot;label&quot;:&quot;Пошук NULL (IS NULL)&quot;,&quot;sql&quot;:&quot;SELECT name, year, score\nFROM   participants\nWHERE  score IS NULL;&quot;},{&quot;label&quot;:&quot;Топ-3 учасники 2026&quot;,&quot;sql&quot;:&quot;SELECT p.name, r.city, p.score\nFROM   participants AS p\nJOIN   regions AS r ON p.region_id = r.id\nWHERE  p.year = 2026 AND p.score IS NOT NULL\nORDER BY p.score DESC\nLIMIT 3;&quot;}],&quot;er&quot;:{&quot;layout&quot;:&quot;pair&quot;,&quot;tables&quot;:[{&quot;name&quot;:&quot;regions&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;city&quot;,&quot;type&quot;:&quot;TEXT&quot;}]},{&quot;name&quot;:&quot;participants&quot;,&quot;cols&quot;:[{&quot;name&quot;:&quot;id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;PK&quot;},{&quot;name&quot;:&quot;name&quot;,&quot;type&quot;:&quot;TEXT&quot;},{&quot;name&quot;:&quot;region_id&quot;,&quot;type&quot;:&quot;INT&quot;,&quot;key&quot;:&quot;FK&quot;},{&quot;name&quot;:&quot;year&quot;,&quot;type&quot;:&quot;INT&quot;},{&quot;name&quot;:&quot;score&quot;,&quot;type&quot;:&quot;INT&quot;}]}],&quot;relations&quot;:[{&quot;fromTable&quot;:&quot;regions&quot;,&quot;fromCol&quot;:&quot;id&quot;,&quot;toTable&quot;:&quot;participants&quot;,&quot;toCol&quot;:&quot;region_id&quot;}],&quot;preview&quot;:{&quot;regions&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;city&quot;],&quot;rows&quot;:[[1,&quot;Київ&quot;],[2,&quot;Львів&quot;],[3,&quot;Дніпро&quot;],[4,&quot;Харків&quot;]]},&quot;participants&quot;:{&quot;cols&quot;:[&quot;id&quot;,&quot;name&quot;,&quot;region_id&quot;,&quot;year&quot;,&quot;score&quot;],&quot;rows&quot;:[[1,&quot;Андрій&quot;,1,2026,95],[2,&quot;Олена&quot;,1,2026,88],[3,&quot;Максим&quot;,1,2026,91],[4,&quot;Ірина&quot;,2,2026,94],[5,&quot;Тарас&quot;,2,2026,86],[6,&quot;Софія&quot;,2,2026,90],[7,&quot;Богдан&quot;,3,2026,82],[8,&quot;Наталія&quot;,3,2026,null],[9,&quot;Дмитро&quot;,4,2025,97]]}}}}"></div>
                     </section>
                     <section class="guide-section guide-video-section" id="video">
                         <div class="guide-video-top">
@@ -245,8 +256,8 @@ ORDER BY region;</code></pre>
                     </div>
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
-                            <h3>Спробуйте ці запити прямо в браузері!</h3>
-                            <p>Відкрийте інтерактивний тренажер it:olymp: 7 реальних баз даних з олімпіад з ІТ, автоперевірка результату, працює навіть із телефону.</p>
+                            <h3>Спробуй ці запити прямо в браузері!</h3>
+                            <p>Відкрий інтерактивний тренажер it:olymp: 7 реальних баз даних з олімпіад з ІТ, автоперевірка результату, працює навіть із телефону.</p>
                         </div>
                         <div class="course-crosslink-actions">
                             <a class="course-cta-btn primary" href="../../sql/">Відкрити тренажер запитів</a>
@@ -372,7 +383,7 @@ ORDER BY region;</code></pre>
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

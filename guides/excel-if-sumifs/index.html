@@ -37,11 +37,11 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"IF, SUMIFS та COUNTIFS в Excel","description":"Як писати умови в Excel: IF з AND/OR, багатокритеріальні SUMIFS і COUNTIFS, порівняння з клітинкою (\">\"&F1), шаблони * та типові помилки.","url":"https://itolymp.com/guides/excel-if-sumifs/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-excel.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"IF, SUMIFS та COUNTIFS в Excel","item":"https://itolymp.com/guides/excel-if-sumifs/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 6. Логічні функції — it:olymp","description":"Як писати умови в Excel: IF з AND/OR, багатокритеріальні SUMIFS і COUNTIFS, порівняння з клітинкою (\">\"&F1), шаблони * та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/JCHv_g6OOjo/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/JCHv_g6OOjo","contentUrl":"https://youtu.be/JCHv_g6OOjo","inLanguage":"uk"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як порахувати суму за діапазон дат (наприклад, за січень 2026)?","acceptedAnswer":{"@type":"Answer","text":"Додайте дві умови на той самий стовпець дат: =SUMIFS(C2:C100; A2:A100; \">=01.01.2026\"; A2:A100; \"<=31.01.2026\"), або посилайтеся на клітинки з датами через \">=\"&F1 та \"<=\"&F2."}},{"@type":"Question","name":"Чому SUMIFS повертає помилку #VALUE!?","acceptedAnswer":{"@type":"Answer","text":"Усі діапазони в SUMIFS і COUNTIFS повинні мати однакову кількість рядків і стовпців (наприклад, C2:C50 і A2:A50 — не можна поєднувати C2:C50 з A2:A51)."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як порахувати суму за діапазон дат (наприклад, за січень 2026)?","acceptedAnswer":{"@type":"Answer","text":"Додай дві умови на той самий стовпець дат: =SUMIFS(C2:C100; A2:A100; \">=01.01.2026\"; A2:A100; \"<=31.01.2026\"), або посилайся на клітинки з датами через \">=\"&F1 та \"<=\"&F2."}},{"@type":"Question","name":"Чому SUMIFS повертає помилку #VALUE!?","acceptedAnswer":{"@type":"Answer","text":"Усі діапазони в SUMIFS і COUNTIFS повинні мати однакову кількість рядків і стовпців (наприклад, C2:C50 і A2:A50 — не можна поєднувати C2:C50 з A2:A51)."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
@@ -166,12 +166,13 @@
                             </div>
                             <pre class="guide-pre lang-excel"><code>=IFS(B2&gt;=90; &quot;Відмінно&quot;; B2&gt;=75; &quot;Добре&quot;; B2&gt;=60; &quot;Задовільно&quot;; TRUE; &quot;Повторити&quot;)</code></pre>
                         </div>
+                        <p class="guide-p">Зверни увагу на дві дрібниці: у <code>AND</code> відсоток <code>90%</code> записано як <code>0,9</code> (в Excel це одне й те саме — можна писати і прямо <code>90%</code>), а в <code>IFS</code> останнє <strong><code>TRUE</code></strong> означає «в усіх інших випадках».</p>
                     </section>                    <section class="guide-section" id="sumifs-countifs">
                         <h2 class="guide-h2">SUMIFS та COUNTIFS за кількома умовами</h2>
                         <div class="guide-table-wrap">
                             <table class="guide-table is-spreadsheet">
                                 <thead><tr><th class="sheet-row-num">#</th><th>A · Місто</th><th>B · Категорія</th><th>C · Сума, грн</th></tr></thead>
-                                <tbody><tr><td class="sheet-row-num">2</td><td>Київ</td><td>Ноутбуки</td><td>32000</td></tr><tr><td class="sheet-row-num">3</td><td>Львів</td><td>Аксесуари</td><td>1400</td></tr><tr><td class="sheet-row-num">4</td><td>Київ</td><td>Аксесуари</td><td>2600</td></tr><tr><td class="sheet-row-num">5</td><td>Київ</td><td>Ноутбуки</td><td>28500</td></tr></tbody>
+                                <tbody><tr><td class="sheet-row-num">2</td><td>Київ</td><td>Ноутбуки</td><td>32000</td></tr><tr><td class="sheet-row-num">3</td><td>Львів</td><td>Аксесуари</td><td>1400</td></tr><tr><td class="sheet-row-num">4</td><td>Київ</td><td>Аксесуари</td><td>2600</td></tr><tr><td class="sheet-row-num">5</td><td>Київ</td><td>Ноутбуки</td><td>28500</td></tr><tr><td class="sheet-row-num">6</td><td>Львів</td><td>Ноутбуки</td><td>24000</td></tr></tbody>
                             </table>
                         </div>
                         <div class="guide-code-block">
@@ -179,15 +180,16 @@
                                 <span class="guide-code-label">Сума продажів у Києві дорожче за 5000 грн</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
-                            <pre class="guide-pre lang-excel"><code>=SUMIFS(C2:C5; A2:A5; &quot;Київ&quot;; C2:C5; &quot;&gt;5000&quot;)</code></pre>
+                            <pre class="guide-pre lang-excel"><code>=SUMIFS(C2:C6; A2:A6; &quot;Київ&quot;; C2:C6; &quot;&gt;5000&quot;)</code></pre>
                         </div>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
                                 <span class="guide-code-label">Кількість замовлень НЕ зі Львова, де категорія починається на «Ноут»</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
-                            <pre class="guide-pre lang-excel"><code>=COUNTIFS(A2:A5; &quot;&lt;&gt;Львів&quot;; B2:B5; &quot;Ноут*&quot;)</code></pre>
+                            <pre class="guide-pre lang-excel"><code>=COUNTIFS(A2:A6; &quot;&lt;&gt;Львів&quot;; B2:B6; &quot;Ноут*&quot;)</code></pre>
                         </div>
+                        <p class="guide-p">Знак <strong><code>&lt;&gt;</code></strong> в Excel означає <strong>«не дорівнює»</strong> (як <code>≠</code> на уроці математики).</p>
                     </section>                    <section class="guide-section" id="cell-criteria">
                         <h2 class="guide-h2">Порівняння з клітинкою — головна пастка олімпіад</h2>
                         <p class="guide-p">Якщо порогове значення лежить у клітинці <code>F1</code> (наприклад, <code>5000</code>), запис <code>&quot;&gt;F1&quot;</code> <strong>не спрацює</strong> — Excel шукатиме буквальний текст <code>F1</code>. Оператор потрібно взяти в лапки та склеїти з посиланням через <code>&amp;</code>:</p>
@@ -226,7 +228,7 @@
                         <h2 class="guide-h2">Часті запитання</h2>
                         <details class="guide-faq-item">
                             <summary>Як порахувати суму за діапазон дат (наприклад, за січень 2026)?</summary>
-                            <p>Додайте дві умови на той самий стовпець дат: =SUMIFS(C2:C100; A2:A100; &quot;&gt;=01.01.2026&quot;; A2:A100; &quot;&lt;=31.01.2026&quot;), або посилайтеся на клітинки з датами через &quot;&gt;=&quot;&amp;F1 та &quot;&lt;=&quot;&amp;F2.</p>
+                            <p>Додай дві умови на той самий стовпець дат: =SUMIFS(C2:C100; A2:A100; &quot;&gt;=01.01.2026&quot;; A2:A100; &quot;&lt;=31.01.2026&quot;), або посилайся на клітинки з датами через &quot;&gt;=&quot;&amp;F1 та &quot;&lt;=&quot;&amp;F2.</p>
                         </details>
                         <details class="guide-faq-item">
                             <summary>Чому SUMIFS повертає помилку #VALUE!?</summary>
@@ -252,7 +254,7 @@
                     </div>
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
-                            <h3>Закріпіть логічні функції на відеоприкладах</h3>
+                            <h3>Закріпи логічні функції на відеоприкладах</h3>
                             <p>У нашому курсі Excel є окремі уроки «Логічні функції», «Статистика з критеріями» та «Знаки підстановки».</p>
                         </div>
                         <div class="course-crosslink-actions">
@@ -379,7 +381,7 @@
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">

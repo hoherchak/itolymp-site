@@ -37,11 +37,11 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=8b543909">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=04ab1a14">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"VLOOKUP, XLOOKUP та INDEX + MATCH в Excel","description":"Як підтягнути дані з іншої таблиці в Excel: порівняння VLOOKUP, XLOOKUP та INDEX+MATCH на живому прикладі, точний збіг (0), виправлення #N/A та абсолютні посилання.","url":"https://itolymp.com/guides/excel-vlookup-xlookup/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-excel.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"VLOOKUP, XLOOKUP та INDEX + MATCH в Excel","item":"https://itolymp.com/guides/excel-vlookup-xlookup/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 10. Функції та масиви І — it:olymp","description":"Як підтягнути дані з іншої таблиці в Excel: порівняння VLOOKUP, XLOOKUP та INDEX+MATCH на живому прикладі, точний збіг (0), виправлення #N/A та абсолютні посилання.","thumbnailUrl":"https://i.ytimg.com/vi/6Uyfmz6YKX8/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/6Uyfmz6YKX8","contentUrl":"https://youtu.be/6Uyfmz6YKX8","inLanguage":"uk"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як приховати помилку #N/A, якщо товару немає в довіднику?","acceptedAnswer":{"@type":"Answer","text":"У XLOOKUP просто передайте 4-й аргумент (наприклад \"Немає\" або 0). Для VLOOKUP та INDEX+MATCH обгорніть формулу в IFERROR: =IFERROR(VLOOKUP(E2; $A$2:$C$5; 3; 0); 0)."}},{"@type":"Question","name":"Коли варто ставити 1 (TRUE) замість 0 (FALSE) у VLOOKUP?","acceptedAnswer":{"@type":"Answer","text":"Лише для інтервальних шкал (наприклад, переведення балів 0–100 в оцінки чи тарифи доставки за вагою), коли перший стовпець довідника обов’язково відсортований за зростанням."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як приховати помилку #N/A, якщо товару немає в довіднику?","acceptedAnswer":{"@type":"Answer","text":"У XLOOKUP просто передай 4-й аргумент (наприклад \"Немає\" або 0). Для VLOOKUP та INDEX+MATCH обгорни формулу в IFERROR: =IFERROR(VLOOKUP(E2; $A$2:$C$5; 3; 0); 0)."}},{"@type":"Question","name":"Коли варто ставити 1 (TRUE) замість 0 (FALSE) у VLOOKUP?","acceptedAnswer":{"@type":"Answer","text":"Лише для інтервальних шкал (наприклад, переведення балів 0–100 в оцінки чи тарифи доставки за вагою), коли перший стовпець довідника обов’язково відсортований за зростанням."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
@@ -181,17 +181,24 @@
                         <p class="guide-p"><code>XLOOKUP</code> шукає точно за замовчуванням, не ламається при вставці нових стовпців, вміє шукати <strong>ліворуч</strong> і має вбудований аргумент на випадок відсутності збігу.</p>
                     </section>                    <section class="guide-section" id="index-match">
                         <h2 class="guide-h2">Спосіб 3: INDEX + MATCH (універсальна класика для олімпіад)</h2>
+                        <p class="guide-p">Якщо на олімпіаді чи шкільному комп’ютері стоїть Excel 2016/2019 без <code>XLOOKUP</code>, зв’язка <code>INDEX + MATCH</code> дає ту саму свободу — можна шукати в будь-якому стовпці й повертати значення навіть <strong>лівіше</strong>. Вона працює у два кроки: <code>MATCH</code> знаходить номер рядка (наприклад, <code>2</code>), а <code>INDEX</code> бере 2-й елемент із потрібного стовпця.</p>
                         <div class="guide-code-block">
                             <div class="guide-code-head">
-                                <span class="guide-code-label">Знайти назву товару (стовпець B) або код (стовпець A) за ціною чи назвою</span>
+                                <span class="guide-code-label">Знайти ціну (стовпець C) за кодом із клітинки E2</span>
                                 <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
                             </div>
-                            <pre class="guide-pre lang-excel"><code>=INDEX($A$2:$A$5; MATCH(E2; $B$2:$B$5; 0))</code></pre>
+                            <pre class="guide-pre lang-excel"><code>=INDEX($C$2:$C$5; MATCH(E2; $A$2:$A$5; 0))</code></pre>
                         </div>
-                        <p class="guide-p">Якщо на олімпіаді або робочому комп’ютері стоїть Excel 2016/2019 без <code>XLOOKUP</code>, зв’язка <code>INDEX + MATCH</code> дає ту саму свободу: можна шукати в будь-якому стовпці й повертати значення навіть <strong>лівіше</strong> від шуканого.</p>
+                        <div class="guide-code-block">
+                            <div class="guide-code-head">
+                                <span class="guide-code-label">Пошук ліворуч: знайти код (стовпець A), якщо у F2 введено назву товару («Миша бездротова»)</span>
+                                <button type="button" class="guide-copy-btn" data-copy-code>Копіювати</button>
+                            </div>
+                            <pre class="guide-pre lang-excel"><code>=INDEX($A$2:$A$5; MATCH(F2; $B$2:$B$5; 0))</code></pre>
+                        </div>
                         <div class="guide-callout guide-callout-warn">
                             <div class="guide-callout-title">Чому VLOOKUP або MATCH повертає #N/A, хоча значення точно є?</div>
-                            <p>У 90% випадків причина одна з трьох: 1) зайвий пробіл наприкінці тексту (перевірте через TRIM), 2) в одній таблиці код збережено як число, а в іншій як текст, 3) забули зафіксувати діапазон довідника знаком $.</p>
+                            <p>У 90% випадків причина одна з трьох: 1) зайвий пробіл наприкінці тексту (прибирається функцією <code>TRIM</code>, яка видаляє зайві пробіли), 2) в одній таблиці код збережено як число, а в іншій як текст, 3) забув зафіксувати діапазон довідника знаком <code>$</code>.</p>
                         </div>
                     </section>
                     <section class="guide-section guide-sandbox-section" id="sandbox">
@@ -217,7 +224,7 @@
                         <h2 class="guide-h2">Часті запитання</h2>
                         <details class="guide-faq-item">
                             <summary>Як приховати помилку #N/A, якщо товару немає в довіднику?</summary>
-                            <p>У XLOOKUP просто передайте 4-й аргумент (наприклад &quot;Немає&quot; або 0). Для VLOOKUP та INDEX+MATCH обгорніть формулу в IFERROR: =IFERROR(VLOOKUP(E2; $A$2:$C$5; 3; 0); 0).</p>
+                            <p>У XLOOKUP просто передай 4-й аргумент (наприклад &quot;Немає&quot; або 0). Для VLOOKUP та INDEX+MATCH обгорни формулу в IFERROR: =IFERROR(VLOOKUP(E2; $A$2:$C$5; 3; 0); 0).</p>
                         </details>
                         <details class="guide-faq-item">
                             <summary>Коли варто ставити 1 (TRUE) замість 0 (FALSE) у VLOOKUP?</summary>
@@ -243,7 +250,7 @@
                     </div>
                     <div class="course-crosslink-card">
                         <div class="course-crosslink-body">
-                            <h3>Готові закріпити функції пошуку на задачах?</h3>
+                            <h3>Готовий закріпити функції пошуку на задачах?</h3>
                             <p>У відеокурсі Excel є окремі заняття з посилань, масивів і підстановок, а в архіві олімпіад — десятки практичних таблиць.</p>
                         </div>
                         <div class="course-crosslink-actions">
@@ -371,7 +378,7 @@
         }
     })();
     </script>
-    <script src="../../assets/js/guide-sandboxes.js?v=9539916c"></script>
+    <script src="../../assets/js/guide-sandboxes.js?v=eeb4f49c"></script>
 
     <footer id="footer" class="contact-area">
         <div class="footer-widget">
