@@ -202,6 +202,54 @@
       "videos": []
     },
     {
+      "year": "2026/2027",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "І",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/k198jhide93m75gb2bvb62ml64"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2026/2027",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "Юніори (6–7 класи)",
+      "stage": "І",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/a569v1ir6l1kdat0n83mo0hfc8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2026/2027",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/483ce1ov7l4rr4i6kqu71mrt98"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2025/2026",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -382,6 +430,142 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/19E1wLX-BLFHSapYxAhIE5yJHzFiDcQW2/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/bl581cfp5l3633rb5kjmsc6vg4"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/5drjigfmuh1rjedgqntep43tdc"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/ki6lkig4qd0bffb57oabs81lsc"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/vaa36eot8d0qb69ec6i8a01rn8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "Юніори (6–7 класи)",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/teoacj9ue15spbk8kaa0r3pmf4"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/o6k3nrb5cl3l1asrlo07rojeec"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "І",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/tcgekhg76t7n917ngk1k1nau0k"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "Юніори (6–7 класи)",
+      "stage": "І",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/ik5t22c2qh2tn9i1sra5prb2mg"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Фінал",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/4rjk1oeku110hc8qdomletdbdo"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/nsilfe17h52lf1eq2uekscu5bk"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2025/2026",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/26lv8j0oht2dr52pdqcekckomo"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/tp3lklmspp1e32j2pkec0529f4"
+        },
+        {
+          "label": "e-olymp (ІІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/lnkqorsg5l4obdtdlr8nj4a5lc"
         }
       ],
       "solutions": [],
@@ -666,6 +850,122 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/173t7I_n5rKOdypdRIwN7lFP8lYY01S0h/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/hecicp942l2kd9cgqh7bokhlpg"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/munel2q7ld40n2n6v0qfhe27po"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/7pal7d6qth7ft1jdnq85acus3c"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/usq0ahgogl2dpfc4hhhfeuav2o"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/85np4osmd51vveoskk8rirbbbc"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Харків",
+      "stage": "ІІ",
+      "city": "Харківська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/k0inliadpd7c599nthb75tt63c"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Фінал",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/pmdhf78mj55ofecckaavqkgr7g"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/tnfjfouqnp3dldjd6ou5g4hu20"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2024/2025",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/24gr96etbd11re61jhu6ail1tk"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/7dcuecq4793ftantmv1nu6ah74"
+        },
+        {
+          "label": "e-olymp (ІІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/g5om9rfp5t62falj0ai0k4h7ag"
         }
       ],
       "solutions": [],
@@ -1002,6 +1302,122 @@
       "videos": []
     },
     {
+      "year": "2023/2024",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Чернівці",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/tcpgi9022t7ut2ooor2mp6uemg"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/7vbd86nd01093b4ksou7e727n0"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/f5cmhad5m15cv1ah3h7g3j459k"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/36lqu9d6pd49t93s2vugkfojbc"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/fdmjp6ttnt7ll1faqt29rejleg"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Харків",
+      "stage": "ІІ",
+      "city": "Харківська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/ojpsg6utf918921d7skuiip0io"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Фінал",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/0dlh3f4e2h0u77dbnmtok7ric0"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/8tqosj276p1sf3k6fj1vlcbe0s"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2023/2024",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/4lq4io24k95v1adqbqprl3rnbo"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/8psf0r4r2l5595632onhnh2pmo"
+        },
+        {
+          "label": "e-olymp (ІІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/k66finjm1p6e38shar0im7g85k"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2022/2023",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -1218,6 +1634,186 @@
         {
           "label": "Критерії",
           "url": "https://drive.google.com/file/d/1XESpS6AGzdq6pyfK9wZH5dPQl2XOtxfx/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/pl80ki0lc5077dkoefklquuan4"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/mgpegl7odt0s5dvr8n0ns2slas"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/o7j9gjq4ph56le7jjecptmeaeg"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/iivuf4ir6p3g1410f6md6dslbk"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Вінницька обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/jasvf0pe1d6t11dr0ib6ojieh8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/dc6hmgdlit4sr3ld36shj2tvbc"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "м. Київ",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/uhi70r0lf53ob2umdo9l3br0r4"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/29918"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Харків",
+      "stage": "ІІ",
+      "city": "Харківська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/1bakue55ad76lfquo3k185f81o"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Хмельницький",
+      "stage": "ІІ",
+      "city": "Хмельницька обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/v81jh7utcd5gj8nou1l6atdpgc"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Фінал",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/htvfkb4au54jfdcoqb6dj8te54"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/fomo8efbu16r52grc0qbpsvo54"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/25i74vndkl1jp94l3mgch4v9lc"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/d5omqunj1h03t8rrrfvbv0qvho"
+        },
+        {
+          "label": "e-olymp (ІІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/6kdgl21m4p78ndmv8dgigi5gpk"
         }
       ],
       "solutions": [],
@@ -1559,6 +2155,10 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1OGB0GbMCWVzDyfN6JvgcUTM8kjPdU0Kx/view?usp=sharing"
+        },
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/2e33s538tt04bfko5e22nrqfrc"
         }
       ],
       "solutions": [
@@ -1585,6 +2185,10 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1-TRLswCJtuZYxNd-qF_20YWqcXj38th1/view?usp=sharing"
+        },
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/4n2nlk015h269ei34l2t45he1s"
         }
       ],
       "solutions": [
@@ -1599,6 +2203,42 @@
           "url": "https://www.youtube.com/watch?v=t8iMBUrDMUw"
         }
       ]
+    },
+    {
+      "year": "2021/2022",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/7hp12b518d63l47t6ad3nia0kc"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2021/2022",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/2s1hdh29b914jdrc5eulosni4g"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/urk9jlga7t45f1rlkd71t4d5m4"
+        }
+      ],
+      "solutions": [],
+      "videos": []
     },
     {
       "year": "2020/2021",
@@ -1670,13 +2310,57 @@
       "year": "2020/2021",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/l3kkotknip0nf1enhiup1o091g"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/dirm1lk68529r61esessdqf328"
+        },
+        {
+          "label": "e-olymp (спонсорський)",
+          "url": "https://eolymp.com/contests/20408"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/qu3n922hld30tdgk52u5bddkhs"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/nod5dn9sq573h5mrg50odp71q8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
       "note": "UOI",
       "stage": "ІІ · ІІ тур",
       "city": "—",
       "tasks": [
         {
           "label": "e-olymp",
-          "url": "https://www.e-olymp.com/uk/contests/19568"
+          "url": "https://eolymp.com/contests/19568"
         }
       ],
       "solutions": [],
@@ -1691,29 +2375,13 @@
       "year": "2020/2021",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
-      "note": "Юніорська та дівоча",
-      "stage": "ІІ тур",
-      "city": "—",
-      "tasks": [],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Дивитись",
-          "url": "https://www.youtube.com/watch?v=TCHtw2k13lc"
-        }
-      ]
-    },
-    {
-      "year": "2020/2021",
-      "category": "Інформатика",
-      "competition": "Олімпіада з інформатики",
       "note": "UOI",
       "stage": "ІІ · І тур",
       "city": "—",
       "tasks": [
         {
           "label": "e-olymp",
-          "url": "https://www.e-olymp.com/uk/contests/19354"
+          "url": "https://eolymp.com/contests/19354"
         }
       ],
       "solutions": [],
@@ -1728,29 +2396,13 @@
       "year": "2020/2021",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
-      "note": "Юніорська та дівоча",
-      "stage": "І тур",
-      "city": "—",
-      "tasks": [],
-      "solutions": [],
-      "videos": [
-        {
-          "label": "Дивитись",
-          "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"
-        }
-      ]
-    },
-    {
-      "year": "2020/2021",
-      "category": "Інформатика",
-      "competition": "Олімпіада з інформатики",
       "note": "UOI",
       "stage": "І",
       "city": "—",
       "tasks": [
         {
           "label": "e-olymp",
-          "url": "https://www.e-olymp.com/uk/contests/19337"
+          "url": "https://eolymp.com/contests/19337"
         }
       ],
       "solutions": [],
@@ -1758,6 +2410,80 @@
         {
           "label": "Дивитись",
           "url": "https://www.youtube.com/watch?v=ip0TqTnHBf8"
+        }
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Фінал",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/uc7s1ic1316phargo78objr6ok"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий · ІІІ тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/2elt9ancc16q30epp9pd6fuh3s"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий · ІІ тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/o1cqqqfr2548fdb31220me4sv8"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=TCHtw2k13lc"
+        }
+      ]
+    },
+    {
+      "year": "2020/2021",
+      "category": "Інформатика",
+      "competition": "Юніорська та дівоча олімпіада",
+      "note": "",
+      "stage": "Відбірковий · І тур",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://uoi.eolymp.space/contests/kq7fd6j7fd1e7dkbi5njq07dbg"
+        }
+      ],
+      "solutions": [],
+      "videos": [
+        {
+          "label": "Дивитись",
+          "url": "https://www.youtube.com/watch?v=CWj4YgOxvew"
         }
       ]
     },
@@ -2246,6 +2972,62 @@
         {
           "label": "Критерії",
           "url": "https://drive.google.com/file/d/1oLmWtIu7lltH_8fEeA4cg8crR-mWu01v/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2019/2020",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/slqff8natd7pde61qqfm0p290o"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/5jio00cd854c73hvjn288t4ioc"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2019/2020",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/6j18abc8j955v67m7aft9k1vp8"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/gispcfr0g56dn8fkrted0pbou8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2019/2020",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/15447"
         }
       ],
       "solutions": [],
@@ -2770,6 +3552,46 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/19mX4lNHQSpd2LlM9Z4Sc3Wm7bc3gYVes/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/nff5ud6uv10t7e68brt10beja4"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/3aek658ehh7mlciist07bl743g"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2018/2019",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/aqs12igt7111938cetkol8arps"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/8tn2c77n8l1g58euo82t93k2m8"
         }
       ],
       "solutions": [],
@@ -3339,6 +4161,78 @@
       "videos": []
     },
     {
+      "year": "2017/2018",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/vq1m41sem12p93cgb400fsdh48"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/eppfviht9d7l79ssl8r9q3bvh8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/er1kaubvq12al5fv32i9sv1jqg"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/eupgm4nlqh3q32hcuo8srugtt8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Дніпро",
+      "stage": "ІІ",
+      "city": "Дніпропетровська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/11599"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/9304"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2016/2017",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -3731,6 +4625,46 @@
           "url": "https://drive.google.com/file/d/11Qo7Mi0YixtHG9tbxRHh8qLm6X_nLh-0/view?usp=sharing"
         }
       ],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/7pc0u9gjbd34322e8pqq0cvb1g"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/6jpq8rfjq1037aiokb4fdauvtk"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/i8n32d8mi13i19lfqpttc52vp4"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/joa65b6ped7af530o2vn07psu0"
+        }
+      ],
+      "solutions": [],
       "videos": []
     },
     {
@@ -4159,6 +5093,46 @@
       ]
     },
     {
+      "year": "2015/2016",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/3re9r26t5575ff1vnluvv5dspo"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/onvcrpr6vd1fv321r279qn3mo4"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2015/2016",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/pehcifsqu15t9dalqg6p48882k"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/2lb31rujs10hv5fa0hm9mlohfo"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2014/2015",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -4481,6 +5455,122 @@
       ]
     },
     {
+      "year": "2014/2015",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Херсон",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/5374"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/5511"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/j98lvo8ndt6373nfprb2e89srs"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/aeqcujg3vd4jr01jcfflqhmrd8"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/5171"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/5172"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Дніпропетровська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/4869"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/4752"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2014/2015",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Бердичів",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "8 клас",
+          "url": "https://eolymp.com/contests/4822"
+        },
+        {
+          "label": "9 клас",
+          "url": "https://eolymp.com/contests/4824"
+        },
+        {
+          "label": "10 клас",
+          "url": "https://eolymp.com/contests/4848"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2013/2014",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -4789,6 +5879,110 @@
       "videos": []
     },
     {
+      "year": "2013/2014",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/i512fhvo3d5ctbcdrl0ejnaf0c"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/7fk66doroh61j2l2mtqpeje7qs"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2013/2014",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/3763"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/3764"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2013/2014",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Дніпро",
+      "stage": "ІІ",
+      "city": "Дніпропетровська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/3669"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2013/2014",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "Область",
+          "url": "https://eolymp.com/contests/3291"
+        },
+        {
+          "label": "м. Житомир",
+          "url": "https://eolymp.com/contests/3615"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2013/2014",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Бердичів",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "8 клас",
+          "url": "https://eolymp.com/contests/3120"
+        },
+        {
+          "label": "9 клас",
+          "url": "https://eolymp.com/contests/3121"
+        },
+        {
+          "label": "10 клас",
+          "url": "https://eolymp.com/contests/3122"
+        },
+        {
+          "label": "11 клас",
+          "url": "https://eolymp.com/contests/3123"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2012/2013",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -5048,6 +6242,122 @@
       "videos": []
     },
     {
+      "year": "2012/2013",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Луганськ",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/2470"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/2475"
+        },
+        {
+          "label": "Повний набір",
+          "url": "https://eolymp.com/contests/3829"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2012/2013",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://uoi.eolymp.space/contests/dhu20ns8b50p16jdj85vlduf08"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://uoi.eolymp.space/contests/ctq2lm1u1l4pn910scfjjfhro4"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2012/2013",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/2272"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/2273"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2012/2013",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "Потік 1",
+          "url": "https://eolymp.com/contests/2143"
+        },
+        {
+          "label": "Потік 2",
+          "url": "https://eolymp.com/contests/2144"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2012/2013",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Бердичів та район",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "8 клас",
+          "url": "https://eolymp.com/contests/1887"
+        },
+        {
+          "label": "9 клас",
+          "url": "https://eolymp.com/contests/1888"
+        },
+        {
+          "label": "10 клас",
+          "url": "https://eolymp.com/contests/1889"
+        },
+        {
+          "label": "11 клас",
+          "url": "https://eolymp.com/contests/1890"
+        },
+        {
+          "label": "Район",
+          "url": "https://eolymp.com/contests/2177"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
       "year": "2011/2012",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
@@ -5247,6 +6557,454 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/file/d/1nvSp5RZ7-171Fw-jLfUAi5br_b9ryGj7/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Вінниця",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/1618"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/1654"
+        },
+        {
+          "label": "Повний набір",
+          "url": "https://eolymp.com/contests/3823"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Сімферополь",
+      "stage": "ІІІ",
+      "city": "АР Крим",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/1540"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/1541"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Донецька обл.",
+      "tasks": [
+        {
+          "label": "І тур (10–11 кл.)",
+          "url": "https://eolymp.com/contests/1571"
+        },
+        {
+          "label": "ІІ тур (8–9 кл.)",
+          "url": "https://eolymp.com/contests/1572"
+        },
+        {
+          "label": "ІІ тур (10–11 кл.)",
+          "url": "https://eolymp.com/contests/1573"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/1465"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/1472"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Донецька обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/1433"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "Потік 1",
+          "url": "https://eolymp.com/contests/1294"
+        },
+        {
+          "label": "Потік 2",
+          "url": "https://eolymp.com/contests/1296"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2011/2012",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Бердичів",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "8 клас",
+          "url": "https://eolymp.com/contests/1121"
+        },
+        {
+          "label": "9 клас",
+          "url": "https://eolymp.com/contests/1122"
+        },
+        {
+          "label": "10 клас",
+          "url": "https://eolymp.com/contests/1120"
+        },
+        {
+          "label": "11 клас",
+          "url": "https://eolymp.com/contests/1119"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2010/2011",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Черкаси",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/758"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/759"
+        },
+        {
+          "label": "Повний набір",
+          "url": "https://eolymp.com/contests/3827"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2010/2011",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Донецька обл.",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/610"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/611"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2010/2011",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/526"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/527"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2010/2011",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "Потік 1",
+          "url": "https://eolymp.com/contests/420"
+        },
+        {
+          "label": "Потік 2",
+          "url": "https://eolymp.com/contests/419"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2010/2011",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Бердичів",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "9 клас",
+          "url": "https://eolymp.com/contests/358"
+        },
+        {
+          "label": "10 клас",
+          "url": "https://eolymp.com/contests/360"
+        },
+        {
+          "label": "11 клас",
+          "url": "https://eolymp.com/contests/359"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2009/2010",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Київ",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/2328"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/2329"
+        },
+        {
+          "label": "Повний набір",
+          "url": "https://eolymp.com/contests/3824"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2009/2010",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/126"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/127"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2009/2010",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Донецька обл.",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/537"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2009/2010",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Бердичів",
+      "stage": "ІІ",
+      "city": "Житомирська обл.",
+      "tasks": [
+        {
+          "label": "9 клас",
+          "url": "https://eolymp.com/contests/14"
+        },
+        {
+          "label": "10 клас",
+          "url": "https://eolymp.com/contests/15"
+        },
+        {
+          "label": "11 клас",
+          "url": "https://eolymp.com/contests/16"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2008/2009",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Хмельницький",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/3836"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2007/2008",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Львів",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/3848"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2006/2007",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Кременчук",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/3849"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2004/2005",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Рівне",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/3869"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2003/2004",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Харків",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp (І тур)",
+          "url": "https://eolymp.com/contests/666"
+        },
+        {
+          "label": "e-olymp (ІІ тур)",
+          "url": "https://eolymp.com/contests/667"
+        },
+        {
+          "label": "Повний набір",
+          "url": "https://eolymp.com/contests/3865"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "1999/2000",
+      "category": "Інформатика",
+      "competition": "Олімпіада з інформатики",
+      "note": "м. Київ",
+      "stage": "IV",
+      "city": "—",
+      "tasks": [
+        {
+          "label": "e-olymp",
+          "url": "https://eolymp.com/contests/3874"
         }
       ],
       "solutions": [],
