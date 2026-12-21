@@ -205,48 +205,75 @@
       "year": "2026/2027",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
-      "note": "",
+      "note": "25 жовтня 2026",
       "stage": "І",
       "city": "Єдині завдання",
       "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1m57JmmTZC3EJ6ixTZNGfXCRoSMwiFjdg/view?usp=sharing"
+        },
         {
           "label": "e-olymp",
           "url": "https://uoi.eolymp.space/contests/k198jhide93m75gb2bvb62ml64"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Розбір (PDF)",
+          "url": "https://drive.google.com/file/d/1Tpvy4ejvoVYOSUfc016y4vmlBMHfLURD/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
       "year": "2026/2027",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
-      "note": "Юніори (6–7 класи)",
+      "note": "25 жовтня 2026 · Юніори (6–7 класи)",
       "stage": "І",
       "city": "Єдині завдання",
       "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/192LNJRL8LFwy_-eshjh_pDeZ_nQqtBUm/view?usp=sharing"
+        },
         {
           "label": "e-olymp",
           "url": "https://uoi.eolymp.space/contests/a569v1ir6l1kdat0n83mo0hfc8"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Розбір (PDF)",
+          "url": "https://drive.google.com/file/d/19cqmH1nltxoKXwZ7ZN8egDGUUiZZvdep/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
       "year": "2026/2027",
       "category": "Інформатика",
       "competition": "Юніорська та дівоча олімпіада",
-      "note": "",
+      "note": "6 грудня 2026",
       "stage": "Відбірковий",
       "city": "—",
       "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1Vzp82FioQGaIOihxP-p5CsHuDqQQ3fOf/view?usp=sharing"
+        },
         {
           "label": "e-olymp (І тур)",
           "url": "https://uoi.eolymp.space/contests/483ce1ov7l4rr4i6kqu71mrt98"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Розбір (PDF)",
+          "url": "https://drive.google.com/file/d/1R3vN7NCWb5xfEIankFH6QTOmCkeuLvKN/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
