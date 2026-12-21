@@ -43,13 +43,26 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 30. Групування І — it:olymp","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/sFojOTHRSUg","contentUrl":"https://youtu.be/sFojOTHRSUg","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи можна групувати за кількома стовпцями одночасно?","acceptedAnswer":{"@type":"Answer","text":"Так: GROUP BY year, region створить окрему групу для кожної унікальної пари (рік + область)."}},{"@type":"Question","name":"Як порахувати кількість унікальних клієнтів у кожному місті?","acceptedAnswer":{"@type":"Answer","text":"Використай COUNT(DISTINCT customer_id) всередині SELECT разом із GROUP BY city."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZYL44995F3');
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
     </script>
 </head>
 <body class="page-course page-guide course-theme-access">
@@ -445,5 +458,6 @@ ORDER BY products_count DESC;</code></pre>
     <script src="../../assets/js/slick.min.js"></script>
     <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
     <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
 </body>
 </html>

@@ -43,13 +43,26 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 2. Пошук та заміна — it:olymp","description":"Шпаргалка Пошук і заміна (Ctrl+H) у Microsoft Word: спецсимволи ^p, ^l, ^t, ^s, ^&, видалення зайвих пробілів і порожніх абзаців та знаки підстановки.","thumbnailUrl":"https://i.ytimg.com/vi/rRCrPCvcGIE/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/rRCrPCvcGIE","contentUrl":"https://youtu.be/rRCrPCvcGIE","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як поміняти колір або стиль лише знайденого тексту, не змінюючи самі слова?","acceptedAnswer":{"@type":"Answer","text":"У полі «Замінити на» залиш порожньо (або впиши ^&), натисни Більше >> → Формат → Шрифт/Стиль і обери потрібне оформлення."}},{"@type":"Question","name":"Як вставити звичайні «ялинки» або тире замість дефіса?","acceptedAnswer":{"@type":"Answer","text":"Для довгого тире між пробілами шукай « - » (пробіл-дефіс-пробіл) і замінюй на «^s— » (нерозривний пробіл + довге тире Alt+0151 + пробіл). А щоб перетворити прямі лапки \"...\" на українські «ялинки» — просто увімкни в Word Файл → Параметри → Правопис → Параметри автовиправлення → Автоформат під час вводу → «Прямі лапки на парні», і заміни \" на \" через Ctrl+H!"}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZYL44995F3');
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
     </script>
 </head>
 <body class="page-course page-guide course-theme-word">
@@ -437,5 +450,6 @@
     <script src="../../assets/js/slick.min.js"></script>
     <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
     <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
 </body>
 </html>

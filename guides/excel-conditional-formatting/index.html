@@ -43,13 +43,26 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 18. Умовне форматування — it:olymp","description":"Як виділити весь рядок в Excel за умовою в одному стовпці, підсвітити дублікати, прострочені дати й максимуми — покрокова шпаргалка з прикладами формул.","thumbnailUrl":"https://i.ytimg.com/vi/4csAofKSBoA/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/4csAofKSBoA","contentUrl":"https://youtu.be/4csAofKSBoA","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чому правило «з’їхало» на один рядок вниз?","acceptedAnswer":{"@type":"Answer","text":"Скоріш за все, ти виділив таблицю разом із заголовком (A1:E50), але в формулі написав $D2 замість $D1. Номер рядка у формулі завжди має збігатися з першим рядком виділення."}},{"@type":"Question","name":"Як швидко перевірити, які клітинки мають умовне форматування?","acceptedAnswer":{"@type":"Answer","text":"Натисни Ctrl+G → Виділити… → Умовні формати (або відкрий Керування правилами → Показати правила для: Цей аркуш)."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZYL44995F3');
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
     </script>
 </head>
 <body class="page-course page-guide course-theme-excel">
@@ -424,5 +437,6 @@
     <script src="../../assets/js/slick.min.js"></script>
     <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
     <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
 </body>
 </html>

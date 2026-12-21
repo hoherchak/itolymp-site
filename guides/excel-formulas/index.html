@@ -43,13 +43,26 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 5. Посилання та формули — it:olymp","description":"Шпаргалка найважливіших формул Microsoft Excel українською: SUM, AVERAGE, IF, SUMIFS, COUNTIFS, VLOOKUP, XLOOKUP, INDEX+MATCH, IFERROR — з прикладами та поясненням роздільника крапка з комою.","thumbnailUrl":"https://i.ytimg.com/vi/PDU2LLc7W-4/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/PDU2LLc7W-4","contentUrl":"https://youtu.be/PDU2LLc7W-4","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи потрібно перекладати назви функцій Excel українською?","acceptedAnswer":{"@type":"Answer","text":"Ні. В українській локалізації Microsoft Excel використовуються оригінальні англійські назви функцій (SUM, IF, VLOOKUP, SUMIFS тощо), змінюється лише мова підказок та роздільник аргументів (;)."}},{"@type":"Question","name":"Що краще використовувати: SUMIF чи SUMIFS?","acceptedAnswer":{"@type":"Answer","text":"Краще звикнути до SUMIFS навіть для однієї умови: у ній порядок аргументів стабільний (спершу діапазон суми, потім пари умов), і пізніше легко додати другу умову без переписування формули."}},{"@type":"Question","name":"Чому з’являється помилка #NAME? (#ІМ’Я?)?","acceptedAnswer":{"@type":"Answer","text":"Найчастіше через одрук у назві функції, текстове значення без лапок \"...\" або використання функції XLOOKUP у старій версії Excel (до 2021/365)."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZYL44995F3');
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
     </script>
 </head>
 <body class="page-course page-guide course-theme-excel">
@@ -458,5 +471,6 @@
     <script src="../../assets/js/slick.min.js"></script>
     <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
     <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
 </body>
 </html>

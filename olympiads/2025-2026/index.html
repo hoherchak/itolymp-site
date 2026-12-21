@@ -41,13 +41,26 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Олімпіади з ІТ · 2025/2026","description":"Архів олімпіад з інформаційних технологій за 2025/2026 навчальний рік (Етапів: 14 · відеорозборів it:olymp: 2): умови завдань, критерії оцінювання, авторські розв'язки та відеорозбори.","url":"https://itolymp.com/olympiads/2025-2026/","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Архів олімпіад","item":"https://itolymp.com/olympiads/"},{"@type":"ListItem","position":3,"name":"2025/2026 навч. рік","item":"https://itolymp.com/olympiads/2025-2026/"}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZYL44995F3');
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
     </script>
 </head>
 <body class="page-olympiads page-olympiad-slice">
@@ -523,5 +536,6 @@
     <script src="../../assets/js/slick.min.js"></script>
     <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
     <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
 </body>
 </html>

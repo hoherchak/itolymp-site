@@ -43,13 +43,26 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 22. Прості запити — it:olymp","description":"Повна коротка шпаргалка SQL українською: порядок виконання SELECT, фільтри WHERE (IN, BETWEEN, LIKE, IS NULL), агрегація GROUP BY/HAVING, JOIN та сортування — з прикладами.","thumbnailUrl":"https://i.ytimg.com/vi/b_NJb-2ZJEA/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/b_NJb-2ZJEA","contentUrl":"https://youtu.be/b_NJb-2ZJEA","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чим відрізняється синтаксис SQL у MS Access від SQLite?","acceptedAnswer":{"@type":"Answer","text":"У MS Access для шаблонів LIKE використовується * і ? (замість % і _ у стандартному SQL/SQLite), для обмеження кількості — SELECT TOP 10 (замість LIMIT 10), а при 3+ таблицях JOIN треба брати в дужки."}},{"@type":"Question","name":"Чи чутливий SQL до регістру ключових слів?","acceptedAnswer":{"@type":"Answer","text":"Ключові слова (SELECT, FROM, WHERE) нечутливі до регістру — писати їх ВЕЛИКИМИ літерами прийнято для читабельності. А от порівняння тексту всередині лапок у SQLite може залежати від регістру (особливо для кирилиці)."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZYL44995F3');
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
     </script>
 </head>
 <body class="page-course page-guide course-theme-access">
@@ -463,5 +476,6 @@ ORDER BY region;</code></pre>
     <script src="../../assets/js/slick.min.js"></script>
     <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
     <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
 </body>
 </html>

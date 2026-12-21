@@ -43,13 +43,26 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 27. Об'єднання І — it:olymp","description":"Пояснення всіх типів JOIN у SQL на наочних міні-таблицях: INNER JOIN, LEFT JOIN, пошук записів без пари (IS NULL), з’єднання 3+ таблиць та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/nUyO7saJ3Xc/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/nUyO7saJ3Xc","contentUrl":"https://youtu.be/nUyO7saJ3Xc","inLanguage":"uk"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чим відрізняється JOIN від INNER JOIN?","acceptedAnswer":{"@type":"Answer","text":"Нічим — у стандартному SQL слово INNER є необов’язковим, тому JOIN і INNER JOIN працюють абсолютно однаково."}},{"@type":"Question","name":"Коли потрібен SELF JOIN (з’єднання таблиці самої із собою)?","acceptedAnswer":{"@type":"Answer","text":"Коли рядки однієї таблиці посилаються одне на одного (наприклад, співробітник → керівник manager_id) або потрібно знайти пари різних товарів з однаковою ціною (a.price = b.price AND a.id < b.id)."}}]}</script>
     <script data-ad-client="ca-pub-9006985475258741" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics (production domain only) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-ZYL44995F3');
+      (function () {
+        var host = (window.location && window.location.hostname || '').toLowerCase();
+        var isProd = host === 'itolymp.com' || host === 'www.itolymp.com';
+        window.__itolympGaEnabled = isProd;
+        window.itolympTrack = function (eventName, params) {
+          if (!isProd || !eventName) return;
+          gtag('event', eventName, params || {});
+        };
+        if (!isProd) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZYL44995F3';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-ZYL44995F3');
+      })();
     </script>
 </head>
 <body class="page-course page-guide course-theme-access">
@@ -480,5 +493,6 @@ WHERE t.year = 2026;</code></pre>
     <script src="../../assets/js/slick.min.js"></script>
     <script src="../../assets/js/jquery.magnific-popup.min.js"></script>
     <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/analytics.js?v=3e4a6b29"></script>
 </body>
 </html>

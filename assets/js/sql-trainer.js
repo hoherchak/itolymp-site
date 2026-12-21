@@ -3721,9 +3721,33 @@
         elResultsWrap.innerHTML = renderTableHtml(last.columns, last.values, 200);
     }
 
-    function handleTaskPassed(task, expectedRowCount, elapsedMs) {
+    function trackSqlEvent(eventName, extra) {
+        if (typeof window.itolympTrack !== 'function') return;
+        var db = getActiveDb();
+        var task = getActiveTask();
+        var payload = {
+            db_id: db ? String(db.id || '') : '',
+            task_id: task ? String(task.id || '') : '',
+            mode: activeMode || 'sql',
+        };
+        if (extra) {
+            for (var k in extra) {
+                if (Object.prototype.hasOwnProperty.call(extra, k)) {
+                    payload[k] = extra[k];
+                }
+            }
+        }
+        window.itolympTrack(eventName, payload);
+    }
+
+    function handleTaskPassed(task, expectedRowCount, elapsedMs, mode) {
+        var wasAlreadySolved = !!solvedMap[task.id];
         solvedMap[task.id] = true;
         saveJson(STORAGE_SOLVED_KEY, solvedMap);
+        trackSqlEvent('sql_task_solved', {
+            mode: mode || activeMode || 'sql',
+            first_time: !wasAlreadySolved,
+        });
         renderProgress();
         renderDbTabs();
         renderTaskList();
@@ -3760,8 +3784,10 @@
 
     function executeQbeQuery(shouldCheck) {
         if (!dbInstance) return;
+        var action = shouldCheck ? 'check' : 'run';
         var compiled = compileQbeToSql(qbeState);
         if (compiled.error) {
+            trackSqlEvent('sql_query_run', { mode: 'qbe', action: action, status: 'error' });
             var compHeading = qbeState.tables.length === 0 ? 'Бланк запиту ще не заповнено' : 'Помилка налаштування бланка';
             var compAiCtx = qbeState.tables.length > 0
                 ? {
@@ -3786,6 +3812,7 @@
         try {
             userResults = dbInstance.exec(compiled.sql);
         } catch (err) {
+            trackSqlEvent('sql_query_run', { mode: 'qbe', action: action, status: 'error' });
             var execHeading = 'Помилка виконання запиту';
             var execMsg = err && err.message ? String(err.message) : String(err);
             showFeedback('error', execHeading, '<code>' + escHtml(execMsg) + '</code>', {
@@ -3803,6 +3830,7 @@
         renderQueryResults(userResults, elapsed);
 
         if (!shouldCheck) {
+            trackSqlEvent('sql_query_run', { mode: 'qbe', action: 'run', status: 'ok' });
             clearFeedback();
             return;
         }
@@ -3821,8 +3849,10 @@
         var verdict = compareResults(actual, expected, !!task.order_sensitive, 'qbe');
 
         if (verdict.ok) {
-            handleTaskPassed(task, expected.values.length, elapsed);
+            trackSqlEvent('sql_query_run', { mode: 'qbe', action: 'check', status: 'passed' });
+            handleTaskPassed(task, expected.values.length, elapsed, 'qbe');
         } else {
+            trackSqlEvent('sql_query_run', { mode: 'qbe', action: 'check', status: 'failed' });
             showFeedback('warn', verdict.heading, verdict.body, {
                 mode: 'qbe',
                 db: getActiveDb(),
@@ -3837,6 +3867,7 @@
 
     function executeUserSql(shouldCheck) {
         if (!dbInstance) return;
+        var action = shouldCheck ? 'check' : 'run';
         var sql = elEditor.value.trim();
         if (!sql) {
             showFeedback('error', 'Редактор порожній', 'Введіть SQL-запит перед запуском.');
@@ -3850,6 +3881,7 @@
         try {
             userResults = dbInstance.exec(sql);
         } catch (err) {
+            trackSqlEvent('sql_query_run', { mode: 'sql', action: action, status: 'error' });
             var errMsg = err.message || String(err);
             showFeedback(
                 'error',
@@ -3872,6 +3904,7 @@
         renderQueryResults(userResults, elapsed);
 
         if (!shouldCheck) {
+            trackSqlEvent('sql_query_run', { mode: 'sql', action: 'run', status: 'ok' });
             clearFeedback();
             return;
         }
@@ -3890,8 +3923,10 @@
         var verdict = compareResults(actual, expected, !!task.order_sensitive, 'sql');
 
         if (verdict.ok) {
-            handleTaskPassed(task, expected.values.length, elapsed);
+            trackSqlEvent('sql_query_run', { mode: 'sql', action: 'check', status: 'passed' });
+            handleTaskPassed(task, expected.values.length, elapsed, 'sql');
         } else {
+            trackSqlEvent('sql_query_run', { mode: 'sql', action: 'check', status: 'failed' });
             showFeedback('warn', verdict.heading, verdict.body, {
                 mode: 'sql',
                 db: getActiveDb(),
@@ -4592,6 +4627,7 @@
             var mode = btn.getAttribute('data-mode');
             if (mode && mode !== activeMode) {
                 setMode(mode, { isInit: false });
+                trackSqlEvent('sql_mode_switch', { mode: mode });
             }
         });
     }
@@ -5232,6 +5268,9 @@
 
     elQbeBtnHint.addEventListener('click', function () {
         elQbeHintBox.hidden = !elQbeHintBox.hidden;
+        if (!elQbeHintBox.hidden) {
+            trackSqlEvent('sql_hint_open', { mode: 'qbe' });
+        }
     });
 
     if (elQbeBtnSql && elQbeSqlPreview) {
@@ -5251,6 +5290,9 @@
 
     elSqlBtnHint.addEventListener('click', function () {
         elSqlHintBox.hidden = !elSqlHintBox.hidden;
+        if (!elSqlHintBox.hidden) {
+            trackSqlEvent('sql_hint_open', { mode: 'sql' });
+        }
     });
 
     if (elMobileKbdBar) {
