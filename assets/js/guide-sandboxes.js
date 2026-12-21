@@ -40,6 +40,179 @@
         return sqlPromise;
     }
 
+    function buildErHtml(er) {
+        if (!er || !er.tables || !er.tables.length) return '';
+        var layout = er.layout || 'pair';
+        var cards = er.tables.map(function (tbl, idx) {
+            var cols = (tbl.cols || []).map(function (col) {
+                var key = col.key || '';
+                var badge = key === 'PK'
+                    ? '<span class="gsb-er-key is-pk" title="Первинний ключ">PK</span>'
+                    : (key === 'FK' ? '<span class="gsb-er-key is-fk" title="Зовнішній ключ">FK</span>' : '');
+                return '<button type="button" class="gsb-er-col' + (key ? ' has-' + key.toLowerCase() : '') + '" data-er-col="' + esc(col.name) + '" data-er-insert="' + esc(col.name) + '" title="Вставити ' + esc(col.name) + ' у запит">' +
+                    '<span class="gsb-er-col-left">' + badge + '<span class="gsb-er-col-name">' + esc(col.name) + '</span></span>' +
+                    (col.type ? '<span class="gsb-er-col-type">' + esc(col.type) + '</span>' : '') +
+                '</button>';
+            }).join('');
+            return '<div class="gsb-er-table" data-er-table="' + esc(tbl.name) + '" data-er-slot="' + idx + '">' +
+                '<button type="button" class="gsb-er-head" data-er-insert="' + esc(tbl.name) + '" title="Вставити ' + esc(tbl.name) + ' у запит">' + esc(tbl.name) + '</button>' +
+                '<div class="gsb-er-cols">' + cols + '</div>' +
+            '</div>';
+        }).join('');
+
+        return '<div class="gsb-er" data-gsb-er>' +
+            '<div class="gsb-er-bar">' +
+                '<span class="gsb-er-title">Схема даних</span>' +
+                '<span class="gsb-er-legend">' +
+                    '<span><i class="gsb-er-dot is-pk"></i>PK</span>' +
+                    '<span><i class="gsb-er-dot is-fk"></i>FK</span>' +
+                    '<span class="gsb-er-tip">· натисни поле, щоб вставити</span>' +
+                '</span>' +
+            '</div>' +
+            '<div class="gsb-er-canvas layout-' + esc(layout) + '" data-gsb-er-canvas>' +
+                '<svg class="gsb-er-svg" data-gsb-er-svg aria-hidden="true"></svg>' +
+                '<div class="gsb-er-grid layout-' + esc(layout) + '">' + cards + '</div>' +
+            '</div>' +
+        '</div>';
+    }
+
+    function wireErDiagram(root, er, ta, autoResize) {
+        var canvas = root.querySelector('[data-gsb-er-canvas]');
+        var svg = root.querySelector('[data-gsb-er-svg]');
+        if (!canvas || !svg) return;
+        var relations = (er && er.relations) || [];
+        var hoveredTable = null;
+
+        function fmt(n) { return Math.round(n * 10) / 10; }
+
+        function drawLines() {
+            var cr = canvas.getBoundingClientRect();
+            if (!cr.width || !cr.height) return;
+            svg.setAttribute('viewBox', '0 0 ' + fmt(cr.width) + ' ' + fmt(cr.height));
+            svg.setAttribute('width', fmt(cr.width));
+            svg.setAttribute('height', fmt(cr.height));
+
+            var parts = [];
+            relations.forEach(function (rel) {
+                var fromCard = canvas.querySelector('[data-er-table="' + rel.fromTable + '"]');
+                var toCard = canvas.querySelector('[data-er-table="' + rel.toTable + '"]');
+                if (!fromCard || !toCard) return;
+                var fromRow = fromCard.querySelector('[data-er-col="' + rel.fromCol + '"]') || fromCard;
+                var toRow = toCard.querySelector('[data-er-col="' + rel.toCol + '"]') || toCard;
+
+                var fc = fromCard.getBoundingClientRect();
+                var tc = toCard.getBoundingClientRect();
+                var fr = fromRow.getBoundingClientRect();
+                var tr = toRow.getBoundingClientRect();
+
+                var fLeft = fc.left - cr.left, fRight = fc.right - cr.left, fTop = fc.top - cr.top, fBot = fc.bottom - cr.top;
+                var tLeft = tc.left - cr.left, tRight = tc.right - cr.left, tTop = tc.top - cr.top, tBot = tc.bottom - cr.top;
+                var fy = (fr.top + fr.bottom) / 2 - cr.top;
+                var ty = (tr.top + tr.bottom) / 2 - cr.top;
+                var fMidY = (fTop + fBot) / 2, tMidY = (tTop + tBot) / 2;
+                var sameRow = Math.abs(fMidY - tMidY) < Math.max(fc.height, tc.height) * 0.72;
+
+                var d = '', x1, y1, x2, y2, oneX, oneY, manyX, manyY;
+                if (sameRow) {
+                    var fromIsLeft = (fLeft + fRight) < (tLeft + tRight);
+                    if (fromIsLeft) {
+                        x1 = fRight; y1 = fy;
+                        x2 = tLeft; y2 = ty;
+                        var cx = (x1 + x2) / 2;
+                        d = 'M ' + fmt(x1) + ' ' + fmt(y1) + ' C ' + fmt(cx) + ' ' + fmt(y1) + ', ' + fmt(cx) + ' ' + fmt(y2) + ', ' + fmt(x2) + ' ' + fmt(y2);
+                        oneX = x1 + 9; oneY = y1 - 8;
+                        manyX = x2 - 10; manyY = y2 - 8;
+                    } else {
+                        x1 = fLeft; y1 = fy;
+                        x2 = tRight; y2 = ty;
+                        var cxR = (x1 + x2) / 2;
+                        d = 'M ' + fmt(x1) + ' ' + fmt(y1) + ' C ' + fmt(cxR) + ' ' + fmt(y1) + ', ' + fmt(cxR) + ' ' + fmt(y2) + ', ' + fmt(x2) + ' ' + fmt(y2);
+                        oneX = x1 - 9; oneY = y1 - 8;
+                        manyX = x2 + 10; manyY = y2 - 8;
+                    }
+                } else {
+                    // Upper table connecting down into lower centered bridge table
+                    var fromCenterX = (fLeft + fRight) / 2;
+                    var toCenterX = (tLeft + tRight) / 2;
+                    var rad = 10;
+                    if (fromCenterX < toCenterX) {
+                        x1 = Math.max(fLeft + 18, Math.min(fLeft + fc.width * 0.35, tLeft - 20));
+                        y1 = fBot;
+                        x2 = tLeft;
+                        y2 = ty;
+                        var rL = Math.min(rad, Math.max(4, (x2 - x1) / 2), Math.max(4, (y2 - y1) / 2));
+                        d = 'M ' + fmt(x1) + ' ' + fmt(y1) + ' L ' + fmt(x1) + ' ' + fmt(y2 - rL) + ' Q ' + fmt(x1) + ' ' + fmt(y2) + ' ' + fmt(x1 + rL) + ' ' + fmt(y2) + ' L ' + fmt(x2) + ' ' + fmt(y2);
+                        oneX = x1 + 10; oneY = y1 + 11;
+                        manyX = x2 - 11; manyY = y2 - 9;
+                    } else {
+                        x1 = Math.min(fRight - 18, Math.max(fRight - fc.width * 0.35, tRight + 20));
+                        y1 = fBot;
+                        x2 = tRight;
+                        y2 = ty;
+                        var rR = Math.min(rad, Math.max(4, (x1 - x2) / 2), Math.max(4, (y2 - y1) / 2));
+                        d = 'M ' + fmt(x1) + ' ' + fmt(y1) + ' L ' + fmt(x1) + ' ' + fmt(y2 - rR) + ' Q ' + fmt(x1) + ' ' + fmt(y2) + ' ' + fmt(x1 - rR) + ' ' + fmt(y2) + ' L ' + fmt(x2) + ' ' + fmt(y2);
+                        oneX = x1 - 10; oneY = y1 + 11;
+                        manyX = x2 + 11; manyY = y2 - 9;
+                    }
+                }
+
+                var isHi = hoveredTable && (hoveredTable === rel.fromTable || hoveredTable === rel.toTable);
+                var cls = 'gsb-er-edge' + (isHi ? ' is-hi' : '');
+                parts.push(
+                    '<g class="' + cls + '">' +
+                        '<path class="gsb-er-path" d="' + d + '"/>' +
+                        '<circle class="gsb-er-node" cx="' + fmt(x1) + '" cy="' + fmt(y1) + '" r="3"/>' +
+                        '<circle class="gsb-er-node" cx="' + fmt(x2) + '" cy="' + fmt(y2) + '" r="3"/>' +
+                        '<text class="gsb-er-card-mark" x="' + fmt(oneX) + '" y="' + fmt(oneY) + '" text-anchor="middle" dominant-baseline="central">1</text>' +
+                        '<text class="gsb-er-card-mark is-many" x="' + fmt(manyX) + '" y="' + fmt(manyY) + '" text-anchor="middle" dominant-baseline="central">∞</text>' +
+                    '</g>'
+                );
+            });
+            svg.innerHTML = parts.join('');
+        }
+
+        canvas.querySelectorAll('[data-er-table]').forEach(function (card) {
+            card.addEventListener('mouseenter', function () {
+                hoveredTable = card.dataset.erTable;
+                drawLines();
+            });
+            card.addEventListener('mouseleave', function () {
+                hoveredTable = null;
+                drawLines();
+            });
+        });
+
+        canvas.querySelectorAll('[data-er-insert]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var tok = btn.dataset.erInsert || '';
+                if (!tok || !ta) return;
+                var start = ta.selectionStart || 0;
+                var end = ta.selectionEnd || 0;
+                var val = ta.value || '';
+                var needsSpaceBefore = start > 0 && /[A-Za-z0-9_]$/.test(val.slice(0, start));
+                var ins = (needsSpaceBefore ? ' ' : '') + tok;
+                ta.value = val.slice(0, start) + ins + val.slice(end);
+                var caret = start + ins.length;
+                ta.focus();
+                try { ta.setSelectionRange(caret, caret); } catch (e) {}
+                if (autoResize) autoResize();
+                btn.classList.add('is-flashed');
+                setTimeout(function () { btn.classList.remove('is-flashed'); }, 350);
+            });
+        });
+
+        if (typeof ResizeObserver === 'function') {
+            var ro = new ResizeObserver(drawLines);
+            ro.observe(canvas);
+        }
+        window.addEventListener('resize', drawLines);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(drawLines);
+        }
+        requestAnimationFrame(drawLines);
+        drawLines();
+    }
+
     function initSqlSandbox(root, cfg) {
         var presets = cfg.presets || [];
         var schemaSql = cfg.schema || '';
@@ -49,13 +222,13 @@
             return '<button type="button" class="gsb-chip' + (idx === 0 ? ' is-active' : '') + '" data-sql-preset="' + idx + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '">' + esc(p.label) + '</button>';
         }).join('');
 
-        var tablesHint = cfg.tables_hint
-            ? '<div class="gsb-schema-hint">' + esc(cfg.tables_hint) + '</div>'
-            : '';
+        var erHtml = cfg.er
+            ? buildErHtml(cfg.er)
+            : (cfg.tables_hint ? '<div class="gsb-schema-hint">' + esc(cfg.tables_hint) + '</div>' : '');
 
         root.innerHTML =
+            erHtml +
             (presetBtns ? '<div class="gsb-chips" role="group" aria-label="Готові приклади запитів">' + presetBtns + '</div>' : '') +
-            tablesHint +
             '<div class="gsb-sql-editor-wrap">' +
                 '<label class="sr-only" for="gsb-sql-ta">SQL-запит</label>' +
                 '<textarea id="gsb-sql-ta" class="gsb-sql-textarea" rows="5" spellcheck="false">' + esc(initialSql) + '</textarea>' +
@@ -153,6 +326,7 @@
         });
         window.addEventListener('resize', autoResize);
         autoResize();
+        if (cfg.er) wireErDiagram(root, cfg.er, ta, autoResize);
     }
 
     /* ============================================================

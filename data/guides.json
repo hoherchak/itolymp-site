@@ -1141,7 +1141,61 @@
             "label": "Топ-3 учасники 2026",
             "sql": "SELECT p.name, r.city, p.score\nFROM   participants AS p\nJOIN   regions AS r ON p.region_id = r.id\nWHERE  p.year = 2026 AND p.score IS NOT NULL\nORDER BY p.score DESC\nLIMIT 3;"
           }
-        ]
+        ],
+        "er": {
+          "layout": "pair",
+          "tables": [
+            {
+              "name": "regions",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "city",
+                  "type": "TEXT"
+                }
+              ]
+            },
+            {
+              "name": "participants",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "region_id",
+                  "type": "INT",
+                  "key": "FK"
+                },
+                {
+                  "name": "year",
+                  "type": "INT"
+                },
+                {
+                  "name": "score",
+                  "type": "INT"
+                }
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "fromTable": "regions",
+              "fromCol": "id",
+              "toTable": "participants",
+              "toCol": "region_id"
+            }
+          ]
+        }
       }
     },
     {
@@ -1315,7 +1369,82 @@
             "label": "3 таблиці (2026)",
             "sql": "SELECT s.name, t.title, sub.score\nFROM students AS s\nJOIN submissions AS sub ON s.id = sub.student_id\nJOIN tasks AS t ON t.id = sub.task_id\nWHERE t.year = 2026;"
           }
-        ]
+        ],
+        "er": {
+          "layout": "bridge",
+          "tables": [
+            {
+              "name": "students",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT"
+                }
+              ]
+            },
+            {
+              "name": "submissions",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "student_id",
+                  "type": "INT",
+                  "key": "FK"
+                },
+                {
+                  "name": "task_id",
+                  "type": "INT",
+                  "key": "FK"
+                },
+                {
+                  "name": "score",
+                  "type": "INT"
+                }
+              ]
+            },
+            {
+              "name": "tasks",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "title",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "year",
+                  "type": "INT"
+                }
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "fromTable": "students",
+              "fromCol": "id",
+              "toTable": "submissions",
+              "toCol": "student_id"
+            },
+            {
+              "fromTable": "tasks",
+              "fromCol": "id",
+              "toTable": "submissions",
+              "toCol": "task_id"
+            }
+          ]
+        }
       }
     },
     {
@@ -1454,7 +1583,75 @@
             "label": "COUNT(*) vs COUNT(p.id)",
             "sql": "SELECT c.name,\n       COUNT(*) AS wrong_star,\n       COUNT(p.id) AS right_count\nFROM categories AS c\nLEFT JOIN products AS p ON c.id = p.category_id\nGROUP BY c.id, c.name\nORDER BY right_count DESC;"
           }
-        ]
+        ],
+        "er": {
+          "layout": "pair-plus",
+          "tables": [
+            {
+              "name": "categories",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT"
+                }
+              ]
+            },
+            {
+              "name": "products",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "category_id",
+                  "type": "INT",
+                  "key": "FK"
+                }
+              ]
+            },
+            {
+              "name": "results",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "region",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "year",
+                  "type": "INT"
+                },
+                {
+                  "name": "score",
+                  "type": "INT"
+                }
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "fromTable": "categories",
+              "fromCol": "id",
+              "toTable": "products",
+              "toCol": "category_id"
+            }
+          ]
+        }
       }
     },
     {
@@ -1589,7 +1786,61 @@
             "label": "EXISTS (школи ≥ 90)",
             "sql": "SELECT sc.name\nFROM schools AS sc\nWHERE EXISTS (\n  SELECT 1 FROM results AS r\n  WHERE r.school_id = sc.id AND r.score >= 90\n);"
           }
-        ]
+        ],
+        "er": {
+          "layout": "pair",
+          "tables": [
+            {
+              "name": "schools",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT"
+                }
+              ]
+            },
+            {
+              "name": "results",
+              "cols": [
+                {
+                  "name": "id",
+                  "type": "INT",
+                  "key": "PK"
+                },
+                {
+                  "name": "name",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "region",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "school_id",
+                  "type": "INT",
+                  "key": "FK"
+                },
+                {
+                  "name": "score",
+                  "type": "INT"
+                }
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "fromTable": "schools",
+              "fromCol": "id",
+              "toTable": "results",
+              "toCol": "school_id"
+            }
+          ]
+        }
       }
     },
     {
