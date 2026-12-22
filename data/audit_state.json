@@ -4,61 +4,61 @@
   "checked_channels": {
     "UCXAUEq8addC_yW8627Pg_gg": {
       "name": "Олімп інформаційних технологій - it:olymp",
-      "last_checked": "2026-12-21",
-      "latest_video_published": "2026-12-20",
+      "last_checked": "2026-12-22",
+      "latest_video_published": "2026-12-21",
       "status": "primary_official"
     },
     "UC0EWtJSAlAAUqEDnesfvLAw": {
       "name": "Інформатичний профіль. Ліцей № 1, м. Полтава (@informatika_licey_1)",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-12-20",
       "status": "mixed_ui_check_new_only"
     },
     "UCP_036g7z43YNVmN8uaaaaA": {
       "name": "Людмила Гаршина",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2025-05-31",
       "status": "verified_uk"
     },
     "UCjketeF1epqD5z6esQUuMOw": {
       "name": "Сучасна інформатика",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-10-27",
       "status": "verified_uk"
     },
     "UCT0-u3XBgvs4-7mxMWe-0UQ": {
       "name": "Якось у школі",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-12-03",
       "status": "mixed_ui_check_new_only"
     },
     "UC03jLFO-ZhElV7mOpm3clpg": {
       "name": "Сергій Сергійович Карявка",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2024-03-05",
       "status": "mixed_ui_check_new_only"
     },
     "UCN9HZaUEGknkwxPz8lU5aiw": {
       "name": "Вчитель Фізики та Інформатики",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-12-08",
       "status": "verified_uk"
     },
     "UCQVrSbFvxm2gdR8m54M3ogA": {
       "name": "Анастасія Вовк (@informatikazllogos)",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-02-23",
       "status": "mixed_ui_check_new_only"
     },
     "UCqZ0i_In_VWsQPUqmiOvg-Q": {
       "name": "Тетяна Геращенко",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-11-13",
       "status": "verified_uk_mostly_prep"
     },
     "UCy7a8EAxopeTLPh_qz5Wh-Q": {
       "name": "Інформатика просто",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-10-27",
       "status": "verified_uk"
     },
@@ -70,8 +70,8 @@
     },
     "UClSd2RvKFR67rGQNWK8ZFPQ": {
       "name": "Інформатичний навігатор",
-      "last_checked": "2026-12-19",
-      "latest_video_published": "2023-12-12",
+      "last_checked": "2026-12-22",
+      "latest_video_published": "2025-07-07",
       "status": "verified_uk_prep_only"
     },
     "UCBtS1s2ryw2s0qwSwrX5haw": {
@@ -100,7 +100,7 @@
     },
     "UCEuNIHUiNOJW9ltrXJWIDSg": {
       "name": "Pro100",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "latest_video_published": "2026-12-15",
       "status": "prep_and_school_stage"
     },
@@ -865,62 +865,104 @@
       "title": "Ми гинемо у темряві, щоб ви жили у світлі...",
       "reason": "not_vseukr_oit",
       "checked_at": "2026-12-21"
+    },
+    "mrrgmkeIiUI": {
+      "url": "https://www.youtube.com/watch?v=mrrgmkeIiUI",
+      "channel": "Карина Анатоліївна Шиян",
+      "title": "олімпіада з інформаційних технологій",
+      "reason": "proctoring_recording",
+      "checked_at": "2026-12-22"
+    },
+    "JuvqiQv-5qE": {
+      "url": "https://www.youtube.com/watch?v=JuvqiQv-5qE",
+      "channel": "Sofia Bilousova",
+      "title": "Олімпіада з інформаційних технологій Білоусової софьї Гостомельська ТГ",
+      "reason": "proctoring_recording",
+      "checked_at": "2026-12-22"
+    },
+    "4-ooX3zQgOE": {
+      "url": "https://www.youtube.com/watch?v=4-ooX3zQgOE",
+      "channel": "Blink_from_UA",
+      "title": "Олімпіада з інформаційних техннологій Сидорчук Вероніка 01.11.2026",
+      "reason": "proctoring_recording",
+      "checked_at": "2026-12-22"
+    },
+    "YlES5v4sO5s": {
+      "url": "https://www.youtube.com/watch?v=YlES5v4sO5s",
+      "channel": "Sofia Bilousova",
+      "title": "Олімпіада з інформаційних технологій Білоусової софьї Гостомельська ТГ",
+      "reason": "proctoring_recording",
+      "checked_at": "2026-12-22"
+    },
+    "EOpYWXYQc5o": {
+      "url": "https://www.youtube.com/watch?v=EOpYWXYQc5o",
+      "channel": "Gildor",
+      "title": "ОЛІМПІАДА З ІНФОРМАЦІЙНИХ ТЕХНОЛОГІЙ",
+      "reason": "proctoring_recording",
+      "checked_at": "2026-12-22"
+    },
+    "VCmDZ5IIlTk": {
+      "url": "https://www.youtube.com/watch?v=VCmDZ5IIlTk",
+      "channel": "Інформатичний навігатор",
+      "title": "Заняття 7. Готуємося до олімпіади з інформаційних технологій. MS WORD. Частина 2",
+      "reason": "generic_prep",
+      "checked_at": "2026-12-22"
     }
   },
   "checked_sources": {
     "it-science.com.ua": {
       "url": "https://it-science.com.ua/olympiads/",
-      "last_checked": "2026-12-21",
-      "notes": "21.12.2026 перевірено /posts/1063/ («ІІ етап 2026-2027», архів учасника уже на Drive: 18-5WoN69VFUcrTXtuCDG1gsF0UhZEmoz); новіших постів (1064+) немає, критерії вже в архіві, авторських розв’язків ІІ етапу ще немає."
+      "last_checked": "2026-12-22",
+      "notes": "22.12.2026 перевірено /posts/1064/ та /olympiads/vseukr/2026-2027/2/: опубліковано «ІІ етап 2026-2027. Авторський розв'язок. Дніпро» (оригінальний RAR 13v1ZadUXce74E7ToyUg4cFeKFXcvRFTn, mtime 20.12.2026 20:17 UTC) — перепаковано в чистий ZIP і завантажено на наш Drive (1nAXvuPvcfcLf39a72CVLEJDCtGraMO8b) до рядка 2026/2027 ІІ «Єдині завдання». Постів 1065+ немає."
     },
     "kievoit.ippo.kubg.edu.ua": {
       "url": "https://kievoit.ippo.kubg.edu.ua/kievoit/office.html",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "notes": "Повністю звірено ІІ, ІІІ етапи та Відбори 2012–2025. Додано 2014/2015 і 2016/2017 Відбори ІІ тур та виправлено 2015/2016 ІІІ·ІІ тур. Старі 404-файли (2012-1, 2013-1, 2014 авторські, 2023-2 авторські, частина відборів 2014–2017) недоступні."
     },
     "it.moippo.mk.ua": {
       "url": "https://it.moippo.mk.ua/olimpiady-turniry/",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "notes": "Повністю звірено 2015/2016–2025/2026; розділу 2026/2027 ще немає."
     },
     "ict.ippo.edu.te.ua": {
       "url": "http://ict.ippo.edu.te.ua/olimp/",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "notes": "Нових матеріалів 2026/2027 ще немає."
     },
     "choippo.edu.ua": {
       "url": "https://choippo.edu.ua/?page_id=1299",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "notes": "Повністю перевірено архів ІІ/ІІІ етапів 2018/2019–2024/2025: майже всі роки вже в архіві; архів ІІ етапу 2022/2023 (IT.rar) зашифровано RAR5 AES без опублікованого пароля — пропущено."
     },
     "man.dn.ua": {
       "url": "https://man.dn.ua/olimpiady/2026-2027",
-      "last_checked": "2026-12-21",
-      "notes": "У папці «Завдання до ІІ етапу» (1GIe66vk1eERjdE826nyYL356l_yDnK97) ще немає ІТ (лише біологія, географія, правознавство, укр. мова). У методичних рекомендаціях (1ZZJDgcTP0JlJ3I4Sc3MkXZDUty5W8L9c) є скан листа НЦ МАНУ від 09.12.2026."
+      "last_checked": "2026-12-22",
+      "notes": "22.12.2026 у папці «Завдання до ІІ етапу» (1GIe66vk1eERjdE826nyYL356l_yDnK97) з’явилася папка «ІТ» (10WsQnoNsMfUYp1iiMC3QUpGmTpNV8HwJ) із файлом «ОІТ2026 ІІ етап Для учасника_.zip» (16D6IfF1wR_7nrnqt8YLPBlSHzDrfwvOq) — перевірено вміст: усі 30 файлів збігаються з уже наявним архівом «Умови (ІІ етап, 2026-2027, Вода).zip» (лише Captain Nemo Trilogy.accdb відрізняється на 12 КБ метаданих Access). Окремий рядок не потрібен."
     },
     "kman.kyiv.ua": {
       "url": "https://kman.kyiv.ua/ua/Zavdannya-ta-vidpovidi-2026-2027",
-      "last_checked": "2026-12-21",
-      "notes": "І етап 2026/2027 уже в архіві; розділ ІІ етапу з ІТ ще порожній."
+      "last_checked": "2026-12-22",
+      "notes": "І етап 2026/2027 уже в архіві; розділ завдань ІІ етапу з ІТ на сторінці Zavdannya-ta-vidpovidi-2026-2027 ще порожній."
     },
     "oman.lviv.ua": {
       "url": "https://oman.lviv.ua/olimpiady-2026/",
-      "last_checked": "2026-12-21",
-      "notes": "На сторінці ІІ етапу 2026/2027 ще без ІТ (біологія, польська, укр. мова, правознавство, географія, історія)."
+      "last_checked": "2026-12-22",
+      "notes": "22.12.2026 на сторінці ІІ етапу опубліковано папку «Завдання» (1t9_aqJ4ub6QR7BT2bxi2NrRuraioSnio) та «Розвязки-IT.zip» — перевірено вміст: це ті самі єдині завдання «Вода» та авторські розв’язки (4 із 5 файлів збігаються за SHA-256 з релізом it-science.com.ua, .accdb відрізняється на 12 КБ метаданих Access). Авторські розв’язки додано в рядок «Єдині завдання», дубль для Львівської обл. не створювався."
     },
     "vvman.lutsk.ua": {
       "url": "http://vvman.lutsk.ua/n2.php",
-      "last_checked": "2026-12-21",
-      "notes": "На n2.php поки лише біологія та польська мова 2026/2027; сторінка /olymp/it2026.php повертає 404."
+      "last_checked": "2026-12-22",
+      "notes": "20.12.2026 опубліковано новину про проведення обласної олімпіади з ІТ (/news/2026/12/20/2625.html); завдань/розв’язків з ІТ на n2.php ще немає."
     },
     "kyivobl-man.in.ua": {
       "url": "https://kyivobl-man.in.ua/zavdannya-vidpovidi/",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "notes": "Комірки ІТ 9–11 класів на сторінці завдань ще без посилань."
     },
     "man.gov.ua": {
       "url": "https://man.gov.ua/all-ukrainian-olympiads",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "notes": "Лише протоколи 2026 року, нових збірників завдань немає."
     },
     "inflviv.ucoz.ua": {
@@ -1005,7 +1047,7 @@
     },
     "uoi.ua": {
       "url": "https://uoi.ua/news",
-      "last_checked": "2026-12-21",
+      "last_checked": "2026-12-22",
       "notes": "Додано прямі посилання на 23 офіційні сторінки етапів uoi.ua (розбір, результати та інші матеріали) для 20 рядків UOI та ВЮДОІ за 2023/2024–2026/2027 без копіювання PDF на Google Drive."
     },
     "itpl.pp.ua": {
