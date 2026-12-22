@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://itolymp.com/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+  <url><loc>https://itolymp.com/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
   <url><loc>https://itolymp.com/olympiads/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://itolymp.com/sql/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://itolymp.com/sql/</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://itolymp.com/olympiads/2026-2027/</loc><lastmod>2026-12-22</lastmod><priority>0.75</priority></url>
   <url><loc>https://itolymp.com/olympiads/2025-2026/</loc><lastmod>2026-12-22</lastmod><priority>0.75</priority></url>
   <url><loc>https://itolymp.com/olympiads/2024-2025/</loc><lastmod>2026-12-22</lastmod><priority>0.75</priority></url>
@@ -38,27 +38,27 @@
   <url><loc>https://itolymp.com/olympiads/chernivetska/</loc><lastmod>2026-12-22</lastmod><priority>0.75</priority></url>
   <url><loc>https://itolymp.com/olympiads/poltavska/</loc><lastmod>2026-12-22</lastmod><priority>0.75</priority></url>
   <url><loc>https://itolymp.com/olympiads/ioit/</loc><lastmod>2026-12-22</lastmod><priority>0.75</priority></url>
-  <url><loc>https://itolymp.com/access/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/access/0/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/access/1/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/access/2/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/excel/0/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/powerpoint/0/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/python/0/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/robotics/0/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/web/0/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/word/0/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
-  <url><loc>https://itolymp.com/guides/excel-formulas/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/excel-vlookup-xlookup/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/excel-if-sumifs/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/excel-conditional-formatting/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/excel-shortcuts/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/sql-cheatsheet/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/sql-join/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/sql-group-by-having/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/sql-subqueries-cte/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/word-styles-toc/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/word-page-numbers-sections/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
-  <url><loc>https://itolymp.com/guides/word-find-replace/</loc><lastmod>2026-12-22</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/access/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/access/0/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/access/1/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/access/2/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/excel/0/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/powerpoint/0/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/python/0/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/robotics/0/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/web/0/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/word/0/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-formulas/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-vlookup-xlookup/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-if-sumifs/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-conditional-formatting/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/excel-shortcuts/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-cheatsheet/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-join/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-group-by-having/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/sql-subqueries-cte/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/word-styles-toc/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/word-page-numbers-sections/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
+  <url><loc>https://itolymp.com/guides/word-find-replace/</loc><lastmod>2026-12-21</lastmod><priority>0.85</priority></url>
 </urlset>

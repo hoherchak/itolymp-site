@@ -894,7 +894,12 @@
           "url": "https://drive.google.com/file/d/1yQrxtBd4gb0EJ2umePD0V9oBeQoOCrTQ/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1RY7iu3BTwvjoNxSdAtF3h8JrBN26uG2S/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
@@ -1145,7 +1150,12 @@
           "url": "https://drive.google.com/file/d/1nFZP7IhTAFnTsnGtufJAvaG9PoRayHPQ/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1JPByBM3ae5eP5yl_oE5dlSEA-Dzy0xxv/view?usp=sharing"
+        }
+      ],
       "videos": [
         {
           "label": "Excel (ч. 1)",
@@ -1250,7 +1260,12 @@
           "url": "https://drive.google.com/file/d/1mFvjQ2wBDEC5D6hlPyVsXBaik4_JfMr0/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1HthFUnAWcs28N6ZxuaU1lqyVZiAwvczw/view?usp=sharing"
+        }
+      ],
       "videos": [
         {
           "label": "Excel (канал Людмили Гаршиної)",
@@ -1631,6 +1646,27 @@
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
       "note": "",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1MKwPkNVPRhRCsDy5F-IFiXib-xgyknqW/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1UQFUq5L5sVPzx5gSxzeJFwpP1STyBy7l/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
       "stage": "ІІІ · І тур",
       "city": "Дніпропетровська обл.",
       "tasks": [
@@ -1758,6 +1794,22 @@
         {
           "label": "Критерії",
           "url": "https://drive.google.com/file/d/1XESpS6AGzdq6pyfK9wZH5dPQl2XOtxfx/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2022/2023",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1c9vNYvPp6rX_BVHd0id9AwdUyaSpg_mQ/view?usp=sharing"
         }
       ],
       "solutions": [],
@@ -3103,6 +3155,27 @@
     },
     {
       "year": "2019/2020",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "",
+      "stage": "ІІ",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1gmIa_fRaKF1V9TQC8T10vMzP9klaS19C/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1cUfJM56xB2PkvF_V-1tlhjff87ch4VeI/view?usp=sharing"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "year": "2019/2020",
       "category": "Інформатика",
       "competition": "Олімпіада з інформатики",
       "note": "",
@@ -3291,6 +3364,27 @@
           "external": "Розбір завдання «SOS-тренажер» від Володимира Заколодного (ліцей № 1, м. Полтава) — відео не з каналу it:olymp"
         }
       ]
+    },
+    {
+      "year": "2018/2019",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Слово», «Художник»",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1OWaB-EvBYtsrQNBnAFQ3v2w2M-hwu642/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1or2Hfl4reOrWT8UI3uBLB_Vxh8vh_OgD/view?usp=sharing"
+        }
+      ],
+      "videos": []
     },
     {
       "year": "2018/2019",
@@ -3862,6 +3956,26 @@
       "year": "2017/2018",
       "category": "ІТ",
       "competition": "Олімпіада з інформаційних технологій",
+      "note": "«За п'ять секунд до завершення уроку»",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Полтавська обл.",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1V6qseJf04G8LRjojM1GymwUWS1OxM5IO/view?usp=sharing"
+        },
+        {
+          "label": "Тест",
+          "url": "https://drive.google.com/file/d/1eQUpDCd4RQo1g259dIfC-kHB5rRu3yIw/view?usp=sharing"
+        }
+      ],
+      "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2017/2018",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
       "stage": "ІІІ · І тур",
       "city": "Єдині завдання",
       "tasks": [
@@ -4402,6 +4516,31 @@
         }
       ],
       "solutions": [],
+      "videos": []
+    },
+    {
+      "year": "2016/2017",
+      "category": "ІТ",
+      "competition": "Олімпіада з інформаційних технологій",
+      "note": "«Мандруємо Європою»",
+      "stage": "ІІІ · ІІ тур",
+      "city": "Єдині завдання",
+      "tasks": [
+        {
+          "label": "Умови",
+          "url": "https://drive.google.com/file/d/1xMNmzW892tpdjOZPIDc6OTzjHqQfeY7e/view?usp=sharing"
+        },
+        {
+          "label": "Тест",
+          "url": "https://drive.google.com/file/d/10AY6284UzudwTSktsmvd-pqywM12wE2B/view?usp=sharing"
+        }
+      ],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/11P06RVrVwk8vz5jse_iyGW1M8xWyvA9q/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
@@ -6491,10 +6630,15 @@
       "tasks": [
         {
           "label": "Умови",
-          "url": "https://drive.google.com/file/d/1XxZvA2NiKYRBWeC04moydglC7uUVkoBm/view?usp=sharing"
+          "url": "https://drive.google.com/file/d/1Y7GtfmUl9kbOoUop09DcDr5qS-C9MC4m/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1HMsWGkO1Kc1agnL_oE30He_TGovOM5GP/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
