@@ -5,20 +5,20 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
-    <title>GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp</title>
+    <title>GROUP BY і HAVING у SQL: приклади й помилки :: it:olymp</title>
     <link rel="canonical" href="https://itolymp.com/guides/sql-group-by-having/">
 
     <meta property="og:type" content="article">
     <meta property="og:locale" content="uk_UA">
     <meta property="og:url" content="https://itolymp.com/guides/sql-group-by-having/">
-    <meta property="og:title" content="GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp">
+    <meta property="og:title" content="GROUP BY і HAVING у SQL: приклади й помилки :: it:olymp">
     <meta property="og:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
     <meta property="og:site_name" content="it:olymp - Олімп інформаційних технологій">
     <meta property="og:image" content="https://itolymp.com/assets/images/og/og-sql.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GROUP BY і HAVING у SQL: групування, COUNT, SUM та помилки :: it:olymp">
+    <meta name="twitter:title" content="GROUP BY і HAVING у SQL: приклади й помилки :: it:olymp">
     <meta name="twitter:description" content="Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.">
     <meta name="twitter:image" content="https://itolymp.com/assets/images/og/og-sql.png">
 
@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="../../assets/css/default.css">
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/disabled.css">
-    <link rel="stylesheet" href="../../assets/css/custom.css?v=5315ec5c">
+    <link rel="stylesheet" href="../../assets/css/custom.css?v=ea880cd1">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GROUP BY і HAVING у SQL: групування без помилок","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.","url":"https://itolymp.com/guides/sql-group-by-having/","inLanguage":"uk","author":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"publisher":{"@type":"Organization","name":"it:olymp","url":"https://itolymp.com/"},"image":"https://itolymp.com/assets/images/og/og-sql.png"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://itolymp.com/"},{"@type":"ListItem","position":2,"name":"Шпаргалки","item":"https://itolymp.com/guides/"},{"@type":"ListItem","position":3,"name":"GROUP BY і HAVING у SQL: групування без помилок","item":"https://itolymp.com/guides/sql-group-by-having/"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Урок 30. Групування І — it:olymp","description":"Як правильно використовувати GROUP BY і HAVING у SQL: різниця між WHERE і HAVING, COUNT(*) vs COUNT(col), групування за кількома полями та типові помилки.","thumbnailUrl":"https://i.ytimg.com/vi/sFojOTHRSUg/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/sFojOTHRSUg","contentUrl":"https://youtu.be/sFojOTHRSUg","inLanguage":"uk"}</script>
@@ -122,7 +122,7 @@
                                 <ul>
                                     <li><a class="light nav-tg-btn" href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram-канал"><i class="lni-telegram"></i> Telegram</a></li>
                                     <li><a class="light nav-icon-btn" href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
-                                    <li><a class="light nav-icon-btn" href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                                    <li><a class="light nav-icon-btn" href="https://www.facebook.com/itolympua" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
                                 </ul>
                             </div>
                         </nav>
@@ -389,7 +389,7 @@ ORDER BY products_count DESC;</code></pre>
                         <ul class="social">
                             <li><a href="https://t.me/itolymp" target="_blank" rel="noopener" title="Telegram"><i class="lni-telegram"></i></a></li>
                             <li><a href="https://www.youtube.com/@itolymp" target="_blank" rel="noopener" title="YouTube"><i class="lni-youtube"></i></a></li>
-                            <li><a href="https://fb.me/itolympua/" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
+                            <li><a href="https://www.facebook.com/itolympua" target="_blank" rel="noopener" title="Facebook"><i class="lni-facebook-filled"></i></a></li>
                         </ul>
                     </div>
                     <div class="col-lg-2 col-md-3 col-12">
