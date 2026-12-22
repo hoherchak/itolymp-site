@@ -4758,7 +4758,100 @@ body.sql-er-modal-open {
   text-decoration: none;
 }
 
+.course-guides-strip {
+  margin: 16px 0 20px;
+  padding: 13px 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.course-guides-strip--bottom {
+  margin: 28px 0 0;
+}
+
+.course-guides-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
+}
+
+.course-guides-strip-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.course-guides-strip-all {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--course-accent-dark, var(--main-color));
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.course-guides-strip-all:hover {
+  text-decoration: underline;
+  color: var(--course-accent-dark, #0046a8);
+}
+
+.course-guides-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-guide-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.course-guide-chip:hover {
+  background: var(--course-tint, #eff6ff);
+  border-color: var(--course-accent, var(--main-color));
+  color: var(--course-accent-dark, var(--main-color));
+  text-decoration: none;
+}
+
 @media (max-width: 767px) {
+  .course-guides-strip {
+    padding: 12px 14px;
+    margin: 14px 0 16px;
+  }
+
+  .course-guides-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-right: -14px;
+    padding: 0 14px 2px 0;
+  }
+
+  .course-guides-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .course-guide-chip {
+    flex: 0 0 auto;
+    font-size: 13px;
+    padding: 7px 12px;
+  }
   #footer .footer-widget {
     padding: 32px 0 36px;
   }

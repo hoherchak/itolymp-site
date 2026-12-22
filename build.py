@@ -4,10 +4,12 @@
 Usage:
   python3 build.py
 """
+from datetime import date
 import hashlib
 import html as htmllib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -426,8 +428,8 @@ def build_home(site: dict) -> str:
     ]
     head = render_head(
         site,
-        "it:olymp :: Олімп інформаційних технологій :: Курси Excel, SQL, Word, Python та олімпіади",
-        "Безкоштовні відеокурси Excel, MS Word, PowerPoint, баз даних (Access і SQL) та Python українською, онлайн-тренажер запитів і повний архів олімпіад з ІТ.",
+        "it:olymp :: Курси Excel, SQL, Word, Python і олімпіади з ІТ",
+        "Безкоштовні курси Excel, MS Word, PowerPoint, SQL і Python українською, інтерактивні шпаргалки, тренажер запитів та повний архів олімпіад з ІТ.",
         "/",
         root,
         og_image="assets/images/og/og-home.png",
@@ -576,10 +578,10 @@ REGION_SLICE_SPECS = [
         "kind": "stage",
         "label": "Всеукраїнський етап",
         "short_label": "Всеукраїнський етап",
-        "title": "Всеукраїнський етап олімпіади з ІТ: завдання, розв'язки та відеорозбори :: it:olymp",
+        "title": "Всеукраїнський етап олімпіади з ІТ: архів :: it:olymp",
         "hero_title": "Всеукраїнський етап олімпіади з ІТ",
         "hero_subtitle": "Умови завдань, авторські розв'язки та відеорозбори фінальних етапів за всі роки",
-        "description": "Повний архів всеукраїнського етапу учнівської олімпіади з інформаційних технологій (Excel, Word, Access, PowerPoint): умови, авторські розв'язки та відеорозбори it:olymp.",
+        "description": "Архів всеукраїнського етапу олімпіади з ІТ (Excel, Word, Access, PowerPoint): умови завдань, авторські розв'язки та відеорозбори it:olymp.",
         "match": lambda r: (
             r.get("category", "ІТ") == "ІТ"
             and r["competition"] == "Олімпіада з інформаційних технологій"
@@ -592,10 +594,10 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Єдині завдання",
         "short_label": "Єдині завдання",
-        "title": "Єдині завдання олімпіади з ІТ (дніпровський колектив): умови та розбори :: it:olymp",
+        "title": "Єдині завдання олімпіади з ІТ: умови й розбори :: it:olymp",
         "hero_title": "Єдині завдання олімпіади з ІТ",
         "hero_subtitle": "Завдання дніпровського авторського колективу, критерії оцінювання та офіційні відеорозбори",
-        "description": "Архів єдиних завдань Всеукраїнської олімпіади з інформаційних технологій (дніпровський авторський колектив): умови, критерії, авторські розв'язки та відеорозбори.",
+        "description": "Архів єдиних завдань олімпіади з ІТ (дніпровський колектив): умови завдань, критерії оцінювання, авторські розв'язки та відеорозбори.",
         "match": lambda r: r.get("city") == "Єдині завдання",
         "mode": "oit-region",
     },
@@ -604,10 +606,10 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "м. Київ",
         "short_label": "м. Київ",
-        "title": "Київська олімпіада з ІТ та відбори: завдання, розв'язки й відеорозбори :: it:olymp",
+        "title": "Київська олімпіада з ІТ: завдання й розбори :: it:olymp",
         "hero_title": "Олімпіада з ІТ — м. Київ",
         "hero_subtitle": "Районний, міський етапи та відбори команди Києва за 2011–2027 роки",
-        "description": "Архів Київської олімпіади з інформаційних технологій (районний, міський етапи та відбори): умови завдань, авторські розв'язки та відеорозбори від it:olymp.",
+        "description": "Архів Київської олімпіади з ІТ (районний, міський етапи та відбори): умови завдань, авторські розв'язки та відеорозбори від it:olymp.",
         "match": lambda r: r.get("city") == "м. Київ" and r.get("category", "ІТ") == "ІТ",
         "mode": "oit-region",
     },
@@ -616,10 +618,10 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Дніпропетровська область",
         "short_label": "Дніпропетровська обл.",
-        "title": "Олімпіада з ІТ — Дніпропетровська область: завдання та розв'язки :: it:olymp",
+        "title": "Олімпіада з ІТ — Дніпропетровська область :: it:olymp",
         "hero_title": "Олімпіада з ІТ — Дніпропетровська обл.",
         "hero_subtitle": "Обласний та міський/районний етапи Дніпропетровської області за різні роки",
-        "description": "Архів олімпіади з інформаційних технологій у Дніпропетровській області: умови завдань, авторські розв'язки та відеорозбори (Excel, Word, Access, PowerPoint).",
+        "description": "Архів олімпіади з ІТ у Дніпропетровській області: умови завдань, авторські розв'язки та відеорозбори (Excel, Word, Access, PowerPoint).",
         "match": lambda r: r.get("city") == "Дніпропетровська обл.",
         "mode": "oit-region",
     },
@@ -628,7 +630,7 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Львівська область",
         "short_label": "Львівська обл.",
-        "title": "Олімпіада з ІТ — Львівська область: завдання, розв'язки та відеорозбори :: it:olymp",
+        "title": "Олімпіада з ІТ — Львівська область :: it:olymp",
         "hero_title": "Олімпіада з ІТ — Львівська обл.",
         "hero_subtitle": "Районний та обласний етапи олімпіади з інформаційних технологій у Львівській області",
         "description": "Завдання, критерії оцінювання, авторські розв'язки та відеорозбори олімпіади з інформаційних технологій у Львівській області.",
@@ -640,7 +642,7 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Миколаївська область",
         "short_label": "Миколаївська обл.",
-        "title": "Олімпіада з ІТ — Миколаївська область: завдання та розв'язки :: it:olymp",
+        "title": "Олімпіада з ІТ — Миколаївська область :: it:olymp",
         "hero_title": "Олімпіада з ІТ — Миколаївська обл.",
         "hero_subtitle": "Обласний і районний етапи олімпіади з інформаційних технологій у Миколаївській області",
         "description": "Архів завдань та розв'язків олімпіади з інформаційних технологій у Миколаївській області за різні навчальні роки.",
@@ -652,7 +654,7 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Чернігівська область",
         "short_label": "Чернігівська обл.",
-        "title": "Олімпіада з ІТ — Чернігівська область: завдання та матеріали :: it:olymp",
+        "title": "Олімпіада з ІТ — Чернігівська область :: it:olymp",
         "hero_title": "Олімпіада з ІТ — Чернігівська обл.",
         "hero_subtitle": "Матеріали обласного та районного етапів олімпіади з ІТ у Чернігівській області",
         "description": "Завдання та матеріали учнівської олімпіади з інформаційних технологій у Чернігівській області за різні роки.",
@@ -664,7 +666,7 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Запорізька область",
         "short_label": "Запорізька обл.",
-        "title": "Олімпіада з ІТ — Запорізька область: завдання та відеорозбори :: it:olymp",
+        "title": "Олімпіада з ІТ — Запорізька область :: it:olymp",
         "hero_title": "Олімпіада з ІТ — Запорізька обл.",
         "hero_subtitle": "Завдання та відеорозбори олімпіади з інформаційних технологій у Запорізькій області",
         "description": "Архів завдань і відеорозборів олімпіади з інформаційних технологій у Запорізькій області (Excel, Word, PowerPoint, Access).",
@@ -676,7 +678,7 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Чернівецька область",
         "short_label": "Чернівецька обл.",
-        "title": "Олімпіада з ІТ — Чернівецька область: завдання та критерії :: it:olymp",
+        "title": "Олімпіада з ІТ — Чернівецька область :: it:olymp",
         "hero_title": "Олімпіада з ІТ — Чернівецька обл.",
         "hero_subtitle": "Районний та обласний етапи олімпіади з ІТ у Чернівецькій області",
         "description": "Умови завдань і критерії оцінювання олімпіади з інформаційних технологій у Чернівецькій області.",
@@ -688,7 +690,7 @@ REGION_SLICE_SPECS = [
         "kind": "region",
         "label": "Полтавська область",
         "short_label": "Полтавська обл.",
-        "title": "Олімпіада з ІТ — Полтавська область: завдання та відеорозбори :: it:olymp",
+        "title": "Олімпіада з ІТ — Полтавська область :: it:olymp",
         "hero_title": "Олімпіада з ІТ — Полтавська обл.",
         "hero_subtitle": "Обласні етапи олімпіади з інформаційних технологій у Полтавській області",
         "description": "Завдання та відеорозбори олімпіади з інформаційних технологій у Полтавській області за різні роки.",
@@ -700,10 +702,10 @@ REGION_SLICE_SPECS = [
         "kind": "format",
         "label": "Інтернет-олімпіада (ІОІТ)",
         "short_label": "Інтернет-олімпіада (ІОІТ)",
-        "title": "Інтернет-олімпіада з ІТ та Дистанційний турнір (ІСБД і Веб): архів :: it:olymp",
+        "title": "Інтернет-олімпіада з ІТ (ІОІТ) і турнір :: it:olymp",
         "hero_title": "Інтернет-олімпіада з ІТ (ІОІТ)",
         "hero_subtitle": "Номінації «Інформаційні системи та бази даних» і «Веб-технології» + Дистанційний турнір з ІТ",
-        "description": "Повний архів Інтернет-олімпіади з інформаційних технологій (ІОІТ) та Дистанційного турніру з ІТ: умови, авторські розв'язки та відеорозбори з Excel, Word, SQL і вебтехнологій.",
+        "description": "Архів Інтернет-олімпіади з ІТ (ІОІТ) та Дистанційного турніру: умови, авторські розв'язки й відеорозбори з Excel, Word, SQL і вебу.",
         "match": lambda r: r.get("category", "ІТ") == "ІТ" and r["competition"] != "Олімпіада з інформаційних технологій",
         "mode": "ioit",
     },
@@ -1519,8 +1521,8 @@ def build_olympiad_slice_pages(site: dict, oly_data: dict) -> list[tuple[str, st
             </div>"""
 
         has_videos = any(r.get("videos") for r in y_rows)
-        title = f"Олімпіада з ІТ {year}: умови завдань, авторські розв'язки та відеорозбори :: it:olymp"
-        desc = f"Архів олімпіад з інформаційних технологій за {year} навчальний рік ({summarize_rows(y_rows)}): умови завдань, критерії оцінювання, авторські розв'язки та відеорозбори."
+        title = f"Олімпіада з ІТ {year}: завдання й розбори :: it:olymp"
+        desc = f"Олімпіада з ІТ {year} ({summarize_rows(y_rows)}): умови завдань, авторські розв'язки та відеорозбори."
         generated.append(
             render_slice_page(
                 slug=y_slug,
@@ -1775,8 +1777,56 @@ def pick_lesson_icon(title: str, theme_key: str) -> str:
     return COURSE_SVG_ICONS[COURSE_DEFAULT_ICON.get(theme_key, "doc")]
 
 
-def transform_course_partial(body: str, meta: dict, root: str) -> tuple[str, int]:
-    """Modernize legacy course partial HTML: responsive lazy embeds, themed icon lesson cards, breadcrumbs, toolbar, CTA."""
+COURSE_TO_GUIDE_CATEGORY = {
+    "excel": "excel",
+    "word": "word",
+    "access": "sql",
+}
+
+GUIDE_CHIP_LABELS = {
+    "excel-formulas": "Головні формули",
+    "excel-vlookup-xlookup": "VLOOKUP, XLOOKUP, INDEX+MATCH",
+    "excel-if-sumifs": "IF, SUMIFS, COUNTIFS",
+    "excel-conditional-formatting": "Умовне форматування",
+    "excel-shortcuts": "24 гарячі клавіші",
+    "sql-cheatsheet": "Шпаргалка SQL",
+    "sql-join": "JOIN",
+    "sql-group-by-having": "GROUP BY і HAVING",
+    "sql-subqueries-cte": "Підзапити та WITH (CTE)",
+    "word-styles-toc": "Стилі й автозміст",
+    "word-page-numbers-sections": "Нумерація сторінок і розділи",
+    "word-find-replace": "Пошук і заміна (Ctrl+H)",
+}
+
+
+def render_course_guides_strip(theme_key: str, guides_data: dict | None, root: str, *, bottom: bool = False) -> str:
+    if not guides_data:
+        return ""
+    cat = COURSE_TO_GUIDE_CATEGORY.get(theme_key)
+    if not cat:
+        return ""
+    matched = [g for g in guides_data.get("guides", []) if g.get("category") == cat]
+    if not matched:
+        return ""
+    chips = "\n".join(
+        f'                    <a class="course-guide-chip" href="{root}guides/{esc(g["slug"])}/">'
+        f'{esc(GUIDE_CHIP_LABELS.get(g["slug"], g["h1"].split(":")[0].strip()))}</a>'
+        for g in matched
+    )
+    extra_cls = " course-guides-strip--bottom" if bottom else ""
+    return f"""            <aside class="course-guides-strip{extra_cls}" aria-label="Шпаргалки до курсу">
+                <div class="course-guides-strip-head">
+                    <span class="course-guides-strip-title">Шпаргалки до курсу</span>
+                    <a class="course-guides-strip-all" href="{root}guides/">Усі шпаргалки →</a>
+                </div>
+                <div class="course-guides-chips">
+{chips}
+                </div>
+            </aside>"""
+
+
+def transform_course_partial(body: str, meta: dict, root: str, guides_data: dict | None = None) -> tuple[str, int]:
+    """Modernize legacy course partial HTML: responsive lazy embeds, themed icon lesson cards, breadcrumbs, guides strip, toolbar, CTA."""
     slug = meta["slug"]
     theme_key = slug.split("/")[0]
     lesson_count = len(re.findall(r'class="single-blog\b', body))
@@ -1835,8 +1885,11 @@ def transform_course_partial(body: str, meta: dict, root: str) -> tuple[str, int
     )
 
     # 5. Replace legacy bottom-border searchbox with modern course toolbar + localStorage progress tracker
+    guides_strip_injected = False
     if lesson_count > 0:
-        toolbar_html = f"""            <div class="course-toolbar">
+        guides_strip = render_course_guides_strip(theme_key, guides_data, root, bottom=False)
+        prefix_guides = f"{guides_strip}\n" if guides_strip else ""
+        toolbar_html = f"""{prefix_guides}            <div class="course-toolbar">
                 <div class="course-search-wrap">
                     <label for="course-search-input" class="sr-only">Пошук за темою уроку</label>
                     <input id="course-search-input" type="search" class="course-search-input" placeholder="Пошук за темою уроку…" data-course-search>
@@ -1856,21 +1909,30 @@ def transform_course_partial(body: str, meta: dict, root: str) -> tuple[str, int
                 </div>
             </div>
             <p class="course-empty-state" data-course-empty hidden>За вашим запитом уроків не знайдено.</p>"""
-        body = re.sub(
+        new_body, n_sub = re.subn(
             r'<div class="row justify-content-center">\s*<input[^>]*class="searchbox"[^>]*>\s*</div>',
             toolbar_html,
             body,
             count=1,
         )
+        if n_sub > 0 and guides_strip:
+            guides_strip_injected = True
+        body = new_body
         body = body.replace('data-label="materials"', f'data-label="materials" data-course-slug="{esc(slug)}"', 1)
 
-    # 6. Inject contextual cross-link CTA right before closing </div></section>
+    # 6. Inject contextual cross-link CTA (and guides strip if not placed above toolbar) right before closing </div></section>
+    extra_bottom = ""
+    if not guides_strip_injected:
+        bottom_guides = render_course_guides_strip(theme_key, guides_data, root, bottom=True)
+        if bottom_guides:
+            extra_bottom += "\n" + bottom_guides
+
     cta = meta.get("cta")
     if cta:
         sec_btn = ""
         if cta.get("secondary_href") and cta.get("secondary_text"):
             sec_btn = f'<a class="course-cta-btn secondary" href="{root}{esc(cta["secondary_href"])}">{esc(cta["secondary_text"])}</a>'
-        cta_html = f"""
+        extra_bottom += f"""
             <div class="course-crosslink-card">
                 <div class="course-crosslink-body">
                     <h3>{esc(cta["title"])}</h3>
@@ -1881,16 +1943,18 @@ def transform_course_partial(body: str, meta: dict, root: str) -> tuple[str, int
                     {sec_btn}
                 </div>
             </div>"""
+
+    if extra_bottom:
         idx = body.rfind("</section>")
         if idx != -1:
             div_idx = body.rfind("</div>", 0, idx)
             if div_idx != -1:
-                body = body[:div_idx] + cta_html + "\n        " + body[div_idx:]
+                body = body[:div_idx] + extra_bottom + "\n        " + body[div_idx:]
 
     return body, lesson_count
 
 
-def build_subpage(site: dict, meta: dict) -> str:
+def build_subpage(site: dict, meta: dict, guides_data: dict | None = None) -> str:
     slug = meta["slug"]
     theme_key = slug.split("/")[0]
     root = "../" * meta["depth"]
@@ -1898,7 +1962,7 @@ def build_subpage(site: dict, meta: dict) -> str:
     canonical_path = f"/{slug}/"
 
     raw_body = (ROOT_DIR / meta["partial"]).read_text(encoding="utf-8").replace("{{ROOT}}", root)
-    body, lesson_count = transform_course_partial(raw_body, meta, root)
+    body, lesson_count = transform_course_partial(raw_body, meta, root, guides_data=guides_data)
 
     crumb_schema_items = [("Головна", "/")]
     parent = meta.get("breadcrumb_parent")
@@ -3100,7 +3164,7 @@ def main():
     for slug, meta in subpages.items():
         out_dir = ROOT_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "index.html").write_text(build_subpage(site, meta), encoding="utf-8")
+        (out_dir / "index.html").write_text(build_subpage(site, meta, guides_data=guides_data), encoding="utf-8")
         routes.append(f"/{slug}/")
 
     for route, html in build_guides_pages(site, guides_data):
@@ -3113,6 +3177,48 @@ def main():
     (ROOT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     domain = site["domain"].rstrip("/")
+    today_iso = date.today().isoformat()
+    _lastmod_cache: dict[tuple[str, ...], str] = {}
+
+    def _git_lastmod(paths: list[str]) -> str:
+        key = tuple(paths)
+        if key in _lastmod_cache:
+            return _lastmod_cache[key]
+        try:
+            dirty = subprocess.check_output(
+                ["git", "status", "--porcelain", "--", *paths],
+                cwd=ROOT_DIR,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+            if dirty:
+                _lastmod_cache[key] = today_iso
+                return today_iso
+            out = subprocess.check_output(
+                ["git", "log", "-1", "--format=%cs", "--", *paths],
+                cwd=ROOT_DIR,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+            res = out or today_iso
+        except Exception:
+            res = today_iso
+        _lastmod_cache[key] = res
+        return res
+
+    def _route_lastmod(r: str) -> str:
+        if r == "/":
+            return _git_lastmod(["src/home.html", "data/site.json", "build.py"])
+        if r.startswith("/olympiads/"):
+            return _git_lastmod(["data/olympiads.json", "build.py"])
+        if r == "/sql/":
+            return _git_lastmod(["data/sql_trainer.json", "assets/js/sql-trainer.js", "build.py"])
+        if r.startswith("/guides/"):
+            return _git_lastmod(["data/guides.json", "assets/js/guide-sandboxes.js", "build.py"])
+        slug_key = r.strip("/")
+        if slug_key in subpages:
+            return _git_lastmod(["data/subpages.json", subpages[slug_key]["partial"], "build.py"])
+        return today_iso
 
     def _prio(r: str) -> str:
         if r == "/":
@@ -3124,7 +3230,7 @@ def main():
         return "0.85"
 
     sitemap_urls = "\n".join(
-        f"  <url><loc>{domain}{r}</loc><priority>{_prio(r)}</priority></url>"
+        f"  <url><loc>{domain}{r}</loc><lastmod>{_route_lastmod(r)}</lastmod><priority>{_prio(r)}</priority></url>"
         for r in routes
     )
     (ROOT_DIR / "sitemap.xml").write_text(
