@@ -704,8 +704,8 @@ REGION_SLICE_SPECS = [
         "short_label": "Інтернет-олімпіада (ІОІТ)",
         "title": "Інтернет-олімпіада з ІТ (ІОІТ) і турнір :: it:olymp",
         "hero_title": "Інтернет-олімпіада з ІТ (ІОІТ)",
-        "hero_subtitle": "Номінації «Інформаційні системи та бази даних» і «Веб-технології», Дистанційний турнір з ІТ та Інтернет-олімпіада КНУ (УФМЛ)",
-        "description": "Архів Інтернет-олімпіад з ІТ (ІОІТ, КНУ/УФМЛ) і Дистанційного турніру: умови, авторські розв'язки й відеорозбори з Excel, Word, SQL і вебу.",
+        "hero_subtitle": "Номінації «Інформаційні системи та бази даних» і «Веб-технології» + Дистанційний турнір з ІТ",
+        "description": "Архів Інтернет-олімпіади з ІТ (ІОІТ) та Дистанційного турніру: умови, авторські розв'язки й відеорозбори з Excel, Word, SQL і вебу.",
         "match": lambda r: r.get("category", "ІТ") == "ІТ" and r["competition"] != "Олімпіада з інформаційних технологій",
         "mode": "ioit",
     },
@@ -1212,9 +1212,8 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
         r for r in all_rows
         if r.get("category", "ІТ") == "ІТ" and r["competition"] != "Олімпіада з інформаційних технологій"
     ]
-    knu_rows = [r for r in ioit_all_rows if "КНУ" in r.get("note", "")]
     web_rows = [r for r in ioit_all_rows if "Веб-технології" in r.get("note", "")]
-    isdb_rows = [r for r in ioit_all_rows if "Веб-технології" not in r.get("note", "") and "КНУ" not in r.get("note", "")]
+    isdb_rows = [r for r in ioit_all_rows if "Веб-технології" not in r.get("note", "")]
     informatics_rows = [r for r in all_rows if r.get("category") == "Інформатика"]
 
     ioit_nested_html = "\n".join(filter(None, [
@@ -1232,15 +1231,6 @@ def build_olympiads(site: dict, oly_data: dict) -> str:
             "Веб-технології",
             "ІОІТ у номінації «Веб-технології» (2016–2018).",
             web_rows,
-            nested=True,
-            mode="ioit",
-            year_link_prefix="",
-        ),
-        render_archive_section(
-            "archive-knu",
-            "Всеукраїнська учнівська Інтернет-олімпіада (КНУ, УФМЛ)",
-            "Олімпіада КНУ ім. Тараса Шевченка та УФМЛ: заочні тури й фінальний (очний) етап з Word, Excel, PowerPoint і Access.",
-            knu_rows,
             nested=True,
             mode="ioit",
             year_link_prefix="",
@@ -1554,9 +1544,8 @@ def build_olympiad_slice_pages(site: dict, oly_data: dict) -> list[tuple[str, st
         if not matched:
             continue
         if spec["slug"] == "ioit":
-            knu_rows = [r for r in matched if "КНУ" in r.get("note", "")]
             web_rows = [r for r in matched if "Веб-технології" in r.get("note", "")]
-            isdb_rows = [r for r in matched if "Веб-технології" not in r.get("note", "") and "КНУ" not in r.get("note", "")]
+            isdb_rows = [r for r in matched if "Веб-технології" not in r.get("note", "")]
             sections_html = "\n".join(filter(None, [
                 render_archive_section(
                     "slice-isdb",
@@ -1571,14 +1560,6 @@ def build_olympiad_slice_pages(site: dict, oly_data: dict) -> list[tuple[str, st
                     "Веб-технології",
                     "ІОІТ у номінації «Веб-технології» (2016–2018).",
                     web_rows,
-                    mode="ioit",
-                    year_link_prefix="../",
-                ),
-                render_archive_section(
-                    "slice-knu",
-                    "Всеукраїнська учнівська Інтернет-олімпіада (КНУ, УФМЛ)",
-                    "Олімпіада КНУ ім. Тараса Шевченка та УФМЛ: заочні тури й фінальний (очний) етап з Word, Excel, PowerPoint і Access.",
-                    knu_rows,
                     mode="ioit",
                     year_link_prefix="../",
                 ),
