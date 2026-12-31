@@ -942,6 +942,11 @@
       "title": "Олімпіада ІТ",
       "reason": "proctoring_recording",
       "checked_at": "2026-12-25"
+    },
+    "qrVtLhtymic": {
+      "url": "https://www.youtube.com/watch?v=qrVtLhtymic",
+      "reason": "proctoring_recording",
+      "checked_at": "2026-12-31"
     }
   },
   "checked_sources": {
@@ -1119,6 +1124,16 @@
       "url": "https://sites.google.com/koippo.in.ua/2025-2026/%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%BD%D1%96-%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D1%96%D1%97/%D1%96%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D1%96%D0%B9%D0%BD%D1%96-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%97-8-11",
       "last_checked": "2026-12-30",
       "notes": "30.12.2026: вбудований Google Doc (1NLwDoAHotGiXkLgNiXFTVdqkym5c6XPsdL_fmdrM74M) насправді стосується запароленого архіву 11.01.2026 (2025/2026 ІІ етап «Зірки», уже є в архіві)."
+    },
+    "itknyga.com.ua": {
+      "url": "https://itknyga.com.ua/%D0%BE%D0%BB%D1%96%D0%BC%D0%BF%D1%96%D0%B0%D0%B4%D0%B0-%D0%B7-%D1%96%D1%82/",
+      "last_checked": "2026-12-31",
+      "notes": "Архів І. О. Завадського. Повний прохід 31.12.2026. ДОДАНО: авторські ІІ туру IV етапу 2012/2013, 2015/2016 (Word+Access), 2016/2017 (Excel+PowerPoint), 2018/2019 (Word + тест з відповідями); авторські ІІ туру ІІІ етапу м. Київ 2011/2012 (PowerPoint+Access); фінали Всеукраїнської учнівської Інтернет-олімпіади КНУ/УФМЛ 2017/2018 (Excel), 2021/2022–2024/2025 (умови + авторські) та тест І туру 2018/2019. ПРОПУЩЕНО як дублі: 2012.zip (=IV 2011/2012), umovi/rozv2013obl (=ІІІ Київ 2012/2013), 2012obl.zip умови, 2014.docx, rozv2015.zip, умови IV 2016–2019. rozv2014.zip — 404. Далі перевіряти лише нові файли (наступний фінал КНУ /olymp/<YYYY>.zip)."
+    },
+    "sites.google.com/view/ukrolimpit": {
+      "url": "https://sites.google.com/view/ukrolimpit",
+      "last_checked": "2026-12-31",
+      "notes": "Офіційний сайт Всеукраїнської учнівської Інтернет-олімпіади з ІТ (КНУ ім. Шевченка / УФМЛ), 2015-16…2024-25: заочні тури (тест, завдання, авторські) + фінал. Використано лише для верифікації матеріалів itknyga (у 2020/2021 фіналу не було). PENDING: імпорт заочних турів усіх років і фіналів 2015/16–2019/20."
     }
   }
 }
