@@ -3254,12 +3254,24 @@
         {
           "label": "Умови",
           "url": "https://drive.google.com/drive/folders/1k_bgWQISwsPHN7fH6uly5rziQ2nymvLq?usp=sharing"
+        },
+        {
+          "label": "Тест",
+          "url": "https://drive.google.com/file/d/1Uo61ndl3_SibmRMi8OvcOBRmXWU2BJlp/view?usp=sharing"
         }
       ],
       "solutions": [
         {
+          "label": "Word",
+          "url": "https://drive.google.com/file/d/16fNU8P75NYhWfDFx6g97xsmD9-7vFqXv/view?usp=sharing"
+        },
+        {
           "label": "Excel",
           "url": "https://drive.google.com/open?id=1WXFeSMSKBasecfKRQPHOIuK1FJ-ODdGw"
+        },
+        {
+          "label": "Тест",
+          "url": "https://drive.google.com/file/d/1T0B6jtUQpdFqzjW0h-3mRV27MFhEQugR/view?usp=sharing"
         }
       ],
       "videos": [
@@ -4496,7 +4508,12 @@
           "url": "https://drive.google.com/file/d/1OdYfO3z27bNS8zWosdjAxhUaHAEEUM0C/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Excel + PowerPoint",
+          "url": "https://drive.google.com/file/d/1d885Z1JBpqPRNr0-DpHPsau_Zr8j36Tw/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
@@ -4956,7 +4973,12 @@
           "url": "https://drive.google.com/file/d/1xozk47lM4zQaZ4oFWsjQbhCPa9TtqQaI/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Word + Access",
+          "url": "https://drive.google.com/file/d/16Uyhf7dm_MT5B-kl_mjtzma8qE83RZJD/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
@@ -6271,7 +6293,12 @@
           "url": "https://drive.google.com/file/d/1RqtpRaYIKQkI0L9-O3wO-7dmkuo5yOq3/view?usp=sharing"
         }
       ],
-      "solutions": [],
+      "solutions": [
+        {
+          "label": "Авторські",
+          "url": "https://drive.google.com/file/d/1o40WWgpJyVyoR2LNM9nD33pCv-Hhv7le/view?usp=sharing"
+        }
+      ],
       "videos": []
     },
     {
@@ -6687,6 +6714,10 @@
         {
           "label": "Авторські",
           "url": "https://drive.google.com/file/d/12azc-Amwtna_wFqBTiMSJ-eDKjtlKZfT/view?usp=sharing"
+        },
+        {
+          "label": "PowerPoint + Access",
+          "url": "https://drive.google.com/file/d/1_Mi_8nUMrUM5tOB_ovy4m2V1YUEwuhhm/view?usp=sharing"
         }
       ],
       "videos": []
